@@ -63,6 +63,19 @@ test.describe("Previous / Next lesson navigation", () => {
       }),
     ).toHaveAttribute("href", "/learn/genai-basics/c2-02");
 
+    await page.goto("/learn/genai-basics/c2-02");
+    const secondNav = page.getByRole("navigation", {
+      name: "Lesson navigation",
+    });
+    await expect(
+      secondNav.getByRole("link", { name: /Previous.*What is a token/ }),
+    ).toHaveAttribute("href", "/learn/genai-basics/c2-01");
+    await expect(
+      secondNav.getByRole("link", {
+        name: /Next.*Where models learn: pretraining and data/,
+      }),
+    ).toHaveAttribute("href", "/learn/genai-basics/c2-03");
+
     await page.goto("/learn/genai-basics/c2-05");
     const midNav = page.getByRole("navigation", { name: "Lesson navigation" });
     await expect(
