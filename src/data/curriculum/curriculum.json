@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "revision": 65,
+  "revision": 66,
   "source": "docs/GenAI_Basics_curriculum_merged.md",
   "status_values": [
     "not_started",
@@ -2180,16 +2180,16 @@
       "folder": "rag-advanced",
       "lessons": [
         {
-          "id": "R1.7",
-          "order": 7,
+          "id": "R1.14",
+          "order": 14,
           "title": "Metadata filtering",
           "tag": "Deep",
           "needs": [],
-          "slug": "ra-07",
+          "slug": "ra-14",
           "slug_status": "fixed",
           "status": "drafting",
-          "authoring": "content/modules/rag-advanced/ra-07/",
-          "seed": "supabase/content/seed_ra_07.sql"
+          "authoring": "content/modules/rag-advanced/ra-14/",
+          "seed": "supabase/content/seed_ra_14.sql"
         }
       ]
     }
