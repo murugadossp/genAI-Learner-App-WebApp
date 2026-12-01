@@ -77,15 +77,9 @@ function Menu({
 export function LessonInteractive() {
   const [step, setStep] = useState(0),
     [expanded, setExpanded] = useState(false),
-    [menu, setMenu] = useState(false),
-    [complete, setComplete] = useState(false);
+    [menu, setMenu] = useState(false);
   const expand = useRef<HTMLButtonElement>(null),
     workspace = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    try {
-      setComplete(localStorage.getItem("genai-demo-complete") === "true");
-    } catch {}
-  }, []);
   useEffect(() => {
     if (!expanded) return;
     const old = document.body.style.overflow;
@@ -362,21 +356,7 @@ for _ in range(max_new_tokens):
           <Link className="text-link" href="/course">
             ← Back to the learning path
           </Link>
-          <button
-            className="button"
-            onClick={() => {
-              setComplete(true);
-              try {
-                localStorage.setItem("genai-demo-complete", "true");
-              } catch {}
-            }}
-          >
-            {complete ? "Completed ✓" : "Mark sample complete ✓"}
-          </button>
         </div>
-        <p className="micro">
-          Completion is stored on this browser only. This is a design preview.
-        </p>
       </LessonFrame>
       <nav className="mobile-lesson-bar" aria-label="Lesson navigation">
         <button onClick={() => setMenu(true)}>☷ Contents</button>
