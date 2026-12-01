@@ -352,7 +352,7 @@ for _ in range(max_new_tokens):
           </p>
         </section>
       </LessonFrame>
-      <nav className="mobile-lesson-bar" aria-label="Lesson navigation">
+      <nav className="mobile-lesson-bar" aria-label="Lesson sections">
         <button onClick={() => setMenu(true)}>☷ Contents</button>
         <button onClick={() => setMenu(true)}>≡ Sections</button>
         <button
