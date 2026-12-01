@@ -131,7 +131,6 @@ export function LessonInteractive() {
     <>
       <LessonFrame
         embedded
-        footer={false}
         number="02"
         title="One token at a time."
         lead="A language model doesn’t write an answer all at once. It repeatedly predicts what could come next."
@@ -352,11 +351,6 @@ for _ in range(max_new_tokens):
             strategy selects among them. Neither step alone verifies a claim.
           </p>
         </section>
-        <div className="end-lesson">
-          <Link className="text-link" href="/course">
-            ← Back to the learning path
-          </Link>
-        </div>
       </LessonFrame>
       <nav className="mobile-lesson-bar" aria-label="Lesson navigation">
         <button onClick={() => setMenu(true)}>☷ Contents</button>
