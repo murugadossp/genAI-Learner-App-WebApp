@@ -55,7 +55,6 @@ export function LessonFrame({
         <div className="lesson-meta">
           <span>Concept + interactive lab</span>
           <span>Beginner friendly</span>
-          <span>Web preview</span>
         </div>
         {children}
         {footer && (
