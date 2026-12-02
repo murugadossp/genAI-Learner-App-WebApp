@@ -1,5 +1,6 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 export function Check({
   question,
   options,
@@ -20,6 +21,8 @@ export function Check({
   const [choice, setChoice] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const name = useId();
+  const feedbackId = useId();
+  const groupRef = useRef<HTMLFieldSetElement>(null);
   return (
     <section id={id} className="knowledge-check">
       <div className="quiz-heading">
@@ -27,7 +30,7 @@ export function Check({
         <span className="pill">Knowledge check · Practice only</span>
       </div>
       <h2 tabIndex={-1}>{title}</h2>
-      <fieldset>
+      <fieldset ref={groupRef} aria-describedby={feedbackId}>
         <legend>{question}</legend>
         {options.map((option, i) => (
           <label className="quiz-option" key={option}>
@@ -55,8 +58,14 @@ export function Check({
         {checked && (
           <button
             onClick={() => {
-              setChoice(null);
-              setChecked(false);
+              // Flush the reset first, so the old feedback and retry button are gone before focus moves.
+              flushSync(() => {
+                setChoice(null);
+                setChecked(false);
+              });
+              groupRef.current
+                ?.querySelector<HTMLInputElement>('input[type="radio"]')
+                ?.focus();
             }}
           >
             Try again
@@ -64,6 +73,7 @@ export function Check({
         )}
       </div>
       <div
+        id={feedbackId}
         role="status"
         aria-live="polite"
         aria-atomic="true"
