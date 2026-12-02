@@ -12,6 +12,8 @@ export type PathCard = {
   module?: string;
   moduleLabel?: string;
   canonicalTitle?: string;
+  // Search-only words (former visible meta text). Never rendered on the card.
+  keywords?: string;
 };
 
 // Hand-written copy for the chapters that have it. Any other published
@@ -35,6 +37,7 @@ const pathCopy: Record<string, Partial<PathCard>> = {
   },
   "1": {
     title: "AI foundations",
+    keywords: "Concepts · Everyday examples",
     group: "Foundations",
     icon: "◎",
     level: "Foundations of AI",
@@ -42,6 +45,7 @@ const pathCopy: Record<string, Partial<PathCard>> = {
   },
   "2": {
     title: "How language models work",
+    keywords: "Visual labs · Guided explanations",
     group: "LLMs",
     icon: "▥",
     level: "Tokens and prediction",
@@ -49,6 +53,7 @@ const pathCopy: Record<string, Partial<PathCard>> = {
   },
   P1: {
     title: "Python for AI",
+    keywords: "Code examples · Exercises",
     group: "Python",
     icon: "{ }",
     level: "Python basics",
@@ -97,6 +102,7 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
       module: chapter.module,
       moduleLabel: moduleLabel(chapter.module),
       canonicalTitle: chapter.title,
+      keywords: copy.keywords,
     };
   });
 }
@@ -122,6 +128,7 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   {
     title: "Mathematics you can see",
     covers: ["Mathematics"],
+    keywords: "Visual intuition · Applied maths",
     group: "Mathematics",
     icon: "∑",
     level: "Foundations",
@@ -130,6 +137,7 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   {
     title: "Retrieval & RAG",
     covers: ["RAG"],
+    keywords: "System diagrams · Tradeoffs",
     group: "RAG",
     icon: "⌕",
     level: "Build on basics",
@@ -138,6 +146,7 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   {
     title: "Agents & LangGraph",
     covers: [],
+    keywords: "Workflow labs · Case studies",
     group: "Agents",
     icon: "⋈",
     level: "Intermediate",
@@ -146,6 +155,7 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   {
     title: "Designing AI systems",
     covers: [],
+    keywords: "Architecture · Real-world reasoning",
     group: "Systems",
     icon: "▧",
     level: "Engineering",

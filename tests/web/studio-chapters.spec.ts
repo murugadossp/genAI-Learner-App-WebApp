@@ -299,3 +299,21 @@ test("the live region announces only the result count, not the cards", async ({
   await page.locator("#search").fill("zzz-no-match");
   await expect(page.getByRole("status")).toHaveText(/0 paths match/);
 });
+
+test("search still finds paths by their former meta words", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.locator("#search").fill("maths");
+  await expect(
+    page.getByRole("heading", { name: "Mathematics you can see" }),
+  ).toBeVisible();
+  await page.locator("#search").fill("tradeoffs");
+  await expect(
+    page.getByRole("heading", { name: "Retrieval & RAG" }),
+  ).toBeVisible();
+  // The keyword stays out of the visible card text.
+  await expect(page.locator("a.card, article.card")).not.toContainText(
+    "Tradeoffs",
+  );
+});
