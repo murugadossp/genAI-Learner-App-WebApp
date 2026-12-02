@@ -1,14 +1,10 @@
 import { test, expect } from "@playwright/test";
 import curriculum from "../../src/data/curriculum/curriculum.json";
 import webLessons from "../../src/data/web-lessons.json";
-import { publishedChapters } from "../../src/studio/publishedChapters";
 import {
   filterOptions,
   matchesFilter,
-  chapterPathCards,
   topicPaths,
-  uncoveredTopics,
-  withCoveredKeywords,
   type PathCard,
 } from "../../src/studio/data";
 
@@ -43,28 +39,14 @@ test("the Studio has one chapter list, not a second Published chapters section",
   await expect(page.locator(".published-chapter-card")).toHaveCount(0);
 });
 
-test("topic placeholders show unless a published card covers them", async ({
-  page,
-}) => {
+test("all four topic placeholders show as Coming soon", async ({ page }) => {
   await page.goto("/studio");
-  // The covered state comes from the same data the page uses, so this stays
-  // correct when a Mathematics or RAG chapter is published.
-  const publishedCards = chapterPathCards(publishedChapters);
   for (const topic of topicPaths) {
-    const covered = publishedCards.some((card) =>
-      topic.covers.includes(card.group),
-    );
     await expect(
       page.locator("article.card.coming-soon", {
         has: page.getByRole("heading", { name: topic.title }),
       }),
-    ).toHaveCount(covered ? 0 : 1);
-    // Once covered, the published card for that topic takes its place.
-    for (const card of publishedCards.filter((c) =>
-      topic.covers.includes(c.group),
-    )) {
-      await expect(page.locator(`a.card[href="${card.href}"]`)).toHaveCount(1);
-    }
+    ).toHaveCount(1);
   }
 });
 
@@ -218,53 +200,6 @@ test("search for the module label shows every genai-basics chapter", async ({
   }
 });
 
-test("a published Mathematics card replaces the Mathematics placeholder in its filter", () => {
-  const published: PathCard = {
-    title: "Vectors and similarity",
-    href: "/course/chapter-m1",
-    group: "Mathematics",
-    icon: "x",
-    level: "x",
-    body: "x",
-    module: "mathematics-for-ai",
-    moduleLabel: "mathematics-for-ai",
-    canonicalTitle: "Vectors and similarity",
-  };
-  const withPublished = [
-    published,
-    ...uncoveredTopics(topicPaths, [published]),
-  ];
-  const shown = withPublished.filter((c) => matchesFilter(c, "Mathematics"));
-  expect(shown).toEqual([published]);
-  expect(shown.some((c) => c.href === undefined)).toBe(false);
-
-  // Without a published Mathematics card, the placeholder is still shown.
-  const without = [...uncoveredTopics(topicPaths, [])];
-  const placeholder = without.filter((c) => matchesFilter(c, "Mathematics"));
-  expect(placeholder.map((c) => c.title)).toEqual(["Mathematics you can see"]);
-});
-
-test("a published chapter 8 card sits under the RAG topic, not GenAI basics", () => {
-  const [card] = chapterPathCards([
-    {
-      id: "8",
-      title: "Retrieval and RAG Fundamentals",
-      module: "genai-basics",
-      lessonCount: 1,
-      href: "/course/chapter-8",
-    },
-  ]);
-  expect(card.group).toBe("RAG");
-  expect(card.group).not.toBe("GenAI basics");
-  expect(matchesFilter(card, "RAG")).toBe(true);
-  expect(matchesFilter(card, "GenAI basics")).toBe(true);
-  // The RAG topic placeholder is hidden once chapter 8 is published.
-  const rag = uncoveredTopics(topicPaths, [card]).filter((c) =>
-    matchesFilter(c, "RAG"),
-  );
-  expect(rag).toEqual([]);
-});
-
 test("no chapter card shows a lesson count, a number or a meta line", async ({
   page,
 }) => {
@@ -323,21 +258,4 @@ test("search still finds paths by their former meta words", async ({
   await expect(page.locator("a.card, article.card")).not.toContainText(
     "Tradeoffs",
   );
-});
-
-test("a published card that replaces a placeholder keeps the placeholder's keywords", () => {
-  const card: PathCard = {
-    title: "Retrieval and RAG Fundamentals",
-    href: "/course/chapter-8",
-    group: "RAG",
-    icon: "x",
-    level: "x",
-    body: "x",
-    canonicalTitle: "Retrieval and RAG Fundamentals",
-  };
-  const [carried] = withCoveredKeywords([card], topicPaths);
-  expect(carried.keywords).toContain("Tradeoffs");
-  // A card with no covering placeholder is unchanged.
-  const other = { ...card, group: "GenAI basics", href: "/course/chapter-3" };
-  expect(withCoveredKeywords([other], topicPaths)[0]).toEqual(other);
 });

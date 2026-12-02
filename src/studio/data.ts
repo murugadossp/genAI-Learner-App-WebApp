@@ -72,18 +72,6 @@ export const moduleLabels: Record<string, string> = {
   "python-for-ai": "Python",
 };
 
-// Curriculum chapters that belong to a topic collection. Numeric ids need an
-// explicit entry; M and R prefixed ids map by prefix.
-const chapterTopics: Record<string, string> = {
-  "8": "RAG",
-};
-const chapterTopicPrefixes: Record<string, string> = {
-  M: "Mathematics",
-  R: "RAG",
-};
-const chapterTopic = (id: string) =>
-  chapterTopics[id] ?? chapterTopicPrefixes[id[0]];
-
 // One Explore card per published chapter, linked to its course page.
 export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
   return chapters.map((chapter) => {
@@ -91,10 +79,7 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
     return {
       title: copy.title ?? chapter.title,
       href: chapter.href,
-      group:
-        copy.group ??
-        chapterTopic(String(chapter.id)) ??
-        moduleLabel(chapter.module),
+      group: copy.group ?? moduleLabel(chapter.module),
       icon: copy.icon ?? "◇",
       level: copy.level ?? moduleLabel(chapter.module),
       body: copy.body ?? chapter.purpose ?? chapter.title,
@@ -121,13 +106,11 @@ export function filterOptions(cards: PathCard[]): string[] {
   return [...new Set(labels)];
 }
 
-// Topic collections without a published chapter yet. A placeholder is hidden
-// once a published card has one of its `covers` groups. Agents & LangGraph and
-// Designing AI systems cover no group yet, so they stay visible.
-export const topicPaths: (PathCard & { covers: string[] })[] = [
+// Topic collections without a published chapter yet. They stay unlinked
+// with their "Coming soon" label.
+export const topicPaths: PathCard[] = [
   {
     title: "Mathematics you can see",
-    covers: ["Mathematics"],
     keywords: "Visual intuition · Applied maths",
     group: "Mathematics",
     icon: "∑",
@@ -136,7 +119,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   },
   {
     title: "Retrieval & RAG",
-    covers: ["RAG"],
     keywords: "System diagrams · Tradeoffs",
     group: "RAG",
     icon: "⌕",
@@ -145,7 +127,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   },
   {
     title: "Agents & LangGraph",
-    covers: [],
     keywords: "Workflow labs · Case studies",
     group: "Agents",
     icon: "⋈",
@@ -154,7 +135,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   },
   {
     title: "Designing AI systems",
-    covers: [],
     keywords: "Architecture · Real-world reasoning",
     group: "Systems",
     icon: "▧",
@@ -172,34 +152,3 @@ export const featuredChapterHrefs = [
 
 export const firstLessonUrl = "/learn/genai-basics/c2-01";
 export const lessonUrl = "/learn/genai-basics/c2-02";
-
-// Published cards that replace a placeholder carry the placeholder's search
-// keywords, so search still finds the topic after it is published.
-export function withCoveredKeywords(
-  cards: PathCard[],
-  topics: typeof topicPaths,
-): PathCard[] {
-  return cards.map((card) => {
-    const extra = topics
-      .filter((topic) => topic.covers.includes(card.group) && topic.keywords)
-      .map((topic) => topic.keywords as string);
-    if (extra.length === 0) return card;
-    return {
-      ...card,
-      keywords: [card.keywords, ...extra].filter(Boolean).join(" · "),
-    };
-  });
-}
-
-// Placeholders that no published card covers, without the internal `covers`
-// field, so they can be shown and searched like any other card.
-export function uncoveredTopics(
-  topics: typeof topicPaths,
-  published: PathCard[],
-): PathCard[] {
-  return topics
-    .filter(
-      (topic) => !published.some((card) => topic.covers.includes(card.group)),
-    )
-    .map(({ covers: _covers, ...card }) => card);
-}
