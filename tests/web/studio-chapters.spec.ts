@@ -100,3 +100,31 @@ test("the landing page features the Foundations, LLM and Python chapters", async
     await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
   }
 });
+
+test("the GenAI basics module filter shows every genai-basics chapter", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.getByRole("button", { name: "GenAI basics", exact: true }).click();
+  for (const href of [
+    "/course/chapter-1",
+    "/course/chapter-2",
+    "/course/chapter-3",
+    "/course/chapter-9",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('a.card[href="/course/chapter-p1"]')).toHaveCount(
+    0,
+  );
+});
+
+test("search matches a chapter's canonical curriculum title", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.locator("#search").fill("How GenAI Works");
+  await expect(page.locator('a.card[href="/course/chapter-2"]')).toHaveCount(1);
+  await page.locator("#search").fill("How language models work");
+  await expect(page.locator('a.card[href="/course/chapter-2"]')).toHaveCount(1);
+});

@@ -3,18 +3,31 @@ import Link from "next/link";
 import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
-import { chapterPathCards, lessonUrl, topicPaths } from "./data";
+import {
+  chapterPathCards,
+  lessonUrl,
+  moduleLabels,
+  topicPaths,
+  type PathCard,
+} from "./data";
 import { publishedChapters } from "./publishedChapters";
 
 const paths = [...chapterPathCards(publishedChapters), ...topicPaths];
 const groups = [...new Set(paths.map((path) => path.group))];
+
+// A filter matches a card by its topic group, or by its curriculum module
+// label (for example "GenAI basics" matches every genai-basics chapter).
+const matchesFilter = (card: PathCard, filter: string) =>
+  filter === "All" ||
+  card.group === filter ||
+  (card.module !== undefined && moduleLabels[card.module] === filter);
 
 export default function Studio() {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
   const filtered = paths.filter(
     (c) =>
-      (filter === "All" || c.group === filter) &&
+      matchesFilter(c, filter) &&
       Object.values(c).join(" ").toLowerCase().includes(query.toLowerCase()),
   );
   return (

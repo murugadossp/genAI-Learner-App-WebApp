@@ -8,6 +8,10 @@ export type PathCard = {
   level: string;
   body: string;
   meta: string;
+  // Underlying curriculum module and canonical chapter title, for filtering
+  // and search. Topic cards without a chapter leave them out.
+  module?: string;
+  canonicalTitle?: string;
 };
 
 // Hand-written copy for the chapters that have it. Any other published
@@ -42,7 +46,7 @@ const pathCopy: Record<string, Partial<PathCard>> = {
   },
 };
 
-const moduleGroups: Record<string, string> = {
+export const moduleLabels: Record<string, string> = {
   "genai-basics": "GenAI basics",
   "python-for-ai": "Python",
 };
@@ -54,11 +58,13 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
     return {
       title: copy.title ?? chapter.title,
       href: chapter.href,
-      group: copy.group ?? moduleGroups[chapter.module] ?? chapter.module,
+      group: copy.group ?? moduleLabels[chapter.module] ?? chapter.module,
       icon: copy.icon ?? chapter.id,
       level: copy.level ?? `Chapter ${chapter.id}`,
       body: copy.body ?? chapter.purpose ?? chapter.title,
       meta: copy.meta ?? `${chapter.lessonCount} published lessons`,
+      module: chapter.module,
+      canonicalTitle: chapter.title,
     };
   });
 }
