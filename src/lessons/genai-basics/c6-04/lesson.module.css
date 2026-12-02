@@ -142,7 +142,7 @@
   width: 100%;
   min-height: 42px;
   padding: 0.4rem 0.6rem;
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted); /* non-text contrast >= 3:1 */
   border-radius: 10px;
   background: var(--paper);
   color: var(--ink);

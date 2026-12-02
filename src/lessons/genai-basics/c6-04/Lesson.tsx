@@ -260,8 +260,8 @@ export default function Lesson() {
             </ol>
           </li>
           <li>
-            Reset, then change the target. Watch how the error, the loss, and
-            the gradients respond.
+            Reset, then change the target. Press Show gradients to see how the
+            error, the loss, and the gradients respond.
           </li>
         </ol>
         <BackpropLab />
