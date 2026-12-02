@@ -8,6 +8,7 @@ import {
   chapterPathCards,
   topicPaths,
   uncoveredTopics,
+  withCoveredKeywords,
   type PathCard,
 } from "../../src/studio/data";
 
@@ -58,6 +59,12 @@ test("topic placeholders show unless a published card covers them", async ({
         has: page.getByRole("heading", { name: topic.title }),
       }),
     ).toHaveCount(covered ? 0 : 1);
+    // Once covered, the published card for that topic takes its place.
+    for (const card of publishedCards.filter((c) =>
+      topic.covers.includes(c.group),
+    )) {
+      await expect(page.locator(`a.card[href="${card.href}"]`)).toHaveCount(1);
+    }
   }
 });
 
@@ -316,4 +323,21 @@ test("search still finds paths by their former meta words", async ({
   await expect(page.locator("a.card, article.card")).not.toContainText(
     "Tradeoffs",
   );
+});
+
+test("a published card that replaces a placeholder keeps the placeholder's keywords", () => {
+  const card: PathCard = {
+    title: "Retrieval and RAG Fundamentals",
+    href: "/course/chapter-8",
+    group: "RAG",
+    icon: "x",
+    level: "x",
+    body: "x",
+    canonicalTitle: "Retrieval and RAG Fundamentals",
+  };
+  const [carried] = withCoveredKeywords([card], topicPaths);
+  expect(carried.keywords).toContain("Tradeoffs");
+  // A card with no covering placeholder is unchanged.
+  const other = { ...card, group: "GenAI basics", href: "/course/chapter-3" };
+  expect(withCoveredKeywords([other], topicPaths)[0]).toEqual(other);
 });

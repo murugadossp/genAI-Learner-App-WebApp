@@ -173,6 +173,24 @@ export const featuredChapterHrefs = [
 export const firstLessonUrl = "/learn/genai-basics/c2-01";
 export const lessonUrl = "/learn/genai-basics/c2-02";
 
+// Published cards that replace a placeholder carry the placeholder's search
+// keywords, so search still finds the topic after it is published.
+export function withCoveredKeywords(
+  cards: PathCard[],
+  topics: typeof topicPaths,
+): PathCard[] {
+  return cards.map((card) => {
+    const extra = topics
+      .filter((topic) => topic.covers.includes(card.group) && topic.keywords)
+      .map((topic) => topic.keywords as string);
+    if (extra.length === 0) return card;
+    return {
+      ...card,
+      keywords: [card.keywords, ...extra].filter(Boolean).join(" · "),
+    };
+  });
+}
+
 // Placeholders that no published card covers, without the internal `covers`
 // field, so they can be shown and searched like any other card.
 export function uncoveredTopics(

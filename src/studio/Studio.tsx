@@ -10,11 +10,15 @@ import {
   matchesFilter,
   topicPaths,
   uncoveredTopics,
+  withCoveredKeywords,
 } from "./data";
 import { publishedChapters } from "./publishedChapters";
 
 const chapterCards = chapterPathCards(publishedChapters);
-const paths = [...chapterCards, ...uncoveredTopics(topicPaths, chapterCards)];
+const paths = [
+  ...withCoveredKeywords(chapterCards, topicPaths),
+  ...uncoveredTopics(topicPaths, chapterCards),
+];
 const groups = filterOptions(paths);
 
 export default function Studio() {
