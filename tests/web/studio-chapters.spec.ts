@@ -262,3 +262,21 @@ test("a published chapter 8 card sits under the RAG topic, not GenAI basics", ()
   );
   expect(rag).toEqual([]);
 });
+
+test("curated chapter cards keep their published lesson count", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(page.locator('a.card[href="/course/chapter-1"]')).toContainText(
+    "published lessons",
+  );
+});
+
+test("the live region announces only the result count, not the cards", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(page.locator(".grid[aria-live]")).toHaveCount(0);
+  await page.locator("#search").fill("zzz-no-match");
+  await expect(page.getByRole("status")).toHaveText(/0 paths match/);
+});

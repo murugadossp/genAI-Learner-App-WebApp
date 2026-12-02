@@ -101,7 +101,10 @@ export default function Studio() {
               Explore the available chapters; more learning paths are coming
               soon.
             </p>
-            <div className="grid" aria-live="polite">
+            <p className="micro" role="status">
+              {filtered.length} {filtered.length === 1 ? "path" : "paths"} match
+            </p>
+            <div className="grid">
               {filtered.length ? (
                 filtered.map((c) => <Card key={c.title} course={c} />)
               ) : (
