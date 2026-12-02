@@ -9,10 +9,12 @@ import {
   lessonUrl,
   matchesFilter,
   topicPaths,
+  uncoveredTopics,
 } from "./data";
 import { publishedChapters } from "./publishedChapters";
 
-const paths = [...chapterPathCards(publishedChapters), ...topicPaths];
+const chapterCards = chapterPathCards(publishedChapters);
+const paths = [...chapterCards, ...uncoveredTopics(topicPaths, chapterCards)];
 const groups = filterOptions(paths);
 
 export default function Studio() {

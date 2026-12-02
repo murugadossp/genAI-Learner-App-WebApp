@@ -4,6 +4,8 @@ import webLessons from "../../src/data/web-lessons.json";
 import {
   filterOptions,
   matchesFilter,
+  topicPaths,
+  uncoveredTopics,
   type PathCard,
 } from "../../src/studio/data";
 
@@ -206,4 +208,31 @@ test("search for the module label shows every genai-basics chapter", async ({
   ]) {
     await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
   }
+});
+
+test("a published Mathematics card replaces the Mathematics placeholder in its filter", () => {
+  const published: PathCard = {
+    title: "Vectors and similarity",
+    href: "/course/chapter-m1",
+    group: "Mathematics",
+    icon: "x",
+    level: "x",
+    body: "x",
+    meta: "x",
+    module: "mathematics-for-ai",
+    moduleLabel: "mathematics-for-ai",
+    canonicalTitle: "Vectors and similarity",
+  };
+  const withPublished = [
+    published,
+    ...uncoveredTopics(topicPaths, [published]),
+  ];
+  const shown = withPublished.filter((c) => matchesFilter(c, "Mathematics"));
+  expect(shown).toEqual([published]);
+  expect(shown.some((c) => c.href === undefined)).toBe(false);
+
+  // Without a published Mathematics card, the placeholder is still shown.
+  const without = [...uncoveredTopics(topicPaths, [])];
+  const placeholder = without.filter((c) => matchesFilter(c, "Mathematics"));
+  expect(placeholder.map((c) => c.title)).toEqual(["Mathematics you can see"]);
 });
