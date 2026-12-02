@@ -150,7 +150,6 @@ test("filter options keep a module label when its cards have custom groups", () 
       icon: "x",
       level: "x",
       body: "x",
-      meta: "x",
       module: "genai-basics",
       moduleLabel: "GenAI basics",
     },
@@ -161,7 +160,6 @@ test("filter options keep a module label when its cards have custom groups", () 
       icon: "x",
       level: "x",
       body: "x",
-      meta: "x",
       module: "genai-basics",
       moduleLabel: "GenAI basics",
     },
@@ -171,7 +169,6 @@ test("filter options keep a module label when its cards have custom groups", () 
       icon: "x",
       level: "x",
       body: "x",
-      meta: "x",
     },
   ];
   expect(filterOptions(cards)).toEqual([
@@ -190,7 +187,6 @@ test("a module without a label override stays filterable when its cards have cus
     icon: "x",
     level: "x",
     body: "x",
-    meta: "x",
     module: "mathematics-for-ai",
     moduleLabel: "mathematics-for-ai",
   };
@@ -223,7 +219,6 @@ test("a published Mathematics card replaces the Mathematics placeholder in its f
     icon: "x",
     level: "x",
     body: "x",
-    meta: "x",
     module: "mathematics-for-ai",
     moduleLabel: "mathematics-for-ai",
     canonicalTitle: "Vectors and similarity",
@@ -263,15 +258,37 @@ test("a published chapter 8 card sits under the RAG topic, not GenAI basics", ()
   expect(rag).toEqual([]);
 });
 
-test("no chapter card shows a lesson count", async ({ page }) => {
+test("no chapter card shows a lesson count, a number or a meta line", async ({
+  page,
+}) => {
   await page.goto("/studio");
   await expect(page.locator("a.card")).not.toHaveCount(0);
   await expect(
     page.locator("a.card", { hasText: /\d+\s+published lessons/ }),
   ).toHaveCount(0);
-  await expect(page.locator('a.card[href="/course/chapter-1"]')).toContainText(
-    "Concepts · Everyday examples",
+  await expect(page.locator(".card-bottom")).toHaveCount(0);
+  await expect(page.locator("a.card", { hasText: /Chapter \d/ })).toHaveCount(
+    0,
   );
+  const icons = await page.locator(".grid .course-icon").allTextContents();
+  for (const icon of icons) expect(icon).not.toMatch(/^\d+$/);
+});
+
+test("each chapter card shows its idea as a chip", async ({ page }) => {
+  await page.goto("/studio");
+  const chips: Record<string, string> = {
+    "/course/chapter-1": "Foundations of AI",
+    "/course/chapter-2": "Tokens and prediction",
+    "/course/chapter-3": "Prompting with AI",
+    "/course/chapter-4": "How machines learn",
+    "/course/chapter-5": "Data and evaluation",
+    "/course/chapter-6": "Neural networks",
+    "/course/chapter-9": "Agents and tools",
+    "/course/chapter-p1": "Python basics",
+  };
+  for (const [href, chip] of Object.entries(chips)) {
+    await expect(page.locator(`a.card[href="${href}"] .pill`)).toHaveText(chip);
+  }
 });
 
 test("the live region announces only the result count, not the cards", async ({

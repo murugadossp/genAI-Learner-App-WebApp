@@ -12,10 +12,6 @@ export function Card({ course }: { course: PathCard }) {
       </div>
       <h3>{course.title}</h3>
       <p>{course.body}</p>
-      <div className="card-bottom">
-        <span>{course.meta}</span>
-        {href && <span aria-hidden="true">↗</span>}
-      </div>
     </>
   );
   return href ? (

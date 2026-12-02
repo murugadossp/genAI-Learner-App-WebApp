@@ -7,7 +7,6 @@ export type PathCard = {
   icon: string;
   level: string;
   body: string;
-  meta: string;
   // Underlying curriculum module and canonical chapter title, for filtering
   // and search. Topic cards without a chapter leave them out.
   module?: string;
@@ -18,32 +17,42 @@ export type PathCard = {
 // Hand-written copy for the chapters that have it. Any other published
 // chapter gets its card from the curriculum (title, purpose, lesson count).
 const pathCopy: Record<string, Partial<PathCard>> = {
+  "3": {
+    level: "Prompting with AI",
+  },
+  "4": {
+    level: "How machines learn",
+  },
+  "5": {
+    level: "Data and evaluation",
+  },
+  "6": {
+    level: "Neural networks",
+  },
   "9": {
     group: "Agents",
+    level: "Agents and tools",
   },
   "1": {
     title: "AI foundations",
     group: "Foundations",
     icon: "◎",
-    level: "Start here",
+    level: "Foundations of AI",
     body: "Build a mental model of AI, from data and training to the systems around a model.",
-    meta: "Concepts · Everyday examples",
   },
   "2": {
     title: "How language models work",
     group: "LLMs",
     icon: "▥",
-    level: "Core concepts",
+    level: "Tokens and prediction",
     body: "Follow the journey from tokens to predictions, context, and generation.",
-    meta: "Visual labs · Guided explanations",
   },
   P1: {
     title: "Python for AI",
     group: "Python",
     icon: "{ }",
-    level: "Practical",
+    level: "Python basics",
     body: "Work with data, write useful functions, and build your programming foundations.",
-    meta: "Code examples · Exercises",
   },
 };
 
@@ -81,11 +90,10 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
         copy.group ??
         chapterTopic(String(chapter.id)) ??
         moduleLabel(chapter.module),
-      icon: copy.icon ?? chapter.id,
-      level: copy.level ?? `Chapter ${chapter.id}`,
+      icon: copy.icon ?? "◇",
+      level: copy.level ?? moduleLabel(chapter.module),
       body: copy.body ?? chapter.purpose ?? chapter.title,
       // Curated copy when present; otherwise the module name. No counts.
-      meta: copy.meta ?? moduleLabel(chapter.module),
       module: chapter.module,
       moduleLabel: moduleLabel(chapter.module),
       canonicalTitle: chapter.title,
@@ -118,7 +126,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
     icon: "∑",
     level: "Foundations",
     body: "Make vectors, probability, and gradients tangible through visual experiments.",
-    meta: "Visual intuition · Applied maths",
   },
   {
     title: "Retrieval & RAG",
@@ -127,7 +134,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
     icon: "⌕",
     level: "Build on basics",
     body: "Connect models to useful information. Explore retrieval, grounding, and evaluation.",
-    meta: "System diagrams · Tradeoffs",
   },
   {
     title: "Agents & LangGraph",
@@ -136,7 +142,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
     icon: "⋈",
     level: "Intermediate",
     body: "Explore tools, state, orchestration, and resilient multi-agent workflows.",
-    meta: "Workflow labs · Case studies",
   },
   {
     title: "Designing AI systems",
@@ -145,7 +150,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
     icon: "▧",
     level: "Engineering",
     body: "Connect architecture, evaluation, operations, and responsible AI decisions.",
-    meta: "Architecture · Real-world reasoning",
   },
 ];
 
