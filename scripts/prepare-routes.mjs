@@ -31,7 +31,12 @@ if (existsSync(courseRoot))
       unlinkSync(path);
   }
 const routes = [
-  ["app/page.tsx", "../src/studio/Landing", true],
+  [
+    "app/page.tsx",
+    "../src/studio/Landing",
+    true,
+    'import LandingPage from "../src/studio/LandingPage";\nexport default function Page(){return <LandingPage />}\n',
+  ],
   ["app/studio/page.tsx", "../../src/studio/Studio", true],
   ["app/course/page.tsx", "../../src/studio/Course", true],
   // One course page per chapter that has web lessons. Public once the chapter

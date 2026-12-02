@@ -3,8 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
-import { courses, firstLessonUrl } from "./data";
-export default function Landing() {
+import { firstLessonUrl, type PathCard } from "./data";
+export default function Landing({ featured }: { featured: PathCard[] }) {
   const [word, setWord] = useState(0);
   const words = ["blue", "clear", "dark", "overcast"];
   return (
@@ -101,7 +101,7 @@ export default function Landing() {
             </Link>
           </div>
           <div className="grid">
-            {courses.slice(0, 3).map((c) => (
+            {featured.map((c) => (
               <Card key={c.title} course={c} />
             ))}
           </div>

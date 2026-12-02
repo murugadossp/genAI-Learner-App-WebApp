@@ -3,38 +3,24 @@ import Link from "next/link";
 import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
-import { courses, lessonUrl } from "./data";
-import curriculum from "../data/curriculum/curriculum.json";
-import webLessons from "../data/web-lessons.json";
+import {
+  chapterPathCards,
+  filterOptions,
+  lessonUrl,
+  matchesFilter,
+  topicPaths,
+} from "./data";
+import { publishedChapters } from "./publishedChapters";
 
-const publishedChapters = curriculum.chapters.flatMap((chapter) => {
-  const lessonCount = chapter.lessons.filter((lesson) =>
-    webLessons.some(
-      (webLesson) =>
-        webLesson.module === "genai-basics" &&
-        webLesson.lessonId === lesson.slug &&
-        webLesson.webStatus === "published",
-    ),
-  ).length;
-
-  return lessonCount > 0
-    ? [
-        {
-          id: chapter.id,
-          title: chapter.title,
-          lessonCount,
-          href: `/course/chapter-${chapter.id}`,
-        },
-      ]
-    : [];
-});
+const paths = [...chapterPathCards(publishedChapters), ...topicPaths];
+const groups = filterOptions(paths);
 
 export default function Studio() {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const filtered = courses.filter(
+  const filtered = paths.filter(
     (c) =>
-      (filter === "All" || c.group === filter) &&
+      matchesFilter(c, filter) &&
       Object.values(c).join(" ").toLowerCase().includes(query.toLowerCase()),
   );
   return (
@@ -84,7 +70,7 @@ export default function Studio() {
                 <div className="eyebrow">Choose your next direction</div>
                 <h2>Explore learning paths</h2>
               </div>
-              <span className="micro">7 topic collections</span>
+              <span className="micro">{paths.length} topic collections</span>
             </div>
             <label className="micro" htmlFor="search">
               Find a topic
@@ -98,7 +84,7 @@ export default function Studio() {
               onChange={(e) => setQuery(e.target.value)}
             />
             <div className="filters" aria-label="Filter paths">
-              {["All", ...courses.map((c) => c.group)].map((x) => (
+              {["All", ...groups].map((x) => (
                 <button
                   key={x}
                   className={x === filter ? "active" : ""}
@@ -110,10 +96,13 @@ export default function Studio() {
               ))}
             </div>
             <p className="micro">
-              Explore the available chapter; more learning paths are coming
+              Explore the available chapters; more learning paths are coming
               soon.
             </p>
-            <div className="grid" aria-live="polite">
+            <p className="micro" role="status">
+              {filtered.length} {filtered.length === 1 ? "path" : "paths"} match
+            </p>
+            <div className="grid">
               {filtered.length ? (
                 filtered.map((c) => <Card key={c.title} course={c} />)
               ) : (
@@ -122,43 +111,6 @@ export default function Studio() {
                 </div>
               )}
             </div>
-            <section className="section published-chapters">
-              <div className="section-head">
-                <div>
-                  <div className="eyebrow">Browse by chapter</div>
-                  <h2 id="published-chapters-heading">Published chapters</h2>
-                </div>
-                <span className="micro">
-                  {publishedChapters.length} chapters available
-                </span>
-              </div>
-              <div
-                className="published-chapter-grid"
-                aria-labelledby="published-chapters-heading"
-              >
-                {publishedChapters.map((chapter) => (
-                  <Link
-                    className="published-chapter-card"
-                    href={chapter.href}
-                    key={chapter.id}
-                  >
-                    <span className="published-chapter-number">
-                      Chapter {String(chapter.id).padStart(2, "0")}
-                    </span>
-                    <span className="published-chapter-copy">
-                      <strong>{chapter.title}</strong>
-                      <span>{chapter.lessonCount} published lessons</span>
-                    </span>
-                    <span
-                      className="published-chapter-arrow"
-                      aria-hidden="true"
-                    >
-                      →
-                    </span>
-                  </Link>
-                ))}
-              </div>
-            </section>
           </div>
         </div>
       </div>

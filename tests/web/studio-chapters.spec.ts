@@ -1,0 +1,261 @@
+import { test, expect } from "@playwright/test";
+import curriculum from "../../src/data/curriculum/curriculum.json";
+import webLessons from "../../src/data/web-lessons.json";
+import {
+  filterOptions,
+  matchesFilter,
+  topicPaths,
+  type PathCard,
+} from "../../src/studio/data";
+
+// Every chapter with a published lesson, computed from the same data the
+// Studio uses, so the expected list follows the curriculum.
+const publishedHrefs = curriculum.chapters
+  .filter((chapter) =>
+    chapter.lessons.some((lesson) =>
+      webLessons.some(
+        (web) => web.lessonId === lesson.slug && web.webStatus === "published",
+      ),
+    ),
+  )
+  .map((chapter) => `/course/chapter-${String(chapter.id).toLowerCase()}`);
+
+test("every published chapter has a card in the Explore grid", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  const grid = page.locator(".grid").filter({ has: page.locator("a.card") });
+  for (const href of publishedHrefs) {
+    await expect(grid.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(grid.locator("a.card")).toHaveCount(publishedHrefs.length);
+});
+
+test("the Studio has one chapter list, not a second Published chapters section", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(page.getByText("Published chapters")).toHaveCount(0);
+  await expect(page.locator(".published-chapter-card")).toHaveCount(0);
+});
+
+test("all four topic placeholders show as Coming soon", async ({ page }) => {
+  await page.goto("/studio");
+  for (const topic of topicPaths) {
+    await expect(
+      page.locator("article.card.coming-soon", {
+        has: page.getByRole("heading", { name: topic.title }),
+      }),
+    ).toHaveCount(1);
+  }
+});
+
+test("every chapter card leads to a working chapter page", async ({
+  request,
+}) => {
+  for (const href of publishedHrefs) {
+    const response = await request.get(href);
+    expect(response.status(), href).toBe(200);
+  }
+});
+
+test("How language models work links directly to chapter 2", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(
+    page.getByRole("link", { name: /How language models work/ }),
+  ).toHaveAttribute("href", "/course/chapter-2");
+});
+
+test("Explore cards fit a 390px screen without horizontal scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/studio");
+  await expect(page.locator("a.card").first()).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
+
+test("the Agents filter shows the published Tools and Agents chapter", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.getByRole("button", { name: "Agents", exact: true }).click();
+  await expect(page.locator('a.card[href="/course/chapter-9"]')).toHaveCount(1);
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(1);
+});
+
+test("the landing page features the Foundations, LLM and Python chapters", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const href of [
+    "/course/chapter-1",
+    "/course/chapter-2",
+    "/course/chapter-p1",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+});
+
+test("the GenAI basics module filter shows every genai-basics chapter", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.getByRole("button", { name: "GenAI basics", exact: true }).click();
+  for (const href of [
+    "/course/chapter-1",
+    "/course/chapter-2",
+    "/course/chapter-3",
+    "/course/chapter-9",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator('a.card[href="/course/chapter-p1"]')).toHaveCount(
+    0,
+  );
+});
+
+test("search matches a chapter's canonical curriculum title", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.locator("#search").fill("How GenAI Works");
+  await expect(page.locator('a.card[href="/course/chapter-2"]')).toHaveCount(1);
+  await page.locator("#search").fill("How language models work");
+  await expect(page.locator('a.card[href="/course/chapter-2"]')).toHaveCount(1);
+});
+
+test("filter options keep a module label when its cards have custom groups", () => {
+  const cards: PathCard[] = [
+    {
+      title: "A",
+      href: "/course/chapter-1",
+      group: "Foundations",
+      icon: "x",
+      level: "x",
+      body: "x",
+      module: "genai-basics",
+      moduleLabel: "GenAI basics",
+    },
+    {
+      title: "B",
+      href: "/course/chapter-2",
+      group: "LLMs",
+      icon: "x",
+      level: "x",
+      body: "x",
+      module: "genai-basics",
+      moduleLabel: "GenAI basics",
+    },
+    {
+      title: "C",
+      group: "Systems",
+      icon: "x",
+      level: "x",
+      body: "x",
+    },
+  ];
+  expect(filterOptions(cards)).toEqual([
+    "Foundations",
+    "GenAI basics",
+    "LLMs",
+    "Systems",
+  ]);
+});
+
+test("a module without a label override stays filterable when its cards have custom groups", () => {
+  const card: PathCard = {
+    title: "Maths for AI",
+    href: "/course/chapter-m1",
+    group: "Maths",
+    icon: "x",
+    level: "x",
+    body: "x",
+    module: "mathematics-for-ai",
+    moduleLabel: "mathematics-for-ai",
+  };
+  expect(filterOptions([card])).toEqual(["Maths", "mathematics-for-ai"]);
+  expect(matchesFilter(card, "mathematics-for-ai")).toBe(true);
+  expect(matchesFilter(card, "Maths")).toBe(true);
+  expect(matchesFilter(card, "Python")).toBe(false);
+});
+
+test("search for the module label shows every genai-basics chapter", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.locator("#search").fill("GenAI basics");
+  for (const href of [
+    "/course/chapter-1",
+    "/course/chapter-2",
+    "/course/chapter-3",
+    "/course/chapter-9",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+});
+
+test("no chapter card shows a lesson count, a number or a meta line", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(page.locator("a.card")).not.toHaveCount(0);
+  await expect(
+    page.locator("a.card", { hasText: /\d+\s+published lessons/ }),
+  ).toHaveCount(0);
+  await expect(page.locator(".card-bottom")).toHaveCount(0);
+  await expect(page.locator("a.card", { hasText: /Chapter \d/ })).toHaveCount(
+    0,
+  );
+  const icons = await page.locator(".grid .course-icon").allTextContents();
+  for (const icon of icons) expect(icon).not.toMatch(/^\d+$/);
+});
+
+test("each chapter card shows its idea as a chip", async ({ page }) => {
+  await page.goto("/studio");
+  const chips: Record<string, string> = {
+    "/course/chapter-1": "Foundations of AI",
+    "/course/chapter-2": "Tokens and prediction",
+    "/course/chapter-3": "Prompting with AI",
+    "/course/chapter-4": "How machines learn",
+    "/course/chapter-5": "Data and evaluation",
+    "/course/chapter-6": "Neural networks",
+    "/course/chapter-9": "Agents and tools",
+    "/course/chapter-p1": "Python basics",
+  };
+  for (const [href, chip] of Object.entries(chips)) {
+    await expect(page.locator(`a.card[href="${href}"] .pill`)).toHaveText(chip);
+  }
+});
+
+test("the live region announces only the result count, not the cards", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(page.locator(".grid[aria-live]")).toHaveCount(0);
+  await page.locator("#search").fill("zzz-no-match");
+  await expect(page.getByRole("status")).toHaveText(/0 paths match/);
+});
+
+test("search still finds paths by their former meta words", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.locator("#search").fill("maths");
+  await expect(
+    page.getByRole("heading", { name: "Mathematics you can see" }),
+  ).toBeVisible();
+  await page.locator("#search").fill("tradeoffs");
+  await expect(
+    page.getByRole("heading", { name: "Retrieval & RAG" }),
+  ).toBeVisible();
+  // The keyword stays out of the visible card text.
+  await expect(page.locator("a.card, article.card")).not.toContainText(
+    "Tradeoffs",
+  );
+});
