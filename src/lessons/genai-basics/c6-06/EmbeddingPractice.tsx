@@ -120,7 +120,6 @@ export function EmbeddingPractice() {
         const chosenOption =
           chosenIndex !== undefined ? item.options[chosenIndex] : null;
         const feedbackId = `practice-feedback-${item.id}`;
-        const promptId = `practice-prompt-${item.id}`;
 
         return (
           <div
@@ -128,37 +127,35 @@ export function EmbeddingPractice() {
             className={styles.practiceCard}
             data-testid={`practice-${item.id}`}
           >
-            <p id={promptId} className={styles.practicePrompt}>
-              {item.prompt}
-            </p>
-            <div
-              className={styles.practiceOptions}
-              role="group"
-              aria-labelledby={promptId}
+            <fieldset
+              className={styles.practiceFieldset}
+              aria-describedby={chosenOption ? feedbackId : undefined}
             >
-              {item.options.map((option, index) => {
-                const isSelected = chosenIndex === index;
-                return (
-                  <button
-                    key={option.label}
-                    type="button"
-                    className={styles.practiceOptionBtn}
-                    aria-pressed={isSelected}
-                    aria-describedby={feedbackId}
-                    onClick={() =>
-                      setSelections((prev) => ({ ...prev, [item.id]: index }))
-                    }
-                  >
-                    <span className={styles.practiceOptionTitle}>
-                      {option.label}
-                    </span>
-                    <span className={styles.practiceOptionDetail}>
-                      {option.detail}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+              <legend className={styles.practicePrompt}>{item.prompt}</legend>
+              <div className={styles.practiceOptions}>
+                {item.options.map((option, index) => {
+                  const isSelected = chosenIndex === index;
+                  return (
+                    <button
+                      key={option.label}
+                      type="button"
+                      className={styles.practiceOptionBtn}
+                      aria-pressed={isSelected}
+                      onClick={() =>
+                        setSelections((prev) => ({ ...prev, [item.id]: index }))
+                      }
+                    >
+                      <span className={styles.practiceOptionTitle}>
+                        {option.label}
+                      </span>
+                      <span className={styles.practiceOptionDetail}>
+                        {option.detail}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </fieldset>
             <div
               id={feedbackId}
               role="status"

@@ -42,6 +42,8 @@ export function EmbeddingMapLab() {
   const [dragging, setDragging] = useState(false);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
+  const activePinRef = useRef<HTMLDivElement | null>(null);
+  const shouldFocusPinRef = useRef(false);
   const titleId = useId();
   const descId = useId();
   const mapGroupLabelId = useId();
@@ -62,11 +64,20 @@ export function EmbeddingMapLab() {
     setMapId(nextMapId);
   }
 
-  function snapToItem(itemId: ItemId) {
+  function snapToItem(itemId: ItemId, moveFocus = false) {
     const target = findPoint(activeMap, itemId);
+    if (moveFocus) {
+      shouldFocusPinRef.current = true;
+    }
     setSnappedId(itemId);
     setFreePin({ x: target.x, y: target.y });
   }
+
+  useEffect(() => {
+    if (!shouldFocusPinRef.current) return;
+    shouldFocusPinRef.current = false;
+    activePinRef.current?.focus();
+  }, [snappedId]);
 
   function moveFreePin(nextX: number, nextY: number) {
     const x = clampCoord(nextX);
@@ -195,7 +206,12 @@ export function EmbeddingMapLab() {
 
       <div className={styles.labGrid}>
         <div className={styles.mapPanel}>
-          <div className={styles.pinBanner} data-testid="pin-status">
+          <div
+            ref={activePinRef}
+            tabIndex={-1}
+            className={styles.pinBanner}
+            data-testid="pin-status"
+          >
             <span>
               <strong>Active pin:</strong>{" "}
               {snappedPoint ? `Snapped to ${snappedPoint.label}` : "Free pin"}{" "}
@@ -454,7 +470,7 @@ export function EmbeddingMapLab() {
                 <button
                   type="button"
                   className={styles.snapRowBtn}
-                  onClick={() => snapToItem(entry.point.id)}
+                  onClick={() => snapToItem(entry.point.id, true)}
                   aria-label={`Snap pin to ${entry.point.label} at (${entry.point.x}, ${entry.point.y})`}
                 >
                   <span className={styles.neighborName}>

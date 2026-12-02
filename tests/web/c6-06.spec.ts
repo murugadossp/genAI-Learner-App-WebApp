@@ -4,8 +4,6 @@ import { test, expect } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c6-06/meta.json";
 
 const screenshotDir = "/tmp/c6-06-rendered";
-rmSync(screenshotDir, { recursive: true, force: true });
-mkdirSync(screenshotDir, { recursive: true });
 
 const EXPECTED_IMAGES = [
   {
@@ -108,8 +106,14 @@ for (const width of [390, 768, 1440])
         ).toBeTruthy();
 
         await page.evaluate(() => window.scrollTo(0, 0));
+        mkdirSync(screenshotDir, { recursive: true });
+        const screenshotPath = join(
+          screenshotDir,
+          `c6-06-${width}-${theme}.png`,
+        );
+        rmSync(screenshotPath, { force: true });
         await page.screenshot({
-          path: join(screenshotDir, `c6-06-${width}-${theme}.png`),
+          path: screenshotPath,
           fullPage: true,
         });
         expect(errors).toEqual([]);
@@ -178,7 +182,10 @@ test("c6-06 interactive map lab, active-button hover contrast, practice, and che
     "8.00",
   );
   await lab.scrollIntoViewIfNeeded();
-  await lab.screenshot({ path: join(screenshotDir, "c6-06-lab-map-b.png") });
+  mkdirSync(screenshotDir, { recursive: true });
+  const mapBScreenshotPath = join(screenshotDir, "c6-06-lab-map-b.png");
+  rmSync(mapBScreenshotPath, { force: true });
+  await lab.screenshot({ path: mapBScreenshotPath });
 
   // Clicking an SVG marker snaps to that item.
   await lab.getByTestId("marker-apple-pie").click();
@@ -248,12 +255,42 @@ test("c6-06 interactive map lab, active-button hover contrast, practice, and che
   await expect(pinStatus).toContainText("(2, 3)");
   await expect(neighborList.locator("li")).toHaveCount(5);
 
-  // Practice items: test feedback + active aria-pressed hover contrast.
+  // Keyboard Enter on a neighbor-row button moves focus into the active-pin summary (not document.body).
+  const lemonadeRowBtn = neighborList
+    .getByTestId("neighbor-lemonade")
+    .getByRole("button");
+  await lemonadeRowBtn.focus();
+  await page.keyboard.press("Enter");
+  await expect(pinStatus).toContainText("Snapped to Lemonade");
+  await expect(pinStatus).toContainText("(2, 7)");
+  await expect(pinStatus).toBeFocused();
+  expect(
+    await page.evaluate(
+      () =>
+        document.activeElement !== document.body &&
+        Boolean(
+          document
+            .querySelector('[data-testid="embedding-map-lab"]')
+            ?.contains(document.activeElement),
+        ),
+    ),
+  ).toBeTruthy();
+
+  // Practice items: fieldset aria-describedby + feedback + active aria-pressed hover contrast.
   const practice1 = page.getByTestId("practice-antonyms");
+  await expect(practice1.locator("fieldset")).not.toHaveAttribute(
+    "aria-describedby",
+    /.+/,
+  );
   const wrongPracticeBtn = practice1.getByRole("button", {
     name: /The two words have the same dictionary meaning/,
   });
   await wrongPracticeBtn.click();
+  await expect(practice1.locator("fieldset")).toHaveAttribute(
+    "aria-describedby",
+    "practice-feedback-antonyms",
+  );
+  await expect(wrongPracticeBtn).not.toHaveAttribute("aria-describedby", /.+/);
   await expect(practice1.getByRole("status")).toContainText(
     /does not show that two words share a dictionary definition/,
   );
