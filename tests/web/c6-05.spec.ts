@@ -134,6 +134,14 @@ for (const width of [390, 768, 1440]) {
         .toBe(true);
 
       expect(
+        await lab
+          .getByTestId("epoch-table-wrap")
+          .evaluate(
+            (wrap: HTMLDivElement) => wrap.scrollWidth <= wrap.clientWidth,
+          ),
+      ).toBe(true);
+
+      expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= window.innerWidth,
         ),
@@ -174,8 +182,13 @@ test("c6-05 lab interactions, diverging y-axis bounds, hover contrast in light &
     "Span (highest − lowest): 1.17",
   );
 
-  // Switch to B=12, E=6, lr=0.05
-  await batchGroup.getByRole("button", { name: "12", exact: true }).click();
+  // Switch to B=12, E=6, lr=0.05 (using keyboard Enter on B=12)
+  const batch12Btn = batchGroup.getByRole("button", {
+    name: "12",
+    exact: true,
+  });
+  await batch12Btn.focus();
+  await page.keyboard.press("Enter");
   await epochsGroup.getByRole("button", { name: "6", exact: true }).click();
   await lrGroup.getByRole("button", { name: "0.05", exact: true }).click();
 
@@ -185,6 +198,9 @@ test("c6-05 lab interactions, diverging y-axis bounds, hover contrast in light &
   await expect(lab.getByTestId("total-updates")).toHaveText("6");
   await expect(lab.getByTestId("final-w")).toHaveText("11.18");
   await expect(lab.getByTestId("final-loss")).toHaveText("49.91");
+  await expect(lab.getByTestId("lab-status")).toContainText(
+    "6 total updates, final w = 11.18, full-set avg loss = 49.91",
+  );
 
   // Practice items with aria-describedby feedback and active option hover contrast in light theme first
   const practice = page.getByTestId("setting-practice");
@@ -235,6 +251,15 @@ test("c6-05 lab interactions, diverging y-axis bounds, hover contrast in light &
   );
   await expect(lab.getByTestId("zero-baseline")).toBeAttached();
   await expect(lab.getByTestId("zero-tick")).toHaveText("0");
+  expect(
+    await lab
+      .getByTestId("epoch-table-wrap")
+      .evaluate((wrap: HTMLDivElement) => wrap.scrollWidth <= wrap.clientWidth),
+  ).toBe(true);
+  await lab.getByTestId("epoch-table-wrap").scrollIntoViewIfNeeded();
+  await lab.screenshot({
+    path: join(screenshotDir, "c6-05-390-diverging-dark.png"),
+  });
 
   const divergingBounds = await lab
     .getByTestId("trajectory-polyline")
@@ -285,6 +310,9 @@ test("c6-05 lab interactions, diverging y-axis bounds, hover contrast in light &
     .getAttribute("aria-describedby");
   expect(fb1Id).toBeTruthy();
   await expect(page.locator(`[id="${fb1Id}"]`)).toContainText("Correct");
+  await expect(practice.getByRole("status")).toContainText(
+    "Question 1. Correct",
+  );
 
   await practice
     .locator("fieldset")

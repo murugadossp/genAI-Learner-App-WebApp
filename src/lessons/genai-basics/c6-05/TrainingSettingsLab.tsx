@@ -400,7 +400,13 @@ export function TrainingSettingsLab() {
           </figcaption>
         </figure>
 
-        <div className={styles.tableWrap}>
+        <div
+          className={styles.tableWrap}
+          tabIndex={0}
+          role="region"
+          aria-label="Epoch summary table"
+          data-testid="epoch-table-wrap"
+        >
           <table className={styles.epochTable} data-testid="epoch-table">
             <thead>
               <tr>
