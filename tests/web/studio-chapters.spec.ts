@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import curriculum from "../../src/data/curriculum/curriculum.json";
 import webLessons from "../../src/data/web-lessons.json";
+import { filterOptions, type PathCard } from "../../src/studio/data";
 
 // Every chapter with a published lesson, computed from the same data the
 // Studio uses, so the expected list follows the curriculum.
@@ -127,4 +128,43 @@ test("search matches a chapter's canonical curriculum title", async ({
   await expect(page.locator('a.card[href="/course/chapter-2"]')).toHaveCount(1);
   await page.locator("#search").fill("How language models work");
   await expect(page.locator('a.card[href="/course/chapter-2"]')).toHaveCount(1);
+});
+
+test("filter options keep a module label when its cards have custom groups", () => {
+  const cards: PathCard[] = [
+    {
+      title: "A",
+      href: "/course/chapter-1",
+      group: "Foundations",
+      icon: "x",
+      level: "x",
+      body: "x",
+      meta: "x",
+      module: "genai-basics",
+    },
+    {
+      title: "B",
+      href: "/course/chapter-2",
+      group: "LLMs",
+      icon: "x",
+      level: "x",
+      body: "x",
+      meta: "x",
+      module: "genai-basics",
+    },
+    {
+      title: "C",
+      group: "Systems",
+      icon: "x",
+      level: "x",
+      body: "x",
+      meta: "x",
+    },
+  ];
+  expect(filterOptions(cards)).toEqual([
+    "Foundations",
+    "GenAI basics",
+    "LLMs",
+    "Systems",
+  ]);
 });

@@ -69,6 +69,19 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
   });
 }
 
+// Filter buttons: each topic group plus the module label of every card's
+// curriculum module, deduplicated in first-seen order. A module label stays
+// available even when all its cards have custom topic groups.
+export function filterOptions(cards: PathCard[]): string[] {
+  const labels = cards.flatMap((card) => [
+    card.group,
+    ...(card.module !== undefined && moduleLabels[card.module]
+      ? [moduleLabels[card.module]]
+      : []),
+  ]);
+  return [...new Set(labels)];
+}
+
 // Topics without a published chapter yet. They stay unlinked until they have
 // a course page.
 export const topicPaths: PathCard[] = [

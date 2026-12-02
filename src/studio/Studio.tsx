@@ -5,6 +5,7 @@ import Shell from "./Shell";
 import { Card } from "./Cards";
 import {
   chapterPathCards,
+  filterOptions,
   lessonUrl,
   moduleLabels,
   topicPaths,
@@ -13,7 +14,7 @@ import {
 import { publishedChapters } from "./publishedChapters";
 
 const paths = [...chapterPathCards(publishedChapters), ...topicPaths];
-const groups = [...new Set(paths.map((path) => path.group))];
+const groups = filterOptions(paths);
 
 // A filter matches a card by its topic group, or by its curriculum module
 // label (for example "GenAI basics" matches every genai-basics chapter).
