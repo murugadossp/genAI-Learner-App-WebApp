@@ -84,9 +84,8 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
       icon: copy.icon ?? chapter.id,
       level: copy.level ?? `Chapter ${chapter.id}`,
       body: copy.body ?? chapter.purpose ?? chapter.title,
-      meta: [copy.meta, `${chapter.lessonCount} published lessons`]
-        .filter(Boolean)
-        .join(" · "),
+      // Curated copy when present; otherwise the module name. No counts.
+      meta: copy.meta ?? moduleLabel(chapter.module),
       module: chapter.module,
       moduleLabel: moduleLabel(chapter.module),
       canonicalTitle: chapter.title,

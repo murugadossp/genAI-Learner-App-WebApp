@@ -263,12 +263,14 @@ test("a published chapter 8 card sits under the RAG topic, not GenAI basics", ()
   expect(rag).toEqual([]);
 });
 
-test("curated chapter cards keep their published lesson count", async ({
-  page,
-}) => {
+test("no chapter card shows a lesson count", async ({ page }) => {
   await page.goto("/studio");
+  await expect(page.locator("a.card")).not.toHaveCount(0);
+  await expect(
+    page.locator("a.card", { hasText: /\d+\s+published lessons/ }),
+  ).toHaveCount(0);
   await expect(page.locator('a.card[href="/course/chapter-1"]')).toContainText(
-    "published lessons",
+    "Concepts · Everyday examples",
   );
 });
 
