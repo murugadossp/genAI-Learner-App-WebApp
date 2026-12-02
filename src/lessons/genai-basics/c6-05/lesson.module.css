@@ -1,0 +1,398 @@
+.figure {
+  margin: 1.25rem 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 0.5rem;
+}
+
+.updateRule {
+  display: grid;
+  gap: 0.45rem;
+  margin: 1rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  background: var(--panel);
+}
+
+.updateRule strong {
+  color: var(--ink);
+}
+
+.exampleBox {
+  margin: 1rem 0;
+  padding: 0.9rem 1.1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.exampleBox strong {
+  display: block;
+  margin-bottom: 0.35rem;
+}
+
+.exampleBox p:last-child {
+  margin-bottom: 0;
+}
+
+.trySteps {
+  padding-left: 1.4rem;
+  margin: 0.75rem 0 1.2rem;
+}
+
+.trySteps li {
+  margin: 0.45rem 0;
+}
+
+.labBody {
+  display: grid;
+  gap: 1rem;
+}
+
+.labIntro {
+  margin-top: 0;
+}
+
+.controlGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.85rem;
+  align-items: end;
+}
+
+.controlGroup {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.controlLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.settingBtn {
+  min-width: 52px;
+  min-height: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button.settingBtn[aria-pressed="true"],
+button.settingBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.resetWrap {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.resetBtn {
+  min-height: 40px;
+  font-weight: 600;
+  font-size: 14px;
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.statusBanner {
+  margin: 0;
+  padding: 0.75rem 0.95rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 0.7rem;
+}
+
+.summaryCard {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+}
+
+.summaryCardWide {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 600px) {
+  .summaryCardWide {
+    grid-column: span 2;
+  }
+}
+
+.summaryLabel {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.summaryValue {
+  font-size: 17px;
+  line-height: 1.25;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.chart {
+  margin: 0;
+}
+
+.chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.chart figcaption {
+  margin-top: 0.5rem;
+}
+
+.axis {
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+
+.targetLine {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+  stroke-dasharray: 5 5;
+}
+
+.zeroLine {
+  stroke: var(--line);
+  stroke-width: 1.25;
+  stroke-dasharray: 2 4;
+}
+
+.trajectoryLine {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.75;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.stepDot {
+  fill: var(--orange);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.startDot {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.endDot {
+  fill: var(--accent);
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.axisTick,
+.axisLabel,
+.targetTag {
+  fill: var(--muted);
+  font-size: 15px;
+  font-family: inherit;
+}
+
+.rescaleNotice {
+  margin: 0.6rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 8px 8px 0;
+  background: var(--accent-soft);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.tableWrap {
+  overflow-x: auto;
+}
+
+.epochTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.epochTable th,
+.epochTable td {
+  text-align: left;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.epochTable th {
+  background: var(--panel);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.numCell {
+  font-variant-numeric: tabular-nums;
+}
+
+.practiceList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 1rem;
+}
+
+.practiceItem {
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+}
+
+.practiceFieldset {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.practiceLegend {
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: 0.7rem;
+  padding: 0;
+}
+
+.optionGrid {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.optionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.2rem;
+  width: 100%;
+  text-align: left;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.optionTitle {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.optionDesc {
+  font-size: 13px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+button.optionBtn[aria-pressed="true"],
+button.optionBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+button.optionBtn[aria-pressed="true"] .optionDesc {
+  color: var(--on-accent) !important;
+}
+
+.practiceFeedback {
+  margin: 0.75rem 0 0;
+  padding: 0.65rem 0.85rem;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.practiceFeedback[data-ok="true"] {
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+}
+
+.practiceFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.quickQuestions {
+  margin: 1.5rem 0;
+  padding: 1rem 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.quickQuestions h3 {
+  margin-top: 0;
+}
+
+.quickQuestions dl {
+  margin-bottom: 0;
+}
+
+.quickQuestions dl > div + div {
+  margin-top: 0.9rem;
+}
+
+.quickQuestions dt {
+  font-weight: 700;
+}
+
+.quickQuestions dd {
+  margin: 0.2rem 0 0;
+}
