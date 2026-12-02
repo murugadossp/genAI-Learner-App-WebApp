@@ -1488,35 +1488,3 @@ button:disabled {
     align-items: flex-start;
   }
 }
-
-/* Chapter and topic cards: a faint tint of one accent hue over the paper
-   token. The hue is the only colour outside the theme tokens. */
-.card[class*="card-tone-"] {
-  --tone-mix: 10%;
-  background: linear-gradient(
-      160deg,
-      color-mix(in srgb, var(--tone) var(--tone-mix), var(--paper)) 0%,
-      var(--paper) 75%
-    )
-    var(--paper);
-}
-html[data-theme="dark"] .card[class*="card-tone-"] {
-  --tone-mix: 14%;
-}
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme="light"]) .card[class*="card-tone-"] {
-    --tone-mix: 14%;
-  }
-}
-.card-tone-1 { --tone: oklch(72% 0.12 240); }
-.card-tone-2 { --tone: oklch(72% 0.12 150); }
-.card-tone-3 { --tone: oklch(72% 0.12 75); }
-.card-tone-4 { --tone: oklch(72% 0.12 25); }
-.card-tone-5 { --tone: oklch(72% 0.12 300); }
-.card-tone-6 { --tone: oklch(72% 0.12 200); }
-.card-tone-9 { --tone: oklch(72% 0.12 335); }
-.card-tone-p1 { --tone: oklch(72% 0.12 110); }
-.card-tone-mathematics { --tone: oklch(72% 0.12 275); }
-.card-tone-rag { --tone: oklch(72% 0.12 180); }
-.card-tone-agents { --tone: oklch(72% 0.12 50); }
-.card-tone-systems { --tone: oklch(72% 0.12 130); }

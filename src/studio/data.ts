@@ -11,8 +11,6 @@ export type PathCard = {
   // Underlying curriculum module and canonical chapter title, for filtering
   // and search. Topic cards without a chapter leave them out.
   module?: string;
-  // Visual tone key (card-tone-<key> class), one accent hue per card.
-  tone?: string;
   moduleLabel?: string;
   canonicalTitle?: string;
 };
@@ -88,7 +86,6 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
       body: copy.body ?? chapter.purpose ?? chapter.title,
       // Curated copy when present; otherwise the module name. No counts.
       meta: copy.meta ?? moduleLabel(chapter.module),
-      tone: String(chapter.id).toLowerCase(),
       module: chapter.module,
       moduleLabel: moduleLabel(chapter.module),
       canonicalTitle: chapter.title,
@@ -116,7 +113,6 @@ export function filterOptions(cards: PathCard[]): string[] {
 export const topicPaths: (PathCard & { covers: string[] })[] = [
   {
     title: "Mathematics you can see",
-    tone: "mathematics",
     covers: ["Mathematics"],
     group: "Mathematics",
     icon: "∑",
@@ -126,7 +122,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   },
   {
     title: "Retrieval & RAG",
-    tone: "rag",
     covers: ["RAG"],
     group: "RAG",
     icon: "⌕",
@@ -136,7 +131,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   },
   {
     title: "Agents & LangGraph",
-    tone: "agents",
     covers: [],
     group: "Agents",
     icon: "⋈",
@@ -146,7 +140,6 @@ export const topicPaths: (PathCard & { covers: string[] })[] = [
   },
   {
     title: "Designing AI systems",
-    tone: "systems",
     covers: [],
     group: "Systems",
     icon: "▧",

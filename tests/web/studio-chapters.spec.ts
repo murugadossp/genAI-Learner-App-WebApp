@@ -282,20 +282,3 @@ test("the live region announces only the result count, not the cards", async ({
   await page.locator("#search").fill("zzz-no-match");
   await expect(page.getByRole("status")).toHaveText(/0 paths match/);
 });
-
-test("each Explore card has its tone class and a tinted gradient background", async ({
-  page,
-}) => {
-  await page.goto("/studio");
-  const cards = page.locator(".grid > .card");
-  const count = await cards.count();
-  expect(count).toBeGreaterThan(0);
-  for (let i = 0; i < count; i++) {
-    const card = cards.nth(i);
-    await expect(card).toHaveClass(/card-tone-/);
-    const image = await card.evaluate(
-      (el) => getComputedStyle(el).backgroundImage,
-    );
-    expect(image).toContain("linear-gradient");
-  }
-});
