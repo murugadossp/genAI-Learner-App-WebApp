@@ -1,7 +1,11 @@
 import { test, expect } from "@playwright/test";
 import curriculum from "../../src/data/curriculum/curriculum.json";
 import webLessons from "../../src/data/web-lessons.json";
-import { filterOptions, type PathCard } from "../../src/studio/data";
+import {
+  filterOptions,
+  matchesFilter,
+  type PathCard,
+} from "../../src/studio/data";
 
 // Every chapter with a published lesson, computed from the same data the
 // Studio uses, so the expected list follows the curriculum.
@@ -141,6 +145,7 @@ test("filter options keep a module label when its cards have custom groups", () 
       body: "x",
       meta: "x",
       module: "genai-basics",
+      moduleLabel: "GenAI basics",
     },
     {
       title: "B",
@@ -151,6 +156,7 @@ test("filter options keep a module label when its cards have custom groups", () 
       body: "x",
       meta: "x",
       module: "genai-basics",
+      moduleLabel: "GenAI basics",
     },
     {
       title: "C",
@@ -167,4 +173,37 @@ test("filter options keep a module label when its cards have custom groups", () 
     "LLMs",
     "Systems",
   ]);
+});
+
+test("a module without a label override stays filterable when its cards have custom groups", () => {
+  const card: PathCard = {
+    title: "Maths for AI",
+    href: "/course/chapter-m1",
+    group: "Maths",
+    icon: "x",
+    level: "x",
+    body: "x",
+    meta: "x",
+    module: "mathematics-for-ai",
+    moduleLabel: "mathematics-for-ai",
+  };
+  expect(filterOptions([card])).toEqual(["Maths", "mathematics-for-ai"]);
+  expect(matchesFilter(card, "mathematics-for-ai")).toBe(true);
+  expect(matchesFilter(card, "Maths")).toBe(true);
+  expect(matchesFilter(card, "Python")).toBe(false);
+});
+
+test("search for the module label shows every genai-basics chapter", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.locator("#search").fill("GenAI basics");
+  for (const href of [
+    "/course/chapter-1",
+    "/course/chapter-2",
+    "/course/chapter-3",
+    "/course/chapter-9",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
 });

@@ -11,6 +11,7 @@ export type PathCard = {
   // Underlying curriculum module and canonical chapter title, for filtering
   // and search. Topic cards without a chapter leave them out.
   module?: string;
+  moduleLabel?: string;
   canonicalTitle?: string;
 };
 
@@ -46,6 +47,12 @@ const pathCopy: Record<string, Partial<PathCard>> = {
   },
 };
 
+// Display label for a curriculum module. Modules without an entry show their
+// raw key, so a new module is filterable without a code change.
+export function moduleLabel(module: string): string {
+  return moduleLabels[module] ?? module;
+}
+
 export const moduleLabels: Record<string, string> = {
   "genai-basics": "GenAI basics",
   "python-for-ai": "Python",
@@ -58,27 +65,29 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
     return {
       title: copy.title ?? chapter.title,
       href: chapter.href,
-      group: copy.group ?? moduleLabels[chapter.module] ?? chapter.module,
+      group: copy.group ?? moduleLabel(chapter.module),
       icon: copy.icon ?? chapter.id,
       level: copy.level ?? `Chapter ${chapter.id}`,
       body: copy.body ?? chapter.purpose ?? chapter.title,
       meta: copy.meta ?? `${chapter.lessonCount} published lessons`,
       module: chapter.module,
+      moduleLabel: moduleLabel(chapter.module),
       canonicalTitle: chapter.title,
     };
   });
 }
 
-// Filter buttons: each topic group plus the module label of every card's
-// curriculum module, deduplicated in first-seen order. A module label stays
-// available even when all its cards have custom topic groups.
+// A filter matches a card by its topic group or by its module label, so a
+// module stays filterable even when its chapters have custom topic groups.
+export const matchesFilter = (card: PathCard, filter: string) =>
+  filter === "All" || card.group === filter || card.moduleLabel === filter;
+
+// Filter buttons: each topic group plus each card's module label, deduplicated
+// in first-seen order.
 export function filterOptions(cards: PathCard[]): string[] {
-  const labels = cards.flatMap((card) => [
-    card.group,
-    ...(card.module !== undefined && moduleLabels[card.module]
-      ? [moduleLabels[card.module]]
-      : []),
-  ]);
+  const labels = cards.flatMap((card) =>
+    [card.group, card.moduleLabel].filter((x): x is string => Boolean(x)),
+  );
   return [...new Set(labels)];
 }
 

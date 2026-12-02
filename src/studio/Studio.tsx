@@ -7,21 +7,13 @@ import {
   chapterPathCards,
   filterOptions,
   lessonUrl,
-  moduleLabels,
+  matchesFilter,
   topicPaths,
-  type PathCard,
 } from "./data";
 import { publishedChapters } from "./publishedChapters";
 
 const paths = [...chapterPathCards(publishedChapters), ...topicPaths];
 const groups = filterOptions(paths);
-
-// A filter matches a card by its topic group, or by its curriculum module
-// label (for example "GenAI basics" matches every genai-basics chapter).
-const matchesFilter = (card: PathCard, filter: string) =>
-  filter === "All" ||
-  card.group === filter ||
-  (card.module !== undefined && moduleLabels[card.module] === filter);
 
 export default function Studio() {
   const [filter, setFilter] = useState("All");
