@@ -78,3 +78,25 @@ test("Explore cards fit a 390px screen without horizontal scroll", async ({
   );
   expect(overflow).toBeLessThanOrEqual(0);
 });
+
+test("the Agents filter shows the published Tools and Agents chapter", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.getByRole("button", { name: "Agents", exact: true }).click();
+  await expect(page.locator('a.card[href="/course/chapter-9"]')).toHaveCount(1);
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(1);
+});
+
+test("the landing page features the Foundations, LLM and Python chapters", async ({
+  page,
+}) => {
+  await page.goto("/");
+  for (const href of [
+    "/course/chapter-1",
+    "/course/chapter-2",
+    "/course/chapter-p1",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+});

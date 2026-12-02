@@ -13,6 +13,9 @@ export type PathCard = {
 // Hand-written copy for the chapters that have it. Any other published
 // chapter gets its card from the curriculum (title, purpose, lesson count).
 const pathCopy: Record<string, Partial<PathCard>> = {
+  "9": {
+    group: "Agents",
+  },
   "1": {
     title: "AI foundations",
     group: "Foundations",
