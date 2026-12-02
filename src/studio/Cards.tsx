@@ -19,10 +19,14 @@ export function Card({ course }: { course: PathCard }) {
     </>
   );
   return href ? (
-    <Link className="card" href={href}>
+    <Link className={`card card-tone-${course.tone ?? "neutral"}`} href={href}>
       {content}
     </Link>
   ) : (
-    <article className="card coming-soon">{content}</article>
+    <article
+      className={`card coming-soon card-tone-${course.tone ?? "neutral"}`}
+    >
+      {content}
+    </article>
   );
 }
