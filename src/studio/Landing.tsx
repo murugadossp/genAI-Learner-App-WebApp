@@ -3,7 +3,8 @@ import Link from "next/link";
 import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
-import { courses, firstLessonUrl } from "./data";
+import { chapterPathCards, featuredChapterHrefs, firstLessonUrl } from "./data";
+import { publishedChapters } from "./publishedChapters";
 export default function Landing() {
   const [word, setWord] = useState(0);
   const words = ["blue", "clear", "dark", "overcast"];
@@ -101,9 +102,11 @@ export default function Landing() {
             </Link>
           </div>
           <div className="grid">
-            {courses.slice(0, 3).map((c) => (
-              <Card key={c.title} course={c} />
-            ))}
+            {chapterPathCards(publishedChapters)
+              .filter((c) => featuredChapterHrefs.includes(c.href ?? ""))
+              .map((c) => (
+                <Card key={c.title} course={c} />
+              ))}
           </div>
         </section>
         <section className="section section-flush">

@@ -1,0 +1,80 @@
+import { test, expect } from "@playwright/test";
+import curriculum from "../../src/data/curriculum/curriculum.json";
+import webLessons from "../../src/data/web-lessons.json";
+
+// Every chapter with a published lesson, computed from the same data the
+// Studio uses, so the expected list follows the curriculum.
+const publishedHrefs = curriculum.chapters
+  .filter((chapter) =>
+    chapter.lessons.some((lesson) =>
+      webLessons.some(
+        (web) => web.lessonId === lesson.slug && web.webStatus === "published",
+      ),
+    ),
+  )
+  .map((chapter) => `/course/chapter-${String(chapter.id).toLowerCase()}`);
+
+test("every published chapter has a card in the Explore grid", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  const grid = page.locator(".grid").filter({ has: page.locator("a.card") });
+  for (const href of publishedHrefs) {
+    await expect(grid.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(grid.locator("a.card")).toHaveCount(publishedHrefs.length);
+});
+
+test("the Studio has one chapter list, not a second Published chapters section", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(page.getByText("Published chapters")).toHaveCount(0);
+  await expect(page.locator(".published-chapter-card")).toHaveCount(0);
+});
+
+test("unpublished topics stay unlinked", async ({ page }) => {
+  await page.goto("/studio");
+  for (const title of [
+    "Mathematics you can see",
+    "Retrieval & RAG",
+    "Agents & LangGraph",
+    "Designing AI systems",
+  ]) {
+    await expect(
+      page.locator("article.card.coming-soon", {
+        has: page.getByRole("heading", { name: title }),
+      }),
+    ).toHaveCount(1);
+  }
+});
+
+test("every chapter card leads to a working chapter page", async ({
+  request,
+}) => {
+  for (const href of publishedHrefs) {
+    const response = await request.get(href);
+    expect(response.status(), href).toBe(200);
+  }
+});
+
+test("How language models work links directly to chapter 2", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(
+    page.getByRole("link", { name: /How language models work/ }),
+  ).toHaveAttribute("href", "/course/chapter-2");
+});
+
+test("Explore cards fit a 390px screen without horizontal scroll", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/studio");
+  await expect(page.locator("a.card").first()).toBeVisible();
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(0);
+});
