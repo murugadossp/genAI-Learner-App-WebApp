@@ -1,0 +1,23 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-06",
+  "title": "Embeddings: representing similarity",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "roadmap", "title": "Numbers can act like map coordinates." },
+    { "id": "vectors", "title": "An embedding turns an item into a vector." },
+    {
+      "id": "distance",
+      "title": "Closeness reflects what the model learned."
+    },
+    {
+      "id": "model-task",
+      "title": "Different models place the same items differently."
+    },
+    { "id": "explore", "title": "Move a point on a simplified map." },
+    { "id": "practice", "title": "Does closeness prove the same meaning?" },
+    { "id": "limits", "title": "Why embedding distance is not meaning." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
