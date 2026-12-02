@@ -1,0 +1,26 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-05",
+  "title": "Training settings: batches, epochs, learning rate",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "roadmap", "title": "Three dials shape a training run." },
+    {
+      "id": "batches",
+      "title": "Batch size sets how many examples guide one update."
+    },
+    {
+      "id": "epochs",
+      "title": "Epochs count full passes through the training set."
+    },
+    {
+      "id": "learning-rate",
+      "title": "Learning rate scales each update in this toy."
+    },
+    { "id": "explore", "title": "Tweak a small run." },
+    { "id": "practice", "title": "Match each control to its job." },
+    { "id": "limits", "title": "Why one setting does not fit all." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Three dials that work together." }
+  ]
+}

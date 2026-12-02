@@ -1,0 +1,20 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-07",
+  "title": "Vision and convolutional networks",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "roadmap", "title": "Images enter a network as grids of numbers." },
+    { "id": "pixels", "title": "A picture is a grid of pixel numbers." },
+    { "id": "filters", "title": "A local filter scores one patch at a time." },
+    { "id": "feature-maps", "title": "Sliding a filter builds a feature map." },
+    { "id": "explore", "title": "Slide a filter over the image." },
+    { "id": "practice", "title": "Check what a local filter does." },
+    {
+      "id": "limits",
+      "title": "Not every vision model learns edges-to-objects the same way."
+    },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
