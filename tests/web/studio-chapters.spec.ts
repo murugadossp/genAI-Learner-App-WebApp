@@ -1,9 +1,11 @@
 import { test, expect } from "@playwright/test";
 import curriculum from "../../src/data/curriculum/curriculum.json";
 import webLessons from "../../src/data/web-lessons.json";
+import { publishedChapters } from "../../src/studio/publishedChapters";
 import {
   filterOptions,
   matchesFilter,
+  chapterPathCards,
   topicPaths,
   uncoveredTopics,
   type PathCard,
@@ -40,19 +42,22 @@ test("the Studio has one chapter list, not a second Published chapters section",
   await expect(page.locator(".published-chapter-card")).toHaveCount(0);
 });
 
-test("unpublished topics stay unlinked", async ({ page }) => {
+test("topic placeholders show unless a published card covers them", async ({
+  page,
+}) => {
   await page.goto("/studio");
-  for (const title of [
-    "Mathematics you can see",
-    "Retrieval & RAG",
-    "Agents & LangGraph",
-    "Designing AI systems",
-  ]) {
+  // The covered state comes from the same data the page uses, so this stays
+  // correct when a Mathematics or RAG chapter is published.
+  const publishedCards = chapterPathCards(publishedChapters);
+  for (const topic of topicPaths) {
+    const covered = publishedCards.some((card) =>
+      topic.covers.includes(card.group),
+    );
     await expect(
       page.locator("article.card.coming-soon", {
-        has: page.getByRole("heading", { name: title }),
+        has: page.getByRole("heading", { name: topic.title }),
       }),
-    ).toHaveCount(1);
+    ).toHaveCount(covered ? 0 : 1);
   }
 });
 
@@ -235,4 +240,25 @@ test("a published Mathematics card replaces the Mathematics placeholder in its f
   const without = [...uncoveredTopics(topicPaths, [])];
   const placeholder = without.filter((c) => matchesFilter(c, "Mathematics"));
   expect(placeholder.map((c) => c.title)).toEqual(["Mathematics you can see"]);
+});
+
+test("a published chapter 8 card sits under the RAG topic, not GenAI basics", () => {
+  const [card] = chapterPathCards([
+    {
+      id: "8",
+      title: "Retrieval and RAG Fundamentals",
+      module: "genai-basics",
+      lessonCount: 1,
+      href: "/course/chapter-8",
+    },
+  ]);
+  expect(card.group).toBe("RAG");
+  expect(card.group).not.toBe("GenAI basics");
+  expect(matchesFilter(card, "RAG")).toBe(true);
+  expect(matchesFilter(card, "GenAI basics")).toBe(true);
+  // The RAG topic placeholder is hidden once chapter 8 is published.
+  const rag = uncoveredTopics(topicPaths, [card]).filter((c) =>
+    matchesFilter(c, "RAG"),
+  );
+  expect(rag).toEqual([]);
 });

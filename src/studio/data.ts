@@ -58,11 +58,17 @@ export const moduleLabels: Record<string, string> = {
   "python-for-ai": "Python",
 };
 
-// Curriculum chapter ids that belong to a topic collection by prefix.
+// Curriculum chapters that belong to a topic collection. Numeric ids need an
+// explicit entry; M and R prefixed ids map by prefix.
+const chapterTopics: Record<string, string> = {
+  "8": "RAG",
+};
 const chapterTopicPrefixes: Record<string, string> = {
   M: "Mathematics",
   R: "RAG",
 };
+const chapterTopic = (id: string) =>
+  chapterTopics[id] ?? chapterTopicPrefixes[id[0]];
 
 // One Explore card per published chapter, linked to its course page.
 export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
@@ -73,7 +79,7 @@ export function chapterPathCards(chapters: PublishedChapter[]): PathCard[] {
       href: chapter.href,
       group:
         copy.group ??
-        chapterTopicPrefixes[String(chapter.id)[0]] ??
+        chapterTopic(String(chapter.id)) ??
         moduleLabel(chapter.module),
       icon: copy.icon ?? chapter.id,
       level: copy.level ?? `Chapter ${chapter.id}`,
