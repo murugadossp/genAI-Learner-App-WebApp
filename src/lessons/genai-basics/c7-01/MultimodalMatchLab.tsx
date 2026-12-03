@@ -9,7 +9,7 @@ const TASKS: readonly { id: Task; label: string; detail: string }[] = [
   {
     id: "understanding",
     label: "Understanding",
-    detail: "answer a question about the input, or describe it, in text",
+    detail: "answer a question about the input, or describe it",
   },
   {
     id: "generation",
@@ -75,7 +75,7 @@ const CARDS: readonly RequestCard[] = [
     expected: "a new image of an apple on a table",
     feedback: {
       understanding:
-        "Not this one. Understanding returns a text answer about an input. “Draw it” asks for a picture to be made.",
+        "Not this one. Understanding answers or describes an input; in this lesson its output is text. “Draw it” asks for a picture to be made.",
       generation:
         "Match. The typed text is a prompt, and “Draw it” asks for a new image, so the output is new media.",
       transcription:

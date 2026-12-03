@@ -104,8 +104,8 @@
 }
 
 .cardLabel {
-  display: grid;
-  gap: 0.35rem;
+  display: block;
+  margin-bottom: 0.35rem;
   font-weight: 700;
 }
 

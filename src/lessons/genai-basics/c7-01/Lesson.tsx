@@ -294,9 +294,9 @@ export default function Lesson() {
             <strong>
               The input type and the task decide what a system does.
             </strong>{" "}
-            Understanding answers a question about an input in text, generation
-            makes new media from an input, and transcription writes down speech.
-            Do not assume one multimodal product is equally good at all three.
+            Understanding answers or describes an input, generation makes new
+            media from an input, and transcription writes down speech. Do not
+            assume one multimodal product is equally good at all three.
           </p>
         </div>
         <Link className="text-link" href="/course/chapter-7">
