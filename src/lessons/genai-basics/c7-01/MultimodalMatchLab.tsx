@@ -172,7 +172,12 @@ export function MultimodalMatchLab() {
   return (
     <div className={styles.lab} data-testid="multimodal-match-lab">
       <div className={styles.labToolbar}>
-        <p className="micro" data-testid="lab-status">
+        <p
+          className="micro"
+          data-testid="lab-status"
+          role="status"
+          aria-live="polite"
+        >
           {matched} of {CARDS.length} matched
         </p>
         <button type="button" className="button" onClick={() => setChoices({})}>

@@ -8,7 +8,7 @@ const screenshotDir = "test-results/c7-01-rendered";
 const EXPECTED_IMAGES = [
   {
     sectionId: "understanding",
-    alt: /^Infographic: Understanding\. A photo of a red apple/,
+    alt: /^Infographic: Understanding\. A photo of a red apple.*The inputs here are a photo and a question/,
   },
   {
     sectionId: "generation",
@@ -38,6 +38,11 @@ for (const width of [390, 768, 1440])
         page.on("pageerror", (error) => errors.push(error.message));
 
         await page.goto("/learn/genai-basics/c7-01");
+        await expect
+          .poll(() =>
+            page.evaluate(() => document.documentElement.dataset.theme),
+          )
+          .toBe(theme);
 
         await expect(page.locator(".eyebrow").first()).toContainText(
           "Multimodal, Adaptation and Alignment / Lesson 01",

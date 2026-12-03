@@ -62,8 +62,9 @@ export default function Lesson() {
             dots), and each pixel is a set of colour values.
           </li>
           <li>
-            <strong>Audio</strong> is a list of <strong>samples</strong>, where
-            each sample records the height of a sound wave at one instant.
+            <strong>Audio</strong> is usually stored as a list of{" "}
+            <strong>samples</strong>, where each sample records the height of a
+            sound wave at one instant.
           </li>
           <li>
             <strong>Video</strong> is usually a sequence of{" "}
@@ -94,8 +95,8 @@ export default function Lesson() {
         </h2>
         <p>
           <strong>Understanding</strong> means answering a question about an
-          input, or describing it, in text. The input can be an image, audio or
-          video. The output is words.
+          input, or describing it. The input can be an image, audio or video. In
+          the example below, the answer is text.
         </p>
         <div className={styles.workedBox}>
           <p>
@@ -143,7 +144,7 @@ export default function Lesson() {
           </p>
           <p>
             The output is not guaranteed to be original. It is produced from
-            learned patterns, not picked from a catalogue of pictures.
+            learned patterns, rather than copied from a stored picture.
           </p>
         </div>
         <p>
