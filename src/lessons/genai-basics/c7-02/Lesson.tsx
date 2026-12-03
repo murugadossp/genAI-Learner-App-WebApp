@@ -96,7 +96,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={forwardNoisingImage}
-            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture."
+            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -143,7 +143,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture goes into a step labelled Remove a little noise, with a Denoiser box labelled Predicts the noise above it, whose arrow points down into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -169,12 +169,13 @@ export default function Lesson() {
             <div>
               <dt>
                 Before you move the slider: what does cell (2, 2) show at step
-                5?
+                7?
               </dt>
               <dd>
                 <details>
                   <summary>Show answer</summary>
-                  5.5. Half of 9 plus half of 2 is 5.5.
+                  6.9. Seven tenths of 9 is 6.3, and three tenths of 2 is 0.6,
+                  so the total is 6.9.
                 </details>
               </dd>
             </div>
@@ -211,8 +212,9 @@ export default function Lesson() {
           </li>
           <li>Move to step 10. The grid shows the ball.</li>
           <li>
-            Press Back to static, then move the slider one step at a time. Note
-            the first step where the ball looks clear.
+            Press Back to static, then move the slider one step at a time. Find
+            the first step where the centre cell (row 2, column 2) reads above 7
+            in the readout.
           </li>
         </ol>
         <DenoisingLab />
@@ -225,8 +227,9 @@ export default function Lesson() {
         <p>
           A diffusion model does not keep a library of pictures to copy from. It
           keeps <strong>learned weights</strong>, the numbers adjusted during
-          training. A generated image is produced from those weights, so no
-          stored picture is looked up.
+          training. In the standard sampler described in the denoising section,
+          a generated image is computed from learned weights and random static,
+          so no stored picture is looked up.
         </p>
         <p>
           That does not rule out close copies. <strong>Memorisation</strong>{" "}

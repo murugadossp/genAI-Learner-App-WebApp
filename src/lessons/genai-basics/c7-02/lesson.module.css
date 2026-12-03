@@ -97,18 +97,37 @@
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
-  gap: 3px;
-  width: min(100%, 300px);
-  aspect-ratio: 1;
-  flex: 0 1 300px;
+  width: min(100%, 320px);
+  flex: 0 1 320px;
+  border-collapse: separate;
+  border-spacing: 3px;
+  table-layout: fixed;
+}
+
+.gridCaption {
+  caption-side: top;
+  text-align: left;
+  margin-bottom: 0.4rem;
+  font-size: 0.85rem;
+}
+
+.axis {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  padding: 0;
+  text-align: center;
+}
+
+.corner {
+  width: 1.2rem;
 }
 
 .cell {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  height: 2.4rem;
+  padding: 0;
+  text-align: center;
+  vertical-align: middle;
   font-size: 0.8rem;
   font-variant-numeric: tabular-nums;
   border-radius: 4px;

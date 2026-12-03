@@ -8,9 +8,9 @@ const screenshotDir = mkdtempSync(join(tmpdir(), "c7-02-rendered-"));
 
 const EXPECTED_ALTS: Record<string, string> = {
   "add-noise":
-    "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture.",
+    "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise.",
   denoise:
-    "One denoising step: a frame of static labelled Noisy picture goes into a step labelled Remove a little noise, with a Denoiser box labelled Predicts the noise above it, whose arrow points down into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise.",
+    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture.",
 };
 
 async function setTheme(page: Page, theme: "light" | "dark") {
@@ -55,6 +55,7 @@ for (const width of [390, 768, 1440]) {
       page.on("pageerror", (error) => errors.push(error.message));
 
       await page.goto("/learn/genai-basics/c7-02");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
       await expect(page.locator(".eyebrow").first()).toContainText(
         "Multimodal, Adaptation and Alignment / Lesson 02",
@@ -136,6 +137,17 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   );
   await expect(lab.getByTestId("cell-2-2")).toHaveText("5.5");
   await expect(lab.getByTestId("worked-readout")).toContainText("shows 5.5");
+  // Step 7 reads 6.9 and step 8 is the first step above 7 (7.6).
+  await page.keyboard.press("ArrowRight");
+  await page.keyboard.press("ArrowRight");
+  await expect(slider).toHaveValue("7");
+  await expect(lab.getByTestId("cell-2-2")).toHaveText("6.9");
+  await page.keyboard.press("ArrowRight");
+  await expect(lab.getByTestId("cell-2-2")).toHaveText("7.6");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("ArrowLeft");
+  await expect(slider).toHaveValue("5");
 
   // Toggling the theme must not reset the lab.
   await page.getByRole("button", { name: "Switch color theme" }).click();
@@ -143,6 +155,10 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   await expect(lab.getByTestId("cell-2-2")).toHaveText("5.5");
   await page.getByRole("button", { name: "Switch color theme" }).click();
   await expect(slider).toHaveValue("5");
+
+  await expect(lab.getByRole("table")).toBeVisible();
+  await expect(lab.getByRole("columnheader")).toHaveCount(6);
+  await expect(lab.getByRole("rowheader")).toHaveCount(6);
 
   await slider.focus();
   await page.keyboard.press("End");
@@ -165,7 +181,7 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   const firstAnswer = practice.locator("details").nth(0);
   await expect(firstAnswer).not.toHaveAttribute("open", "");
   await firstAnswer.locator("summary").click();
-  await expect(firstAnswer).toContainText("5.5");
+  await expect(firstAnswer).toContainText("6.9");
 
   const check = page.locator("#check");
   const wrongOption = check.getByLabel(
@@ -180,9 +196,11 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   await check.getByRole("button", { name: "Check answer →" }).click();
   await expect(feedback).toContainText("Not quite.");
   await expect(feedback).toContainText("learned weights");
+  const statusId = await feedback.getAttribute("id");
+  expect(statusId).toBeTruthy();
   await expect(check.locator("fieldset")).toHaveAttribute(
     "aria-describedby",
-    /.+/,
+    statusId as string,
   );
 
   await check.getByRole("button", { name: "Try again" }).click();

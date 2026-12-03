@@ -16,6 +16,7 @@ const WORKED_COL = 2;
 export function DenoisingLab() {
   const [step, setStep] = useState(0);
   const sliderId = useId();
+  const captionId = useId();
   const worked = shownValue(WORKED_ROW, WORKED_COL, step);
   const signalPercent = Math.round((step / MAX_STEP) * 100);
 
@@ -28,34 +29,54 @@ export function DenoisingLab() {
         the noise. Read this as the direction of change only.
       </p>
       <div className={styles.labRow}>
-        <div
+        <table
           className={styles.grid}
-          role="presentation"
+          aria-labelledby={captionId}
           data-testid="denoising-grid"
         >
-          {Array.from({ length: SIZE }, (_, row) =>
-            Array.from({ length: SIZE }, (_, col) => {
-              const value = shownValue(row, col, step);
-              return (
-                <span
-                  key={`${row}-${col}`}
-                  className={
-                    row === WORKED_ROW && col === WORKED_COL
-                      ? `${styles.cell} ${styles.cellWorked}`
-                      : styles.cell
-                  }
-                  style={{
-                    background: cellBackground(value),
-                    color: textColorFor(value),
-                  }}
-                  data-testid={`cell-${row}-${col}`}
-                >
-                  {formatValue(value)}
-                </span>
-              );
-            }),
-          )}
-        </div>
+          <caption id={captionId} className={styles.gridCaption}>
+            Shown values at step {step}. Rows and columns count from 0.
+          </caption>
+          <thead>
+            <tr>
+              <td className={styles.corner} aria-hidden="true" />
+              {Array.from({ length: SIZE }, (_, col) => (
+                <th key={col} scope="col" className={styles.axis}>
+                  {col}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: SIZE }, (_, row) => (
+              <tr key={row}>
+                <th scope="row" className={styles.axis}>
+                  {row}
+                </th>
+                {Array.from({ length: SIZE }, (_, col) => {
+                  const value = shownValue(row, col, step);
+                  return (
+                    <td
+                      key={`${row}-${col}`}
+                      className={
+                        row === WORKED_ROW && col === WORKED_COL
+                          ? `${styles.cell} ${styles.cellWorked}`
+                          : styles.cell
+                      }
+                      style={{
+                        background: cellBackground(value),
+                        color: textColorFor(value),
+                      }}
+                      data-testid={`cell-${row}-${col}`}
+                    >
+                      {formatValue(value)}
+                    </td>
+                  );
+                })}
+              </tr>
+            ))}
+          </tbody>
+        </table>
         <div className={styles.labControls}>
           <label htmlFor={sliderId} className={styles.sliderLabel}>
             Denoising step
