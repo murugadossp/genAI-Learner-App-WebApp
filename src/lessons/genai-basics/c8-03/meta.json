@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c8-03",
+  "title": "Semantic search and vector databases",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "What you will learn"
+    },
+    {
+      "id": "keyword-vs-semantic",
+      "title": "Keyword search vs semantic search"
+    },
+    {
+      "id": "vector-databases",
+      "title": "Vector databases, indexing, and nearest candidates"
+    },
+    {
+      "id": "similar-not-relevant",
+      "title": "Why similar does not always mean relevant"
+    },
+    {
+      "id": "explore",
+      "title": "Try it: Keyword vs semantic search"
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions"
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding"
+    },
+    {
+      "id": "takeaway",
+      "title": "Key takeaway"
+    }
+  ]
+}
