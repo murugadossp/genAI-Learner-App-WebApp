@@ -12,10 +12,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </Link>
       <header>
         <Link className="brand" href="/">
-          <span className="brand-icon">
-            g<span>↗</span>
-          </span>
-          genai<span className="brand-light">/ learner</span>
+          Gen<span>Primer</span>
         </Link>
         <nav aria-label="Main">
           {production ? (
@@ -44,7 +41,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </main>
       <footer>
         <Link className="brand" href="/">
-          genai / learner
+          Gen<span>Primer</span>
         </Link>
         <span>Build understanding. Then build something.</span>
         <span className="demo-label">INTERACTIVE DESIGN PREVIEW</span>
