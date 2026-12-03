@@ -163,11 +163,12 @@ test("c8-02 RAG pipeline lab, active-button hover contrast, quiz, and theme pers
   );
   await expect(weightsBanner).toContainText("Unchanged (inference time only)");
 
-  // Verify WCAG >= 4.5 contrast when hovering active pressed buttons in light theme
-  for (const activeBtn of [generateBtn, updatedBtn]) {
-    await activeBtn.hover();
-    const { color, backgroundColor } = await activeBtn.evaluate((el) => {
-      const style = getComputedStyle(el);
+  // Verify WCAG >= 4.5 contrast on weights status badge and hovered active buttons in light theme
+  const weightsBadge = weightsBanner.locator("span").nth(1);
+  for (const el of [weightsBadge, generateBtn, updatedBtn]) {
+    await el.hover();
+    const { color, backgroundColor } = await el.evaluate((node) => {
+      const style = getComputedStyle(node);
       return {
         color: style.color,
         backgroundColor: style.backgroundColor,
@@ -176,7 +177,7 @@ test("c8-02 RAG pipeline lab, active-button hover contrast, quiz, and theme pers
     expect(contrastRatio(color, backgroundColor)).toBeGreaterThanOrEqual(4.5);
   }
 
-  // Toggle theme to dark and verify lab state persists and hover contrast remains >= 4.5
+  // Toggle theme to dark and verify lab state persists and WCAG >= 4.5 contrast holds
   const themeToggle = page.getByRole("button", {
     name: /switch to dark|dark mode|theme/i,
   });
@@ -188,20 +189,24 @@ test("c8-02 RAG pipeline lab, active-button hover contrast, quiz, and theme pers
     "Answer: Yes — within the updated 21-day return window.",
   );
 
-  await generateBtn.hover();
-  const darkHoverColors = await generateBtn.evaluate((el) => {
-    const style = getComputedStyle(el);
-    return {
-      color: style.color,
-      backgroundColor: style.backgroundColor,
-    };
-  });
-  expect(
-    contrastRatio(darkHoverColors.color, darkHoverColors.backgroundColor),
-  ).toBeGreaterThanOrEqual(4.5);
+  for (const el of [weightsBadge, generateBtn, updatedBtn]) {
+    await el.hover();
+    const darkColors = await el.evaluate((node) => {
+      const style = getComputedStyle(node);
+      return {
+        color: style.color,
+        backgroundColor: style.backgroundColor,
+      };
+    });
+    expect(
+      contrastRatio(darkColors.color, darkColors.backgroundColor),
+    ).toBeGreaterThanOrEqual(4.5);
+  }
 
-  // Reset returns lab to initial state
-  await resetBtn.click();
+  // Keyboard operation: focus and activate Reset via Enter key
+  await resetBtn.focus();
+  await expect(resetBtn).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(
     lab.getByRole("button", { name: "Start: Question" }),
   ).toHaveAttribute("aria-pressed", "true");

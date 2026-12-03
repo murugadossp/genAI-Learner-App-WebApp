@@ -251,13 +251,13 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={storeUpdateImg}
-            alt="Diagram titled Updating the store vs model weights: top track flows left to right from Knowledge store updated (14 days -> 21 days) to Next query retrieves (New 21-day passage) to Answer updates (No -> Yes). A separate bottom track with a dashed divider and no incoming arrows shows Model weights with a padlock and badge Unchanged at inference. Bottom cards show updating a store sign analogy and takeaways that RAG does not retrain the model, edit the store to refresh answers, and delete a doc to stop retrieving it."
+            alt="Diagram titled Updating the store vs model weights: top track flows left to right from Knowledge store updated (14 days -> 21 days) to Next query retrieves (New 21-day passage) to Answer updates (No -> Yes). A separate bottom track with a dashed divider and no incoming arrows shows Model weights with a padlock and badge Unchanged at inference. Bottom cards show updating a store sign analogy and takeaways that RAG does not retrain the model, edit the store to refresh answers, and update the index to drop removed docs."
             sizes="(max-width: 768px) 100vw, 760px"
           />
           <figcaption className="micro">
-            Once an edit to the external store is available to retrieval, later
-            queries can pull the updated passage and update the answer—with no
-            arrow writing back into the model&apos;s weights.
+            Once an edit to the external store is reflected in the search index,
+            later queries can pull the updated passage and update the
+            answer—with no arrow writing back into the model&apos;s weights.
           </figcaption>
         </figure>
       </section>
@@ -319,12 +319,12 @@ export default function Lesson() {
               still remember it from yesterday&apos;s RAG query?
             </p>
             <p className={styles.qaAnswer}>
-              No. A RAG query leaves the model&apos;s weights unchanged, so
-              deleting a document stops the knowledge store from retrieving it
-              on future queries. The model could only still use that information
-              if it already learned it during training or if earlier messages
-              carrying that text are still included in the model&apos;s current
-              prompt.
+              No. Yesterday&apos;s RAG query did not write the document into the
+              model&apos;s weights, and once the removal takes effect in the
+              search index, future queries will not retrieve it from the store.
+              The model could only still use that information if it already
+              learned it during training or if earlier messages carrying that
+              text are still included in the model&apos;s current prompt.
             </p>
           </li>
           <li className={styles.qaItem}>
