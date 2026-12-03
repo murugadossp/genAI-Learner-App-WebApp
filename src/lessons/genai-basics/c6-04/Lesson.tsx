@@ -126,7 +126,7 @@ export default function Lesson() {
         <DiagramFigure
           src={forwardPassImage}
           label="Forward pass"
-          alt="Forward pass. Predict first, then measure the error. Five value nodes connect left to right: x = 2, arrow multiply by w1 (1), to h = 2, arrow multiply by w2 (1), to y = 2, arrow subtract t (5), to e = −3, arrow square e, to L = 9. Analogy: Dominoes tip forward one step at a time. Key takeaways: Run forward pass first. Loss scores the error."
+          alt="Forward pass. Predict first, then measure the error. Five value nodes connect left to right: x = 2, arrow multiply by w1 (1), to h = 2, arrow multiply by w2 (1), to y = 2, arrow subtract t (5), to e = −3, arrow square e, to L = 9. Analogy: Delivery handoffs: each station passes its result to the next. Key takeaways: Run forward pass first. Loss scores the error."
           caption={
             <>
               Starting at <var>w1</var> = 1, <var>w2</var> = 1, and target{" "}
@@ -229,7 +229,7 @@ export default function Lesson() {
         <DiagramFigure
           src={backwardReuseImage}
           label="Backward reuse"
-          alt="Backward reuse. Compute shared gradients once, then branch. y − t = −3 connects via multiply by 2 to one shared node dL/dy = −6. From dL/dy = −6, an upper branch multiplies by h (2) to give dL/dw2 = −12, and a lower branch multiplies by w2 (1) to give dL/dh = −6, then multiplies by x (2) to give dL/dw1 = −12. Analogy: A single river trunk feeds two channels. Key takeaways: Reuse dL/dy once. Backprop computes gradients. The update rule uses them to change weights."
+          alt="Backward reuse. Compute shared gradients once, then branch. y − t = −3 connects via multiply by 2 to one shared node dL/dy = −6. From dL/dy = −6, an upper branch multiplies by h (2) to give dL/dw2 = −12, and a lower branch multiplies by w2 (1) to give dL/dh = −6, then multiplies by x (2) to give dL/dw1 = −12. Analogy: A single river trunk feeds two channels. Key takeaways: Compute dL/dy once. Backprop computes gradients. The update rule uses them to change weights."
           caption={
             <>
               Starting from the error <var>y</var> − <var>t</var> = −3 (which
