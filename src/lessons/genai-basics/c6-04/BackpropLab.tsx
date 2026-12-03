@@ -26,6 +26,7 @@ function show(value: number): string {
 }
 
 const TOO_LARGE = "Values became too large. Reset to continue.";
+const MISSING_VALUE_WARNING = "Enter a number in each box to see the values.";
 
 function compute(w1: number, w2: number, t: number) {
   const h = w1 * X;
@@ -55,19 +56,29 @@ export function BackpropLab() {
   const w1 = parse(text.w1);
   const w2 = parse(text.w2);
   const t = parse(text.t);
-  const valid = [w1, w2, t].every(Number.isFinite);
+  const w1Valid = Number.isFinite(w1);
+  const w2Valid = Number.isFinite(w2);
+  const tValid = Number.isFinite(t);
+  const valid = w1Valid && w2Valid && tValid;
+  const warningId = "backprop-missing-warning";
   const r = compute(w1, w2, t);
   const shownGrads = used ?? (revealed ? r : null);
   const gradientText = (key: GradientKey) =>
     shownGrads ? show(shownGrads[key]) : "hidden";
 
   function edit(field: keyof Text, value: string) {
-    setText((previous) => ({ ...previous, [field]: value }));
+    const nextText = { ...text, [field]: value };
+    const nextValid = [
+      parse(nextText.w1),
+      parse(nextText.w2),
+      parse(nextText.t),
+    ].every(Number.isFinite);
+    setText(nextText);
     setPreviousLoss(null);
     setUsed(null);
     setRevealed(false);
-    // Clear any earlier result so the live text cannot describe hidden values.
-    setAnnouncement("");
+    // Clear any earlier gradient message, or announce the missing-value warning.
+    setAnnouncement(nextValid ? "" : MISSING_VALUE_WARNING);
   }
 
   function applyUpdate() {
@@ -100,6 +111,11 @@ export function BackpropLab() {
   }
 
   function reveal() {
+    if (!valid) return;
+    if (![r.dLdy, r.dLdw2, r.dLdh, r.dLdw1].every(Number.isFinite)) {
+      setAnnouncement(TOO_LARGE);
+      return;
+    }
     setRevealed(true);
     setAnnouncement(
       `Gradients shown: dL/dw1 = ${show(r.dLdw1)}, dL/dw2 = ${show(r.dLdw2)}.`,
@@ -109,7 +125,7 @@ export function BackpropLab() {
   return (
     <div className="lab" data-testid="backprop-lab">
       <div className="lab-head">
-        <strong>02 / Trace the gradients</strong>
+        <strong>01 / Trace the gradients</strong>
         <span className="pill">TOY SIMULATION</span>
       </div>
       <div className={`lab-body ${styles.labBody}`}>
@@ -120,7 +136,10 @@ export function BackpropLab() {
           are recalculated from the same state.
         </p>
 
-        <fieldset className={styles.fields}>
+        <fieldset
+          className={styles.fields}
+          aria-describedby={!valid ? warningId : undefined}
+        >
           <legend>Values you can change</legend>
           <div className={styles.field}>
             <label htmlFor="backprop-w1">w1 (first weight)</label>
@@ -130,6 +149,8 @@ export function BackpropLab() {
               inputMode="decimal"
               step="0.01"
               value={text.w1}
+              aria-invalid={!w1Valid}
+              aria-describedby={!w1Valid ? warningId : undefined}
               onChange={(event) => edit("w1", event.currentTarget.value)}
             />
           </div>
@@ -141,6 +162,8 @@ export function BackpropLab() {
               inputMode="decimal"
               step="0.01"
               value={text.w2}
+              aria-invalid={!w2Valid}
+              aria-describedby={!w2Valid ? warningId : undefined}
               onChange={(event) => edit("w2", event.currentTarget.value)}
             />
           </div>
@@ -152,18 +175,20 @@ export function BackpropLab() {
               inputMode="decimal"
               step="0.01"
               value={text.t}
+              aria-invalid={!tValid}
+              aria-describedby={!tValid ? warningId : undefined}
               onChange={(event) => edit("t", event.currentTarget.value)}
             />
           </div>
-          <p className="micro">
+          <p className={`micro ${styles.fieldNote}`}>
             The input x is fixed at 2. Learning rate for the update button:
             0.01.
           </p>
         </fieldset>
 
         {!valid && (
-          <p className={styles.warning}>
-            Enter a number in each box to see the values.
+          <p id={warningId} className={styles.warning}>
+            {MISSING_VALUE_WARNING}
           </p>
         )}
 
@@ -277,7 +302,7 @@ export function BackpropLab() {
           <button className="button" onClick={applyUpdate} disabled={!valid}>
             Apply one update (learning rate 0.01)
           </button>
-          <button onClick={reveal} disabled={used !== null}>
+          <button onClick={reveal} disabled={used !== null || !valid}>
             Show gradients
           </button>
           <button onClick={reset}>Reset</button>

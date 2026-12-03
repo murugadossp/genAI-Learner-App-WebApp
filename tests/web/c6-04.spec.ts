@@ -46,6 +46,37 @@ for (const width of [390, 768, 1440])
           lab.getByRole("status", { name: "dL/dw1", exact: true }),
         ).toHaveText("-12");
 
+        const figures = page.locator("article figure img");
+        await expect(figures).toHaveCount(3);
+        const figureCount = await figures.count();
+        for (let i = 0; i < figureCount; i++) {
+          const image = figures.nth(i);
+          await image.scrollIntoViewIfNeeded();
+          await expect
+            .poll(async () =>
+              image.evaluate((node) => {
+                const img = node as HTMLImageElement;
+                return img.complete && img.naturalWidth > 0;
+              }),
+            )
+            .toBe(true);
+          const alt = await image.getAttribute("alt");
+          expect((alt ?? "").trim().length).toBeGreaterThan(40);
+        }
+
+        if (width >= 768) {
+          const noteSpan = await lab.evaluate((el) => {
+            const fieldset = el.querySelector("fieldset");
+            const note = fieldset?.querySelector("p.micro");
+            if (!fieldset || !note) return false;
+            return (
+              note.getBoundingClientRect().width >=
+              fieldset.getBoundingClientRect().width - 2
+            );
+          });
+          expect(noteSpan).toBeTruthy();
+        }
+
         expect(
           await page.evaluate(
             () => document.documentElement.scrollWidth <= window.innerWidth,
@@ -119,7 +150,26 @@ test("c6-04 lab: defaults, one update, two-weight step, and reset", async ({
   await lab.getByRole("button", { name: "Reset" }).click();
   await target.fill("");
   await expect(applyButton).toBeDisabled();
+  await expect(
+    lab.getByRole("button", { name: "Show gradients" }),
+  ).toBeDisabled();
   await expect(lab).toContainText("Enter a number in each box");
+  await expect(target).toHaveAttribute("aria-invalid", "true");
+  await expect(target).toHaveAttribute(
+    "aria-describedby",
+    "backprop-missing-warning",
+  );
+  await expect(announce).toHaveText(
+    "Enter a number in each box to see the values.",
+  );
+
+  await target.fill("5");
+  await expect(applyButton).toBeEnabled();
+  await expect(
+    lab.getByRole("button", { name: "Show gradients" }),
+  ).toBeEnabled();
+  await expect(target).toHaveAttribute("aria-invalid", "false");
+  await expect(announce).toHaveText("");
 });
 
 test("c6-04 quiz: wrong answer gives feedback, then retry is correct", async ({
@@ -266,4 +316,94 @@ test("c6-04 lab: editing a value clears the earlier gradient message", async ({
     lab.getByRole("status", { name: "dL/dw1", exact: true }),
   ).toHaveText("hidden");
   await expect(announce).toHaveText("");
+});
+
+test("c6-04 lab: Show gradients refuses non-finite gradient overflow", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => localStorage.setItem("genai-theme", "light"));
+  await page.goto("/learn/genai-basics/c6-04");
+
+  const lab = page.getByTestId("backprop-lab");
+  await lab.getByLabel("w1 (first weight)").fill("1e200");
+  await lab.getByLabel("w2 (second weight)").fill("1e200");
+  await lab.getByRole("button", { name: "Show gradients" }).click();
+  await expect(lab.getByTestId("backprop-announce")).toHaveText(
+    "Values became too large. Reset to continue.",
+  );
+  await expect(
+    lab.getByRole("status", { name: "dL/dw1", exact: true }),
+  ).toHaveText("hidden");
+});
+
+test("c6-04 theme toggle preserves lab and quiz state", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => localStorage.setItem("genai-theme", "light"));
+  await page.goto("/learn/genai-basics/c6-04");
+
+  const lab = page.getByTestId("backprop-lab");
+  const w2 = lab.getByLabel("w2 (second weight)");
+  await w2.fill("2");
+  await lab.getByRole("button", { name: "Show gradients" }).click();
+  await expect(
+    lab.getByRole("status", { name: "dL/dw1", exact: true }),
+  ).toHaveText("-8");
+
+  const quiz = page.locator("#check");
+  await quiz.getByLabel("The gradient for w1 is −12.", { exact: true }).check();
+  await quiz.getByRole("button", { name: "Check answer" }).click();
+  await expect(quiz.getByRole("status")).toContainText("Correct");
+
+  await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect
+    .poll(() =>
+      page.evaluate(() => document.documentElement.dataset.theme ?? ""),
+    )
+    .toBe("dark");
+
+  await expect(w2).toHaveValue("2");
+  await expect(
+    lab.getByRole("status", { name: "dL/dw1", exact: true }),
+  ).toHaveText("-8");
+  await expect(quiz.getByRole("status")).toContainText("Correct");
+});
+
+test("c6-04 diagrams: enlarge dialog expands image, keeps lab state, Escape closes, focus returns", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => localStorage.setItem("genai-theme", "light"));
+  await page.goto("/learn/genai-basics/c6-04");
+
+  const lab = page.getByTestId("backprop-lab");
+  const w2 = lab.getByLabel("w2 (second weight)");
+  await w2.fill("2");
+
+  const enlargeBtn = page.getByRole("button", {
+    name: "Enlarge diagram: Forward pass",
+  });
+  await enlargeBtn.scrollIntoViewIfNeeded();
+  await enlargeBtn.focus();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.getByRole("dialog", { name: "Forward pass" });
+  await expect(dialog).toBeVisible();
+  const enlargedImg = dialog.locator("img");
+  await expect
+    .poll(async () =>
+      enlargedImg.evaluate((node) => {
+        const img = node as HTMLImageElement;
+        return img.complete && img.naturalWidth > 0 ? img.clientWidth : 0;
+      }),
+    )
+    .toBeGreaterThanOrEqual(700);
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(enlargeBtn).toBeFocused();
+  await expect(w2).toHaveValue("2");
 });

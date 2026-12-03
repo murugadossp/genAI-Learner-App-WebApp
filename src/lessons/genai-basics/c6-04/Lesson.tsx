@@ -2,6 +2,10 @@ import Link from "next/link";
 import { Check } from "../../Check";
 import { LessonFrame } from "../../LessonFrame";
 import { BackpropLab } from "./BackpropLab";
+import { DiagramFigure } from "./DiagramFigure";
+import backwardReuseImage from "./images/backward-reuse.webp";
+import chainSlopesImage from "./images/chain-slopes.webp";
+import forwardPassImage from "./images/forward-pass.webp";
 import styles from "./lesson.module.css";
 
 export default function Lesson() {
@@ -119,6 +123,19 @@ export default function Lesson() {
           loss. Lesson 6.3 used ½e²; for this same toy at the same settings,
           using ½e² would give half these slopes.
         </p>
+        <DiagramFigure
+          src={forwardPassImage}
+          label="Forward pass"
+          alt="Forward pass. Predict first, then measure the error. Five value nodes connect left to right: x = 2, arrow multiply by w1 (1), to h = 2, arrow multiply by w2 (1), to y = 2, arrow subtract t (5), to e = −3, arrow square e, to L = 9. Analogy: Dominoes tip forward one step at a time. Key takeaways: Run forward pass first. Loss scores the error."
+          caption={
+            <>
+              Starting at <var>w1</var> = 1, <var>w2</var> = 1, and target{" "}
+              <var>t</var> = 5, the forward pass computes <var>h</var>,{" "}
+              <var>y</var>, error <var>e</var>, and squared loss <var>L</var> =
+              9 before any gradient step. Arrows show calculation order.
+            </>
+          }
+        />
       </section>
 
       <section id="chain">
@@ -129,25 +146,47 @@ export default function Lesson() {
           on <var>y</var>, <var>y</var> depends on <var>h</var>, and{" "}
           <var>h</var> depends on <var>w1</var>.
         </p>
-        <p>Each link has a local slope, and at the start they are:</p>
+        <p>
+          Each link has a local slope written as <var>d(output)/d(input)</var>,
+          meaning how fast that step&rsquo;s output changes as its input
+          increases. At the start, the three local slopes are:
+        </p>
         <ul>
           <li>
-            Loss to <var>y</var>: the slope is 2<var>e</var> = −6.
+            Loss to <var>y</var>: <var>dL/dy</var> = 2<var>e</var> = −6 (how
+            fast the loss <var>L</var> changes as <var>y</var> changes).
           </li>
           <li>
-            <var>y</var> to <var>h</var>: the slope is <var>w2</var> = 1.
+            <var>y</var> to <var>h</var>: <var>dy/dh</var> = <var>w2</var> = 1
+            (how fast the prediction <var>y</var> changes as <var>h</var>{" "}
+            changes).
           </li>
           <li>
-            <var>h</var> to <var>w1</var>: the slope is <var>x</var> = 2.
+            <var>h</var> to <var>w1</var>: <var>dh/dw1</var> = <var>x</var> = 2
+            (how fast <var>h</var> changes as <var>w1</var> changes).
           </li>
         </ul>
         <div className={styles.updateRule}>
-          <strong>The gradient for w1 = −6 × 1 × 2 = −12</strong>
+          <strong>The gradient dL/dw1 = −6 × 1 × 2 = −12</strong>
           <span>
             Multiply the local slopes along the path. Walk the path in reverse
-            from the loss, and the product gives the gradient for that weight.
+            from the loss, and the product gives <var>dL/dw1</var>, the slope of
+            the loss as <var>w1</var> changes.
           </span>
         </div>
+        <DiagramFigure
+          src={chainSlopesImage}
+          label="Chain of slopes"
+          alt="Chain of slopes. Walk backward from L and multiply. Four nodes trace backward from L = 9, with slope dL/dy = −6, to y = 2, with slope dy/dh = 1, to h = 2, with slope dh/dw1 = 2, to w1 = 1. Result card: dL/dw1 = −6 × 1 × 2 = −12. Analogy: Coupled gear ratios multiply along the chain. Key takeaways: Trace backward from loss. Multiply each local slope."
+          caption={
+            <>
+              Walking backward from loss <var>L</var> = 9 to weight{" "}
+              <var>w1</var> = 1 at the starting values multiplies the three
+              local slopes (<var>dL/dy</var> = −6, <var>dy/dh</var> = 1, and{" "}
+              <var>dh/dw1</var> = 2) to give <var>dL/dw1</var> = −12.
+            </>
+          }
+        />
         <p>
           A gear picture helps with the multiplying. If one gear turns a second
           gear twice, and that gear turns a third gear three times, the first
@@ -166,9 +205,10 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Reuse the shared steps.</h2>
         <p>
           The backward pass starts at the loss. It first computes{" "}
-          <var>dL/dy</var>, the slope of the loss as the prediction <var>y</var>{" "}
-          changes: 2<var>e</var> = −6. Both branches use <var>dL/dy</var>. The{" "}
-          <var>w1</var> branch also computes <var>dL/dh</var> on the way.
+          <var>dL/dy</var> = 2(<var>y</var> − <var>t</var>) = −6 once. Both
+          branches use <var>dL/dy</var>. The <var>w1</var> branch also computes{" "}
+          <var>dL/dh</var>, the slope of the loss as <var>h</var> changes, on
+          the way.
         </p>
         <ul>
           <li>
@@ -186,44 +226,21 @@ export default function Lesson() {
           <var>w1</var> calculation. Each value is computed once, so one
           backward pass gives every gradient.
         </p>
-        <figure className={styles.diagram}>
-          <div className={styles.flowRow}>
-            <span className={styles.node}>x = 2</span>
-            <span className={styles.arrow}>× w1</span>
-            <span className={styles.node}>h = 2</span>
-            <span className={styles.arrow}>× w2</span>
-            <span className={styles.node}>y = 2</span>
-            <span className={styles.arrow}>e = y − t</span>
-            <span className={styles.node}>e = −3</span>
-            <span className={styles.arrow}>L = e²</span>
-            <span className={styles.node}>L = 9</span>
-          </div>
-          <div className={styles.branchGrid}>
-            <div className={styles.flowRow}>
-              <span className={styles.node}>L</span>
-              <span className={styles.arrow}>backward: dL/dy = 2(y − t)</span>
-              <span className={styles.node}>dL/dy = −6</span>
-              <span className={styles.arrow}>× h</span>
-              <span className={styles.node}>dL/dw2 = −12</span>
-            </div>
-            <div className={styles.flowRow}>
-              <span className={styles.node}>dL/dy = −6</span>
-              <span className={styles.arrow}>× w2</span>
-              <span className={styles.node}>dL/dh = −6</span>
-              <span className={styles.arrow}>× x</span>
-              <span className={styles.node}>dL/dw1 = −12</span>
-            </div>
-          </div>
-          <figcaption className="micro">
-            The forward row shows how each value is computed, including
-            subtracting the target and squaring the error. The backward rows
-            show how each gradient is computed from the value before it. The
-            first backward step uses dL/dy = 2(y − t): the sign comes from the
-            error y − t (here −3), not from the loss value L = 9. Arrows show
-            the order of the calculation, not what causes what. Values are at
-            the starting weights, before any update.
-          </figcaption>
-        </figure>
+        <DiagramFigure
+          src={backwardReuseImage}
+          label="Backward reuse"
+          alt="Backward reuse. Compute shared gradients once, then branch. L = 9 connects via 2(y − t) to one shared node dL/dy = −6. From dL/dy = −6, an upper branch multiplies by h (2) to give dL/dw2 = −12, and a lower branch multiplies by w2 (1) to give dL/dh = −6, then multiplies by x (2) to give dL/dw1 = −12. Analogy: A single river trunk feeds two channels. Key takeaways: Reuse dL/dy once. Backprop computes gradients. The update rule uses them to change weights."
+          caption={
+            <>
+              Starting at the loss, the first backward step uses{" "}
+              <var>dL/dy</var> = 2(<var>y</var> − <var>t</var>): the sign comes
+              from the error <var>y</var> − <var>t</var> = −3, not from{" "}
+              <var>L</var> = 9. Both branches reuse <var>dL/dy</var> = −6 once.
+              Arrows show calculation order, not what causes what, at starting
+              weights before any update.
+            </>
+          }
+        />
         <p>
           Backprop computes these gradients. It does not change any weight. The
           next step, covered below, uses them to update.
@@ -297,11 +314,12 @@ export default function Lesson() {
               </dd>
             </div>
             <div>
-              <dt>Is dL/dw1 the same as dL/dy?</dt>
+              <dt>At the starting values, is dL/dw1 the same as dL/dy?</dt>
               <dd>
-                No. At the starting weights, dL/dy is −6, but dL/dw1 is −12. The
-                gradient for w1 follows the path back from the loss through y
-                and h. At the last step it multiplies by x = 2, the fixed input.
+                No. They measure sensitivity to different values, and at the
+                starting weights dL/dy is −6 while dL/dw1 is −12. The gradient
+                for w1 follows the path back from the loss through y and h, and
+                at the last step multiplies by x = 2, the fixed input.
               </dd>
             </div>
           </dl>
