@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-09",
+  "title": "Attention and transformers",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Words borrow meaning from their neighbors."
+    },
+    {
+      "id": "context",
+      "title": "One embedding is not enough when words shift meaning."
+    },
+    {
+      "id": "self-attention",
+      "title": "Self-attention scores relevance and blends context."
+    },
+    {
+      "id": "explore",
+      "title": "Tap a word to see simplified attention weights."
+    },
+    {
+      "id": "not-human",
+      "title": "Why attention is math, not human focus."
+    },
+    {
+      "id": "transformer",
+      "title": "How layers stack into a transformer."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
