@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c8-02",
+  "title": "How retrieval-augmented generation works",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "overview",
+      "title": "What retrieval-augmented generation does."
+    },
+    {
+      "id": "retrieve-and-build-context",
+      "title": "Retrieve evidence and build context."
+    },
+    {
+      "id": "generate-without-updating",
+      "title": "Generate without updating the model."
+    },
+    {
+      "id": "pipeline-lab",
+      "title": "Step through the RAG pipeline."
+    },
+    {
+      "id": "limits-and-questions",
+      "title": "Limits and quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
