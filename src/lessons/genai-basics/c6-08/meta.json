@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-08",
+  "title": "Language, speech and sequence models",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Order turns the same words into opposite stories."
+    },
+    {
+      "id": "order-matters",
+      "title": "Word and sound order changes what a sequence means."
+    },
+    {
+      "id": "recurrent-bridge",
+      "title": "Recurrent models read one step at a time and carry a hidden state."
+    },
+    {
+      "id": "bottlenecks",
+      "title": "Carry-forward summaries strain long sequences."
+    },
+    {
+      "id": "explore",
+      "title": "Explore word order and how early clues carry forward."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions on sequences and RNNs."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
