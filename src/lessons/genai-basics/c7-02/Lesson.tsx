@@ -88,9 +88,10 @@ export default function Lesson() {
             2. The lab mixes them with a straight line: shown = signal share × 9
             + (1 − signal share) × 2. The signal share is the fraction of the
             picture kept, so a signal share of 1 gives 9. A signal share of 0.5
-            gives 5.5. A signal share of 0 gives 2. A real diffusion model uses
-            a fixed schedule of steps; the straight line is a simplification
-            that keeps the arithmetic easy.
+            gives 5.5. A signal share of 0 gives 2. The original DDPM method
+            uses a fixed schedule of steps; other methods vary the noise levels
+            or step sizes, and the straight line here is a simplification that
+            keeps the arithmetic easy.
           </p>
         </div>
         <figure className={styles.figure}>

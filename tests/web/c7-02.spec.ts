@@ -3,6 +3,11 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, expect, type Page } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c7-02/meta.json";
+import {
+  NOISE,
+  PICTURE,
+  formatValue,
+} from "../../src/lessons/genai-basics/c7-02/denoisingPath";
 
 const screenshotDir = mkdtempSync(join(tmpdir(), "c7-02-rendered-"));
 
@@ -176,10 +181,24 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   await page.keyboard.press("End");
   await expect(slider).toHaveValue("10");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("9.0");
+  for (let row = 0; row < 6; row++) {
+    for (let col = 0; col < 6; col++) {
+      await expect(lab.getByTestId(`cell-${row}-${col}`)).toHaveText(
+        formatValue(PICTURE[row][col]),
+      );
+    }
+  }
 
   await lab.getByRole("button", { name: "Back to static" }).click();
   await expect(slider).toHaveValue("0");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("2.0");
+  for (let row = 0; row < 6; row++) {
+    for (let col = 0; col < 6; col++) {
+      await expect(lab.getByTestId(`cell-${row}-${col}`)).toHaveText(
+        formatValue(NOISE[row][col]),
+      );
+    }
+  }
 });
 
 test("c7-02 practice answers reveal on demand and check feedback works", async ({
