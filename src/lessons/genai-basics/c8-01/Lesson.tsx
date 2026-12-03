@@ -85,7 +85,8 @@ export default function WhyModelsNeedExternalKnowledgeLesson() {
               this when the answer depends on facts outside the prompt that are{" "}
               <strong>private</strong>, <strong>recent or changing</strong>, or{" "}
               <strong>exact-record-specific</strong>, or when you need{" "}
-              <strong>verifiable source grounding</strong>.
+              <strong>verifiable source grounding</strong> not already supplied
+              in the prompt.
             </li>
           </ul>
         </div>
@@ -301,7 +302,7 @@ export default function WhyModelsNeedExternalKnowledgeLesson() {
         <figure className={styles.figure}>
           <Image
             src={decisionRuleImg}
-            alt="Model knowledge or retrieve first? One check before answering. User prompt points to Missing private, live, exact, or verifiable source? Branch No leads to Model knowledge (General patterns or pasted text). Branch Yes leads to Retrieve first (Fetch source into context). Analogy: Like answering a general question from experience vs checking the file first. Key takeaways: Use model knowledge for general patterns; Retrieve first for private, live, exact, or cited facts."
+            alt="Model knowledge or retrieve first? One check before answering. User prompt points to Missing private, live, exact, or verifiable source? Branch No leads to Model knowledge (General patterns or pasted text). Branch Yes leads to Retrieve first (Fetch source into context). Analogy: Like answering a general question from experience vs checking the file first. Key takeaways: Use model knowledge for general patterns or pasted text; Retrieve first when private, live, exact, or cited facts are missing."
             sizes="(max-width: 768px) 100vw, 760px"
           />
           <figcaption className="micro">

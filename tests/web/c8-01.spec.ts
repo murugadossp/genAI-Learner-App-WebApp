@@ -16,7 +16,7 @@ const EXPECTED_IMAGES = [
   },
   {
     sectionId: "decision-rule",
-    alt: "Model knowledge or retrieve first? One check before answering. User prompt points to Missing private, live, exact, or verifiable source? Branch No leads to Model knowledge (General patterns or pasted text). Branch Yes leads to Retrieve first (Fetch source into context). Analogy: Like answering a general question from experience vs checking the file first. Key takeaways: Use model knowledge for general patterns; Retrieve first for private, live, exact, or cited facts.",
+    alt: "Model knowledge or retrieve first? One check before answering. User prompt points to Missing private, live, exact, or verifiable source? Branch No leads to Model knowledge (General patterns or pasted text). Branch Yes leads to Retrieve first (Fetch source into context). Analogy: Like answering a general question from experience vs checking the file first. Key takeaways: Use model knowledge for general patterns or pasted text; Retrieve first when private, live, exact, or cited facts are missing.",
   },
 ] as const;
 
@@ -134,10 +134,11 @@ test("c8-01 sorting lab, active-button hover contrast, quiz, and theme persisten
   const progress = page.getByTestId("lab-progress");
   await expect(progress).toHaveText("Sorted 0 of 6 · 0 matched");
 
-  // Sort Prompt 1 (Out-of-office email -> Model knowledge)
+  // Sort Prompt 1 (Out-of-office email -> Model knowledge) via keyboard focus + Enter
   const card1 = page.getByTestId("sort-card-ooo-email");
   const card1ModelBtn = card1.getByRole("button", { name: "Model knowledge" });
-  await card1ModelBtn.click();
+  await card1ModelBtn.focus();
+  await page.keyboard.press("Enter");
   await expect(card1ModelBtn).toHaveAttribute("aria-pressed", "true");
   await expect(card1.locator('[data-result="match"]')).toContainText(
     "General pattern",
@@ -145,6 +146,9 @@ test("c8-01 sorting lab, active-button hover contrast, quiz, and theme persisten
   await expect(
     card1.getByRole("group", { name: "Sort Out-of-office email" }),
   ).toHaveAttribute("aria-describedby", "sort-feedback-ooo-email");
+  await expect(lab.getByRole("status")).toContainText(
+    "Out-of-office email: chosen Model knowledge. Matches the rule.",
+  );
 
   // Check active button contrast on hover in light theme
   await card1ModelBtn.hover();
