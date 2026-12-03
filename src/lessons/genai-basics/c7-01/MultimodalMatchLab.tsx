@@ -53,7 +53,7 @@ const CARDS: readonly RequestCard[] = [
   {
     id: "voice",
     name: "voice recording",
-    input: "Voice recording saying “I like red apples.”",
+    input: "Voice recording saying “I like red apples”",
     request: "Write down what I said.",
     correct: "transcription",
     expected: "the spoken words as text: “I like red apples”",
