@@ -89,7 +89,7 @@ export function DenoisingLab() {
             step={1}
             value={step}
             onChange={(event) => setStep(Number(event.target.value))}
-            aria-valuetext={`Step ${step} of ${MAX_STEP}: ${signalPercent}% picture, ${100 - signalPercent}% static`}
+            aria-valuetext={`Step ${step} of ${MAX_STEP}: ${signalPercent}% picture, ${100 - signalPercent}% static. Cell row ${WORKED_ROW}, column ${WORKED_COL} shows ${formatValue(worked)}.`}
             className={styles.slider}
           />
           <p className="micro" data-testid="step-readout">

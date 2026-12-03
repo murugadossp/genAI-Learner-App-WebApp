@@ -149,11 +149,20 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   await page.keyboard.press("ArrowLeft");
   await expect(slider).toHaveValue("5");
 
-  // Toggling the theme must not reset the lab.
+  // Toggling the theme must change the theme and must not reset the lab.
+  const themeBefore = await page.locator("html").getAttribute("data-theme");
   await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect(page.locator("html")).not.toHaveAttribute(
+    "data-theme",
+    themeBefore as string,
+  );
   await expect(slider).toHaveValue("5");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("5.5");
   await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute(
+    "data-theme",
+    themeBefore as string,
+  );
   await expect(slider).toHaveValue("5");
 
   await expect(lab.getByRole("table")).toBeVisible();
@@ -164,7 +173,7 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   ).toBeVisible();
   await expect(slider).toHaveAttribute(
     "aria-valuetext",
-    "Step 5 of 10: 50% picture, 50% static",
+    "Step 5 of 10: 50% picture, 50% static. Cell row 2, column 2 shows 5.5.",
   );
   await expect(lab.getByRole("columnheader")).toHaveCount(6);
   await expect(lab.getByRole("rowheader")).toHaveCount(6);
@@ -190,7 +199,8 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   const firstAnswer = practice.locator("details").nth(0);
   await expect(firstAnswer).not.toHaveAttribute("open", "");
   await firstAnswer.locator("summary").click();
-  await expect(firstAnswer).toContainText("6.9");
+  await expect(firstAnswer).toHaveAttribute("open", "");
+  await expect(firstAnswer.getByText("6.9", { exact: false })).toBeVisible();
 
   const check = page.locator("#check");
   const wrongOption = check.getByLabel(
@@ -218,7 +228,12 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   await expect(feedback).toBeEmpty();
 
   await correctOption.check();
+  const quizTheme = await page.locator("html").getAttribute("data-theme");
   await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect(page.locator("html")).not.toHaveAttribute(
+    "data-theme",
+    quizTheme as string,
+  );
   await expect(correctOption).toBeChecked();
   await check.getByRole("button", { name: "Check answer →" }).click();
   await expect(feedback).toContainText("✓ Correct.");
