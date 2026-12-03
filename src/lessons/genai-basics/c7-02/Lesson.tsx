@@ -143,7 +143,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture also goes into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -273,11 +273,11 @@ export default function Lesson() {
         options={[
           "Image generation models always copy the closest stored image.",
           "All image generation models are diffusion models that remove noise.",
-          "A standard diffusion model starts from noise and repeatedly removes predicted noise; other models use other methods.",
+          "A standard diffusion model starts from noise and repeatedly removes noise in small steps; other models use other methods.",
           "A diffusion model always writes the whole image in one step from the prompt.",
         ]}
         correct={2}
-        explanation="Standard diffusion starts from noise and repeatedly removes predicted noise. Autoregressive models and GANs are other approaches."
+        explanation="Standard diffusion starts from noise and repeatedly removes noise in small steps. Autoregressive models and GANs are other approaches."
         wrongFeedback={[
           "Not quite. A standard diffusion model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
           "Not quite. Diffusion is one family. Autoregressive models and GANs are other approaches.",

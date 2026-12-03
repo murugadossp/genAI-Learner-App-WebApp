@@ -10,7 +10,7 @@ const EXPECTED_ALTS: Record<string, string> = {
   "add-noise":
     "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise.",
   denoise:
-    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture also goes into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture.",
+    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture.",
 };
 
 async function setTheme(page: Page, theme: "light" | "dark") {
@@ -150,19 +150,13 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   await expect(slider).toHaveValue("5");
 
   // Toggling the theme must change the theme and must not reset the lab.
-  const themeBefore = await page.locator("html").getAttribute("data-theme");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch color theme" }).click();
-  await expect(page.locator("html")).not.toHaveAttribute(
-    "data-theme",
-    themeBefore as string,
-  );
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(slider).toHaveValue("5");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("5.5");
   await page.getByRole("button", { name: "Switch color theme" }).click();
-  await expect(page.locator("html")).toHaveAttribute(
-    "data-theme",
-    themeBefore as string,
-  );
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await expect(slider).toHaveValue("5");
 
   await expect(lab.getByRole("table")).toBeVisible();
@@ -198,16 +192,22 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   const practice = page.locator("#practice");
   const firstAnswer = practice.locator("details").nth(0);
   await expect(firstAnswer).not.toHaveAttribute("open", "");
+  const secondAnswer = practice.locator("details").nth(1);
   await firstAnswer.locator("summary").click();
   await expect(firstAnswer).toHaveAttribute("open", "");
   await expect(firstAnswer.getByText("6.9", { exact: false })).toBeVisible();
+  await secondAnswer.locator("summary").click();
+  await expect(secondAnswer).toHaveAttribute("open", "");
+  await expect(
+    secondAnswer.getByText("Step 0", { exact: false }),
+  ).toBeVisible();
 
   const check = page.locator("#check");
   const wrongOption = check.getByLabel(
     "Image generation models always copy the closest stored image.",
   );
   const correctOption = check.getByLabel(
-    "A standard diffusion model starts from noise and repeatedly removes predicted noise; other models use other methods.",
+    "A standard diffusion model starts from noise and repeatedly removes noise in small steps; other models use other methods.",
   );
   const feedback = check.getByRole("status");
 
@@ -228,12 +228,9 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   await expect(feedback).toBeEmpty();
 
   await correctOption.check();
-  const quizTheme = await page.locator("html").getAttribute("data-theme");
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
   await page.getByRole("button", { name: "Switch color theme" }).click();
-  await expect(page.locator("html")).not.toHaveAttribute(
-    "data-theme",
-    quizTheme as string,
-  );
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(correctOption).toBeChecked();
   await check.getByRole("button", { name: "Check answer →" }).click();
   await expect(feedback).toContainText("✓ Correct.");

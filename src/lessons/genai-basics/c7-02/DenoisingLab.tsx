@@ -25,8 +25,9 @@ export function DenoisingLab() {
       <p className={styles.labNote}>
         <strong>Toy path, not a model run.</strong> The lab starts from fixed
         static and steps toward a glowing ball with a straight-line blend of the
-        known picture. A trained denoiser does not know the picture; it predicts
-        the noise. Read this as the direction of change only.
+        known picture. A trained denoiser does not know the picture; in the
+        setup described here, it predicts the noise. Read this as the direction
+        of change only.
       </p>
       <div className={styles.labRow}>
         <table
