@@ -214,19 +214,27 @@ test("c6-08 sequence lab, active hover contrast, theme persistence, and check", 
   // Switch to Carry-forward stepper tab
   await stepperTab.click();
   await expect(stepperTab).toHaveAttribute("aria-selected", "true");
+  await expect(lab.locator("#panel-stepper")).toHaveAttribute("tabindex", "0");
   await expect(lab.getByTestId("wait-count")).toHaveText("0 of 5");
   await expect(lab.getByTestId("clue-strength")).toHaveText("—");
 
-  // Step through Short (5 words): update 3 ("chased") -> 75%
+  // Step through Short (5 words): update 3 ("chased") -> 75%; keyboard Step forward to 5 moves focus to Reset
   const stepForward = lab.getByRole("button", { name: "Step forward" });
+  const stepperReset = lab.getByRole("button", { name: "Reset" });
   await stepForward.click();
   await stepForward.click();
   await expect(lab.getByTestId("clue-strength")).toHaveText("100%");
   await stepForward.click();
   await expect(lab.getByTestId("wait-count")).toHaveText("3 of 5");
   await expect(lab.getByTestId("clue-strength")).toHaveText("75%");
+  await stepForward.focus();
+  await page.keyboard.press("Enter");
+  await expect(stepForward).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(lab.getByTestId("wait-count")).toHaveText("5 of 5");
+  await expect(stepperReset).toBeFocused();
 
-  // Switch to Long with filler (12 words) and run to end
+  // Switch to Long with filler (12 words) and step to update 10 ("chased") -> 10%
   const longBtn = lab.getByRole("button", {
     name: "Long with filler (12 words)",
   });
@@ -241,14 +249,17 @@ test("c6-08 sequence lab, active hover contrast, theme persistence, and check", 
   await expect(lab.getByTestId("clue-strength")).toHaveText("10%");
 
   // Reset stepper restores 0 of 12 and "—"
-  await lab.getByRole("button", { name: "Reset" }).click();
+  await stepperReset.click();
   await expect(lab.getByTestId("wait-count")).toHaveText("0 of 12");
   await expect(lab.getByTestId("clue-strength")).toHaveText("—");
 
-  // Run to end reaches 12 of 12 and 6%
-  await lab.getByRole("button", { name: "Run to end" }).click();
+  // Keyboard Run to end reaches 12 of 12, 6%, and moves focus to Reset
+  const runToEndBtn = lab.getByRole("button", { name: "Run to end" });
+  await runToEndBtn.focus();
+  await page.keyboard.press("Enter");
   await expect(lab.getByTestId("wait-count")).toHaveText("12 of 12");
   await expect(lab.getByTestId("clue-strength")).toHaveText("6%");
+  await expect(stepperReset).toBeFocused();
   await expect
     .poll(() =>
       page.evaluate(
@@ -291,14 +302,16 @@ test("c6-08 sequence lab, active hover contrast, theme persistence, and check", 
     "Word order is actually built into an RNN",
   );
 
-  await longBtn.hover();
-  const darkHoverColors = await longBtn.evaluate((el) => {
-    const style = getComputedStyle(el);
-    return { fg: style.color, bg: style.backgroundColor };
-  });
-  expect(
-    contrastRatio(darkHoverColors.fg, darkHoverColors.bg),
-  ).toBeGreaterThanOrEqual(4.5);
+  for (const activeDarkBtn of [stepperTab, longBtn]) {
+    await activeDarkBtn.hover();
+    const darkHoverColors = await activeDarkBtn.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { fg: style.color, bg: style.backgroundColor };
+    });
+    expect(
+      contrastRatio(darkHoverColors.fg, darkHoverColors.bg),
+    ).toBeGreaterThanOrEqual(4.5);
+  }
   await lab.screenshot({
     path: join(screenshotDir, "c6-08-stepper-390-dark.png"),
   });

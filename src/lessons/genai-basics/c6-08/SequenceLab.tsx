@@ -39,6 +39,7 @@ export function SequenceLab() {
   const stepperTabRef = useRef<HTMLButtonElement>(null);
   const leftMoveRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const rightMoveRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const stepperResetRef = useRef<HTMLButtonElement>(null);
 
   const bagCounts = countBagOfWords(words);
   const arrangement = describeArrangement(words);
@@ -145,13 +146,24 @@ export function SequenceLab() {
   function advanceStep() {
     if (step >= totalSteps) return;
     const next = step + 1;
+    if (next >= totalSteps) {
+      flushSync(() => {
+        setStep(next);
+        setAnnouncement(stepNote(lengthMode, next));
+      });
+      stepperResetRef.current?.focus();
+      return;
+    }
     setStep(next);
     setAnnouncement(stepNote(lengthMode, next));
   }
 
   function runToEnd() {
-    setStep(totalSteps);
-    setAnnouncement(stepNote(lengthMode, totalSteps));
+    flushSync(() => {
+      setStep(totalSteps);
+      setAnnouncement(stepNote(lengthMode, totalSteps));
+    });
+    stepperResetRef.current?.focus();
   }
 
   function resetStepper() {
@@ -204,6 +216,7 @@ export function SequenceLab() {
           id="panel-order"
           role="tabpanel"
           aria-labelledby="tab-order"
+          tabIndex={0}
           hidden={activeTab !== "order"}
           className={styles.labPanel}
         >
@@ -375,6 +388,7 @@ export function SequenceLab() {
           id="panel-stepper"
           role="tabpanel"
           aria-labelledby="tab-stepper"
+          tabIndex={0}
           hidden={activeTab !== "stepper"}
           className={styles.labPanel}
         >
@@ -416,6 +430,7 @@ export function SequenceLab() {
                 Run to end
               </button>
               <button
+                ref={stepperResetRef}
                 type="button"
                 className={styles.resetBtn}
                 onClick={resetStepper}
