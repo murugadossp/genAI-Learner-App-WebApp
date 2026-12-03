@@ -58,10 +58,11 @@ export default function Lesson() {
         <p>
           Diffusion is one approach. Other image generation models use other
           methods. <strong>Autoregressive</strong> models write an image piece
-          by piece in a fixed order. <strong>GANs</strong> (generative
-          adversarial networks) train a generator against a discriminator that
-          tries to tell its outputs from real pictures. Diffusion is a major
-          family, but it is not the only one.
+          by piece in a sequence, usually in a fixed order (some models use
+          other orders). <strong>GANs</strong> (generative adversarial networks)
+          train a generator against a discriminator that tries to tell its
+          outputs from real pictures. Diffusion is a major family, but it is not
+          the only one.
         </p>
         <p>
           Think of two ways to build a sandcastle: carve one from a block, or
@@ -126,10 +127,10 @@ export default function Lesson() {
         <p>
           A <strong>sampler</strong> is the loop that makes a new image. It
           starts from random static, asks the denoiser for its prediction, and
-          uses that prediction and the step number to compute a less noisy
-          picture. It repeats until the last step. In the standard DDPM method
-          (denoising diffusion probabilistic model), the update also rescales
-          the picture and, on most steps, adds a little fresh noise.
+          uses that prediction and the step number to compute the next, usually
+          less noisy, picture. It repeats until the last step. In the standard
+          DDPM method (denoising diffusion probabilistic model), the update also
+          rescales the picture and, on most steps, adds a little fresh noise.
         </p>
         <p>
           Standard iterative setups often use tens of steps. Some distilled
@@ -174,7 +175,7 @@ export default function Lesson() {
               </dt>
               <dd>
                 <details>
-                  <summary>Show answer</summary>
+                  <summary>Show answer for the step 7 prediction</summary>
                   6.9. Seven tenths of 9 is 6.3, and three tenths of 2 is 0.6,
                   so the total is 6.9.
                 </details>
@@ -187,7 +188,7 @@ export default function Lesson() {
               </dt>
               <dd>
                 <details>
-                  <summary>Show answer</summary>
+                  <summary>Show answer for the reset prediction</summary>
                   Step 0. The grid is static, with no picture in it.
                 </details>
               </dd>

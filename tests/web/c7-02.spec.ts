@@ -142,13 +142,17 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   );
   await expect(lab.getByTestId("cell-2-2")).toHaveText("5.5");
   await expect(lab.getByTestId("worked-readout")).toContainText("shows 5.5");
-  // Step 7 reads 6.9 and step 8 is the first step above 7 (7.6).
+  // Step 6 reads 6.2, step 7 reads 6.9, and step 8 is the first step above 7 (7.6).
   await page.keyboard.press("ArrowRight");
+  await expect(slider).toHaveValue("6");
+  await expect(lab.getByTestId("cell-2-2")).toHaveText("6.2");
+  await expect(lab.getByTestId("worked-readout")).toContainText("shows 6.2");
   await page.keyboard.press("ArrowRight");
   await expect(slider).toHaveValue("7");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("6.9");
   await page.keyboard.press("ArrowRight");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("7.6");
+  await expect(lab.getByTestId("worked-readout")).toContainText("shows 7.6");
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
   await page.keyboard.press("ArrowLeft");
