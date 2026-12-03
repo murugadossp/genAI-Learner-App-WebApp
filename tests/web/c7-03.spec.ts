@@ -1,10 +1,10 @@
 import { mkdirSync, rmSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c7-03/meta.json";
 
-const screenshotDir =
-  "/private/tmp/claude-501/-Users-murugadoss-projects-genAI-Learner-App-WebApp/41660893-0e3f-485b-9f71-dc67571bbe7d/scratchpad/c7-03-rendered";
+const screenshotDir = join(tmpdir(), "c7-03-rendered");
 mkdirSync(screenshotDir, { recursive: true });
 
 function parseRgb(color: string): [number, number, number] {
