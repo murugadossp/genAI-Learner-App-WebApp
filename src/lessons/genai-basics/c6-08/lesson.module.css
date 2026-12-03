@@ -106,6 +106,10 @@ button.presetBtn[aria-pressed="true"]:not(:disabled):hover {
   gap: 1.15rem;
 }
 
+.labPanel[hidden] {
+  display: none;
+}
+
 .controlBar {
   display: flex;
   flex-wrap: wrap;

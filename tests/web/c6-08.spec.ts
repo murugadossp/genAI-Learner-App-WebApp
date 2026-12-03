@@ -157,14 +157,58 @@ test("c6-08 sequence lab, active hover contrast, theme persistence, and check", 
     "Matches neither preset sentence",
   );
 
-  // Move word with arrow button and toggle sound order
-  await lab.getByRole("button", { name: /Move word 1 .* right/ }).click();
+  // Both ARIA tabpanels stay in DOM; roving tabIndex + ArrowLeft/ArrowRight work
+  await expect(orderTab).toHaveAttribute("tabindex", "0");
+  await expect(stepperTab).toHaveAttribute("tabindex", "-1");
+  await expect(lab.locator("#panel-stepper")).toBeAttached();
+  await orderTab.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(stepperTab).toBeFocused();
+  await expect(stepperTab).toHaveAttribute("aria-selected", "true");
+  await page.keyboard.press("ArrowLeft");
+  await expect(orderTab).toBeFocused();
+  await expect(orderTab).toHaveAttribute("aria-selected", "true");
+
+  // Restore Preset A then test keyboard move right and left into boundary keeps focus on moved word's control
+  await presetA.click();
+  const moveWord1Right = lab.getByRole("button", {
+    name: "Move word 1 (The) right",
+  });
+  await moveWord1Right.focus();
+  await page.keyboard.press("Enter");
+  await expect(lab.getByTestId("ordered-sentence")).toHaveText(
+    "dog The chased the cat",
+  );
+  await expect(
+    lab.getByRole("button", { name: "Move word 2 (The) right" }),
+  ).toBeFocused();
+
+  const moveWord2Left = lab.getByRole("button", {
+    name: "Move word 2 (The) left",
+  });
+  await moveWord2Left.focus();
+  await page.keyboard.press("Enter");
+  await expect(lab.getByTestId("ordered-sentence")).toHaveText(
+    "The dog chased the cat",
+  );
+  await expect(
+    lab.getByRole("button", { name: "Move word 1 (The) right" }),
+  ).toBeFocused();
+
+  // Leave word order and sound order modified, then verify Reset restores both
+  await lab.getByRole("button", { name: "Move word 1 (The) right" }).click();
   await lab.getByRole("button", { name: /t → a → p/ }).click();
+  await expect(lab.getByTestId("ordered-sentence")).toHaveText(
+    "dog The chased the cat",
+  );
   await expect(lab.getByTestId("sound-word")).toContainText("tap");
 
   // Reset restores Preset A and "pat"
   await lab.getByRole("button", { name: "Reset" }).click();
   await expect(presetA).toHaveAttribute("aria-pressed", "true");
+  await expect(lab.getByTestId("ordered-sentence")).toHaveText(
+    "The dog chased the cat",
+  );
   await expect(lab.getByTestId("sound-word")).toContainText("pat");
 
   // Switch to Carry-forward stepper tab
@@ -205,6 +249,16 @@ test("c6-08 sequence lab, active hover contrast, theme persistence, and check", 
   await lab.getByRole("button", { name: "Run to end" }).click();
   await expect(lab.getByTestId("wait-count")).toHaveText("12 of 12");
   await expect(lab.getByTestId("clue-strength")).toHaveText("6%");
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth + 2,
+      ),
+    )
+    .toBe(true);
+  await lab.screenshot({
+    path: join(screenshotDir, "c6-08-stepper-390-light.png"),
+  });
 
   // Knowledge check: wrong answer -> aria-describedby live announcement -> theme switch preserves state -> retry -> correct
   const check = page.locator("#check");
@@ -245,6 +299,9 @@ test("c6-08 sequence lab, active hover contrast, theme persistence, and check", 
   expect(
     contrastRatio(darkHoverColors.fg, darkHoverColors.bg),
   ).toBeGreaterThanOrEqual(4.5);
+  await lab.screenshot({
+    path: join(screenshotDir, "c6-08-stepper-390-dark.png"),
+  });
 
   // Retry and select correct option (index 2)
   await check.getByRole("button", { name: "Try again" }).click();
