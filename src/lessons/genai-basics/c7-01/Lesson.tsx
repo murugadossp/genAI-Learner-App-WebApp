@@ -17,7 +17,7 @@ export default function Lesson() {
         href: "/course/chapter-7",
       }}
       title="Multimodal AI: text, image, audio, video"
-      lead="Some AI products accept more than one kind of data. Three common kinds of request cover much of what they do: answering about an input, generating new media, and transcribing speech."
+      lead="Some AI products accept more than one kind of data. Three common kinds of request are answering about an input, generating new media, and transcribing speech."
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>
@@ -53,22 +53,22 @@ export default function Lesson() {
         </p>
         <ul className={styles.limitsList}>
           <li>
-            <strong>Text</strong> is split into short chunks called{" "}
+            <strong>Text</strong> is usually split into short chunks called{" "}
             <strong>tokens</strong>, and each token is represented by a number
             (see Lesson 2.1).
           </li>
           <li>
-            <strong>An image</strong> is a grid of pixels (tiny coloured dots),
-            and each pixel is a set of colour values.
+            <strong>An image</strong> is usually a grid of pixels (tiny coloured
+            dots), and each pixel is a set of colour values.
           </li>
           <li>
             <strong>Audio</strong> is a list of <strong>samples</strong>, where
             each sample records the height of a sound wave at one instant.
           </li>
           <li>
-            <strong>Video</strong> is a sequence of <strong>frames</strong>,
-            where each frame is one still image. The clip may also have a
-            separate audio track.
+            <strong>Video</strong> is usually a sequence of{" "}
+            <strong>frames</strong>, where each frame is one still image. The
+            clip may also have a separate audio track.
           </li>
         </ul>
         <p>
@@ -115,7 +115,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={understandingImg}
-            alt="Infographic: Understanding. A photo of a red apple and the question What fruit is this? go into a model, which outputs the text answer An apple. Analogy: Like asking a friend what is in a photo. Key takeaways: The input here is an image; The output here is text; The answer can be wrong."
+            alt="Infographic: Understanding. A photo of a red apple and a text question, What fruit is this?, go into a model, which outputs the text answer An apple. Analogy: Like asking a friend what is in a photo. Key takeaways: The inputs here are a photo and a question; The output here is text; The answer can be wrong."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -277,10 +277,10 @@ export default function Lesson() {
         ]}
         correct={1}
         wrongFeedback={[
-          "Not quite. Handling several kinds of data does not require one model, and it does not mean every task is done equally well.",
+          "Handling several kinds of data does not require one model, and it does not mean every task is done equally well.",
           "",
-          "Not quite. The product page says it reads photos and transcribes audio, which contradicts this option.",
-          "Not quite. Both use pictures as a medium, but the tasks differ: in the apple example, reading the photo gives a text answer, while generating an image gives new media from a prompt.",
+          "The product page says it reads photos and transcribes audio, which contradicts this option.",
+          "Both use pictures as a medium, but the tasks differ: in the apple example, reading the photo gives a text answer, while generating an image gives new media from a prompt.",
         ]}
         explanation="Multimodal means a system works with more than one kind of data. Each task is its own capability, quality can differ across them, and a product may use one model or several behind one interface."
       />

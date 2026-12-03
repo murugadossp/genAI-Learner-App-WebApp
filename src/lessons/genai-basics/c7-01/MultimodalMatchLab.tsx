@@ -111,22 +111,23 @@ function RequestRow({
 }) {
   const selectId = useId();
   const feedbackId = `${selectId}-feedback`;
+  const requestId = `${selectId}-request`;
   const isCorrect = choice === card.correct;
 
   return (
     <div className={styles.card} data-testid={`request-${card.id}`}>
-      <p className={styles.cardRequest}>
+      <p className={styles.cardRequest} id={requestId}>
         <strong>Input:</strong> {card.input}.<br />
         <strong>Request:</strong> “{card.request}”
       </p>
       <label className={styles.cardLabel} htmlFor={selectId}>
-        Task for {card.name}
+        {`Task for ${card.name}: “${card.request}”`}
       </label>
       <select
         id={selectId}
         className={styles.select}
         value={choice}
-        aria-describedby={choice ? feedbackId : undefined}
+        aria-describedby={choice ? `${requestId} ${feedbackId}` : requestId}
         onChange={(event) => onChoose(event.target.value as Task | "")}
       >
         <option value="">Choose a task</option>

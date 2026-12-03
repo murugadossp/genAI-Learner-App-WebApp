@@ -115,7 +115,11 @@ test("c7-01 match lab: feedback per choice, status, reset and theme persistence"
   await expect(status).toHaveText("0 of 4 matched");
 
   // Card 1: photo + "What fruit is this?" -> Understanding is the match.
-  const photo = page.getByLabel("Task for photo of a red apple");
+  const photo = page.getByRole("combobox", {
+    name: "Task for photo of a red apple: “What fruit is this?”",
+    exact: true,
+  });
+  await expect(photo).toHaveAccessibleDescription(/What fruit is this\?/);
   await photo.selectOption("generation");
   await expect(page.getByTestId("feedback-photo")).toContainText(
     "Nothing in this request asks for a new picture.",
@@ -128,7 +132,10 @@ test("c7-01 match lab: feedback per choice, status, reset and theme persistence"
   await expect(status).toHaveText("1 of 4 matched");
 
   // Card 2: voice recording + "Write down what I said." -> Transcription.
-  const voice = page.getByLabel("Task for voice recording");
+  const voice = page.getByRole("combobox", {
+    name: "Task for voice recording: “Write down what I said.”",
+    exact: true,
+  });
   await voice.selectOption("understanding");
   await expect(page.getByTestId("feedback-voice")).toContainText(
     "This request asks for the spoken words to be written down.",
@@ -138,7 +145,10 @@ test("c7-01 match lab: feedback per choice, status, reset and theme persistence"
   await expect(status).toHaveText("2 of 4 matched");
 
   // Card 3: typed prompt + "Draw it." -> Generation.
-  const typed = page.getByLabel("Task for typed text");
+  const typed = page.getByRole("combobox", {
+    name: "Task for typed text: “Draw it.”",
+    exact: true,
+  });
   await typed.selectOption("transcription");
   await expect(page.getByTestId("feedback-typed")).toContainText(
     "there are no spoken words to write down",
@@ -148,7 +158,11 @@ test("c7-01 match lab: feedback per choice, status, reset and theme persistence"
   await expect(status).toHaveText("3 of 4 matched");
 
   // Card 4: silent video + "Describe what happens." -> Understanding.
-  const video = page.getByLabel("Task for silent video");
+  const video = page.getByRole("combobox", {
+    name: "Task for silent video: “Describe what happens.”",
+    exact: true,
+  });
+  await expect(video).toHaveAccessibleDescription(/Describe what happens\./);
   await video.selectOption("transcription");
   await expect(page.getByTestId("feedback-video")).toContainText(
     "This clip has no speech",
@@ -157,13 +171,20 @@ test("c7-01 match lab: feedback per choice, status, reset and theme persistence"
   await expect(page.getByTestId("feedback-video")).toContainText("Match.");
   await expect(status).toHaveText("4 of 4 matched");
 
-  // Theme switch keeps the lab state.
+  // Theme switch changes the theme and keeps the lab state.
+  const themeBefore = await page.evaluate(
+    () => document.documentElement.dataset.theme,
+  );
   await page
     .getByRole("button", { name: "Switch color theme" })
     .first()
     .click();
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+    .not.toBe(themeBefore);
   await expect(status).toHaveText("4 of 4 matched");
   await expect(photo).toHaveValue("understanding");
+  await expect(video).toHaveValue("understanding");
 
   // Reset clears every card.
   await lab.getByRole("button", { name: "Reset" }).click();
@@ -192,6 +213,24 @@ test("c7-01 knowledge check: wrong feedback, retry and correct answer", async ({
   await quiz.getByRole("button", { name: "Check answer" }).click();
   await expect(feedback).toContainText("Not quite.");
   await expect(feedback).toContainText("does not require one model");
+
+  // Theme switch keeps the quiz choice and its feedback.
+  const quizTheme = await page.evaluate(
+    () => document.documentElement.dataset.theme,
+  );
+  await page
+    .getByRole("button", { name: "Switch color theme" })
+    .first()
+    .click();
+  await expect
+    .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+    .not.toBe(quizTheme);
+  await expect(
+    quiz.getByLabel(
+      /It must be one model that performs all three tasks equally well/,
+    ),
+  ).toBeChecked();
+  await expect(feedback).toContainText("Not quite.");
 
   await quiz.getByRole("button", { name: "Try again" }).click();
   await quiz
