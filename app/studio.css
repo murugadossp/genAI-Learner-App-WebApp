@@ -58,31 +58,16 @@ header {
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  font-size: 22px;
-  font-weight: 750;
-  letter-spacing: -1px;
-}
-.brand-light {
-  font-weight: 400;
-  color: var(--muted);
-}
-.brand-icon {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  background: var(--ink);
-  color: var(--bg);
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  font-size: 25px;
-  margin-right: 5px;
+  font-family: var(--font-brand), "Dancing Script", cursive;
+  font-weight: 700;
+  font-size: 1.75rem;
+  line-height: 1;
+  letter-spacing: 0;
 }
-.brand-icon span {
-  font-size: 16px;
+.brand span {
+  color: var(--accent);
 }
 nav,
 .header-actions {
@@ -762,7 +747,7 @@ footer {
   font-size: 12px;
 }
 footer .brand {
-  font-size: 16px;
+  font-size: 1.25rem;
 }
 footer button {
   font-size: 11px;
@@ -1137,7 +1122,7 @@ button:disabled {
     display: none;
   }
   .brand {
-    font-size: 18px;
+    font-size: 1.5rem;
   }
   .header-actions .button {
     display: none;
