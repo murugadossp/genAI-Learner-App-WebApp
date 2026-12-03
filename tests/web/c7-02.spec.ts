@@ -8,9 +8,9 @@ const screenshotDir = mkdtempSync(join(tmpdir(), "c7-02-rendered-"));
 
 const EXPECTED_ALTS: Record<string, string> = {
   "add-noise":
-    "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise.",
+    "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise.",
   denoise:
-    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture.",
+    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture also goes into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture.",
 };
 
 async function setTheme(page: Page, theme: "light" | "dark") {
@@ -157,6 +157,15 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   await expect(slider).toHaveValue("5");
 
   await expect(lab.getByRole("table")).toBeVisible();
+  await expect(
+    lab.getByRole("table", {
+      name: "Shown values at step 5. Rows and columns count from 0.",
+    }),
+  ).toBeVisible();
+  await expect(slider).toHaveAttribute(
+    "aria-valuetext",
+    "Step 5 of 10: 50% picture, 50% static",
+  );
   await expect(lab.getByRole("columnheader")).toHaveCount(6);
   await expect(lab.getByRole("rowheader")).toHaveCount(6);
 
@@ -205,9 +214,12 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
 
   await check.getByRole("button", { name: "Try again" }).click();
   await expect(wrongOption).not.toBeChecked();
+  await expect(check.getByRole("radio").first()).toBeFocused();
   await expect(feedback).toBeEmpty();
 
   await correctOption.check();
+  await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect(correctOption).toBeChecked();
   await check.getByRole("button", { name: "Check answer →" }).click();
   await expect(feedback).toContainText("✓ Correct.");
 });

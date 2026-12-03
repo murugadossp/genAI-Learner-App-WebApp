@@ -96,7 +96,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={forwardNoisingImage}
-            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise."
+            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -116,11 +116,11 @@ export default function Lesson() {
           Generation runs the removal backward, from static to a picture.
         </h2>
         <p>
-          A <strong>denoiser</strong> is a neural network trained to predict the
-          noise in a noisy picture. It takes the current picture and the current
-          step number, and for text-guided images also the encoded{" "}
-          <strong>text prompt</strong> (the prompt turned into numbers). It
-          outputs its noise prediction.
+          In the standard setup described here, a <strong>denoiser</strong> is a
+          neural network trained to predict the noise in a noisy picture. It
+          takes the current picture and the current step number, and for
+          text-guided images also the encoded <strong>text prompt</strong> (the
+          prompt turned into numbers). It outputs its noise prediction.
         </p>
         <p>
           A <strong>sampler</strong> is the loop that makes a new image. It
@@ -143,7 +143,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture also goes into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -225,11 +225,11 @@ export default function Lesson() {
           Learned generation is not a lookup, but close copies can happen.
         </h2>
         <p>
-          A diffusion model does not keep a library of pictures to copy from. It
-          keeps <strong>learned weights</strong>, the numbers adjusted during
-          training. In the standard sampler described in the denoising section,
-          a generated image is computed from learned weights and random static,
-          so no stored picture is looked up.
+          A standard diffusion model does not keep a library of pictures to copy
+          from. It keeps <strong>learned weights</strong>, the numbers adjusted
+          during training. In the standard sampler described in the denoising
+          section, a generated image is computed from learned weights and random
+          static, so no stored picture is looked up.
         </p>
         <p>
           That does not rule out close copies. <strong>Memorisation</strong>{" "}
@@ -249,7 +249,9 @@ export default function Lesson() {
           <h3>Quick questions</h3>
           <dl>
             <div>
-              <dt>Does a diffusion model store every training picture?</dt>
+              <dt>
+                Does a standard diffusion model store every training picture?
+              </dt>
               <dd>No. It keeps learned weights, not a library of pictures.</dd>
             </div>
             <div>
@@ -277,7 +279,7 @@ export default function Lesson() {
         correct={2}
         explanation="Standard diffusion starts from noise and repeatedly removes predicted noise. Autoregressive models and GANs are other approaches."
         wrongFeedback={[
-          "Not quite. The model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
+          "Not quite. A standard diffusion model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
           "Not quite. Diffusion is one family. Autoregressive models and GANs are other approaches.",
           "",
           "Not quite. Standard diffusion repeats denoising steps. Some distilled models can generate in one or a few steps, so one step is possible but not always the case.",
