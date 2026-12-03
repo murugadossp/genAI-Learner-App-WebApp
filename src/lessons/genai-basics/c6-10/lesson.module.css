@@ -131,8 +131,9 @@
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  background: var(--green);
-  color: var(--highlight-ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--accent);
 }
 
 .qaList {

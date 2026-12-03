@@ -3,7 +3,7 @@ import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c6-10/meta.json";
 
-const screenshotDir = "/tmp/c6-10-shots";
+const screenshotDir = process.env.C6_10_SHOTS_DIR ?? "/tmp/c6-10-shots";
 mkdirSync(screenshotDir, { recursive: true });
 
 function parseRgb(color: string): [number, number, number] {
@@ -130,6 +130,21 @@ for (const width of [390, 768, 1440]) {
         expect(await table.locator('tbody th[scope="row"]').count()).toBe(3);
       }
 
+      const winnerBadges = page.locator(
+        "#compare-and-measure table tbody td span",
+      );
+      const badgeCount = await winnerBadges.count();
+      expect(badgeCount).toBe(3);
+      for (let i = 0; i < badgeCount; i++) {
+        const badgeColors = await winnerBadges.nth(i).evaluate((el) => {
+          const cs = getComputedStyle(el);
+          return { fg: cs.color, bg: cs.backgroundColor };
+        });
+        expect(
+          contrastRatio(badgeColors.fg, badgeColors.bg),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+
       await page.evaluate(() => window.scrollTo(0, 0));
       await page.screenshot({
         path: join(screenshotDir, `c6-10-${width}-${theme}.png`),
@@ -216,7 +231,7 @@ test("c6-10 lab interactions, active hover contrast in light & dark, practice ar
     caseTabs.getByRole("button", { name: /Case 1/ }),
   ).toHaveAttribute("aria-pressed", "true");
 
-  // Practice items with aria-describedby (wrong + right + active hover contrast)
+  // Practice items with aria-describedby (wrong + right + active hover contrast in light & dark)
   const practice = page.getByTestId("model-practice");
   const groups = practice.locator("fieldset");
   expect(await groups.count()).toBe(3);
@@ -239,6 +254,17 @@ test("c6-10 lab interactions, active hover contrast in light & dark, practice ar
   });
   expect(
     contrastRatio(practiceHoverDark.fg, practiceHoverDark.bg),
+  ).toBeGreaterThanOrEqual(4.5);
+
+  await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "light");
+  await q1CorrectBtn.hover();
+  const practiceHoverLight = await q1CorrectBtn.evaluate((el) => {
+    const cs = getComputedStyle(el);
+    return { fg: cs.color, bg: cs.backgroundColor };
+  });
+  expect(
+    contrastRatio(practiceHoverLight.fg, practiceHoverLight.bg),
   ).toBeGreaterThanOrEqual(4.5);
 
   const q2Fieldset = groups.nth(1);
