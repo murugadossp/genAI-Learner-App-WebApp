@@ -256,13 +256,15 @@ button.resetBtn {
 }
 
 .verdictAnswer {
-  background: var(--green);
-  color: var(--highlight-ink);
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--accent);
 }
 
 .verdictTrap {
-  background: var(--orange);
-  color: var(--highlight-ink);
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--orange);
 }
 
 .verdictOff {

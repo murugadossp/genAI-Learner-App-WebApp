@@ -93,11 +93,25 @@ test.describe("c8-03 Semantic search and vector databases", () => {
     const results = page.getByRole("list", {
       name: "Top 3 retrieved results",
     });
+    const queryGroup = page.getByRole("group", {
+      name: "Choose a search query",
+    });
+    const modeGroup = page.getByRole("group", {
+      name: "Choose search method",
+    });
+    const exploreStatus = page.locator("#explore").getByRole("status");
+
+    // Verify aria-describedby wires both control groups to the polite live summary
+    const statusId = await exploreStatus.getAttribute("id");
+    expect(statusId).toBeTruthy();
+    await expect(queryGroup).toHaveAttribute("aria-describedby", statusId!);
+    await expect(modeGroup).toHaveAttribute("aria-describedby", statusId!);
 
     // Initial state: Paraphrase query + Keyword search -> P2 #1
     await expect(keywordBtn).toHaveAttribute("aria-pressed", "true");
     await expect(semanticBtn).toHaveAttribute("aria-pressed", "false");
     await expect(results.locator("li").first()).toContainText("#1 · P2");
+    await expect(exploreStatus).toContainText("Top result (P2 — Wrong answer)");
 
     // Hover active pressed button and verify computed WCAG contrast >= 4.5
     await keywordBtn.hover();
@@ -109,11 +123,37 @@ test.describe("c8-03 Semantic search and vector databases", () => {
       contrastRatio(parseRgb(color), parseRgb(backgroundColor)),
     ).toBeGreaterThanOrEqual(4.5);
 
+    // Verify verdict badge contrast >= 4.5 in both light and dark themes
+    for (const theme of ["light", "dark"] as const) {
+      await page.evaluate((t) => {
+        document.documentElement.setAttribute("data-theme", t);
+      }, theme);
+      for (const badgeText of ["Wrong answer", "Answers the question"]) {
+        const badge = results.getByText(badgeText, { exact: true });
+        const badgeColors = await badge.evaluate((el) => {
+          const cs = window.getComputedStyle(el);
+          return { color: cs.color, backgroundColor: cs.backgroundColor };
+        });
+        expect(
+          contrastRatio(
+            parseRgb(badgeColors.color),
+            parseRgb(badgeColors.backgroundColor),
+          ),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+    await page.evaluate(() => {
+      document.documentElement.setAttribute("data-theme", "light");
+    });
+
     // Toggle to Semantic search -> P1 jumps to #1
     await semanticBtn.click();
     await expect(semanticBtn).toHaveAttribute("aria-pressed", "true");
     await expect(results.locator("li").first()).toContainText("#1 · P1");
     await expect(results.locator("li").first()).toContainText("0.89");
+    await expect(exploreStatus).toContainText(
+      "Top result (P1 — Answers the question)",
+    );
 
     // Switch to Exact error code query -> Semantic drifts to P4 #1, Keyword nails P3 #1
     await page.getByRole("button", { name: /Exact error code/i }).click();
