@@ -43,8 +43,8 @@ export function DiagramFigure({
     <>
       <figure className={styles.figure}>
         <Image src={src} alt={alt} sizes="(max-width: 760px) 100vw, 720px" />
-        <div className={styles.figureBar}>
-          <figcaption className="micro">{caption}</figcaption>
+        <figcaption className={`micro ${styles.figureBar}`}>
+          <span className={styles.figureCaption}>{caption}</span>
           <button
             ref={triggerRef}
             type="button"
@@ -54,7 +54,7 @@ export function DiagramFigure({
           >
             Enlarge diagram
           </button>
-        </div>
+        </figcaption>
       </figure>
 
       {open && (

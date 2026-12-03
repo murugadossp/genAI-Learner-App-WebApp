@@ -229,15 +229,15 @@ export default function Lesson() {
         <DiagramFigure
           src={backwardReuseImage}
           label="Backward reuse"
-          alt="Backward reuse. Compute shared gradients once, then branch. L = 9 connects via 2(y − t) to one shared node dL/dy = −6. From dL/dy = −6, an upper branch multiplies by h (2) to give dL/dw2 = −12, and a lower branch multiplies by w2 (1) to give dL/dh = −6, then multiplies by x (2) to give dL/dw1 = −12. Analogy: A single river trunk feeds two channels. Key takeaways: Reuse dL/dy once. Backprop computes gradients. The update rule uses them to change weights."
+          alt="Backward reuse. Compute shared gradients once, then branch. y − t = −3 connects via multiply by 2 to one shared node dL/dy = −6. From dL/dy = −6, an upper branch multiplies by h (2) to give dL/dw2 = −12, and a lower branch multiplies by w2 (1) to give dL/dh = −6, then multiplies by x (2) to give dL/dw1 = −12. Analogy: A single river trunk feeds two channels. Key takeaways: Reuse dL/dy once. Backprop computes gradients. The update rule uses them to change weights."
           caption={
             <>
-              Starting at the loss, the first backward step uses{" "}
-              <var>dL/dy</var> = 2(<var>y</var> − <var>t</var>): the sign comes
-              from the error <var>y</var> − <var>t</var> = −3, not from{" "}
-              <var>L</var> = 9. Both branches reuse <var>dL/dy</var> = −6 once.
-              Arrows show calculation order, not what causes what, at starting
-              weights before any update.
+              Starting from the error <var>y</var> − <var>t</var> = −3 (which
+              determines the sign, unlike <var>L</var> = 9 alone), the first
+              backward step multiplies by 2 to compute <var>dL/dy</var> = −6
+              once. Both branches reuse <var>dL/dy</var> = −6. Arrows show
+              calculation order, not what causes what, at starting weights
+              before any update.
             </>
           }
         />

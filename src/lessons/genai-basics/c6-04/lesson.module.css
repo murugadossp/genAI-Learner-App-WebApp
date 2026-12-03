@@ -57,8 +57,7 @@
   margin-top: 0.5rem;
 }
 
-.figure figcaption {
-  margin-top: 0;
+.figureCaption {
   flex: 1 1 220px;
 }
 
