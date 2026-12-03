@@ -40,7 +40,7 @@ const CARDS: readonly RequestCard[] = [
     input: "Photo of a red apple on a table",
     request: "What fruit is this?",
     correct: "understanding",
-    expected: "a text answer, such as “An apple.”",
+    expected: "a text answer, such as “An apple”",
     feedback: {
       understanding:
         "Match. The request asks a question about the photo, so the output is a text answer.",
@@ -56,7 +56,7 @@ const CARDS: readonly RequestCard[] = [
     input: "Voice recording saying “I like red apples.”",
     request: "Write down what I said.",
     correct: "transcription",
-    expected: "the spoken words as text: “I like red apples.”",
+    expected: "the spoken words as text: “I like red apples”",
     feedback: {
       understanding:
         "Not this one. Understanding answers a question about an input. This request asks for the spoken words to be written down.",
@@ -88,7 +88,7 @@ const CARDS: readonly RequestCard[] = [
     input: "Silent video of a red apple rolling down a ramp (no speech)",
     request: "Describe what happens.",
     correct: "understanding",
-    expected: "a text description, such as “A red apple rolls down a ramp.”",
+    expected: "a text description, such as “A red apple rolls down a ramp”",
     feedback: {
       understanding:
         "Match. The request asks about the clip, so the output is a text description of it.",
