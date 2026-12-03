@@ -1,0 +1,295 @@
+import Image from "next/image";
+import { LessonFrame } from "../../LessonFrame";
+import { Check } from "../../Check";
+import { DenoisingLab } from "./DenoisingLab";
+import forwardNoisingImage from "./images/forward-noising.webp";
+import denoisingImage from "./images/denoising.webp";
+import styles from "./lesson.module.css";
+
+export default function Lesson() {
+  return (
+    <LessonFrame
+      number="02"
+      chapter={{
+        label: "Multimodal, Adaptation and Alignment",
+        href: "/course/chapter-7",
+      }}
+      title="How diffusion image models work"
+      lead="Some image models start from random static and remove a little at each step until a picture appears. This lesson explains how that works and where it has limits."
+    >
+      <section id="roadmap">
+        <h2 tabIndex={-1}>
+          Generation can start from static and remove a little at each step.
+        </h2>
+        <p>
+          This lesson defines eight terms in order:{" "}
+          <strong>image generation model</strong>, <strong>text prompt</strong>,{" "}
+          <strong>noise</strong>, <strong>diffusion model</strong>,{" "}
+          <strong>forward process</strong>, <strong>denoiser</strong>,{" "}
+          <strong>sampler</strong>, and <strong>memorisation</strong>.
+        </p>
+        <p>
+          An <strong>image generation model</strong> is a neural network that
+          produces a picture. A <strong>text prompt</strong> is the words a user
+          types to ask for one, such as &ldquo;a glowing ball on a dark
+          background.&rdquo;
+        </p>
+        <div className={styles.example}>
+          <strong>Running example: a 6×6 glowing ball</strong>
+          <p>
+            Our clean picture is a 6×6 grid of brightness values from 0 (dark)
+            to 9 (bright). The bright cells form a ball in the middle. The lab
+            later blends this picture with fixed static, so every number can be
+            checked by hand.
+          </p>
+        </div>
+      </section>
+
+      <section id="families">
+        <h2 tabIndex={-1}>
+          Not every image generation model is a diffusion model.
+        </h2>
+        <p>
+          <strong>Noise</strong> here means random variation, like the static on
+          an old TV, that hides the picture underneath. A{" "}
+          <strong>diffusion model</strong> is an image generation model that
+          learns to undo added noise.
+        </p>
+        <p>
+          Diffusion is one approach. Other image generation models use other
+          methods. <strong>Autoregressive</strong> models write an image piece
+          by piece in a fixed order. <strong>GANs</strong> (generative
+          adversarial networks) train a generator against a discriminator that
+          tries to tell its outputs from real pictures. Diffusion is a major
+          family, but it is not the only one.
+        </p>
+        <p>
+          Think of two ways to build a sandcastle: carve one from a block, or
+          pile grains one at a time. Both can end with a castle. The analogy
+          shows that methods differ; it does not say which method any given
+          model uses.
+        </p>
+      </section>
+
+      <section id="add-noise">
+        <h2 tabIndex={-1}>
+          Training covers real pictures with noise, step by step.
+        </h2>
+        <p>
+          The <strong>forward process</strong> takes a clean training picture
+          and adds a little noise at each step, until the last step is close to
+          pure noise. Training shows the model many noisy versions of real
+          pictures, at many steps, so it can learn to undo the noise.
+        </p>
+        <div className={styles.example}>
+          <strong>Worked example: one cell of the ball</strong>
+          <p>
+            The clean cell at row 2, column 2 is 9 (bright). Its noise value is
+            2. The lab mixes them with a straight line: shown = signal share × 9
+            + (1 − signal share) × 2. The signal share is the fraction of the
+            picture kept, so a signal share of 1 gives 9. A signal share of 0.5
+            gives 5.5. A signal share of 0 gives 2. A real diffusion model uses
+            a fixed schedule of steps; the straight line is a simplification
+            that keeps the arithmetic easy.
+          </p>
+        </div>
+        <figure className={styles.figure}>
+          <Image
+            src={forwardNoisingImage}
+            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture."
+            sizes="(max-width: 760px) 100vw, 720px"
+          />
+          <figcaption className="micro">
+            Read left to right: the forward process adds noise. Training uses
+            steps like these, from real pictures.
+          </figcaption>
+        </figure>
+        <p>
+          Everyday example: a voice note recorded in a noisy street. At first
+          the words are clear; as the hiss grows, you can no longer make them
+          out.
+        </p>
+      </section>
+
+      <section id="denoise">
+        <h2 tabIndex={-1}>
+          Generation runs the removal backward, from static to a picture.
+        </h2>
+        <p>
+          A <strong>denoiser</strong> is a neural network trained to predict the
+          noise in a noisy picture. It takes the current picture and the current
+          step number, and for text-guided images also the encoded{" "}
+          <strong>text prompt</strong> (the prompt turned into numbers). It
+          outputs its noise prediction.
+        </p>
+        <p>
+          A <strong>sampler</strong> is the loop that makes a new image. It
+          starts from random static, asks the denoiser for its prediction, and
+          uses that prediction and the step number to compute a less noisy
+          picture. It repeats until the last step. In the standard DDPM method
+          (denoising diffusion probabilistic model), the update also rescales
+          the picture and, on most steps, adds a little fresh noise.
+        </p>
+        <p>
+          Standard iterative setups often use tens of steps. Some distilled
+          models (trained to reach similar results in fewer steps) generate in
+          one or a few steps, so the step count is a design choice.
+        </p>
+        <p>
+          Many systems run this loop in a latent space: a compressed, smaller
+          representation of the picture. The result is decoded back into pixels.
+          This costs less compute (Rombach et al., 2022).
+        </p>
+        <figure className={styles.figure}>
+          <Image
+            src={denoisingImage}
+            alt="One denoising step: a frame of static labelled Noisy picture goes into a step labelled Remove a little noise, with a Denoiser box labelled Predicts the noise above it, whose arrow points down into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise."
+            sizes="(max-width: 760px) 100vw, 720px"
+          />
+          <figcaption className="micro">
+            One step is shown. The sampler repeats steps like this until a new
+            picture appears.
+          </figcaption>
+        </figure>
+        <p>
+          Everyday example: sharpening a blurry photo in an editor, one small
+          adjustment at a time. The editor does not predict noise, so this is an
+          analogy for the repeated small steps only.
+        </p>
+      </section>
+
+      <section id="practice">
+        <h2 tabIndex={-1}>Predict before you reveal.</h2>
+        <p>
+          At step k of 10, the picture share is k out of 10. Step 5 is 50%
+          picture and 50% static.
+        </p>
+        <div className={styles.quickQuestions}>
+          <dl>
+            <div>
+              <dt>
+                Before you move the slider: what does cell (2, 2) show at step
+                5?
+              </dt>
+              <dd>
+                <details>
+                  <summary>Show answer</summary>
+                  5.5. Half of 9 plus half of 2 is 5.5.
+                </details>
+              </dd>
+            </div>
+            <div>
+              <dt>
+                Before you press Back to static: where is the slider after the
+                reset?
+              </dt>
+              <dd>
+                <details>
+                  <summary>Show answer</summary>
+                  Step 0. The grid is static, with no picture in it.
+                </details>
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <section id="explore">
+        <h2 tabIndex={-1}>Step the lab from static toward the picture.</h2>
+        <p>
+          The slider runs from static at step 0 to the glowing ball at step 10.
+          Each step is a fixed blend, so the same position always shows the same
+          numbers.
+        </p>
+        <p>Try it in this order:</p>
+        <ol className={styles.trySteps}>
+          <li>Leave the step at 0. The grid is static.</li>
+          <li>
+            Move the slider to step 5. Read the cell at row 2, column 2 in the
+            readout. Rows and columns count from 0, so this is the third row and
+            third column.
+          </li>
+          <li>Move to step 10. The grid shows the ball.</li>
+          <li>
+            Press Back to static, then move the slider one step at a time. Note
+            the first step where the ball looks clear.
+          </li>
+        </ol>
+        <DenoisingLab />
+      </section>
+
+      <section id="memorisation">
+        <h2 tabIndex={-1}>
+          Learned generation is not a lookup, but close copies can happen.
+        </h2>
+        <p>
+          A diffusion model does not keep a library of pictures to copy from. It
+          keeps <strong>learned weights</strong>, the numbers adjusted during
+          training. A generated image is produced from those weights, so no
+          stored picture is looked up.
+        </p>
+        <p>
+          That does not rule out close copies. <strong>Memorisation</strong>{" "}
+          means a model reproduces a training image closely. Carlini et al.
+          (2023) reported that image diffusion models, including Stable
+          Diffusion and Imagen, emitted some training images in their tests,
+          including photos of individual people and trademarked logos. Repeated
+          images in the training data were one factor the authors examined. This
+          lesson does not give the exact conditions under which that happens.
+        </p>
+        <p>
+          Analogy: a cook who learned from many recipes can invent new dishes,
+          but may sometimes recall one recipe word for word. The analogy shows
+          both possibilities; it does not give how often either happens.
+        </p>
+        <div className={styles.quickQuestions}>
+          <h3>Quick questions</h3>
+          <dl>
+            <div>
+              <dt>Does a diffusion model store every training picture?</dt>
+              <dd>No. It keeps learned weights, not a library of pictures.</dd>
+            </div>
+            <div>
+              <dt>
+                Can a generated image be a close copy of a training image?
+              </dt>
+              <dd>
+                Yes, sometimes. That is memorisation, and it is why researchers
+                study it.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+
+      <Check
+        id="check"
+        question="Which statement about diffusion image models is accurate?"
+        options={[
+          "Image generation models always copy the closest stored image.",
+          "All image generation models are diffusion models that remove noise.",
+          "A standard diffusion model starts from noise and repeatedly removes predicted noise; other models use other methods.",
+          "A diffusion model always writes the whole image in one step from the prompt.",
+        ]}
+        correct={2}
+        explanation="Standard diffusion starts from noise and repeatedly removes predicted noise. Autoregressive models and GANs are other approaches."
+        wrongFeedback={[
+          "Not quite. The model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
+          "Not quite. Diffusion is one family. Autoregressive models and GANs are other approaches.",
+          "",
+          "Not quite. Standard diffusion repeats denoising steps. Some distilled models can generate in one or a few steps, so one step is possible but not always the case.",
+        ]}
+      />
+
+      <section id="takeaway" className={styles.takeaway}>
+        <h2 tabIndex={-1}>Take this with you.</h2>
+        <p>
+          A diffusion model learns to undo noise. Standard iterative diffusion
+          starts from static and repeats small noise-removing steps. The output
+          is produced from learned weights, but a close copy of a training image
+          can still happen.
+        </p>
+      </section>
+    </LessonFrame>
+  );
+}

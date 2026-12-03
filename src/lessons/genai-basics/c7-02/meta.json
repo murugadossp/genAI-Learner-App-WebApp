@@ -1,0 +1,44 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c7-02",
+  "title": "How diffusion image models work",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Generation can start from static and remove a little at each step."
+    },
+    {
+      "id": "families",
+      "title": "Not every image generation model is a diffusion model."
+    },
+    {
+      "id": "add-noise",
+      "title": "Training covers real pictures with noise, step by step."
+    },
+    {
+      "id": "denoise",
+      "title": "Generation runs the removal backward, from static to a picture."
+    },
+    {
+      "id": "practice",
+      "title": "Predict before you reveal."
+    },
+    {
+      "id": "explore",
+      "title": "Step the lab from static toward the picture."
+    },
+    {
+      "id": "memorisation",
+      "title": "Learned generation is not a lookup, but close copies can happen."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
