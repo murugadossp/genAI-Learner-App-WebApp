@@ -71,11 +71,11 @@ export default function Lesson() {
         <h2 tabIndex={-1}>An illustrative curve shows where the gains slow.</h2>
         <p>
           Some published experiments have reported that making a model larger,
-          with more data and compute, raised its quality. In this lesson,{" "}
-          <strong>quality</strong> is an illustrative score for how well a model
-          does a set of tasks. It is not one standard measure. Published studies
-          often measure narrower things, such as prediction error, so do not
-          compare them with this curve.
+          with more data and compute, raised the quality score described below.
+          In this lesson, <strong>quality</strong> is an illustrative score for
+          how well a model does a set of tasks. It is not one standard measure.
+          Published studies often measure narrower things, such as prediction
+          error, so do not compare them with this curve.
         </p>
         <figure className={styles.figure}>
           <Image
@@ -106,10 +106,11 @@ export default function Lesson() {
           gives a smaller gain than the doubling before it.
         </p>
         <p>
-          Running example: a team is making its support-email model bigger one
-          step at a time. Its training budget is fixed, so it can afford only
-          some steps. It tracks one error: the model keeps mixing up refund
-          dates in its replies. Try the lab in this order:
+          Running example: a team is making its support-email model bigger, one
+          step at a time, by adding training compute. Its training budget is
+          fixed, so it can afford only some steps. It tracks one error: the
+          model keeps mixing up refund dates in its replies. Try the lab in this
+          order:
         </p>
         <ol className={styles.flow}>
           <li>Move the slider from step 1 to step 2 and read the gain.</li>
