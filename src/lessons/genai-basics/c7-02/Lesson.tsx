@@ -78,11 +78,12 @@ export default function Lesson() {
         </h2>
         <p>
           The <strong>forward process</strong> weakens the original picture's
-          contribution, called its image signal (the signal share in the lab
-          below), and adds random noise at each step. The last step is close to
-          pure noise. During DDPM training, the network gets a picture made
-          directly at one randomly chosen noise level and learns to predict the
-          noise used to make it. The chain describes the same process.
+          contribution, called the image signal, and adds random noise at each
+          step. The last step is close to pure noise. During training of a{" "}
+          <strong>denoising diffusion probabilistic model</strong> (DDPM), the
+          network gets the step number and a noisy picture made directly at that
+          randomly chosen step. It learns to predict the noise used to make the
+          picture.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
@@ -92,10 +93,9 @@ export default function Lesson() {
             + (1 − signal share) × 2, where the signal share is the fraction of
             the picture kept (from 0 to 1). A signal share of 1 gives 9. A
             signal share of 0.5 gives 5.5. A signal share of 0 gives 2. The
-            original DDPM method (denoising diffusion probabilistic model) uses
-            a fixed schedule of steps; other methods vary the noise levels or
-            step sizes, and the straight line here is a simplification that
-            keeps the arithmetic easy.
+            original DDPM method uses a fixed schedule of steps; other methods
+            vary the noise levels or step sizes, and the straight line here is a
+            simplification that keeps the arithmetic easy.
           </p>
         </div>
         <figure className={styles.figure}>
@@ -119,7 +119,7 @@ export default function Lesson() {
 
       <section id="denoise">
         <h2 tabIndex={-1}>
-          Generation runs the removal backward, from static to a picture.
+          Generation reverses the noising process, from static to a picture.
         </h2>
         <p>
           In the standard setup described here, a <strong>denoiser</strong> is a
@@ -246,7 +246,8 @@ export default function Lesson() {
           during training, though the weights can still hold close copies of
           some training images. In the standard sampler described in the
           denoising section, a generated image is computed from learned weights
-          and random static, so no stored picture is looked up.
+          and random static, and for text-guided generation the encoded prompt,
+          so no stored picture is looked up.
         </p>
         <p>
           That does not rule out close copies. <strong>Memorisation</strong>{" "}

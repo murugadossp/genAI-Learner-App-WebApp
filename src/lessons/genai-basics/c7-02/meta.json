@@ -18,7 +18,7 @@
     },
     {
       "id": "denoise",
-      "title": "Generation runs the removal backward, from static to a picture."
+      "title": "Generation reverses the noising process, from static to a picture."
     },
     {
       "id": "practice",
