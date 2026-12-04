@@ -73,11 +73,12 @@ export default function Lesson() {
         <h2 tabIndex={-1}>An illustrative curve shows where the gains slow.</h2>
         <p>
           Some published experiments have reported that making a model larger,
-          with more data and compute, raised the quality score described below.
-          In this lesson, <strong>quality</strong> is an illustrative score for
-          how well a model does a set of tasks. It is not one standard measure.
-          Published studies often measure narrower things, such as how often
-          their predictions are wrong, so do not compare them with this curve.
+          with more data and compute, improved the authors&apos; own measures of
+          performance. Here, the curve uses an invented score instead. In this
+          lesson, <strong>quality</strong> is an illustrative score for how well
+          a model does a set of tasks. It is not one standard measure. Published
+          studies often measure narrower things, such as how often their
+          predictions are wrong, so do not compare them with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
