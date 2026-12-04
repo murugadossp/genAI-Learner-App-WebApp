@@ -41,7 +41,7 @@ export default function Lesson() {
           amount and kind of text it learns from), or its training compute (the
           arithmetic done during training), on purpose. Often all three grow
           together. The lab below changes only training compute, to show the
-          shape of the improvements. It is a plan, not a single setting.
+          shape of the improvements. Scaling is a plan, not a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
@@ -78,6 +78,11 @@ export default function Lesson() {
           how well a model does a set of tasks. It is not one standard measure.
           Published studies often measure narrower things, such as how often
           their predictions are wrong, so do not compare them with this curve.
+        </p>
+        <p>
+          In broad terms, more parameters give a model more room to fit patterns
+          (see c2-05), and more data and compute give it more examples to learn
+          those patterns from. This is a general idea, not a measured result.
         </p>
         <figure className={styles.figure}>
           <Image
