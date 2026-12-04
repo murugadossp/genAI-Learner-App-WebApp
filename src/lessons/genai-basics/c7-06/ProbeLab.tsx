@@ -137,9 +137,9 @@ export function ProbeLab() {
           How the toy is built (spoils how the toy decides; open after step 5)
         </summary>
         <p>
-          The toy answer is YES when S2 is above 0.5. S1 is set high for rain
-          messages, but the answer never reads it. Only S2 changes the answer.
-          The probe says rain when S1 is above 0.5.
+          The toy answer is YES when S2 is above 0.5, and only S2 changes it. S1
+          is high for rain messages, but the answer never reads it. The probe
+          says rain when S1 is above 0.5.
         </p>
         <table>
           <caption>Invented toy values for the four messages</caption>
