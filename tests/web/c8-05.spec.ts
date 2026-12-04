@@ -134,6 +134,36 @@ for (const width of [390, 768, 1440]) {
         contrastRatio(badgeColors.fg, badgeColors.bg),
       ).toBeGreaterThanOrEqual(4.5);
 
+      const statusRegion = lab.getByTestId("lab-status");
+      await expect(statusRegion).toHaveAttribute("role", "status");
+      await expect(statusRegion).toHaveAttribute("aria-live", "polite");
+      const statusId = await statusRegion.getAttribute("id");
+      expect(statusId).toBeTruthy();
+      await expect(lab).toHaveAttribute("aria-describedby", statusId!);
+
+      // Verify Step 3 non-top-2 card keeps full opacity and >= 4.5:1 text contrast
+      await lab
+        .getByRole("button", { name: /3\. Keep top 2 for prompt/ })
+        .click();
+      const nonTopCard = lab
+        .locator('[data-testid="candidate-list"] > li')
+        .nth(2);
+      const step3Colors = await nonTopCard.evaluate((card) => {
+        const cardStyle = getComputedStyle(card);
+        const scoreEl = card.querySelector("div:last-of-type") ?? card;
+        const scoreStyle = getComputedStyle(scoreEl);
+        return {
+          opacity: cardStyle.opacity,
+          fg: scoreStyle.color,
+          bg: cardStyle.backgroundColor,
+        };
+      });
+      expect(step3Colors.opacity).toBe("1");
+      expect(
+        contrastRatio(step3Colors.fg, step3Colors.bg),
+      ).toBeGreaterThanOrEqual(4.5);
+      await lab.getByRole("button", { name: "Reset" }).click();
+
       expect(
         await page.evaluate(
           () => document.documentElement.scrollWidth <= window.innerWidth + 2,
