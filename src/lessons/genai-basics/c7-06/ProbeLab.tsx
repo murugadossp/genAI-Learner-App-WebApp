@@ -37,8 +37,9 @@ export function ProbeLab() {
     <div className={styles.probeLab} aria-labelledby={groupId + "-title"}>
       <h3 id={groupId + "-title"}>Toy probe lab</h3>
       <p className="micro">
-        Step 1: choose a message. Step 2: read the probe. Step 3: compare the
-        written explanation. Steps 4 and 5: switch off one signal at a time.
+        Step 1: choose a message. Step 2: read the probe and compare it with the
+        written explanation. Step 3: note the normal-run answer. Steps 4 and 5:
+        switch off one signal at a time.
       </p>
 
       <div
