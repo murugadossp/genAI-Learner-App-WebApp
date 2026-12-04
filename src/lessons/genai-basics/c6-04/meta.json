@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c6-04",
   "title": "Backpropagation",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "idea", "title": "Trace the error backwards." },
     { "id": "forward", "title": "Predict first, then measure." },

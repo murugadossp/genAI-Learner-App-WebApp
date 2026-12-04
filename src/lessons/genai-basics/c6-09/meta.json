@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c6-09",
   "title": "Attention and transformers",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",
