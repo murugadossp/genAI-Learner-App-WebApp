@@ -163,8 +163,8 @@ export default function Lesson() {
           <li>Choose a rainy message first, such as Rain all afternoon.</li>
           <li>
             Read the probe on S1, then compare it with the written explanation.
-            In this toy the explanation follows the rain label, and the four
-            messages happen to agree with the probe.
+            In this toy the explanation follows whether the message really
+            mentions rain, and the four messages happen to agree with the probe.
           </li>
           <li>Note the model answer in the normal run.</li>
           <li>
