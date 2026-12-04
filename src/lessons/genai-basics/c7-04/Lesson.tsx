@@ -108,7 +108,7 @@ export default function Lesson() {
             trained and saved. Some real setups also train a few other
             parameters, such as normalization settings (small numbers that
             rescale a layer’s outputs) or an output layer (the final layer that
-            scores possible replies).
+            scores the possible outputs, such as next words or task labels).
           </li>
         </ul>
         <p>
