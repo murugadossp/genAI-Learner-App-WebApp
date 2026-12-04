@@ -158,6 +158,8 @@ export default function Lesson() {
           <li>Choose a rainy message first, such as Rain all afternoon.</li>
           <li>
             Read the probe on S1, then compare it with the written explanation.
+            In this toy the explanation is a fixed sentence, so it cannot
+            disagree with the probe here.
           </li>
           <li>Note the model answer in the normal run.</li>
           <li>
@@ -181,8 +183,8 @@ export default function Lesson() {
           </li>
           <li>
             A test shows only whether the answer changed when one signal was set
-            to zero, for one input. It does not settle every way that signal
-            might contribute.
+            to 0, for one input. It does not settle every way that signal might
+            contribute.
           </li>
           <li>
             A written explanation is an output. It can guide your reading of the

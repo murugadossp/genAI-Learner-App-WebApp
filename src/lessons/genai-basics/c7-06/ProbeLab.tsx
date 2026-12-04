@@ -41,7 +41,7 @@ export function ProbeLab() {
     >
       <h3 id={groupId + "-title"}>Toy probe lab</h3>
       <p className="micro">
-        Step 1: choose a message. Step 2: read the probe and compare it with the
+        Step 1: choose a rainy message first. Step 2: read the probe and the
         written explanation. Step 3: note the normal-run answer. Steps 4 and 5:
         switch off one signal at a time.
       </p>
@@ -77,7 +77,7 @@ export function ProbeLab() {
           </dd>
         </div>
         <div>
-          <dt>Written explanation (generated text)</dt>
+          <dt>Written explanation (fixed sentence in this toy)</dt>
           <dd>{explanation}</dd>
         </div>
         <div>
@@ -119,9 +119,11 @@ export function ProbeLab() {
         </button>
       </div>
       <p className="micro">
-        Switching a signal off is a test: it shows whether the answer changes
-        when that signal is removed. The probe and the written explanation
-        always show the normal run, even when a switch is on.
+        Switching a signal off sets it to 0 in this toy. The switch is a test:
+        it shows whether the answer changes when that signal is removed. The
+        probe and the written explanation always show the normal run. In this
+        toy the explanation is a fixed sentence written from the rain label, so
+        the lab cannot show it disagreeing with the probe.
       </p>
 
       <details className={styles.probeReveal}>

@@ -122,18 +122,32 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   await lab.getByRole("button", { name: "Switch off S2" }).click();
   await expect(lab.getByTestId("toy-answer")).toHaveText("NO");
 
-  // Hover over an active pressed button keeps its accent background.
+  // Hover over an active pressed button keeps readable text on its background.
   const active = lab.getByRole("button", {
     name: "Switch off S2",
   });
-  const before = await active.evaluate(
-    (el) => getComputedStyle(el).backgroundColor,
-  );
+  const readColors = () =>
+    active.evaluate((el) => {
+      const style = getComputedStyle(el);
+      return { text: style.color, background: style.backgroundColor };
+    });
+  const luminance = (rgb: string) => {
+    const parts = rgb.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
+    const [r, g, b] = parts.slice(0, 3).map((value) => {
+      const c = value / 255;
+      return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  const contrast = (a: string, b: string) => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
+    return (hi + 0.05) / (lo + 0.05);
+  };
+  const before = await readColors();
   await active.hover();
-  const after = await active.evaluate(
-    (el) => getComputedStyle(el).backgroundColor,
-  );
-  expect(after).toBe(before);
+  const after = await readColors();
+  expect(after.background).toBe(before.background);
+  expect(contrast(after.text, after.background)).toBeGreaterThanOrEqual(4.5);
 });
 
 test("c7-06 quiz: wrong feedback, retry and correct answer", async ({
