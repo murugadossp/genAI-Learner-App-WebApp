@@ -22,9 +22,9 @@ export default function Lesson() {
         <p>
           There are two ways to get an account of a model&rsquo;s answer. You
           can ask the model to explain itself, or you can look at the numbers it
-          computed on the way. Both can be useful, and neither gives a complete
-          picture.
+          computed on the way.
         </p>
+        <p>Both can be useful, and neither gives a complete picture.</p>
         <p>This lesson defines these terms in order:</p>
         <ol>
           <li>
@@ -69,8 +69,11 @@ export default function Lesson() {
           returns an <strong>output</strong>, such as a yes or no. On the way,
           it computes many <strong>internal signals</strong>. These are numbers
           that no one typed in as the answer; they appear during the
-          calculation. The <strong>mechanism</strong> means the calculation that
-          actually produced the answer.
+          calculation.
+        </p>
+        <p>
+          The <strong>mechanism</strong> means the calculation that actually
+          produced the answer.
         </p>
         <div className={styles.analogy}>
           <h3>A car&rsquo;s sensor log</h3>
@@ -84,9 +87,9 @@ export default function Lesson() {
         <p>
           The picture below shows the model, the written explanation and the
           internal signals side by side. The written explanation is an output.
-          The internal signals are numbers inside the model. A probe is one way
-          to read them.
         </p>
+        <p>The internal signals are numbers inside the model.</p>
+        <p>A probe is one way to read them.</p>
         <figure className={styles.figure}>
           <Image
             src={interpretabilityImg}
@@ -112,12 +115,12 @@ export default function Lesson() {
           and it is shaped to read well as a reason. A fluent reason therefore
           does not prove that the reason caused the answer.
         </p>
+        <p>Researchers have tested this directly.</p>
         <p>
-          Researchers have tested this directly. In a 2023 study, Turpin and
-          colleagues changed the input in ways that did not change the task, and
-          found that the models&rsquo; step-by-step reasoning, written before
-          the answer, often did not mention the change that had shifted their
-          answers.
+          In a 2023 study, Turpin and colleagues changed the input in ways that
+          did not change the task, and found that the models&rsquo; step-by-step
+          reasoning, written before the answer, often did not mention the change
+          that had shifted their answers.
         </p>
         <p>
           Their abstract reports that such explanations can systematically
@@ -156,6 +159,8 @@ export default function Lesson() {
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.
+        </p>
+        <p>
           Work through the steps in the lab, then compare what the probe says
           with what the test shows.
         </p>
@@ -212,10 +217,13 @@ export default function Lesson() {
         </ul>
         <p>
           Interpretability research is active, and its methods are still being
-          developed. The views they give are partial, and researchers debate how
-          far to trust them. This lesson does not survey the current state of
-          that research.
+          developed.
         </p>
+        <p>
+          The views they give are partial, and researchers debate how far to
+          trust them.
+        </p>
+        <p>This lesson does not survey the current state of that research.</p>
         <p>
           For the other lessons in this chapter, see{" "}
           <Link href="/course/chapter-7">the chapter 7 course page</Link>, which

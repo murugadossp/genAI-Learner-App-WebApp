@@ -124,8 +124,10 @@ export function ProbeLab() {
       <p className="micro">
         Switching a signal off sets it to 0 for the toy's answer. The switch is
         a test: it shows whether the answer changes when that signal is removed.
-        The probe and the written explanation always show the normal run. In
-        this toy the explanation follows whether the message really mentions
+        The probe and the written explanation always show the normal run.
+      </p>
+      <p className="micro">
+        In this toy the explanation follows whether the message really mentions
         rain, not the probe. The four messages happen to agree with the probe,
         so the lab does not show a mismatch.
       </p>
@@ -137,7 +139,7 @@ export function ProbeLab() {
         <p>
           The toy answer is YES when S2 is above 0.5. S1 is set high for rain
           messages, but the answer rule never reads it. Only S2 changes the
-          answer.
+          answer. The probe says rain when S1 is above 0.5.
         </p>
         <table>
           <caption>Invented toy values for the four messages</caption>
