@@ -128,7 +128,9 @@ export function ProbeLab() {
       </p>
 
       <details className={styles.probeReveal}>
-        <summary>How the toy is built (revealed after the lab)</summary>
+        <summary>
+          How the toy is built (spoils the answer rule; open after step 5)
+        </summary>
         <p>
           The toy answer is YES when S2 is above 0.5. S1 is set high for rain
           messages, but the answer rule never reads it. Only S2 changes the
