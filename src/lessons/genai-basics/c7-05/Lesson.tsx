@@ -15,7 +15,7 @@ export default function Lesson() {
         href: "/course/chapter-7",
       }}
       title="Scaling: why bigger helped and its limits"
-      lead="Bigger models often did better, but each extra step of growth tends to buy less. What does scaling mean, why did it help, and where do the gains slow down?"
+      lead="Bigger models often did better, but each extra step of growth tends to buy less. What does scaling mean, why did it often help, and where do the gains slow down?"
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>
@@ -23,8 +23,8 @@ export default function Lesson() {
         </h2>
         <p>
           Over recent years, many teams made models larger and trained them on
-          more text with more computing power. Results often improved, so
-          scaling has become a common way for teams building artificial
+          more text with more computing power. Some reported results improved,
+          and scaling has become a common way for teams building artificial
           intelligence (AI) plan. This lesson covers, in order: scaling, data,
           compute, parameters, diminishing returns, and trade-offs. Each term is
           defined before the lab uses it.
@@ -36,9 +36,10 @@ export default function Lesson() {
         </h2>
         <p>
           <strong>Scaling</strong> means growing a model&apos;s size, its
-          training data or its training compute on purpose. Often all three grow
-          together, and in this lesson every step grows all three. It is a plan,
-          not a single setting.
+          training data or its training compute on purpose (the training compute
+          is defined in the list below). Often all three grow together. The lab
+          below changes only training compute, to show the shape of the gains.
+          It is a plan, not a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
@@ -98,11 +99,11 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Each step buys less.</h2>
         <p>
           <strong>Diminishing returns</strong> means that when an input grows by
-          equal steps of the same kind, each step gives a smaller gain than the
-          one before. A <strong>gain</strong> is the rise in quality from one
-          step to the next. In this toy, the input we track is training compute,
-          and each step is a doubling, so each doubling gives a smaller gain
-          than the doubling before it.
+          equal steps of the same kind (here, each doubling), each step gives a
+          smaller gain than the one before. A <strong>gain</strong> is the rise
+          in quality from one step to the next. In this toy, the input we track
+          is training compute, and each step is a doubling, so each doubling
+          gives a smaller gain than the doubling before it.
         </p>
         <p>
           Running example: a team is making its support-email model bigger one
@@ -208,9 +209,9 @@ export default function Lesson() {
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
             Scaling often means growing the model, its data and its compute
-            together. It helped, but each extra step tends to buy less, and
-            gains usually come with trade-offs. Treat bigger as one lever among
-            several, not as the answer to every problem.
+            together. Bigger often helped, but each extra step tends to buy
+            less, and gains usually come with trade-offs. Treat bigger as one
+            lever among several, not as the answer to every problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">
