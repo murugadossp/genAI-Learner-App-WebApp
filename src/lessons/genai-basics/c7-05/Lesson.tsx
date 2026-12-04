@@ -36,10 +36,11 @@ export default function Lesson() {
         </h2>
         <p>
           <strong>Scaling</strong> means growing a model&apos;s size, its
-          training data or its training compute on purpose (the training compute
-          is defined in the list below). Often all three grow together. The lab
-          below changes only training compute, to show the shape of the gains.
-          It is a plan, not a single setting.
+          training data (the amount and kind of text it learns from), or its
+          training compute (the arithmetic done during training), on purpose.
+          Often all three grow together. The lab below changes only training
+          compute, to show the shape of the gains. It is a plan, not a single
+          setting.
         </p>
         <ul className={styles.terms}>
           <li>
