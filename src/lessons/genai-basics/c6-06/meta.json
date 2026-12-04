@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c6-06",
   "title": "Embeddings: representing similarity",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "roadmap", "title": "Numbers can act like map coordinates." },
     { "id": "vectors", "title": "An embedding turns an item into a vector." },

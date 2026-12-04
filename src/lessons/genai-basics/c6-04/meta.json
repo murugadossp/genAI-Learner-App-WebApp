@@ -1,0 +1,16 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-04",
+  "title": "Backpropagation",
+  "webStatus": "published",
+  "sections": [
+    { "id": "idea", "title": "Trace the error backwards." },
+    { "id": "forward", "title": "Predict first, then measure." },
+    { "id": "chain", "title": "Multiply the local slopes." },
+    { "id": "backward", "title": "Reuse the shared steps." },
+    { "id": "explore", "title": "Compute, then apply one update." },
+    { "id": "limits", "title": "What this toy leaves out." },
+    { "id": "check", "title": "Check the backward pass." },
+    { "id": "takeaway", "title": "Compute, then apply." }
+  ]
+}

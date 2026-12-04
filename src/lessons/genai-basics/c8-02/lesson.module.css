@@ -1,0 +1,419 @@
+.roadmapGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 20px 0 24px;
+}
+
+.roadmapCard {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 14px 16px;
+}
+
+.roadmapNum {
+  font:
+    700 11px/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.roadmapTitle {
+  font-weight: 600;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.roadmapDesc {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+.termList {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 22px;
+  padding: 0;
+  list-style: none;
+}
+
+.termList li {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 12px 15px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.figure {
+  margin: 24px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.exampleBox {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.exampleLabel {
+  font:
+    600 11px/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.exampleBox p {
+  margin: 0 0 8px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.exampleBox p:last-child {
+  margin-bottom: 0;
+}
+
+.snippetList {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.snippetItem {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--bg);
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.snippetMatched {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.snippetTag {
+  display: inline-block;
+  font:
+    600 11px/1.3 ui-monospace,
+    monospace;
+  margin-right: 8px;
+  color: var(--accent);
+}
+
+.tryOrder {
+  margin: 14px 0 18px;
+  padding-left: 20px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.tryOrder li {
+  margin-bottom: 6px;
+}
+
+.labControlsRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stageBar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.stageBtn {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button.stageBtn[aria-pressed="true"],
+button.stageBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.policyBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--bg);
+  margin-bottom: 16px;
+}
+
+.policyLabel {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  margin-right: 4px;
+}
+
+.policyBtn {
+  font-size: 13px;
+  font-weight: 500;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+button.policyBtn[aria-pressed="true"],
+button.policyBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.weightsBanner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.weightsTitle {
+  font:
+    600 12px/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--ink);
+}
+
+.weightsStatus {
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+
+.stagePanel {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.stagePanelHead {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.stagePanelTitle {
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.stageBadge {
+  font:
+    600 11px/1.3 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--muted);
+}
+
+.promptBlock {
+  display: grid;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.promptPart {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--paper);
+  padding: 10px 12px;
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.promptPartHighlight {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.promptPartLabel {
+  display: block;
+  font:
+    600 11px/1.3 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.answerBox {
+  border: 1px solid var(--accent);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 14px 16px;
+  margin-top: 12px;
+}
+
+.answerVerdict {
+  font-weight: 700;
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.answerReason {
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+  color: var(--ink);
+}
+
+.liveNote {
+  margin-top: 12px;
+  font-size: 13px;
+  color: var(--muted);
+  min-height: 20px;
+}
+
+.labFooterRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.labDisclosure {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.qaList {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qaItem {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+  padding: 14px 16px;
+}
+
+.qaQuestion {
+  font-weight: 600;
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.qaAnswer {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 0;
+}
+
+.takeawayCard {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper);
+  padding: 20px 22px;
+  margin-top: 14px;
+}
+
+.takeawayCard p {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+.takeawayCard p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .roadmapGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .stageBar {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100%;
+  }
+
+  .stageBtn {
+    text-align: center;
+  }
+}

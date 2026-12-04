@@ -1,0 +1,35 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c7-01",
+  "title": "Multimodal AI: text, image, audio, video",
+  "webStatus": "published",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Text, image, audio and video are different kinds of input."
+    },
+    {
+      "id": "inputs",
+      "title": "Every input becomes numbers before a model uses it."
+    },
+    {
+      "id": "understanding",
+      "title": "Understanding: a photo goes in and a text answer comes out."
+    },
+    {
+      "id": "generation",
+      "title": "Generation: a text prompt goes in and new media comes out."
+    },
+    {
+      "id": "transcription",
+      "title": "Transcription: speech goes in and written words come out."
+    },
+    {
+      "id": "one-model",
+      "title": "Multimodal does not mean one model does every task equally."
+    },
+    { "id": "explore", "title": "Match each request to the task it needs." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}

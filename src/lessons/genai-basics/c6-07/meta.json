@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c6-07",
   "title": "Vision and convolutional networks",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "roadmap", "title": "Images enter a network as grids of numbers." },
     { "id": "pixels", "title": "A picture is a grid of pixel numbers." },
