@@ -1,0 +1,16 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c9-05",
+  "title": "Permissions and approval gates",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "key-terms", "title": "Four ideas before any rule: key terms." },
+    { "id": "scope", "title": "A promise is not a permission." },
+    { "id": "risk", "title": "Ask what each action can undo." },
+    { "id": "gate", "title": "Place the gate where a person can check it." },
+    { "id": "try-it", "title": "Match approval to risk." },
+    { "id": "fatigue", "title": "An approval only helps if it is read." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
