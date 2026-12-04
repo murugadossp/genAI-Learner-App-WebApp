@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useId, useRef, useState } from "react";
 import styles from "./lesson.module.css";
 
 const STEPS = 5;
@@ -7,6 +7,13 @@ const STEPS = 5;
 // so every gain is smaller than the one before. These values are invented for teaching.
 const quality = (step: number) => 1 - Math.exp(-0.55 * (step - 1));
 const gainWords = ["large", "medium", "small", "very small"];
+const computeWords = [
+  "one sixteenth",
+  "one eighth",
+  "one quarter",
+  "one half",
+  "the full amount",
+];
 
 function gainSentence(step: number) {
   if (step === 1)
@@ -20,6 +27,7 @@ function gainSentence(step: number) {
 export function ScaleLab() {
   const [step, setStep] = useState(1);
   const sliderId = useId();
+  const sliderRef = useRef<HTMLInputElement>(null);
   const x = (s: number) => 24 + ((s - 1) / (STEPS - 1)) * 252;
   const y = (s: number) => 136 - quality(s) * 112;
   const curve = Array.from({ length: STEPS }, (_, i) => {
@@ -36,6 +44,7 @@ export function ScaleLab() {
         </label>
         <input
           id={sliderId}
+          ref={sliderRef}
           className={styles.slider}
           type="range"
           min={1}
@@ -48,7 +57,10 @@ export function ScaleLab() {
         <button
           type="button"
           className={styles.resetButton}
-          onClick={() => setStep(1)}
+          onClick={() => {
+            setStep(1);
+            sliderRef.current?.focus();
+          }}
           disabled={step === 1}
         >
           Reset to step 1
@@ -90,8 +102,12 @@ export function ScaleLab() {
           </p>
           <div
             className={styles.barTrack}
-            role="img"
-            aria-label={`Relative training compute at step ${step}, shown against step 5`}
+            role="meter"
+            aria-label="Relative training compute, with step 5 as the full bar"
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.round(computePct)}
+            aria-valuetext={`Step ${step} of ${STEPS}: ${computeWords[step - 1]} of the step 5 amount`}
           >
             <div
               className={styles.barFill}

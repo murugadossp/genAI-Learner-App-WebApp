@@ -134,7 +134,22 @@ test("c7-05 scaling lab: slider, status, reset, keyboard and theme persistence",
 
   await reset.click();
   await expect(slider).toHaveValue("1");
+  await expect(slider).toBeFocused();
   await expect(status).toContainText("starting point");
+
+  // The compute bar exposes its value to assistive technology.
+  const meter = lab.getByRole("meter", {
+    name: "Relative training compute, with step 5 as the full bar",
+  });
+  await expect(meter).toHaveAttribute(
+    "aria-valuetext",
+    "Step 1 of 5: one sixteenth of the step 5 amount",
+  );
+  await slider.fill("4");
+  await expect(meter).toHaveAttribute(
+    "aria-valuetext",
+    "Step 4 of 5: one half of the step 5 amount",
+  );
 });
 
 test("c7-05 quiz: wrong feedback per option, retry and correct answer", async ({
