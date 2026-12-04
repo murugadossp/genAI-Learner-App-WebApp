@@ -78,26 +78,25 @@ export default function Lesson() {
         </h2>
         <p>
           The <strong>forward process</strong> describes a clean training
-          picture losing its signal (its share of the picture's values) and
-          gaining noise over many steps. At each step the picture is weakened
-          and random noise is added, until the last step is close to pure noise.
-          Training does not walk that chain one step at a time. It samples one
-          step, builds that noisy picture directly from the clean picture, and
-          asks the network to predict the noise in it. The chain describes the
-          same process.
+          picture losing its signal and gaining noise over many steps. At each
+          step the picture is weakened and random noise is added, until the last
+          step is close to pure noise. Training does not walk that chain one
+          step at a time. It samples one step, builds that noisy picture
+          directly from the clean picture, and asks the network to predict the
+          noise in it. The chain describes the same process.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
           <p>
             The clean cell at row 2, column 2 is 9 (bright). Its noise value is
             2. The lab mixes them with a straight line: shown = signal share × 9
-            + (1 − signal share) × 2. The signal share is the fraction of the
-            picture kept, so a signal share of 1 gives 9. A signal share of 0.5
-            gives 5.5. A signal share of 0 gives 2. The original DDPM method
-            (denoising diffusion probabilistic model) uses a fixed schedule of
-            steps; other methods vary the noise levels or step sizes, and the
-            straight line here is a simplification that keeps the arithmetic
-            easy.
+            + (1 − signal share) × 2, where the signal share is the fraction of
+            the picture kept (from 0 to 1). A signal share of 1 gives 9. A
+            signal share of 0.5 gives 5.5. A signal share of 0 gives 2. The
+            original DDPM method (denoising diffusion probabilistic model) uses
+            a fixed schedule of steps; other methods vary the noise levels or
+            step sizes, and the straight line here is a simplification that
+            keeps the arithmetic easy.
           </p>
         </div>
         <figure className={styles.figure}>
@@ -136,11 +135,11 @@ export default function Lesson() {
           starts from random static, asks the denoiser for its prediction, and
           uses that prediction and the step number to compute the next, usually
           less noisy, picture. It repeats until the last step. In the standard
-          DDPM method, the update also rescales the picture (it multiplies the
-          picture's values by a step-dependent factor) and, on most steps, adds
-          a little fresh noise. The one-step picture below is therefore a
-          simplified sampler step: it shows the prediction and the removal, but
-          leaves out the rescaling and the fresh noise.
+          DDPM method, the update also rescales its result by a step-dependent
+          factor and, on most steps, adds a little fresh noise. The one-step
+          picture below is therefore a simplified sampler step: it shows the
+          prediction and the removal, but leaves out the rescaling and the fresh
+          noise.
         </p>
         <p>
           The original DDPM paper uses 1,000 steps in its experiments. Faster
@@ -170,8 +169,7 @@ export default function Lesson() {
         <p>
           Everyday example: sharpening a blurry photo in an editor, one small
           adjustment at a time. The editor does not predict noise, so this is an
-          analogy for the repeated small steps only. Blur is not noise, so this
-          matches only the repeated small steps.
+          analogy for the repeated small steps only, because blur is not noise.
         </p>
       </section>
 
@@ -293,7 +291,7 @@ export default function Lesson() {
         options={[
           "Image generation models always copy the closest stored image.",
           "All image generation models are diffusion models that remove noise.",
-          "A standard diffusion model starts from noise and repeatedly removes noise in small steps; other models use other methods.",
+          "A standard diffusion model starts from noise and removes it in small, repeated steps.",
           "A diffusion model always writes the whole image in one step from the prompt.",
         ]}
         correct={2}

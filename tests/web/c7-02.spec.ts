@@ -218,7 +218,7 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
     "Image generation models always copy the closest stored image.",
   );
   const correctOption = check.getByLabel(
-    "A standard diffusion model starts from noise and repeatedly removes noise in small steps; other models use other methods.",
+    "A standard diffusion model starts from noise and removes it in small, repeated steps.",
   );
   const feedback = check.getByRole("status");
 
