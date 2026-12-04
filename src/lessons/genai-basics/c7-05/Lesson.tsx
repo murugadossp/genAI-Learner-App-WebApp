@@ -114,11 +114,10 @@ export default function Lesson() {
           gain.
         </p>
         <p>
-          Running example: a team is making its support-email model bigger, one
-          step at a time, by adding training compute. Its training budget is
-          fixed, so it can afford only some steps. It tracks one error: the
-          model keeps mixing up refund dates in its replies. Try the lab in this
-          order:
+          Running example: a team is training its support-email model with more
+          compute, one step at a time. Its training budget is fixed, so it can
+          afford only some steps. It tracks one error: the model keeps mixing up
+          refund dates in its replies. Try the lab in this order:
         </p>
         <ol className={styles.flow}>
           <li>Move the slider from step 1 to step 2 and read the gain.</li>
