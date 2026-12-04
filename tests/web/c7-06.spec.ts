@@ -8,7 +8,7 @@ const screenshotDir = "test-results/c7-06-rendered";
 const OPTIONS = [
   "S1 is used to make the answer, because the probe finds rain in it.",
   "Any signal a probe can read is the one the model uses for its answer.",
-  "The probe can read rain from S1, but in this test the answer does not depend on S1.",
+  "The probe can read rain from S1, and switching S1 off left the answer unchanged.",
   "The written explanation is wrong, so no model can ever be explained.",
 ];
 
