@@ -107,9 +107,10 @@ export default function Lesson() {
             An <strong>adapter</strong> is one kind of PEFT. The base model’s
             weights stay as they were, and the small adapter is what gets
             trained and saved. Some real setups also train a few other
-            parameters, such as normalization settings (small numbers that
-            rescale a layer’s outputs) or an output layer (the final layer that
-            scores the possible outputs, such as next words or task labels).
+            parameters, such as normalization settings (small learned numbers
+            that rescale and shift a layer’s outputs) or an output layer (the
+            final layer that scores the possible outputs, such as next words or
+            task labels).
           </li>
         </ul>
         <p>

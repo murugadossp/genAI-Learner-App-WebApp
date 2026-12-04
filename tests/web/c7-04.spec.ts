@@ -100,16 +100,26 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
 
   await expect(full).toBeChecked();
   await expect(lab).toContainText("Trainable weights: 6,000 of 6,000");
-  await expect(blocks.first()).toContainText("Trainable, not trained yet");
+  await expect(blocks).toHaveCount(6);
+  for (let i = 0; i < 6; i++) {
+    await expect(blocks.nth(i)).toContainText("Trainable, not trained yet");
+  }
+  await expect(lab).toContainText(
+    "What would be saved: a new full copy of 6,000 weights.",
+  );
 
   await train.click();
-  await expect(blocks.first()).toContainText("Updated");
+  for (let i = 0; i < 6; i++) {
+    await expect(blocks.nth(i)).toContainText("Updated");
+  }
   await expect(lab.getByRole("status")).toContainText(
     "All 6 blocks were updated.",
   );
 
   await adapter.check();
-  await expect(blocks.first()).toContainText("Frozen, not trained yet");
+  for (let i = 0; i < 6; i++) {
+    await expect(blocks.nth(i)).toContainText("Frozen, not trained yet");
+  }
   await expect(lab).toContainText(
     "Trainable weights: 300 adapter weights, out of 6,300 total.",
   );
@@ -119,8 +129,13 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
   );
 
   await train.click();
-  await expect(blocks.first()).toContainText("Unchanged (frozen)");
-  await expect(blocks.first()).toContainText("Adapter: 50 weights, updated");
+  for (let i = 0; i < 6; i++) {
+    await expect(blocks.nth(i)).toContainText("Unchanged (frozen)");
+    await expect(blocks.nth(i)).toContainText("Adapter: 50 weights, updated");
+  }
+  await expect(lab).toContainText(
+    "What would be saved: six 50-weight adapters, 300 weights in total",
+  );
   await expect(lab.getByRole("status")).toContainText(
     "The base blocks are unchanged; 6 adapters were updated.",
   );
@@ -129,7 +144,9 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
   await expect(lab.getByRole("status")).toContainText(
     "No training has run yet.",
   );
-  await expect(blocks.first()).toContainText("Frozen, not trained yet");
+  for (let i = 0; i < 6; i++) {
+    await expect(blocks.nth(i)).toContainText("Frozen, not trained yet");
+  }
 });
 
 test("c7-04 quiz feedback, retry, and theme switch keeps lab state", async ({
