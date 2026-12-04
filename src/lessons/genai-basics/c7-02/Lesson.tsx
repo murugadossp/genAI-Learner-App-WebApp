@@ -105,8 +105,8 @@ export default function Lesson() {
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
-            Read left to right: the forward process adds noise. Training uses
-            steps like these, from real pictures.
+            The arrows show how noise builds up. During training, the model gets
+            a noisy picture built directly at one sampled step.
           </figcaption>
         </figure>
         <p>
@@ -125,15 +125,17 @@ export default function Lesson() {
           neural network trained to predict the noise in a noisy picture. It
           takes the current picture and the current step number, and for
           text-guided images also the encoded <strong>text prompt</strong> (the
-          prompt turned into a vector of numbers, as in Lesson 7.1). It outputs its noise prediction.
+          prompt turned into a vector of numbers, as in Lesson 7.1). It outputs
+          its noise prediction.
         </p>
         <p>
           A <strong>sampler</strong> is the loop that makes a new image. It
           starts from random static, asks the denoiser for its prediction, and
           uses that prediction and the step number to compute the next, usually
           less noisy, picture. It repeats until the last step. In the standard
-          DDPM method, the update also rescales the picture and, on most steps,
-          adds a little fresh noise. The one-step picture below is therefore a
+          DDPM method, the update also rescales the picture (it multiplies the
+          picture's values by a step-dependent factor) and, on most steps, adds
+          a little fresh noise. The one-step picture below is therefore a
           simplified sampler step: it shows the prediction and the removal, but
           leaves out the rescaling and the fresh noise.
         </p>
