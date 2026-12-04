@@ -1,0 +1,151 @@
+import { mkdirSync, rmSync } from "node:fs";
+import { join } from "node:path";
+import { test, expect } from "@playwright/test";
+import meta from "../../src/lessons/genai-basics/c7-06/meta.json";
+
+const screenshotDir = "test-results/c7-06-rendered";
+
+const OPTIONS = [
+  "S1 is used to make the answer, because the probe finds rain in it.",
+  "Any signal a probe can read is the one the model uses for its answer.",
+  "The probe can read rain from S1, but in this test the answer does not depend on S1.",
+  "The written explanation is wrong, so no model can ever be explained.",
+];
+
+for (const width of [390, 768, 1440])
+  for (const theme of ["light", "dark"] as const) {
+    test(
+      width + "px " + theme + ": c7-06 interpretability lesson",
+      async ({ page }) => {
+        await page.setViewportSize({ width, height: 900 });
+        await page.emulateMedia({ colorScheme: theme });
+        await page.addInitScript(
+          (value) => localStorage.setItem("genai-theme", value),
+          theme,
+        );
+        const errors: string[] = [];
+        page.on("console", (message) => {
+          if (message.type() === "error") errors.push(message.text());
+        });
+        page.on("pageerror", (error) => errors.push(error.message));
+
+        await page.goto("/learn/genai-basics/c7-06");
+        await expect
+          .poll(() =>
+            page.evaluate(() => document.documentElement.dataset.theme),
+          )
+          .toBe(theme);
+
+        await expect(page.locator(".eyebrow").first()).toContainText(
+          "Multimodal, Adaptation and Alignment / Lesson 06",
+        );
+        await expect(
+          page.getByRole("link", { name: "← Learning path" }),
+        ).toHaveAttribute("href", "/course/chapter-7");
+        await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+          "Interpretability: what we can and cannot see",
+        );
+
+        const ids = await page
+          .locator("article section[id]")
+          .evaluateAll((elements) => elements.map((el) => el.id));
+        expect(ids).toEqual(meta.sections.map((section) => section.id));
+
+        const headings = await page
+          .locator("article section[id] h2")
+          .evaluateAll((elements) =>
+            elements.map((el) => (el.textContent ?? "").trim()),
+          );
+        expect(headings).toEqual(meta.sections.map((section) => section.title));
+
+        const img = page.locator("#idea figure img");
+        await expect(img).toHaveAttribute(
+          "alt",
+          /^Infographic titled Explanation or mechanism\?.*Probe.*Key takeaways/,
+        );
+        const alt = (await img.getAttribute("alt")) ?? "";
+        expect(alt.length).toBeGreaterThan(40);
+        await img.scrollIntoViewIfNeeded();
+        await expect
+          .poll(() =>
+            img.evaluate(
+              (el) =>
+                (el as HTMLImageElement).complete &&
+                (el as HTMLImageElement).naturalWidth,
+            ),
+          )
+          .toBeGreaterThan(0);
+
+        const overflow = await page.evaluate(
+          () =>
+            document.documentElement.scrollWidth -
+            document.documentElement.clientWidth,
+        );
+        expect(overflow).toBeLessThanOrEqual(1);
+
+        const dir = join(screenshotDir, width + "-" + theme);
+        rmSync(dir, { recursive: true, force: true });
+        mkdirSync(dir, { recursive: true });
+        await page.locator("#lab").screenshot({
+          path: join(dir, "lab.png"),
+        });
+        expect(errors).toEqual([]);
+      },
+    );
+  }
+
+test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
+  page,
+}) => {
+  await page.goto("/learn/genai-basics/c7-06");
+  const lab = page.locator("#lab");
+  await lab.getByRole("button", { name: "Sunny with light wind." }).click();
+  await expect(
+    lab.getByRole("button", { name: "Sunny with light wind." }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(lab.getByText("Says: no rain")).toBeVisible();
+  await expect(lab.getByTestId("toy-answer")).toHaveText("NO");
+
+  await lab.getByRole("button", { name: "Rain all afternoon." }).click();
+  await expect(lab.getByText("Says: rain")).toBeVisible();
+  await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
+
+  await lab.getByRole("button", { name: "Switch off S1" }).click();
+  await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
+  await lab.getByRole("button", { name: "Switch off S2" }).click();
+  await expect(lab.getByTestId("toy-answer")).toHaveText("NO");
+
+  // Hover over an active pressed button keeps its accent background.
+  const active = lab.getByRole("button", {
+    name: "Signal S2 is off (set to 0)",
+  });
+  const before = await active.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  await active.hover();
+  const after = await active.evaluate(
+    (el) => getComputedStyle(el).backgroundColor,
+  );
+  expect(after).toBe(before);
+});
+
+test("c7-06 quiz: wrong feedback, retry and correct answer", async ({
+  page,
+}) => {
+  await page.goto("/learn/genai-basics/c7-06");
+  const quiz = page.locator("#check");
+  const checkButton = quiz.getByRole("button", { name: "Check answer →" });
+  await expect(checkButton).toBeDisabled();
+
+  await quiz.getByRole("radio", { name: OPTIONS[0] }).check();
+  await checkButton.click();
+  await expect(quiz.getByRole("status")).toContainText("Not quite.");
+
+  await quiz.getByRole("button", { name: "Try again" }).click();
+  await expect(quiz.getByRole("radio", { name: OPTIONS[0] })).not.toBeChecked();
+  await expect(quiz.getByRole("status")).toHaveText("");
+
+  await quiz.getByRole("radio", { name: OPTIONS[2] }).check();
+  await checkButton.click();
+  await expect(quiz.getByRole("status")).toContainText("Correct.");
+});
