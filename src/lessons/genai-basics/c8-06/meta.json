@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c8-06",
+  "title": "Evaluating evidence and generated answers",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Separate the two checks before you fix anything."
+    },
+    {
+      "id": "evidence-check",
+      "title": "Check 1: Does the retrieved evidence contain the needed facts?"
+    },
+    {
+      "id": "support-check",
+      "title": "Check 2: Does the answer stay supported by that evidence?"
+    },
+    {
+      "id": "diagnosis-grid",
+      "title": "Combine both checks to spot the fluent-answer trap."
+    },
+    {
+      "id": "explore",
+      "title": "Label retrieval and generation failures."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions"
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
