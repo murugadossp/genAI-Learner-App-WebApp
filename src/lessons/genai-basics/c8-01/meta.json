@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c8-01",
   "title": "Why models need external knowledge",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",

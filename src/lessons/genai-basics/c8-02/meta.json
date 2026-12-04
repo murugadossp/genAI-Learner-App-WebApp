@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c8-02",
   "title": "How retrieval-augmented generation works",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "overview",
