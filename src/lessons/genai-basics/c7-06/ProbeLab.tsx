@@ -77,7 +77,7 @@ export function ProbeLab() {
           </dd>
         </div>
         <div>
-          <dt>Written explanation (fixed sentence in this toy)</dt>
+          <dt>Written explanation (normal run; fixed sentence in this toy)</dt>
           <dd>{explanation}</dd>
         </div>
         <div>

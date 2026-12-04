@@ -226,7 +226,7 @@ export default function Lesson() {
         correct={2}
         explanation="The probe predicts rain from S1 on these examples. The switch-off test left the answer YES, and in this toy the answer rule reads only S2."
         wrongFeedback={[
-          "A probe that predicts rain from S1 shows that S1 can be read for rain on these examples, not that the answer uses it. On this message, switching S1 off left the answer unchanged, so this test gives no sign that the answer uses S1.",
+          "A probe that predicts rain from S1 shows that S1 can be read for rain on these examples, not that the answer uses it. On a rainy message in the lab, switching S1 off left the answer unchanged, so this test gives no sign that the answer uses S1.",
           "Reading a signal does not show that the answer uses it. That needs a test, like switching the signal off.",
           "",
           "The lab lets you compare a written explanation with the probe and the switch tests. It does not show that no model can be explained.",
