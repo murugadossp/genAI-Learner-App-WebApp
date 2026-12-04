@@ -25,9 +25,9 @@ export default function Lesson() {
           Over recent years, many teams made models larger and trained them on
           more text with more computing power. Some reported results improved,
           and scaling has become a common way for teams building artificial
-          intelligence (AI) plan. This lesson covers, in order: scaling, data,
-          compute, parameters, diminishing returns, and trade-offs. Each term is
-          defined before the lab uses it.
+          intelligence (AI) to plan. This lesson covers, in order: scaling,
+          data, compute, parameters, diminishing returns, and trade-offs. Each
+          term is defined before the lab uses it.
         </p>
       </section>
       <section id="inputs">
@@ -62,8 +62,8 @@ export default function Lesson() {
           <p>
             A school that grows by adding students, teaching hours and
             classrooms at the same time. More of each can help, but the school
-            must grow all three together. This is only a picture: a model is not
-            a school.
+            usually needs to grow all three together. This is only a picture: a
+            model is not a school.
           </p>
         </div>
       </section>
@@ -210,8 +210,8 @@ export default function Lesson() {
           <p>
             Scaling often means growing the model, its data and its compute
             together. Bigger often helped, but each extra step tends to buy
-            less, and gains usually come with trade-offs. Treat bigger as one
-            lever among several, not as the answer to every problem.
+            less, and gains can come with trade-offs. Treat bigger as one lever
+            among several, not as the answer to every problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">
