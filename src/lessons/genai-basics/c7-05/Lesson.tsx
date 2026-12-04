@@ -1,0 +1,221 @@
+import Image from "next/image";
+import Link from "next/link";
+import { Check } from "../../Check";
+import { LessonFrame } from "../../LessonFrame";
+import { ScaleLab } from "./ScaleLab";
+import scalingImg from "./images/scaling.webp";
+import styles from "./lesson.module.css";
+
+export default function Lesson() {
+  return (
+    <LessonFrame
+      number="05"
+      chapter={{
+        label: "Multimodal, Adaptation and Alignment",
+        href: "/course/chapter-7",
+      }}
+      title="Scaling: why bigger helped and its limits"
+      lead="Bigger models often did better, but each extra step of growth tends to buy less. What does scaling mean, why did it help, and where do the gains slow down?"
+    >
+      <section id="roadmap">
+        <h2 tabIndex={-1}>
+          Bigger helped in experiments where three inputs grew together.
+        </h2>
+        <p>
+          Over recent years, many teams made models larger and trained them on
+          more text with more computing power. Results often improved, so
+          scaling became central to how teams building artificial intelligence
+          (AI) plan. This lesson covers, in order: scaling, data, compute,
+          parameters, diminishing returns, and trade-offs. Each term is defined
+          before the lab uses it.
+        </p>
+      </section>
+      <section id="inputs">
+        <h2 tabIndex={-1}>
+          Scaling often means growing three things together.
+        </h2>
+        <p>
+          <strong>Scaling</strong> means growing a model&apos;s size, its
+          training data or its training compute on purpose. Often all three grow
+          together, and in this lesson every step grows all three. It is a plan,
+          not a single setting.
+        </p>
+        <ul className={styles.terms}>
+          <li>
+            <strong>Data</strong> is the amount and kind of text a model is
+            trained on.
+          </li>
+          <li>
+            <strong>Compute</strong> is the arithmetic done during training. It
+            takes time on specialised computer chips.
+          </li>
+          <li>
+            <strong>Parameters</strong> are the adjustable numbers a model
+            learns during training. The parameters lesson (c2-05) covers them in
+            more detail.
+          </li>
+        </ul>
+        <p>For this lesson, model size means the parameter count.</p>
+        <div className={styles.analogy}>
+          <h3>A loose picture</h3>
+          <p>
+            A school that grows by adding students, teaching hours and
+            classrooms at the same time. More of each can help, but the school
+            must grow all three together. This is only a picture: a model is not
+            a school.
+          </p>
+        </div>
+      </section>
+      <section id="curve">
+        <h2 tabIndex={-1}>Bigger helped, but the gains slowed.</h2>
+        <p>
+          Some published experiments have reported that making a model larger,
+          with more data and compute, raised its quality. In this lesson,{" "}
+          <strong>quality</strong> is an illustrative score for how well a model
+          does a set of tasks. It is not one standard measure. Published studies
+          often measure narrower things, such as prediction error, so do not
+          compare them with this curve.
+        </p>
+        <figure className={styles.figure}>
+          <Image
+            src={scalingImg}
+            alt="Illustrative chart with the labels Scaling: diminishing gains, Quality on the vertical axis and Model size on the horizontal axis. A purple curve rises and flattens, with a shaded section labelled Gains slow down and the caption Illustrative curve. Below it, an Analogy card shows a watering can and plant, with the point that more water helps, then extra adds little. Key takeaways lists three points."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustrative curve, not measured data. Model size stands in for all
+            three inputs growing together.
+          </figcaption>
+        </figure>
+        <p>
+          Published studies have measured how error changes with size, data and
+          compute under specific training setups. This lesson does not check
+          those studies or quote their results. Treat any trend in them as
+          unverified here, and read the original work before relying on it.
+        </p>
+      </section>
+      <section id="lab">
+        <h2 tabIndex={-1}>Each step buys less.</h2>
+        <p>
+          <strong>Diminishing returns</strong> means that when an input grows by
+          equal steps of the same kind, each step gives a smaller gain than the
+          one before. In this toy, the input we track is training compute, and
+          each step is a doubling, so each doubling gives a smaller gain than
+          the doubling before it.
+        </p>
+        <p>
+          Running example: a team is making its support-email model bigger one
+          step at a time. Its training budget is fixed, so it can afford only
+          some steps. It tracks one error: the model keeps mixing up refund
+          dates in its replies. Try the lab in this order:
+        </p>
+        <ol className={styles.flow}>
+          <li>Move the slider from step 1 to step 2 and read the gain.</li>
+          <li>Move it on to step 5, one step at a time.</li>
+          <li>
+            Watch the dot on the curve, the gain sentence and the compute bar.
+            The bar shows total training compute at this step, and the gain is
+            measured from the step before.
+          </li>
+          <li>Press Reset to start again.</li>
+        </ol>
+        <ScaleLab />
+        <p>
+          The team can take the next step while its expected gain still
+          justifies the extra cost within its budget, and should stop once it
+          does not. The lab does not decide that for them, and a smaller gain on
+          refund dates may still matter more than a larger gain elsewhere.
+        </p>
+      </section>
+      <section id="flattening">
+        <h2 tabIndex={-1}>Why the curve may flatten.</h2>
+        <p>
+          One idea that researchers discuss: common patterns in data are learned
+          first, and rarer patterns may need much more data and compute to
+          learn. If that holds, each extra step mostly reaches rarer cases. This
+          is a hypothesis, not a proven law, and this lesson does not test it.
+        </p>
+        <p>
+          For the team in the running example, overall quality may keep rising
+          while one specific mistake stays. A bigger model is not guaranteed to
+          fix that mistake.
+        </p>
+      </section>
+      <section id="levers">
+        <h2 tabIndex={-1}>Scaling is not the only lever.</h2>
+        <p>
+          A <strong>lever</strong> is anything a team can change to improve a
+          model. Scaling is one lever. Others include:
+        </p>
+        <ul className={styles.terms}>
+          <li>Better data: cleaner, more relevant or more varied text.</li>
+          <li>
+            Better training methods: ways to get more from the same compute.
+          </li>
+          <li>
+            <strong>Tuning</strong>: adjusting a trained model for a task.
+          </li>
+          <li>A smaller model that is well trained.</li>
+        </ul>
+        <p>
+          A <strong>trade-off</strong> is a gain in one thing that costs
+          something else. Bigger models can need more memory, more time and
+          energy to run, and more money to train. How much depends on the design
+          and the setup. A bigger model is a choice with costs, not a free
+          upgrade.
+        </p>
+        <div className={styles.quickQuestions}>
+          <h3>Quick questions</h3>
+          <dl>
+            <div>
+              <dt>Does a bigger model always do better?</dt>
+              <dd>
+                No. Bigger often helped, but a bigger model is not guaranteed to
+                be better on every task, and data, training and the task also
+                matter.
+              </dd>
+            </div>
+            <div>
+              <dt>Is the curve in this lesson measured data?</dt>
+              <dd>
+                No. It is an illustrative curve, drawn to show the shape of the
+                idea.
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+      <Check
+        id="check"
+        question="A team's model is larger than before and its overall quality improved, but it still makes one kind of mistake on its task. What is the best reading?"
+        options={[
+          "Overall quality improved, so every kind of mistake must have improved too, and the team can stop checking.",
+          "Gains from size may be small here, so the team should also check the data, the training and the task, since the mistake does not show its cause.",
+          "The mistake proves the model has too few parameters, so the team should add parameters.",
+        ]}
+        correct={1}
+        wrongFeedback={[
+          "Overall quality can rise while one kind of mistake stays. An average hides specific errors, so the team should check them directly.",
+          "",
+          "One mistake does not show what caused it. It could come from the data, the training or the task.",
+        ]}
+        explanation="Gains from size can slow, so other levers may target the mistake. The scenario shows that overall quality improved and one mistake remained. It does not show the cause."
+      />
+      <section id="takeaway">
+        <div className="takeaway-card">
+          <span className="eyebrow">THE TAKEAWAY</span>
+          <h2 tabIndex={-1}>Take this with you.</h2>
+          <p>
+            Scaling often means growing the model, its data and its compute
+            together. It helped, but each extra step tends to buy less, and
+            gains usually come with trade-offs. Treat bigger as one lever among
+            several, not as the answer to every problem.
+          </p>
+        </div>
+        <Link className="text-link" href="/learn/genai-basics/c2-05">
+          Review: Parameters and model size →
+        </Link>
+      </section>
+    </LessonFrame>
+  );
+}

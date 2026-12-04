@@ -1,0 +1,22 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c7-05",
+  "title": "Scaling: why bigger helped and its limits",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Bigger helped in experiments where three inputs grew together."
+    },
+    {
+      "id": "inputs",
+      "title": "Scaling often means growing three things together."
+    },
+    { "id": "curve", "title": "Bigger helped, but the gains slowed." },
+    { "id": "lab", "title": "Each step buys less." },
+    { "id": "flattening", "title": "Why the curve may flatten." },
+    { "id": "levers", "title": "Scaling is not the only lever." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
