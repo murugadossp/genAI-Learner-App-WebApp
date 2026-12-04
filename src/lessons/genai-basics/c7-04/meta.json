@@ -1,0 +1,23 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c7-04",
+  "title": "Fine-tuning and adapters",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "new-examples",
+      "title": "Fine-tuning changes the weights with new examples."
+    },
+    {
+      "id": "full-or-adapter",
+      "title": "Full fine-tuning or an adapter: what gets trained."
+    },
+    { "id": "lab", "title": "Attach an adapter and see what trains." },
+    {
+      "id": "facts",
+      "title": "Give the assistant changing facts when it answers."
+    },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
