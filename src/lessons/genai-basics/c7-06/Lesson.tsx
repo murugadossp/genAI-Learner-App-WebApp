@@ -154,6 +154,11 @@ export default function Lesson() {
 
       <section id="lab">
         <h2 tabIndex={-1}>Try the toy in this order.</h2>
+        <p>
+          The toy answers one question: should you bring an umbrella? It answers
+          YES or NO. The <strong>normal run</strong> is the toy with no signal
+          switched off.
+        </p>
         <ol>
           <li>Choose a rainy message first, such as Rain all afternoon.</li>
           <li>
