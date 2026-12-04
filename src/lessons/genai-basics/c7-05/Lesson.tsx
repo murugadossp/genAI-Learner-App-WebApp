@@ -27,8 +27,8 @@ export default function Lesson() {
           and making models larger with more data and compute has become a
           common way for teams building artificial intelligence (AI) to plan.
           This lesson covers, in order: scaling, data, compute, parameters,
-          diminishing returns, trade-offs, and other levers. Each term is
-          defined before the lab uses it.
+          diminishing returns, trade-offs, and other levers. Each one has its
+          own section.
         </p>
       </section>
       <section id="inputs">
@@ -41,7 +41,7 @@ export default function Lesson() {
           amount and kind of text it learns from), or its training compute (the
           arithmetic done during training), on purpose. Often all three grow
           together. The lab below changes only training compute, to show the
-          shape of the gains. It is a plan, not a single setting.
+          shape of the improvements. It is a plan, not a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
@@ -101,11 +101,11 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Each extra step tends to buy less.</h2>
         <p>
           A <strong>gain</strong> is the rise in quality from one step to the
-          next. <strong>Diminishing returns</strong> means that when an input
-          grows by equal steps of the same kind (here, each doubling), each step
-          gives a smaller gain than the one before. In this toy, the input we
-          track is training compute, and each step is a doubling, so each
-          doubling gives a smaller gain than the doubling before it.
+          next. <strong>Diminishing returns</strong> means each further increase
+          in an input gives a smaller gain than the one before. In this toy, the
+          input we track is training compute, and each step is a doubling. Each
+          doubling adds more compute than the one before, yet it gives a smaller
+          gain.
         </p>
         <p>
           Running example: a team is making its support-email model bigger, one
