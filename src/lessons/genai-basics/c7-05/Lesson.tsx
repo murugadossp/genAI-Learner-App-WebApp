@@ -147,8 +147,8 @@ export default function Lesson() {
         </p>
         <p>
           For the team in the running example, overall quality may keep rising
-          while one specific mistake stays. A bigger model is not guaranteed to
-          fix that mistake.
+          while one specific mistake stays. More training compute is not
+          guaranteed to fix that mistake.
         </p>
       </section>
       <section id="levers">
