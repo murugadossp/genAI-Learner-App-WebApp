@@ -222,7 +222,7 @@ export default function Lesson() {
           "A probe that predicts rain from S1 shows that S1 can be read for rain on these examples, not that the answer uses it. On this message, switching S1 off left the answer unchanged, so this test gives no sign that the answer uses S1.",
           "Reading a signal does not show that the answer uses it. That needs a test, like switching the signal off.",
           "",
-          "This toy shows that a written explanation can be checked against a test. It does not show that no model can be explained.",
+          "The lab lets you compare a written explanation with the probe and the switch tests. It does not show that no model can be explained.",
         ]}
       />
       <div className={styles.quick}>

@@ -34,7 +34,11 @@ export function ProbeLab() {
     : "No, because the message does not mention rain.";
 
   return (
-    <div className={styles.probeLab} aria-labelledby={groupId + "-title"}>
+    <div
+      className={styles.probeLab}
+      role="region"
+      aria-labelledby={groupId + "-title"}
+    >
       <h3 id={groupId + "-title"}>Toy probe lab</h3>
       <p className="micro">
         Step 1: choose a message. Step 2: read the probe and compare it with the
