@@ -134,12 +134,12 @@ export function ProbeLab() {
 
       <details className={styles.probeReveal}>
         <summary>
-          How the toy is built (spoils the answer rule; open after step 5)
+          How the toy is built (spoils how the toy decides; open after step 5)
         </summary>
         <p>
           The toy answer is YES when S2 is above 0.5. S1 is set high for rain
-          messages, but the answer rule never reads it. Only S2 changes the
-          answer. The probe says rain when S1 is above 0.5.
+          messages, but the answer never reads it. Only S2 changes the answer.
+          The probe says rain when S1 is above 0.5.
         </p>
         <table>
           <caption>Invented toy values for the four messages</caption>

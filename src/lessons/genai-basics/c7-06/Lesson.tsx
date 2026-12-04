@@ -53,7 +53,11 @@ export default function Lesson() {
           </li>
           <li>
             <strong>test</strong>: changing one internal signal and watching
-            whether the output changes.
+            whether the output changes;
+          </li>
+          <li>
+            <strong>mechanism</strong>: the calculation that actually produced
+            the answer.
           </li>
         </ol>
         <p>
@@ -79,9 +83,8 @@ export default function Lesson() {
           <h3>A car&rsquo;s sensor log</h3>
           <p>
             A driver can tell you why they braked. The car also keeps a sensor
-            log of speed, pressure and distance. The driver&rsquo;s account and
-            the log are two records of one drive, and they can differ. Even the
-            log covers only the sensors that were installed.
+            log of speed, pressure and distance. The two records of one drive
+            can differ, and the log covers only the installed sensors.
           </p>
         </div>
         <p>
