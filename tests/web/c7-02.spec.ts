@@ -15,7 +15,7 @@ const EXPECTED_ALTS: Record<string, string> = {
   "add-noise":
     "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise.",
   denoise:
-    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture.",
+    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. Many steps make the final picture.",
 };
 
 async function setTheme(page: Page, theme: "light" | "dark") {
@@ -24,26 +24,6 @@ async function setTheme(page: Page, theme: "light" | "dark") {
     theme,
   );
   await page.emulateMedia({ colorScheme: theme });
-}
-
-function parseRgb(color: string): [number, number, number] {
-  const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
-  if (!match) throw new Error(`Unable to parse RGB color: ${color}`);
-  return [Number(match[1]), Number(match[2]), Number(match[3])];
-}
-
-function relativeLuminance([r, g, b]: [number, number, number]): number {
-  const toLinear = (c: number) => {
-    const s = c / 255;
-    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
-  };
-  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
-}
-
-function contrastRatio(fg: string, bg: string): number {
-  const l1 = relativeLuminance(parseRgb(fg));
-  const l2 = relativeLuminance(parseRgb(bg));
-  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
 }
 
 for (const width of [390, 768, 1440]) {
@@ -174,6 +154,7 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
       name: "Shown values at step 5. Rows and columns count from 0.",
     }),
   ).toBeVisible();
+  await expect(slider).toHaveAccessibleDescription(/Toy path, not a model run/);
   await expect(slider).toHaveAttribute(
     "aria-valuetext",
     "Step 5 of 10: 50% picture, 50% static. Cell row 2, column 2 shows 5.5.",
@@ -194,6 +175,9 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
   }
 
   await lab.getByRole("button", { name: "Back to static" }).click();
+  await expect(lab.getByRole("status")).toContainText(
+    "Reset to static: step 0 of 10",
+  );
   await expect(slider).toHaveValue("0");
   await expect(lab.getByTestId("cell-2-2")).toHaveText("2.0");
   for (let row = 0; row < 6; row++) {
@@ -266,7 +250,9 @@ test("c7-02 image renders and the figure has a caption (dark, 1440)", async ({
   await setTheme(page, "dark");
   await page.goto("/learn/genai-basics/c7-02");
   const figure = page.locator("#denoise figure");
-  await expect(figure.locator("figcaption")).toContainText("One step is shown");
+  await expect(figure.locator("figcaption")).toContainText(
+    "One simplified step is shown",
+  );
   await expect(figure.locator("img")).toHaveAttribute("src", /denoising/);
   await expect
     .poll(() =>

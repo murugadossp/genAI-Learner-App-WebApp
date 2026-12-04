@@ -16,13 +16,15 @@ const WORKED_COL = 2;
 export function DenoisingLab() {
   const [step, setStep] = useState(0);
   const sliderId = useId();
+  const noteId = useId();
+  const [announcement, setAnnouncement] = useState("");
   const captionId = useId();
   const worked = shownValue(WORKED_ROW, WORKED_COL, step);
   const signalPercent = Math.round((step / MAX_STEP) * 100);
 
   return (
     <div className={styles.lab} data-testid="denoising-lab">
-      <p className={styles.labNote}>
+      <p className={styles.labNote} id={noteId}>
         <strong>Toy path, not a model run.</strong> The lab starts from fixed
         static and steps toward a glowing ball with a straight-line blend of the
         known picture. A trained denoiser does not know the picture; in the
@@ -90,6 +92,7 @@ export function DenoisingLab() {
             step={1}
             value={step}
             onChange={(event) => setStep(Number(event.target.value))}
+            aria-describedby={noteId}
             aria-valuetext={`Step ${step} of ${MAX_STEP}: ${signalPercent}% picture, ${100 - signalPercent}% static. Cell row ${WORKED_ROW}, column ${WORKED_COL} shows ${formatValue(worked)}.`}
             className={styles.slider}
           />
@@ -102,9 +105,20 @@ export function DenoisingLab() {
             {formatValue(worked)}. It is picture 9 and noise 2 blended at this
             step.
           </p>
-          <button type="button" onClick={() => setStep(0)}>
+          <button
+            type="button"
+            onClick={() => {
+              setStep(0);
+              setAnnouncement(
+                "Reset to static: step 0 of 10. The grid shows static.",
+              );
+            }}
+          >
             Back to static
           </button>
+          <p role="status" aria-live="polite" className="visually-hidden">
+            {announcement}
+          </p>
         </div>
       </div>
     </div>

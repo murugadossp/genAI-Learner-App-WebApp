@@ -77,10 +77,12 @@ export default function Lesson() {
           Training covers real pictures with noise, step by step.
         </h2>
         <p>
-          The <strong>forward process</strong> takes a clean training picture
-          and adds a little noise at each step, until the last step is close to
-          pure noise. Training shows the model many noisy versions of real
-          pictures, at many steps, so it can learn to undo the noise.
+          The <strong>forward process</strong> describes how a clean training
+          picture is covered by noise over many steps, until the last step is
+          close to pure noise. Training does not walk that chain one step at a
+          time. It samples one step, builds that noisy picture directly from the
+          clean picture, and asks the network to predict the noise in it. The
+          chain describes the same process.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
@@ -90,9 +92,10 @@ export default function Lesson() {
             + (1 − signal share) × 2. The signal share is the fraction of the
             picture kept, so a signal share of 1 gives 9. A signal share of 0.5
             gives 5.5. A signal share of 0 gives 2. The original DDPM method
-            uses a fixed schedule of steps; other methods vary the noise levels
-            or step sizes, and the straight line here is a simplification that
-            keeps the arithmetic easy.
+            (denoising diffusion probabilistic model) uses a fixed schedule of
+            steps; other methods vary the noise levels or step sizes, and the
+            straight line here is a simplification that keeps the arithmetic
+            easy.
           </p>
         </div>
         <figure className={styles.figure}>
@@ -129,13 +132,17 @@ export default function Lesson() {
           starts from random static, asks the denoiser for its prediction, and
           uses that prediction and the step number to compute the next, usually
           less noisy, picture. It repeats until the last step. In the standard
-          DDPM method (denoising diffusion probabilistic model), the update also
-          rescales the picture and, on most steps, adds a little fresh noise.
+          DDPM method, the update also rescales the picture and, on most steps,
+          adds a little fresh noise. The one-step picture below is therefore a
+          simplified sampler step: it shows the prediction and the removal, but
+          leaves out the rescaling and the fresh noise.
         </p>
         <p>
-          Standard iterative setups often use tens of steps. Some distilled
-          models (trained to reach similar results in fewer steps) generate in
-          one or a few steps, so the step count is a design choice.
+          The original DDPM paper uses 1,000 steps in its experiments. Faster
+          samplers such as DPM-Solver (Lu et al., 2022) use far fewer steps, and
+          some distilled models (trained to reach similar results in fewer
+          steps) generate in one or a few steps, so the step count is a design
+          choice.
         </p>
         <p>
           Many systems run this loop in a latent space: a compressed, smaller
@@ -145,12 +152,13 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Remove a little noise. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: Each step removes only a little noise. The denoiser predicts the noise. Many steps make the final picture."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. Many steps make the final picture."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
-            One step is shown. The sampler repeats steps like this until a new
-            picture appears.
+            One simplified step is shown. The sampler repeats steps like this,
+            with the rescaling and fresh noise left out, until a new picture
+            appears.
           </figcaption>
         </figure>
         <p>
@@ -281,10 +289,10 @@ export default function Lesson() {
         correct={2}
         explanation="Standard diffusion starts from noise and repeatedly removes noise in small steps. Autoregressive models and GANs are other approaches."
         wrongFeedback={[
-          "Not quite. A standard diffusion model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
-          "Not quite. Diffusion is one family. Autoregressive models and GANs are other approaches.",
+          "A standard diffusion model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
+          "Diffusion is one family. Autoregressive models and GANs are other approaches.",
           "",
-          "Not quite. Standard diffusion repeats denoising steps. Some distilled models can generate in one or a few steps, so one step is possible but not always the case.",
+          "Standard diffusion repeats denoising steps. Some distilled models can generate in one or a few steps, so one step is possible but not always the case.",
         ]}
       />
 
@@ -292,9 +300,10 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Take this with you.</h2>
         <p>
           A diffusion model learns to undo noise. Standard iterative diffusion
-          starts from static and repeats small noise-removing steps. The output
-          is produced from learned weights, but a close copy of a training image
-          can still happen.
+          starts from static and repeats sampler steps that each remove some
+          noise (a simplified picture of the sampler). The output is produced
+          from learned weights, but a close copy of a training image can still
+          happen.
         </p>
       </section>
     </LessonFrame>
