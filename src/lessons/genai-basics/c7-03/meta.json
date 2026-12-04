@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c7-03",
   "title": "Alignment and preference training",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "comparisons",
