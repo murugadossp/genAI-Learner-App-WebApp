@@ -96,7 +96,7 @@ export default function Lesson() {
           </figcaption>
         </figure>
         <p>
-          Published studies have measured how error changes with size, data and
+          Some published studies report how error changes with size, data and
           compute under specific training setups. This lesson does not check
           those studies or quote their results. Treat any trend in them as
           unverified here, and read the original work before relying on it.
