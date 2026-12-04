@@ -211,9 +211,7 @@ test("c7-02 practice answers reveal on demand and check feedback works", async (
   await expect(firstAnswer.getByText("6.9", { exact: false })).toBeVisible();
   await secondAnswer.locator("summary").click();
   await expect(secondAnswer).toHaveAttribute("open", "");
-  await expect(
-    secondAnswer.getByText("Step 0", { exact: false }),
-  ).toBeVisible();
+  await expect(secondAnswer.getByText("2.0", { exact: false })).toBeVisible();
 
   const check = page.locator("#check");
   const wrongOption = check.getByLabel(

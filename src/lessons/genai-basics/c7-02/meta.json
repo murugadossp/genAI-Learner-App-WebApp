@@ -30,7 +30,7 @@
     },
     {
       "id": "memorisation",
-      "title": "Learned generation is not a lookup, but close copies can happen."
+      "title": "A standard diffusion model is not a lookup, but close copies can happen."
     },
     {
       "id": "check",

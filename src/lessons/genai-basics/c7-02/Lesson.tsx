@@ -108,7 +108,8 @@ export default function Lesson() {
           />
           <figcaption className="micro">
             The arrows show how noise builds up. During training, the model gets
-            a noisy picture built directly at one sampled step.
+            a noisy picture built directly at one sampled step. The picture is
+            an illustration; the lab uses the 6x6 grid.
           </figcaption>
         </figure>
         <p>
@@ -162,20 +163,22 @@ export default function Lesson() {
           <figcaption className="micro">
             One simplified step is shown. The figure leaves out rescaling and
             fresh noise. The sampler repeats its update until a new picture
-            appears.
+            appears. The figure also leaves out the text prompt that text-guided
+            models take.
           </figcaption>
         </figure>
         <p>
           Everyday example: sharpening a blurry photo in an editor, one small
           adjustment at a time. The editor does not predict noise, so this is an
-          analogy for the repeated small steps only.
+          analogy for the repeated small steps only. Blur is not noise, so this
+          matches only the repeated small steps.
         </p>
       </section>
 
       <section id="practice">
         <h2 tabIndex={-1}>Predict before you reveal.</h2>
         <p>
-          At step k of 10, the picture share is k out of 10. Step 5 is 50%
+          At step k of 10, the signal share is k out of 10. Step 5 is 50%
           picture and 50% static.
         </p>
         <div className={styles.quickQuestions}>
@@ -195,13 +198,14 @@ export default function Lesson() {
             </div>
             <div>
               <dt>
-                Before you press Back to static: where is the slider after the
-                reset?
+                Before you press Back to static: what does cell (2, 2) show
+                after the reset?
               </dt>
               <dd>
                 <details>
                   <summary>Show answer for the reset prediction</summary>
-                  Step 0. The grid is static, with no picture in it.
+                  2.0. The grid is static, so the cell shows its noise value, 2,
+                  with no picture in it.
                 </details>
               </dd>
             </div>
@@ -236,14 +240,16 @@ export default function Lesson() {
 
       <section id="memorisation">
         <h2 tabIndex={-1}>
-          Learned generation is not a lookup, but close copies can happen.
+          A standard diffusion model is not a lookup, but close copies can
+          happen.
         </h2>
         <p>
           A standard diffusion model does not keep a library of pictures to copy
-          from. It keeps <strong>learned weights</strong>, the numbers adjusted
-          during training. In the standard sampler described in the denoising
-          section, a generated image is computed from learned weights and random
-          static, so no stored picture is looked up.
+          from, though its weights can still hold close copies of some training
+          images. It keeps <strong>learned weights</strong>, the numbers
+          adjusted during training. In the standard sampler described in the
+          denoising section, a generated image is computed from learned weights
+          and random static, so no stored picture is looked up.
         </p>
         <p>
           That does not rule out close copies. <strong>Memorisation</strong>{" "}
@@ -293,7 +299,7 @@ export default function Lesson() {
         correct={2}
         explanation="Standard diffusion starts from noise and repeatedly removes noise in small steps. Autoregressive models and GANs are other approaches."
         wrongFeedback={[
-          "A standard diffusion model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, not the usual method.",
+          "A standard diffusion model does not keep a library of training pictures to copy. It keeps learned weights. Close copies are a separate risk, covered in the memorisation section.",
           "Diffusion is one family. Autoregressive models and GANs are other approaches.",
           "",
           "Standard diffusion repeats denoising steps. Some distilled models can generate in one or a few steps, so one step is possible but not always the case.",
