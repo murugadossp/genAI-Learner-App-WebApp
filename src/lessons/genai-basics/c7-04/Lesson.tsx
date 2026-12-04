@@ -48,7 +48,8 @@ export default function Lesson() {
           <strong>parameters</strong>. A parameter that training is not allowed
           to change is <strong>frozen</strong>. An <strong>adapter</strong> is a
           small trainable add-on attached to a frozen base model. The next
-          section compares adapters with full fine-tuning.
+          section compares two ways to train: <strong>full fine-tuning</strong>,
+          where every weight and bias may change, and adapters.
         </p>
         <div className={styles.example}>
           <strong>Running example: Spoke &amp; Gear</strong>
@@ -70,14 +71,14 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={adapterVisual}
-            alt="Diagram titled Fine-tuning with an adapter: new example documents train a small adapter block that clips onto a frozen large model, while the model's original weights stay fixed. The trained model then gives an adapted answer. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts."
+            alt="Diagram titled Fine-tuning with an adapter with two separate flows. Train: new example documents feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            The arrows show two stages. New examples train the adapter while the
-            large model stays frozen. Then the trained model gives an adapted
-            answer. The next section explains the choice between adapters and
-            full fine-tuning.
+            The diagram has two separate flows. Train: new examples train the
+            adapter while the large model stays frozen. Answer: a new question
+            goes into the model, and the adapted answer comes out. The next
+            sections compare the two training options and count the weights.
           </figcaption>
         </figure>
       </section>
@@ -105,7 +106,9 @@ export default function Lesson() {
             An <strong>adapter</strong> is one kind of PEFT. The base model’s
             weights stay as they were, and the small adapter is what gets
             trained and saved. Some real setups also train a few other
-            parameters, such as normalization settings or an output layer.
+            parameters, such as normalization settings (small numbers that
+            rescale a layer’s outputs) or an output layer (the final layer that
+            scores possible replies).
           </li>
         </ul>
         <p>
@@ -121,8 +124,8 @@ export default function Lesson() {
         <ul>
           <li>
             The LoRA paper reports up to about 10,000 times fewer trainable
-            parameters than full fine-tuning, for GPT-3 with 175 billion
-            parameters.
+            parameters than full fine-tuning, for GPT-3, an earlier large
+            language model with 175 billion parameters.
           </li>
           <li>
             Houlsby and colleagues (2019) added adapters to BERT-Large, a large
@@ -144,6 +147,31 @@ export default function Lesson() {
 
       <section id="lab">
         <h2 tabIndex={-1}>Attach an adapter and see what trains.</h2>
+        <div className={styles.example}>
+          <strong>Worked example: count the trainable weights</strong>
+          <p>
+            Take a toy model with six blocks, each holding 1,000 weights. These
+            are invented numbers, as in the lab.
+          </p>
+          <ol>
+            <li>
+              <strong>Full fine-tuning.</strong> All six blocks are trainable,
+              so all 6,000 weights can change. Training saves a new copy of the
+              whole model: 6,000 weights.
+            </li>
+            <li>
+              <strong>Adapter.</strong> The 6,000 base weights stay frozen. Each
+              block gets a 50-weight adapter, and only the adapters are
+              trainable: 6 × 50 = 300 weights. The saved result is the
+              300-weight adapter, kept next to the original model.
+            </li>
+            <li>
+              <strong>Compare.</strong> With adapters, the trainable share is
+              300 of 6,300 total weights, about 5%. Real models differ, and the
+              share depends on the method and design.
+            </li>
+          </ol>
+        </div>
         <p>
           The lab below uses invented toy numbers, not a real model. The stack
           has six blocks, and each block has 1,000 weights. In adapter mode,
@@ -174,7 +202,8 @@ export default function Lesson() {
         <p>
           A common belief is that training on documents makes a model know those
           facts, so it can give them back later. Fine-tuning can teach a model
-          some facts, but recall is unreliable.
+          some facts, but in the studies below, recall of newly taught facts was
+          often unreliable. Treat this as a tendency, not a guarantee.
         </p>
         <p>
           Training changes weights so that replies follow the examples. It does

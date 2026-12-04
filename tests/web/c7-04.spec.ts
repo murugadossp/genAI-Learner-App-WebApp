@@ -8,7 +8,7 @@ const screenshotDir = join(tmpdir(), "c7-04-rendered");
 mkdirSync(screenshotDir, { recursive: true });
 
 const IMAGE_ALT =
-  "Diagram titled Fine-tuning with an adapter: new example documents train a small adapter block that clips onto a frozen large model, while the model's original weights stay fixed. The trained model then gives an adapted answer. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts.";
+  "Diagram titled Fine-tuning with an adapter with two separate flows. Train: new example documents feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts.";
 
 for (const width of [390, 768, 1440]) {
   for (const theme of ["light", "dark"] as const) {
@@ -182,5 +182,116 @@ test("c7-04 quiz feedback, retry, and theme switch keeps lab state", async ({
   await expect(lab.getByRole("status")).toContainText(
     "The base blocks are unchanged",
   );
+  await expect(feedback).toContainText("✓ Correct.");
+});
+
+function parseRgb(color: string): [number, number, number] {
+  const match = color.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+  if (!match) throw new Error(`Unable to parse RGB color: ${color}`);
+  return [Number(match[1]), Number(match[2]), Number(match[3])];
+}
+
+function relativeLuminance([r, g, b]: [number, number, number]): number {
+  const toLinear = (c: number) => {
+    const s = c / 255;
+    return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+  };
+  return 0.2126 * toLinear(r) + 0.7152 * toLinear(g) + 0.0722 * toLinear(b);
+}
+
+function contrastRatio(fg: string, bg: string): number {
+  const l1 = relativeLuminance(parseRgb(fg));
+  const l2 = relativeLuminance(parseRgb(bg));
+  return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+for (const theme of ["light", "dark"] as const) {
+  test(`c7-04 ${theme}: lab status text and Train button contrast (measured)`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 900 });
+    await page.emulateMedia({ colorScheme: theme });
+    await page.addInitScript(
+      (value) => localStorage.setItem("genai-theme", value),
+      theme,
+    );
+    await page.goto("/learn/genai-basics/c7-04");
+    const lab = page.getByTestId("adapter-lab");
+    const block = lab.getByTestId("lab-block").first();
+    const status = block.locator("span").nth(2);
+    const colors = await block.evaluate(
+      (element, statusElement) => {
+        const statusStyle = getComputedStyle(statusElement as Element);
+        return {
+          blockBg: getComputedStyle(element as Element).backgroundColor,
+          statusFg: statusStyle.color,
+        };
+      },
+      await status.elementHandle(),
+    );
+    expect(
+      contrastRatio(colors.statusFg, colors.blockBg),
+    ).toBeGreaterThanOrEqual(4.5);
+    const train = lab.getByRole("button", { name: "Train on new examples" });
+    const buttonColors = await train.evaluate((element) => {
+      const style = getComputedStyle(element as Element);
+      return { fg: style.color, bg: style.backgroundColor };
+    });
+    expect(
+      contrastRatio(buttonColors.fg, buttonColors.bg),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+}
+
+test("c7-04 keyboard and focus: lab and quiz", async ({ page }) => {
+  await page.setViewportSize({ width: 768, height: 900 });
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.addInitScript(() => localStorage.setItem("genai-theme", "light"));
+  await page.goto("/learn/genai-basics/c7-04");
+
+  const lab = page.getByTestId("adapter-lab");
+  const full = lab.getByRole("radio", { name: "Full fine-tuning" });
+  const adapter = lab.getByRole("radio", { name: /Adapter \(small add-on\)/ });
+  await full.focus();
+  await expect(full).toBeFocused();
+  await page.keyboard.press("ArrowDown");
+  await expect(adapter).toBeChecked();
+  await expect(adapter).toBeFocused();
+  await expect(lab.getByRole("status")).toContainText("Adapter selected.");
+
+  await page.keyboard.press("Tab");
+  const train = lab.getByRole("button", { name: "Train on new examples" });
+  await expect(train).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(lab.getByRole("status")).toContainText(
+    "The base blocks are unchanged; 6 adapters were updated.",
+  );
+  await expect(train).toBeFocused();
+
+  const check = page.locator("#check");
+  const wrong = check.getByRole("radio", { name: /Fine-tune once/ });
+  const right = check.getByRole("radio", { name: /Train an adapter/ });
+  const feedback = check.getByRole("status");
+  await wrong.focus();
+  await page.keyboard.press("Space");
+  await expect(wrong).toBeChecked();
+  await page.keyboard.press("Tab");
+  const checkButton = check.getByRole("button", { name: "Check answer →" });
+  await expect(checkButton).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(feedback).toContainText("Not quite.");
+  await page.keyboard.press("Tab");
+  const retry = check.getByRole("button", { name: "Try again" });
+  await expect(retry).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(check.getByRole("radio").first()).toBeFocused();
+  await expect(feedback).toBeEmpty();
+
+  await right.focus();
+  await page.keyboard.press("Space");
+  await expect(right).toBeChecked();
+  await page.keyboard.press("Tab");
+  await expect(checkButton).toBeFocused();
+  await page.keyboard.press("Enter");
   await expect(feedback).toContainText("✓ Correct.");
 });
