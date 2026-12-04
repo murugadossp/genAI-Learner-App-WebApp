@@ -19,7 +19,7 @@ export default function Lesson() {
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>
-          Some experiments show bigger helped when three inputs grew together.
+          Some reports say bigger helped when three inputs grew together.
         </h2>
         <p>
           Over recent years, many teams made models larger and trained them on
@@ -98,12 +98,12 @@ export default function Lesson() {
       <section id="lab">
         <h2 tabIndex={-1}>Each step buys less.</h2>
         <p>
-          <strong>Diminishing returns</strong> means that when an input grows by
-          equal steps of the same kind (here, each doubling), each step gives a
-          smaller gain than the one before. A <strong>gain</strong> is the rise
-          in quality from one step to the next. In this toy, the input we track
-          is training compute, and each step is a doubling, so each doubling
-          gives a smaller gain than the doubling before it.
+          A <strong>gain</strong> is the rise in quality from one step to the
+          next. <strong>Diminishing returns</strong> means that when an input
+          grows by equal steps of the same kind (here, each doubling), each step
+          gives a smaller gain than the one before. In this toy, the input we
+          track is training compute, and each step is a doubling, so each
+          doubling gives a smaller gain than the doubling before it.
         </p>
         <p>
           Running example: a team is making its support-email model bigger, one
