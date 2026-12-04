@@ -117,17 +117,20 @@ export default function Lesson() {
           colleagues changed the input in ways that did not change the task, and
           found that the models&rsquo; step-by-step reasoning, written before
           the answer, often did not mention the change that had shifted their
-          answers. Their abstract reports that such explanations can
-          systematically misrepresent the true reason for a prediction. That
-          result is for the models and tasks they tested. It does not show that
-          every written explanation is wrong.
+          answers.
+        </p>
+        <p>
+          Their abstract reports that such explanations can systematically
+          misrepresent the true reason for a prediction. That result is for the
+          models and tasks they tested. It does not show that every written
+          explanation is wrong.
         </p>
         <p>
           Everyday example: a friend says &ldquo;I chose the blue shirt because
           it suits me.&rdquo; That may be true, but the friend may also have
-          chosen it because it was on top of the pile. Their reason sounds
-          reasonable either way.
+          chosen it because it was on top of the pile.
         </p>
+        <p>Either way, the reason sounds reasonable.</p>
       </section>
 
       <section id="probe">
@@ -135,15 +138,21 @@ export default function Lesson() {
         <p>
           A <strong>probe</strong> is a simple rule fitted to internal signals.
           It tries to read a property from them, such as whether a message is
-          about rain. A probe is a way to look inside, but it reads only the
-          signals it is given.
+          about rain.
+        </p>
+        <p>
+          A probe is a way to look inside, but it reads only the signals it is
+          given.
         </p>
         <p>
           A probe that succeeds on the examples tested shows that the property
           can be predicted from those signals. It does not show why the
-          prediction works. It does not show that the model uses that signal to
-          decide its answer. Those are two different questions, and a test is
-          needed for the second one.
+          prediction works.
+        </p>
+        <p>
+          It does not show that the model uses that signal to decide its answer.
+          Those are two different questions, and a test is needed for the second
+          one.
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.
@@ -237,15 +246,14 @@ export default function Lesson() {
         <ul>
           <li>
             <strong>Does a written explanation show the mechanism?</strong> Not
-            on its own. It is an output and needs checking against other
-            evidence.
+            on its own; it is an output and needs other evidence.
           </li>
           <li>
             <strong>
               Does a successful probe prove the model uses a signal?
             </strong>{" "}
-            No. On the examples tested, it shows the property can be predicted
-            from the signals. A test is needed to show use.
+            No. On the examples tested, it shows predictability; a test is
+            needed to show use.
           </li>
         </ul>
       </div>
