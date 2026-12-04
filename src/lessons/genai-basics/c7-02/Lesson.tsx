@@ -77,12 +77,14 @@ export default function Lesson() {
           The forward process gradually replaces image signal with noise.
         </h2>
         <p>
-          The <strong>forward process</strong> describes how a clean training
-          picture is covered by noise over many steps, until the last step is
-          close to pure noise. Training does not walk that chain one step at a
-          time. It samples one step, builds that noisy picture directly from the
-          clean picture, and asks the network to predict the noise in it. The
-          chain describes the same process.
+          The <strong>forward process</strong> describes a clean training
+          picture losing its signal (its share of the picture's values) and
+          gaining noise over many steps. At each step the picture is weakened
+          and random noise is added, until the last step is close to pure noise.
+          Training does not walk that chain one step at a time. It samples one
+          step, builds that noisy picture directly from the clean picture, and
+          asks the network to predict the noise in it. The chain describes the
+          same process.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
@@ -125,8 +127,8 @@ export default function Lesson() {
           neural network trained to predict the noise in a noisy picture. It
           takes the current picture and the current step number, and for
           text-guided images also the encoded <strong>text prompt</strong> (the
-          prompt turned into a vector of numbers, as in Lesson 7.1). It outputs
-          its noise prediction.
+          prompt represented as numbers by an encoder, as in Lesson 7.1). It
+          outputs its noise prediction.
         </p>
         <p>
           A <strong>sampler</strong> is the loop that makes a new image. It
