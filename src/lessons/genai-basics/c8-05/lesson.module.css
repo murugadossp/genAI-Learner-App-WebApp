@@ -260,7 +260,8 @@ button.stepBtn[aria-pressed="true"]:not(:disabled):hover {
 }
 
 .chunkCardDimmed {
-  opacity: 0.72;
+  border-style: dashed;
+  background: var(--bg);
 }
 
 .chunkHeader {
