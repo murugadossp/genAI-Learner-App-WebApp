@@ -8,7 +8,7 @@ import styles from "./lesson.module.css";
 const messages = [
   { id: "m1", text: "Rain all afternoon.", rain: true, s1: 0.9, s2: 0.8 },
   { id: "m2", text: "Sunny with light wind.", rain: false, s1: 0.1, s2: 0.2 },
-  { id: "m3", text: "Showers likely by noon.", rain: true, s1: 0.8, s2: 0.7 },
+  { id: "m3", text: "Rain likely by noon.", rain: true, s1: 0.8, s2: 0.7 },
   {
     id: "m4",
     text: "Bring sunscreen to the beach.",
@@ -41,9 +41,10 @@ export function ProbeLab() {
     >
       <h3 id={groupId + "-title"}>Toy probe lab</h3>
       <p className="micro">
-        Step 1: choose a rainy message first. Step 2: read the probe and the
-        written explanation. Step 3: note the normal-run answer. Steps 4 and 5:
-        switch off one signal at a time.
+        The normal run is the model with no signal switched off. Step 1: choose
+        a rainy message first. Step 2: read the probe and the written
+        explanation. Step 3: note the normal-run answer. Steps 4 and 5: switch
+        off one signal at a time.
       </p>
 
       <div
