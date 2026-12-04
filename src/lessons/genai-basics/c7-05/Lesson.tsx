@@ -24,10 +24,11 @@ export default function Lesson() {
         <p>
           Over recent years, many teams made models larger and trained them on
           more text with more computing power. Some reported results improved,
-          and scaling has become a common way for teams building artificial
-          intelligence (AI) to plan. This lesson covers, in order: scaling,
-          data, compute, parameters, diminishing returns, and trade-offs. Each
-          term is defined before the lab uses it.
+          and making models larger with more data and compute has become a
+          common way for teams building artificial intelligence (AI) to plan.
+          This lesson covers, in order: scaling, data, compute, parameters,
+          diminishing returns, trade-offs, and other levers. Each term is
+          defined before the lab uses it.
         </p>
       </section>
       <section id="inputs">
@@ -35,12 +36,12 @@ export default function Lesson() {
           Scaling often means growing three things together.
         </h2>
         <p>
-          <strong>Scaling</strong> means growing a model&apos;s size, its
-          training data (the amount and kind of text it learns from), or its
-          training compute (the arithmetic done during training), on purpose.
-          Often all three grow together. The lab below changes only training
-          compute, to show the shape of the gains. It is a plan, not a single
-          setting.
+          <strong>Scaling</strong> means growing a model&apos;s size (its
+          parameter count, defined in the list below), its training data (the
+          amount and kind of text it learns from), or its training compute (the
+          arithmetic done during training), on purpose. Often all three grow
+          together. The lab below changes only training compute, to show the
+          shape of the gains. It is a plan, not a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
@@ -97,7 +98,7 @@ export default function Lesson() {
         </p>
       </section>
       <section id="lab">
-        <h2 tabIndex={-1}>Each step buys less.</h2>
+        <h2 tabIndex={-1}>Each extra step tends to buy less.</h2>
         <p>
           A <strong>gain</strong> is the rise in quality from one step to the
           next. <strong>Diminishing returns</strong> means that when an input
