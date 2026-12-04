@@ -162,8 +162,8 @@ export default function Lesson() {
             <li>
               <strong>Adapter.</strong> The 6,000 base weights stay frozen. Each
               block gets a 50-weight adapter, and only the adapters are
-              trainable: 6 × 50 = 300 weights. The saved result is the
-              300-weight adapter, kept next to the original model.
+              trainable: 6 × 50 = 300 weights. The saved result is six 50-weight
+              adapters, 300 weights in total, kept next to the original model.
             </li>
             <li>
               <strong>Compare.</strong> With adapters, the trainable share is
