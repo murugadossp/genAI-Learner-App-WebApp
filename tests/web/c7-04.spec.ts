@@ -134,7 +134,7 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
     await expect(blocks.nth(i)).toContainText("Adapter: 50 weights, updated");
   }
   await expect(lab).toContainText(
-    "What would be saved: six 50-weight adapters, 300 weights in total",
+    "What would be saved: 6 adapters of 50 weights each, 300 in total",
   );
   await expect(lab.getByRole("status")).toContainText(
     "The base blocks are unchanged; 6 adapters were updated.",
