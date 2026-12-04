@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c8-03",
   "title": "Semantic search and vector databases",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",
