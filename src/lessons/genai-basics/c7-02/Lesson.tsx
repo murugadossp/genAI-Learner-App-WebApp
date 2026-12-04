@@ -77,13 +77,12 @@ export default function Lesson() {
           The forward process gradually replaces image signal with noise.
         </h2>
         <p>
-          The <strong>forward process</strong> describes a clean training
-          picture losing its signal and gaining noise over many steps. At each
-          step the picture is weakened and random noise is added, until the last
-          step is close to pure noise. Training does not walk that chain one
-          step at a time. It samples one step, builds that noisy picture
-          directly from the clean picture, and asks the network to predict the
-          noise in it. The chain describes the same process.
+          The <strong>forward process</strong> weakens the original picture's
+          contribution, called its image signal (the signal share in the lab
+          below), and adds random noise at each step. The last step is close to
+          pure noise. During DDPM training, the network gets a picture made
+          directly at one randomly chosen noise level and learns to predict the
+          noise used to make it. The chain describes the same process.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
@@ -135,11 +134,11 @@ export default function Lesson() {
           starts from random static, asks the denoiser for its prediction, and
           uses that prediction and the step number to compute the next, usually
           less noisy, picture. It repeats until the last step. In the standard
-          DDPM method, the update also rescales its result by a step-dependent
-          factor and, on most steps, adds a little fresh noise. The one-step
-          picture below is therefore a simplified sampler step: it shows the
-          prediction and the removal, but leaves out the rescaling and the fresh
-          noise.
+          DDPM method, the update subtracts a weighted noise prediction,
+          multiplies the result by a factor set by the step number, and adds
+          fresh noise at every step except the final one. The one-step picture
+          below is therefore a simplified sampler step: it shows the prediction
+          and the removal, but leaves out the rescaling and the fresh noise.
         </p>
         <p>
           The original DDPM paper uses 1,000 steps in its experiments. Faster
@@ -243,9 +242,9 @@ export default function Lesson() {
         </h2>
         <p>
           A standard diffusion model does not keep a library of pictures to copy
-          from, though its weights can still hold close copies of some training
-          images. It keeps <strong>learned weights</strong>, the numbers
-          adjusted during training. In the standard sampler described in the
+          from. It keeps <strong>learned weights</strong>, the numbers adjusted
+          during training, though the weights can still hold close copies of
+          some training images. In the standard sampler described in the
           denoising section, a generated image is computed from learned weights
           and random static, so no stored picture is looked up.
         </p>
@@ -308,8 +307,8 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Take this with you.</h2>
         <p>
           A diffusion model learns to undo noise. Standard iterative diffusion
-          starts from static and repeats sampler steps that each remove some
-          noise (a simplified picture of the sampler). The output is produced
+          starts from static and uses repeated sampler updates to turn it into a
+          picture (a simplified picture of the sampler). The output is produced
           from learned weights, but a close copy of a training image can still
           happen.
         </p>
