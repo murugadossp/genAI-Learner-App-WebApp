@@ -27,8 +27,8 @@ export default function Lesson() {
           and making models larger with more data and compute has become a
           common way for teams building artificial intelligence (AI) to plan.
           This lesson covers, in order: scaling, data, compute, parameters,
-          diminishing returns, trade-offs, and other levers. Each one has its
-          own section.
+          diminishing returns, trade-offs, and other levers. Each is explained
+          in the section where it is used.
         </p>
       </section>
       <section id="inputs">
