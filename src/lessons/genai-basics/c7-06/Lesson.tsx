@@ -163,8 +163,8 @@ export default function Lesson() {
           <li>Choose a rainy message first, such as Rain all afternoon.</li>
           <li>
             Read the probe on S1, then compare it with the written explanation.
-            In this toy the explanation is a fixed sentence, so it cannot
-            disagree with the probe here.
+            In this toy the explanation follows the rain label, and the four
+            messages happen to agree with the probe.
           </li>
           <li>Note the model answer in the normal run.</li>
           <li>
@@ -208,9 +208,9 @@ export default function Lesson() {
           that research.
         </p>
         <p>
-          For a related idea, see{" "}
+          For the other lessons in this chapter, see{" "}
           <Link href="/course/chapter-7">the chapter 7 course page</Link>, which
-          lists the other lessons in this chapter.
+          lists them.
         </p>
       </section>
 

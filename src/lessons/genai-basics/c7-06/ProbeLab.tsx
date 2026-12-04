@@ -77,7 +77,7 @@ export function ProbeLab() {
           </dd>
         </div>
         <div>
-          <dt>Written explanation (normal run; fixed sentence in this toy)</dt>
+          <dt>Written explanation (normal run; chosen by the rain label)</dt>
           <dd>{explanation}</dd>
         </div>
         <div>
@@ -122,8 +122,9 @@ export function ProbeLab() {
         Switching a signal off sets it to 0 in this toy. The switch is a test:
         it shows whether the answer changes when that signal is removed. The
         probe and the written explanation always show the normal run. In this
-        toy the explanation is a fixed sentence written from the rain label, so
-        the lab cannot show it disagreeing with the probe.
+        toy the explanation follows the rain label, not the probe. The four
+        messages happen to agree with the probe, so the lab does not show a
+        mismatch.
       </p>
 
       <details className={styles.probeReveal}>
