@@ -19,15 +19,15 @@ export default function Lesson() {
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>
-          Bigger helped in experiments where three inputs grew together.
+          Some experiments show bigger helped when three inputs grew together.
         </h2>
         <p>
           Over recent years, many teams made models larger and trained them on
           more text with more computing power. Results often improved, so
-          scaling became central to how teams building artificial intelligence
-          (AI) plan. This lesson covers, in order: scaling, data, compute,
-          parameters, diminishing returns, and trade-offs. Each term is defined
-          before the lab uses it.
+          scaling has become a common way for teams building artificial
+          intelligence (AI) plan. This lesson covers, in order: scaling, data,
+          compute, parameters, diminishing returns, and trade-offs. Each term is
+          defined before the lab uses it.
         </p>
       </section>
       <section id="inputs">
@@ -67,7 +67,7 @@ export default function Lesson() {
         </div>
       </section>
       <section id="curve">
-        <h2 tabIndex={-1}>Bigger helped, but the gains slowed.</h2>
+        <h2 tabIndex={-1}>An illustrative curve shows where the gains slow.</h2>
         <p>
           Some published experiments have reported that making a model larger,
           with more data and compute, raised its quality. In this lesson,{" "}
@@ -99,9 +99,10 @@ export default function Lesson() {
         <p>
           <strong>Diminishing returns</strong> means that when an input grows by
           equal steps of the same kind, each step gives a smaller gain than the
-          one before. In this toy, the input we track is training compute, and
-          each step is a doubling, so each doubling gives a smaller gain than
-          the doubling before it.
+          one before. A <strong>gain</strong> is the rise in quality from one
+          step to the next. In this toy, the input we track is training compute,
+          and each step is a doubling, so each doubling gives a smaller gain
+          than the doubling before it.
         </p>
         <p>
           Running example: a team is making its support-email model bigger one
@@ -117,7 +118,7 @@ export default function Lesson() {
             The bar shows total training compute at this step, and the gain is
             measured from the step before.
           </li>
-          <li>Press Reset to start again.</li>
+          <li>Press Reset to step 1 to start again.</li>
         </ol>
         <ScaleLab />
         <p>

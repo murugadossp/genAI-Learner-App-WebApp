@@ -107,7 +107,11 @@ export function ScaleLab() {
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(computePct)}
-            aria-valuetext={`Step ${step} of ${STEPS}: ${computeWords[step - 1]} of the step 5 amount`}
+            aria-valuetext={
+              step === STEPS
+                ? `Step ${step} of ${STEPS}: the full amount, the step 5 amount`
+                : `Step ${step} of ${STEPS}: ${computeWords[step - 1]} of the step 5 amount`
+            }
           >
             <div
               className={styles.barFill}

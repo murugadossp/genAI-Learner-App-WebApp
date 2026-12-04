@@ -6,13 +6,16 @@
   "sections": [
     {
       "id": "roadmap",
-      "title": "Bigger helped in experiments where three inputs grew together."
+      "title": "Some experiments show bigger helped when three inputs grew together."
     },
     {
       "id": "inputs",
       "title": "Scaling often means growing three things together."
     },
-    { "id": "curve", "title": "Bigger helped, but the gains slowed." },
+    {
+      "id": "curve",
+      "title": "An illustrative curve shows where the gains slow."
+    },
     { "id": "lab", "title": "Each step buys less." },
     { "id": "flattening", "title": "Why the curve may flatten." },
     { "id": "levers", "title": "Scaling is not the only lever." },
