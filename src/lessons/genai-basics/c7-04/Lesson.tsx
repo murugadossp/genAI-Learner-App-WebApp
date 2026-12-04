@@ -36,11 +36,12 @@ export default function Lesson() {
           <Link className="text-link" href="/learn/genai-basics/c6-01">
             lesson 6.1
           </Link>
-          . Backpropagation, from{" "}
+          . Backpropagation, the method that works out how to adjust them, is
+          named in{" "}
           <Link className="text-link" href="/learn/genai-basics/c2-04">
             lesson 2.4
           </Link>
-          , is the method that works out how to adjust them.
+          .
         </p>
         <p>
           A model’s weights and <strong>biases</strong> (a learned offset added
@@ -112,10 +113,11 @@ export default function Lesson() {
           </li>
         </ul>
         <p>
-          <strong>LoRA</strong> (Low-Rank Adaptation) is one common PEFT method.
-          During training, the original weights stay frozen. LoRA trains two
-          small grids of numbers, called matrices. Their product supplies a
-          correction to selected weights.
+          <strong>LoRA</strong> (Low-Rank Adaptation; a low-rank grid is one
+          built from only a few independent rows or columns of numbers) is one
+          common PEFT method. During training, the original weights stay frozen.
+          LoRA trains two small grids of numbers, called matrices. Their product
+          supplies a correction to selected weights.
         </p>
         <p>
           Two research papers give concrete figures. These are results from the
@@ -202,7 +204,7 @@ export default function Lesson() {
         <p>
           A common belief is that training on documents makes a model know those
           facts, so it can give them back later. Fine-tuning can teach a model
-          some facts, but in the studies below, recall of newly taught facts was
+          some facts, but in the study below, recall of newly taught facts was
           often unreliable. Treat this as a tendency, not a guarantee.
         </p>
         <p>
@@ -213,12 +215,13 @@ export default function Lesson() {
           change.
         </p>
         <p>
-          Gekhman and colleagues (EMNLP 2024) tested fine-tuning on facts the
-          model had failed to answer before training. They found those examples
-          were learned more slowly than examples the model already answered
-          correctly. As the model learned more of them, its accuracy on separate
-          factual questions, answered without reference material, tended to
-          fall.
+          Gekhman and colleagues (EMNLP 2024, a major
+          natural-language-processing conference) tested fine-tuning on facts
+          the model had failed to answer before training. They found those
+          examples were learned more slowly than examples the model already
+          answered correctly. As the model learned more of them, its accuracy on
+          separate factual questions, answered without reference material,
+          tended to fall.
         </p>
         <div className={styles.example}>
           <strong>Spoke &amp; Gear, again (an illustrative case)</strong>
