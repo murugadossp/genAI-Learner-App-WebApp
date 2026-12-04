@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c8-05",
+  "title": "Candidate retrieval and reranking",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Two stages turn a huge store into focused evidence."
+    },
+    {
+      "id": "stage-one-candidates",
+      "title": "Stage 1 builds a fast shortlist called the candidate set."
+    },
+    {
+      "id": "stage-two-reranking",
+      "title": "Stage 2 reorders the shortlist by estimated relevance."
+    },
+    {
+      "id": "recall-ceiling",
+      "title": "A reranker cannot recover evidence Stage 1 left out."
+    },
+    {
+      "id": "explore",
+      "title": "Step through candidate retrieval and reranking."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
