@@ -187,6 +187,12 @@ test("c7-02 slider: keyboard steps, worked cell values, reset, and theme keeps s
       );
     }
   }
+  await slider.press("ArrowRight");
+  await expect(lab.getByRole("status")).toHaveText("");
+  await lab.getByRole("button", { name: "Back to static" }).click();
+  await expect(lab.getByRole("status")).toContainText(
+    "Reset to static: step 0 of 10",
+  );
 });
 
 test("c7-02 practice answers reveal on demand and check feedback works", async ({

@@ -91,7 +91,10 @@ export function DenoisingLab() {
             max={MAX_STEP}
             step={1}
             value={step}
-            onChange={(event) => setStep(Number(event.target.value))}
+            onChange={(event) => {
+              setStep(Number(event.target.value));
+              setAnnouncement("");
+            }}
             aria-describedby={noteId}
             aria-valuetext={`Step ${step} of ${MAX_STEP}: ${signalPercent}% picture, ${100 - signalPercent}% static. Cell row ${WORKED_ROW}, column ${WORKED_COL} shows ${formatValue(worked)}.`}
             className={styles.slider}

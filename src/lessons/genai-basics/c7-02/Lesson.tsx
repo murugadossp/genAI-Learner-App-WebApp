@@ -156,8 +156,8 @@ export default function Lesson() {
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
-            One simplified step is shown. The sampler repeats steps like this,
-            with the rescaling and fresh noise left out, until a new picture
+            One simplified step is shown. The figure leaves out rescaling and
+            fresh noise. The sampler repeats its update until a new picture
             appears.
           </figcaption>
         </figure>
