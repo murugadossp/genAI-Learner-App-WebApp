@@ -24,8 +24,8 @@ export default function Lesson() {
         <p>
           Over recent years, many teams made models larger and trained them on
           more text with more computing power. Some reported results improved,
-          and making models larger with more data and compute has become a
-          common way for teams building artificial intelligence (AI) to plan.
+          and making models larger with more data and computing power has become
+          a common way for teams building artificial intelligence (AI) to plan.
           This lesson covers, in order: scaling, data, compute, parameters,
           diminishing returns, trade-offs, and other levers. Each is explained
           in the section where it is used.
