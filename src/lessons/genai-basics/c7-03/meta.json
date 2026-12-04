@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c7-03",
+  "title": "Alignment and preference training",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "comparisons",
+      "title": "Pick between two replies."
+    },
+    {
+      "id": "reward-model",
+      "title": "A reward model learns the picks."
+    },
+    {
+      "id": "lab",
+      "title": "Pick a reply, then compare with the check."
+    },
+    {
+      "id": "preferred-not-true",
+      "title": "Preferred is not verified."
+    },
+    {
+      "id": "proxy-limits",
+      "title": "Why a score is only a proxy."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
