@@ -15,7 +15,7 @@ const EXPECTED_ALTS: Record<string, string> = {
   "add-noise":
     "Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise.",
   denoise:
-    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. Many steps make the final picture.",
+    "One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. One simplified step; the sampler repeats it.",
 };
 
 async function setTheme(page: Page, theme: "light" | "dark") {

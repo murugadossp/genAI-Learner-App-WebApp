@@ -14,7 +14,7 @@
     },
     {
       "id": "add-noise",
-      "title": "Training covers real pictures with noise, step by step."
+      "title": "The forward process gradually replaces image signal with noise."
     },
     {
       "id": "denoise",

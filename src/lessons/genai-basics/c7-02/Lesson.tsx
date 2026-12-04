@@ -74,7 +74,7 @@ export default function Lesson() {
 
       <section id="add-noise">
         <h2 tabIndex={-1}>
-          Training covers real pictures with noise, step by step.
+          The forward process gradually replaces image signal with noise.
         </h2>
         <p>
           The <strong>forward process</strong> describes how a clean training
@@ -125,7 +125,7 @@ export default function Lesson() {
           neural network trained to predict the noise in a noisy picture. It
           takes the current picture and the current step number, and for
           text-guided images also the encoded <strong>text prompt</strong> (the
-          prompt turned into numbers). It outputs its noise prediction.
+          prompt turned into a vector of numbers, as in Lesson 7.1). It outputs its noise prediction.
         </p>
         <p>
           A <strong>sampler</strong> is the loop that makes a new image. It
@@ -152,7 +152,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. Many steps make the final picture."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. One simplified step; the sampler repeats it."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
