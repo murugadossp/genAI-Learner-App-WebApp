@@ -1,0 +1,44 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c6-10",
+  "title": "Neural networks vs other models",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Choose a model using four practical clues."
+    },
+    {
+      "id": "linear-baseline",
+      "title": "Linear models set a fast, explainable baseline."
+    },
+    {
+      "id": "tree-ensembles",
+      "title": "Tree ensembles handle mixed table rules well."
+    },
+    {
+      "id": "neural-networks",
+      "title": "Neural networks learn patterns from raw signals."
+    },
+    {
+      "id": "compare-and-measure",
+      "title": "Compare models on a validation set, not on hype."
+    },
+    {
+      "id": "explore",
+      "title": "Pick a model for a case."
+    },
+    {
+      "id": "practice",
+      "title": "Test the four-clue lens on new choices."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}

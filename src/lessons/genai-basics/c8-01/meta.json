@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c8-01",
+  "title": "Why models need external knowledge",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "A model's memory is fixed, so some answers need fresh evidence."
+    },
+    {
+      "id": "private-and-recent",
+      "title": "Fixed memory misses private records and live changes."
+    },
+    {
+      "id": "exact-and-grounded",
+      "title": "Plausible guesses fail on exact records and source checks."
+    },
+    {
+      "id": "decision-rule",
+      "title": "Use one rule to decide: model knowledge or retrieve first."
+    },
+    {
+      "id": "practice",
+      "title": "Sort prompts: model knowledge or retrieve first."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
