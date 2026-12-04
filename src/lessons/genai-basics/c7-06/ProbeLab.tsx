@@ -84,7 +84,7 @@ export function ProbeLab() {
           <dd>{explanation}</dd>
         </div>
         <div>
-          <dt>Model answer: bring an umbrella?</dt>
+          <dt>Model answer with the current switches: bring an umbrella?</dt>
           <dd aria-live="polite" data-testid="toy-answer">
             {answerYes ? "YES" : "NO"}
           </dd>
@@ -122,12 +122,12 @@ export function ProbeLab() {
         </button>
       </div>
       <p className="micro">
-        Switching a signal off sets it to 0 in this toy. The switch is a test:
-        it shows whether the answer changes when that signal is removed. The
-        probe and the written explanation always show the normal run. In this
-        toy the explanation follows whether the message really mentions rain,
-        not the probe. The four messages happen to agree with the probe, so the
-        lab does not show a mismatch.
+        Switching a signal off sets it to 0 for the answer rule in this toy. The
+        switch is a test: it shows whether the answer changes when that signal
+        is removed. The probe and the written explanation always show the normal
+        run. In this toy the explanation follows whether the message really
+        mentions rain, not the probe. The four messages happen to agree with the
+        probe, so the lab does not show a mismatch.
       </p>
 
       <details className={styles.probeReveal}>

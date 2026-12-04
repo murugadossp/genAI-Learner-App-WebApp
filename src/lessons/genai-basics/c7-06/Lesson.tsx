@@ -15,7 +15,7 @@ export default function Lesson() {
         href: "/course/chapter-7",
       }}
       title="Interpretability: what we can and cannot see"
-      lead="Interpretability studies what happens inside a model. A model can also write an explanation of its answer, but that text is not a direct view of the calculation that produced the answer."
+      lead="Studying what happens inside a model is called interpretability. A model can also write an explanation of its answer, but that text is not a direct view of the calculation that produced the answer."
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>Asking why is not the same as looking inside.</h2>
@@ -25,7 +25,7 @@ export default function Lesson() {
           computed on the way. Both can be useful, and neither gives a complete
           picture.
         </p>
-        <p>This lesson defines eight terms in order:</p>
+        <p>This lesson defines these terms in order:</p>
         <ol>
           <li>
             <strong>input</strong> and <strong>output</strong>: what goes into a
