@@ -110,14 +110,21 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   await expect(lab.getByText("Says: rain")).toBeVisible();
   await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
 
-  await lab.getByRole("button", { name: "Switch off S1" }).click();
+  await expect(
+    lab.getByText("Yes, because the message mentions rain."),
+  ).toBeVisible();
+  const s1 = lab.getByRole("button", { name: "Switch off S1" });
+  await s1.click();
+  await expect(s1).toHaveAttribute("aria-pressed", "true");
   await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
+  await s1.click();
+  await expect(s1).toHaveAttribute("aria-pressed", "false");
   await lab.getByRole("button", { name: "Switch off S2" }).click();
   await expect(lab.getByTestId("toy-answer")).toHaveText("NO");
 
   // Hover over an active pressed button keeps its accent background.
   const active = lab.getByRole("button", {
-    name: "Signal S2 is off (set to 0)",
+    name: "Switch off S2",
   });
   const before = await active.evaluate(
     (el) => getComputedStyle(el).backgroundColor,

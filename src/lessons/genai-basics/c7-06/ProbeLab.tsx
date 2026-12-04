@@ -98,7 +98,7 @@ export function ProbeLab() {
           }
           onClick={() => setOffS1(!offS1)}
         >
-          {offS1 ? "Signal S1 is off (set to 0)" : "Switch off S1"}
+          Switch off S1
         </button>
         <button
           type="button"
@@ -110,7 +110,7 @@ export function ProbeLab() {
           }
           onClick={() => setOffS2(!offS2)}
         >
-          {offS2 ? "Signal S2 is off (set to 0)" : "Switch off S2"}
+          Switch off S2
         </button>
       </div>
       <p className="micro">

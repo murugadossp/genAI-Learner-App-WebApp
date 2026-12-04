@@ -97,8 +97,9 @@ export default function Lesson() {
           />
           <figcaption className="micro">
             One model, two places to look. The written explanation is an output
-            the model writes. The internal signals are numbers inside the model
-            that a probe can read.
+            the model writes. The internal signals are numbers inside the model.
+            The solid arrow shows what the probe examines, not a separate
+            answer.
           </figcaption>
         </figure>
       </section>
@@ -218,7 +219,7 @@ export default function Lesson() {
         correct={2}
         explanation="The probe predicts rain from S1 on these examples. The switch-off test left the answer YES, and in this toy the answer rule reads only S2."
         wrongFeedback={[
-          "A probe finding rain shows presence, not use. The switch-off test is what checks whether the answer depends on S1, and here it does not.",
+          "A probe that predicts rain from S1 shows that S1 can be read for rain on these examples, not that the answer uses it. The switch-off test is what checks that, and here the answer does not change.",
           "Reading a signal does not show that the answer uses it. That needs a test, like switching the signal off.",
           "",
           "This toy shows that a written explanation can be checked against a test. It does not show that no model can be explained.",
