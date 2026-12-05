@@ -21,12 +21,16 @@ export function AdapterLab() {
   const [mode, setMode] = useState<Mode>("full");
   const [trained, setTrained] = useState(false);
   const [announcement, setAnnouncement] = useState("");
+  // Counts training runs so each announcement differs and screen readers
+  // repeat the result when the same mode is trained again.
+  const [runs, setRuns] = useState(0);
   const name = "training-method";
   const isFull = mode === "full";
 
   function changeMode(next: Mode) {
     setMode(next);
     setTrained(false);
+    setRuns(0);
     setAnnouncement(
       next === "full"
         ? "Full fine-tuning selected. Every block is trainable."
@@ -35,15 +39,18 @@ export function AdapterLab() {
   }
 
   function train() {
+    const run = runs + 1;
+    setRuns(run);
     setTrained(true);
     setAnnouncement(
       isFull
-        ? `Training done. All ${BLOCK_COUNT} blocks were updated.`
-        : `Training done. The base blocks are unchanged; ${BLOCK_COUNT} adapters were updated.`,
+        ? `Training run ${run} done. All ${BLOCK_COUNT} blocks were updated.`
+        : `Training run ${run} done. The base blocks are unchanged; ${BLOCK_COUNT} adapters were updated.`,
     );
   }
 
   function reset() {
+    setRuns(0);
     setTrained(false);
     setAnnouncement("Reset. No training has run yet.");
   }
@@ -143,9 +150,9 @@ export function AdapterLab() {
 
       <p className={styles.labNote}>
         Toy numbers, invented for this lab. Real models are much larger, and the
-        adapter share depends on the method and design. Switching the method
-        resets training.
+        adapter share depends on the method and design.
       </p>
+      <p className={styles.labNote}>Switching the method resets training.</p>
 
       <p role="status" aria-live="polite" className="visually-hidden">
         {announcement}

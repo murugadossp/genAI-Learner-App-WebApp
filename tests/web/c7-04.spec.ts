@@ -8,7 +8,7 @@ const screenshotDir = join(tmpdir(), "c7-04-rendered");
 mkdirSync(screenshotDir, { recursive: true });
 
 const IMAGE_ALT =
-  "Diagram titled Fine-tuning with an adapter with two separate flows. Train: new example documents feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts.";
+  "Diagram titled Fine-tuning with an adapter with two separate flows. Train: new examples feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts.";
 
 for (const width of [390, 768, 1440]) {
   for (const theme of ["light", "dark"] as const) {

@@ -61,26 +61,46 @@ export default function Lesson() {
           change, and adapters.
         </p>
         <div className={styles.example}>
+          <strong>Worked example: one training step</strong>
+          <ol>
+            <li>
+              The example message is “Are you open on Sunday?” and the target
+              reply is “Yes, 10 a.m. to 4 p.m. Want directions?”
+            </li>
+            <li>
+              The model writes its own reply. Suppose it writes “Yes, we open at
+              10.”
+            </li>
+            <li>
+              Training scores the gap between its reply and the target, and
+              adjusts the trainable weights a little so the target becomes more
+              likely. Repeating this over many examples is fine-tuning.
+            </li>
+          </ol>
+        </div>
+        <div className={styles.example}>
           <strong>Running example: Spoke &amp; Gear</strong>
           <p>
             Spoke &amp; Gear is a fictional bike shop, invented for this lesson.
-            Its helpdesk assistant is a model trained to follow requests. The
-            shop wants every reply in its house style: a greeting, two or three
-            short sentences, and one clear next step. The team writes example
-            messages with replies in that style and fine-tunes the model on
-            them.
+            Its helpdesk assistant is a model trained to follow requests.
+          </p>
+          <p>
+            The shop wants every reply in its house style: a greeting, two or
+            three short sentences, and one clear next step. The team writes
+            example messages with replies in that style and fine-tunes the model
+            on them.
           </p>
         </div>
         <p>
           Everyday comparison: a pianist who already plays well can learn a new
           style of music with a few weeks of practice. Their hands and ear stay
-          the same; they adjust how they play. This is only a rough picture of
-          training.
+          the same; they adjust how they play.
         </p>
+        <p>This is only a rough picture of training.</p>
         <figure className={styles.figure}>
           <Image
             src={adapterVisual}
-            alt="Diagram titled Fine-tuning with an adapter with two separate flows. Train: new example documents feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts."
+            alt="Diagram titled Fine-tuning with an adapter with two separate flows. Train: new examples feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
@@ -114,17 +134,26 @@ export default function Lesson() {
           <li>
             An <strong>adapter</strong> is one kind of PEFT. The base model’s
             weights stay as they were, and the small adapter is what gets
-            trained and saved. Some real setups also train a few other
-            parameters, such as normalization settings (small learned numbers
-            that rescale and shift a layer’s outputs) or an output layer (the
-            final layer that scores the possible outputs, such as next words or
-            task labels).
+            trained and saved.
           </li>
         </ul>
+        <p>
+          Some real setups also train a few other parameters, such as
+          normalization settings (small learned numbers that rescale and shift a
+          layer’s outputs) or an output layer (the final layer that scores the
+          possible outputs, such as next words or task labels).
+        </p>
+        <p>
+          Everyday comparison: rewriting a whole textbook is like full
+          fine-tuning, while adding a slip of notes next to the original is like
+          an adapter. The notes are small, but they change what a reader sees.
+        </p>
         <p>
           <strong>LoRA</strong> (Low-Rank Adaptation; a low-rank grid is one
           built from only a few independent rows or columns of numbers) is one
           common PEFT method. During training, the original weights stay frozen.
+        </p>
+        <p>
           LoRA trains two small grids of numbers, called matrices. Their product
           supplies a correction to selected weights.
         </p>
@@ -142,7 +171,10 @@ export default function Lesson() {
             Houlsby and colleagues (2019) added adapters to BERT-Large, a large
             language model. Across the GLUE tasks, the adapters trained about
             3.6% as many parameters per task as full fine-tuning would, on
-            average. The adapter size varied by task. On GLUE, a set of
+            average.
+          </li>
+          <li>
+            The adapter size varied by task. On GLUE, a set of
             language-understanding tests, their mean score was 80.0 against 80.4
             for full fine-tuning.
           </li>
@@ -150,10 +182,15 @@ export default function Lesson() {
         <p>
           In general, full fine-tuning can change more of the model. It usually
           needs more memory during training and more computing power, and often
-          a full saved copy per task. Adapters store only a small part per task
-          next to a shared base, which tends to make them cheaper to store and
-          swap. They can change the model in fewer ways. That limit alone does
-          not say which method performs better.
+          a full saved copy per task.
+        </p>
+        <p>
+          Adapters store only a small part per task next to a shared base, which
+          tends to make them cheaper to store and swap.
+        </p>
+        <p>
+          They can change the model in fewer ways. That limit alone does not say
+          which method performs better.
         </p>
       </section>
 
@@ -172,10 +209,10 @@ export default function Lesson() {
               whole model: 6,000 weights.
             </li>
             <li>
-              <strong>Adapter.</strong> The 6,000 base weights stay frozen. Each
-              block gets a 50-weight adapter, and only the adapters are
-              trainable: 6 × 50 = 300 weights. The saved result is six 50-weight
-              adapters, 300 weights in total, kept next to the original model.
+              <strong>Adapter.</strong> The 6,000 base weights stay frozen, and
+              each block gets a 50-weight adapter. Only the adapters are
+              trainable: 6 × 50 = 300 weights, saved as six 50-weight adapters
+              next to the original model.
             </li>
             <li>
               <strong>Compare.</strong> With adapters, the trainable share is
@@ -184,10 +221,10 @@ export default function Lesson() {
             </li>
           </ol>
         </div>
+        <p>The lab below uses invented toy numbers, not a real model.</p>
         <p>
-          The lab below uses invented toy numbers, not a real model. The stack
-          has six blocks, and each block has 1,000 weights. In adapter mode,
-          each block also gets an adapter of 50 weights.
+          The stack has six blocks, and each block has 1,000 weights. In adapter
+          mode, each block also gets an adapter of 50 weights.
         </p>
         <p>Try it in this order:</p>
         <ol>
@@ -213,52 +250,62 @@ export default function Lesson() {
         </h2>
         <p>
           A common belief is that training on documents makes a model know those
-          facts, so it can give them back later. Fine-tuning can teach a model
-          some facts, but in the study below, recall of newly taught facts was
-          often unreliable. Treat this as a tendency, not a guarantee.
+          facts, so it can give them back later.
+        </p>
+        <p>
+          Fine-tuning can teach a model some facts, but in the study below,
+          recall of newly taught facts was often unreliable. Treat this as a
+          tendency, not a guarantee.
         </p>
         <p>
           Training changes weights so that replies follow the examples. It does
-          not create a list of facts the model can look up. Depending on how a
-          question is phrased, the model may give the fact, a blurred version of
-          it, or a confident answer that is wrong. Facts also go stale when they
-          change.
+          not create a list of facts the model can look up.
+        </p>
+        <p>
+          Depending on how a question is phrased, the model may give the fact, a
+          blurred version of it, or a confident answer that is wrong. Facts also
+          go stale when they change.
         </p>
         <p>
           Gekhman and colleagues (EMNLP 2024, a major
           natural-language-processing conference) tested fine-tuning on facts
           the model had failed to answer before training. They found those
           examples were learned more slowly than examples the model already
-          answered correctly. As the model learned more of them, its accuracy on
-          separate factual questions, answered without reference material,
-          tended to fall.
+          answered correctly.
+        </p>
+        <p>
+          As the model learned more of them, its accuracy on separate factual
+          questions, answered without reference material, tended to fall.
         </p>
         <div className={styles.example}>
           <strong>Spoke &amp; Gear, again (an illustrative case)</strong>
           <p>
             Suppose the team fine-tunes on a page saying Sunday hours are 10
-            a.m. to 4 p.m. Last week they changed to noon to 4 p.m. Asked “What
-            time do you open on Sunday?”, the model might still say 10 a.m.
-            Asked “Can I visit at 11 a.m. on Sunday?”, it might answer as if the
-            old hours still applied. Both replies come from the old page it
-            learned from, so the model is not inventing them. Ask the question
-            in a different way and it may blend the two sets of hours, saying
-            something like “noon, though you can come at 10 a.m.” These replies
-            are illustrative, not measured results.
+            a.m. to 4 p.m. Last week they changed to noon to 4 p.m.
+          </p>
+          <p>
+            Asked “What time do you open on Sunday?”, the model might still say
+            10 a.m. Asked “Can I visit at 11 a.m. on Sunday?”, it might answer
+            as if the old hours still applied.
+          </p>
+          <p>
+            Asked in a different way, it may give an answer that matches neither
+            page, such as a made-up closing time. These replies are
+            illustrative, not measured results.
           </p>
         </div>
         <p>
           Everyday comparison: a practice test teaches you the answer style,
           such as how to lay out working and how long to write. It does not
-          reliably teach every fact on a new page of the syllabus. Like the
-          pianist, this is only a rough picture.
+          reliably teach every fact on a new page of the syllabus.
         </p>
+        <p>Like the pianist, this is only a rough picture.</p>
         <p>Two better options for facts that change:</p>
         <ul>
           <li>
-            Put the current hours in the prompt. The prompt is the question plus
-            any instructions or reference text sent with it. The hours can come
-            from a maintained source such as the shop’s hours page.
+            Put the current hours in the prompt, which is the question plus any
+            instructions or reference text sent with it. The hours can come from
+            a maintained source such as the shop’s hours page.
           </li>
           <li>
             Use <strong>retrieval</strong>: look up the relevant text from a
@@ -292,14 +339,17 @@ export default function Lesson() {
           <span className="eyebrow">THE TAKEAWAY</span>
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
-            <strong>Adapt the behaviour; check the facts.</strong>
+            <strong>Adapt the behavior; check the facts.</strong>
           </p>
           <p>
             Fine-tuning adjusts weights using new examples. Full fine-tuning
-            makes every weight eligible for updates. Parameter-efficient methods
-            such as adapters train a small set of parameters and leave most base
-            parameters frozen. Training is not a dependable way to add facts, so
-            keep facts that change in the prompt or a retrieved document.
+            makes every weight eligible for updates.
+          </p>
+          <p>
+            Parameter-efficient methods such as adapters train a small set of
+            parameters and leave most base parameters frozen. Training is not a
+            dependable way to add facts, so keep facts that change in the prompt
+            or a retrieved document.
           </p>
         </div>
       </section>
