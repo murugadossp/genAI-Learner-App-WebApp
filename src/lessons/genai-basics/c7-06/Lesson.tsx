@@ -20,9 +20,9 @@ export default function Lesson() {
       <section id="roadmap">
         <h2 tabIndex={-1}>Asking why is not the same as looking inside.</h2>
         <p>
-          There are two ways to get an account of a model&rsquo;s answer. You
-          can ask the model to explain itself, or you can look at the numbers it
-          computed on the way.
+          There are two ways to get an account of an answer. You can ask the
+          model to explain itself, or you can look at the numbers it computed on
+          the way.
         </p>
         <p>Both can be useful, and neither gives a complete picture.</p>
         <p>This lesson defines these terms in order:</p>
@@ -96,7 +96,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={interpretabilityImg}
-            alt="Infographic titled Explanation or mechanism? with the subtitle A written explanation may not match what happened inside. An Input chip flows into a Model block. A dashed arrow tagged May not match leads to Written explanation. A solid arrow leads to Internal signals, examined by a Probe magnifying glass. An Analogy card reads Like a driver's account versus the car's sensor log. A Key takeaways card lists three points."
+            alt="Infographic titled Explanation or mechanism? with the subtitle A written explanation may not match what happened inside. An Input chip flows into a Model block. A dashed arrow tagged May not match leads to Written explanation. A solid arrow leads to Internal signals, examined by a Probe magnifying glass. An Analogy card reads Like a driver's account versus the car's sensor log. A Key takeaways card lists three points: Written explanations may not match the mechanism. Probes can read some internal signals. Looking inside is still only partial."
             width={1200}
             height={800}
             sizes="(max-width: 600px) 100vw, (max-width: 1100px) 90vw, 800px"
@@ -157,8 +157,8 @@ export default function Lesson() {
         </p>
         <p>
           It does not show that the model uses that signal to decide its answer.
-          Those are two different questions, and a test is needed for the second
-          one.
+          Those are two different questions, and a test, or other evidence, is
+          needed for the second one.
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.
@@ -263,8 +263,8 @@ export default function Lesson() {
             <strong>
               Does a successful probe prove the model uses a signal?
             </strong>{" "}
-            No. On the examples tested, it shows predictability; a test is
-            needed to show use.
+            No. On the examples tested, it shows predictability; a test, or
+            other evidence, is needed to show use.
           </li>
         </ul>
       </div>
