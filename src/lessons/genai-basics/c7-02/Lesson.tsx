@@ -52,8 +52,8 @@ export default function Lesson() {
         <p>
           <strong>Noise</strong> here means random variation, like the static on
           an old TV, that hides the picture underneath. A{" "}
-          <strong>diffusion model</strong> is an image generation model that
-          learns to undo added noise.
+          <strong>diffusion model</strong> learns to undo added noise. This
+          lesson applies it to images.
         </p>
         <p>
           Diffusion is one approach. Other image generation models use other
@@ -138,8 +138,9 @@ export default function Lesson() {
           DDPM method, the update subtracts a weighted noise prediction,
           multiplies the result by a factor set by the step number, and adds
           fresh noise at every step except the final one. The one-step picture
-          below is therefore a simplified sampler step: it shows the prediction
-          and the removal, but leaves out the rescaling and the fresh noise.
+          below is therefore a simplified sampler step: it shows the inputs and
+          output of a simplified sampler step. The figure leaves out rescaling
+          and fresh noise.
         </p>
         <p>
           The original DDPM paper uses 1,000 steps in its experiments. Faster
@@ -246,9 +247,10 @@ export default function Lesson() {
           from. It keeps <strong>learned weights</strong>, the numbers adjusted
           during training, though the weights can still hold close copies of
           some training images. In the standard sampler described in the
-          denoising section, a generated image is computed from learned weights
-          and random static, and for text-guided generation the encoded prompt,
-          so no stored picture is looked up.
+          denoising section, the DDPM sampler uses the learned weights, the
+          initial random static, and fresh noise drawn during sampling.
+          Text-guided versions also use the encoded prompt, so no stored picture
+          is looked up.
         </p>
         <p>
           That does not rule out close copies. <strong>Memorisation</strong>{" "}
