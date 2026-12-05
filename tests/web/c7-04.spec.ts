@@ -140,7 +140,7 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
 
   await adapter.check();
   for (let i = 0; i < 6; i++) {
-    await expect(blocks.nth(i)).toContainText("Frozen, not trained yet");
+    await expect(blocks.nth(i)).toContainText("Frozen base block");
   }
   await expect(lab).toContainText(
     "Trainable weights: 300 adapter weights, out of 6,300 total.",
@@ -167,7 +167,7 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
     "No training has run yet.",
   );
   for (let i = 0; i < 6; i++) {
-    await expect(blocks.nth(i)).toContainText("Frozen, not trained yet");
+    await expect(blocks.nth(i)).toContainText("Frozen base block");
   }
 });
 

@@ -75,7 +75,7 @@ export function AdapterLab() {
           const status = !trained
             ? isFull
               ? "Trainable, not trained yet"
-              : "Frozen, not trained yet"
+              : "Frozen base block"
             : isFull
               ? "Updated"
               : "Unchanged (frozen)";
