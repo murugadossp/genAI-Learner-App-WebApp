@@ -232,8 +232,11 @@ export default function Lesson() {
             a.m. to 4 p.m. Last week they changed to noon to 4 p.m. Asked “What
             time do you open on Sunday?”, the model might still say 10 a.m.
             Asked “Can I visit at 11 a.m. on Sunday?”, it might answer as if the
-            old hours still applied. These replies are illustrative, not
-            measured results.
+            old hours still applied. Both replies come from the old page it
+            learned from, so the model is not inventing them. Ask the question
+            in a different way and it may blend the two sets of hours, saying
+            something like “noon, though you can come at 10 a.m.” These replies
+            are illustrative, not measured results.
           </p>
         </div>
         <p>

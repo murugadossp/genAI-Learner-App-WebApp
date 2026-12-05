@@ -70,7 +70,7 @@ export function AdapterLab() {
         </div>
       </fieldset>
 
-      <ol className={styles.blockList} aria-label="Model blocks">
+      <ol role="list" className={styles.blockList} aria-label="Model blocks">
         {blocks.map((n) => {
           const status = !trained
             ? isFull
