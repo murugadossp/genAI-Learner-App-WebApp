@@ -124,7 +124,7 @@ export function ScaleLab() {
           <p className="micro">
             {step === 1
               ? "Starting amount. Step 2 doubles it."
-              : "Each step doubles the total, so this step uses twice the step before."}
+              : "Each step doubles the total, so this step uses twice the compute of the step before."}
           </p>
         </div>
       </div>

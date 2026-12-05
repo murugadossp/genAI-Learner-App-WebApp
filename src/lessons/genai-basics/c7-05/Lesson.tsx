@@ -15,7 +15,7 @@ export default function Lesson() {
         href: "/course/chapter-7",
       }}
       title="Scaling: why bigger helped and its limits"
-      lead="Bigger models often did better, but each extra step of growth tends to buy less. What does scaling mean, why did it often help, and where do the gains slow down?"
+      lead="Bigger models often did better, but some reports suggest each extra step of growth buys less. What does scaling mean, why did it often help, and where do the gains slow down?"
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>
@@ -24,12 +24,12 @@ export default function Lesson() {
         </h2>
         <p>
           Over recent years, many teams made models larger and trained them on
-          more text with more computing power. Some reported results improved,
-          and making models larger with more data and computing power has become
-          a common way for teams building artificial intelligence (AI) to plan.
-          This lesson covers, in order: scaling, data, compute, parameters,
-          diminishing returns, other levers, and trade-offs. Each is explained
-          in the section where it is used.
+          more data with more computing power. Some teams reported that results
+          improved, and making models larger with more data and computing power
+          has become a common way for teams building artificial intelligence
+          (AI) to plan. This lesson covers, in order: scaling, data, compute,
+          parameters, diminishing returns, other levers, and trade-offs. Each is
+          explained in the section where it is used.
         </p>
       </section>
       <section id="inputs">
@@ -39,16 +39,16 @@ export default function Lesson() {
         <p>
           <strong>Scaling</strong> means growing a model&apos;s size (its
           parameter count, defined in the list below), its training data (the
-          amount and kind of material it learns from, such as text), or its
-          training compute (the arithmetic done during training), on purpose.
-          Often all three grow together. The lab below changes only training
-          compute, to show the shape of the improvements. Scaling is a plan, not
-          a single setting.
+          amount and kind of material it learns from, such as text or images),
+          or its training compute (the arithmetic done during training), on
+          purpose. Often all three grow together. The lab below changes only
+          training compute, to show the shape of the improvements. Scaling is a
+          plan, not a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
-            <strong>Data</strong> is the amount and kind of material, such as
-            text or images, a model is trained on.
+            <strong>Data</strong> is the material a model is trained on, such as
+            text or images. Its amount and kind both matter.
           </li>
           <li>
             <strong>Compute</strong> is the arithmetic done during training. It
@@ -64,7 +64,7 @@ export default function Lesson() {
         <div className={styles.analogy}>
           <h3>A loose picture</h3>
           <p>
-            A school that grows by adding students, teaching hours and
+            Picture a school that grows by adding students, teaching hours and
             classrooms at the same time. More of each can help, but the school
             usually needs to grow all three together. This is only a picture: a
             model is not a school.
@@ -79,14 +79,15 @@ export default function Lesson() {
           performance. Here, the curve uses an invented score instead. In this
           lesson, <strong>quality</strong> is an illustrative score for how well
           a model does a set of tasks. It is not one standard measure. Published
-          studies often measure narrower things, such as how often their
-          predictions are wrong, so do not compare them with this curve.
+          studies often measure narrower things, such as a model&apos;s loss, a
+          measure of how well it predicts the next word in test text. Do not
+          compare them with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
-          (see c2-05), and more data gives it more examples to learn those
-          patterns from. More compute gives more training effort, which can also
-          help. This is a general idea, not a measured result.
+          (see c2-05), and more data usually gives it more examples to learn
+          those patterns from. More compute gives more training effort, which
+          can also help. This is a general idea, not a measured result.
         </p>
         <figure className={styles.figure}>
           <Image
@@ -100,14 +101,16 @@ export default function Lesson() {
           </figcaption>
         </figure>
         <p>
-          Some published studies report how error changes with size, data and
-          compute under specific training setups. This lesson does not check
-          those studies or quote their results. Treat any trend in them as
+          Some published studies report how their measures change with size,
+          data and compute under specific training setups. This lesson does not
+          check those studies or quote their results. Treat any trend in them as
           unverified here, and read the original work before relying on it.
         </p>
       </section>
       <section id="lab">
-        <h2 tabIndex={-1}>Each extra step tends to buy less.</h2>
+        <h2 tabIndex={-1}>
+          In the lab&apos;s toy curve, each extra step buys less.
+        </h2>
         <p>
           A <strong>gain</strong> is the rise in quality from one step to the
           next. <strong>Diminishing returns</strong> means each further equal
@@ -120,8 +123,10 @@ export default function Lesson() {
         <p>
           Running example: a team is training its support-email model with more
           compute, one step at a time. Its training budget is fixed, so it can
-          afford only some steps. It tracks one error: the model keeps mixing up
-          refund dates in its replies. Try the lab in this order:
+          afford only some steps. Each step is one training run at that size,
+          and the compute bar shows that run&apos;s total compute. It tracks one
+          error: the model keeps mixing up refund dates in its replies. Try the
+          lab in this order:
         </p>
         <ol className={styles.flow}>
           <li>Move the slider from step 1 to step 2 and read the gain.</li>
@@ -210,16 +215,16 @@ export default function Lesson() {
         question="A team's model is larger than before and its overall quality improved, but it still makes one kind of mistake on its task. What is the best reading?"
         options={[
           "Overall quality improved, so every kind of mistake must have improved too, and the team can stop checking.",
-          "The overall improvement does not show what caused the remaining mistake, so the team should also check the data, the training and the task.",
+          "The overall improvement does not show what caused the remaining mistake, so the team should also check the data and the training.",
           "The mistake proves the model has too few parameters, so the team should add parameters.",
         ]}
         correct={1}
         wrongFeedback={[
           "Overall quality can rise while one kind of mistake stays. An overall score can hide specific errors, so the team should check them directly.",
           "",
-          "The remaining mistake does not show what caused it. It could come from the training data, the training methods or how the task is written.",
+          "The remaining mistake does not show what caused it. It could come from the training data or the training methods.",
         ]}
-        explanation="The scenario shows that overall quality improved and one kind of mistake remained. It does not show the cause, so the team should check the data, the training and the task."
+        explanation="The scenario shows that overall quality improved and one kind of mistake remained. It does not show the cause, so the team should check the data and the training."
       />
       <section id="takeaway">
         <div className="takeaway-card">
@@ -227,9 +232,10 @@ export default function Lesson() {
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
             Scaling often means growing the model, its data and its compute
-            together. Bigger often helped, but each further doubling of compute
-            tends to buy less, and gains can come with trade-offs. Treat bigger
-            as one lever among several, not as the answer to every problem.
+            together. Bigger often helped, but some reports suggest each further
+            doubling of compute buys less, and gains can come with trade-offs.
+            Treat bigger as one lever among several, not as the answer to every
+            problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">
