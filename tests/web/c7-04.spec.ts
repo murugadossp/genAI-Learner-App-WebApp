@@ -206,6 +206,16 @@ test("c7-04 quiz feedback, retry, and theme switch keeps lab state", async ({
   await check.getByRole("button", { name: "Try again" }).click();
 
   await check
+    .getByLabel(/Because the model is frozen, nothing it writes/)
+    .check({ force: true });
+  await checkButton.click();
+  await expect(feedback).toContainText("Not quite.");
+  await expect(feedback).toContainText(
+    "Frozen means the base weights are not updated during training.",
+  );
+  await check.getByRole("button", { name: "Try again" }).click();
+
+  await check
     .getByLabel(/Train an adapter on the house-style examples/)
     .check({ force: true });
   await checkButton.click();
@@ -266,7 +276,9 @@ for (const theme of ["light", "dark"] as const) {
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const lab = page.getByTestId("adapter-lab");
     const block = lab.getByTestId("lab-block").first();
-    const status = block.locator("span").nth(2);
+    const status = block.getByText("Trainable, not trained yet", {
+      exact: true,
+    });
     const colors = await block.evaluate(
       (element, statusElement) => {
         const statusStyle = getComputedStyle(statusElement as Element);
