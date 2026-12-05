@@ -39,11 +39,11 @@ export default function Lesson() {
         <p>
           <strong>Scaling</strong> means growing a model&apos;s size (its
           parameter count, defined in the list below), its training data (the
-          amount and kind of material it learns from, such as text or images),
-          or its training compute (the arithmetic done during training), on
-          purpose. Often all three grow together. The lab below changes only
-          training compute, to show the shape of the improvements. Scaling is a
-          plan, not a single setting.
+          amount of material it learns from, such as text or images), or its
+          training compute (the arithmetic done during training), on purpose.
+          Often all three grow together. The lab below changes only training
+          compute, to show the shape of the improvements. Scaling is a plan, not
+          a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
@@ -80,8 +80,8 @@ export default function Lesson() {
           lesson, <strong>quality</strong> is an illustrative score for how well
           a model does a set of tasks. It is not one standard measure. Published
           studies often measure narrower things, such as loss, a measure of how
-          well a model predicts test examples (for text, the next word). Do not
-          compare those studies with this curve.
+          well a model predicts test examples (for many text models, the next
+          word). Do not compare those studies with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
@@ -140,14 +140,14 @@ export default function Lesson() {
         <ScaleLab />
         <p>
           The team can run the next step while its expected gain still justifies
-          that run&apos;s cost within its budget, and should stop once it does
-          not. The lab does not decide that for them. A small overall gain could
-          still matter more than a large one if it reduces the refund-date
+          that run&apos;s cost within its budget, and may stop once it no longer
+          does. The lab does not decide that for them. A small overall gain
+          could still matter more than a large one if it reduces the refund-date
           mistakes.
         </p>
       </section>
       <section id="flattening">
-        <h2 tabIndex={-1}>Why the curve may flatten.</h2>
+        <h2 tabIndex={-1}>Why the curve may flatten in real training.</h2>
         <p>
           One idea that researchers discuss: common patterns in data are learned
           first, and rarer patterns may need much more data and compute to

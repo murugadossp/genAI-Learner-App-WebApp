@@ -20,7 +20,10 @@
       "id": "lab",
       "title": "In the lab's toy curve, each extra step buys less."
     },
-    { "id": "flattening", "title": "Why the curve may flatten." },
+    {
+      "id": "flattening",
+      "title": "Why the curve may flatten in real training."
+    },
     { "id": "levers", "title": "Scaling is not the only lever." },
     { "id": "check", "title": "Check your understanding." },
     { "id": "takeaway", "title": "Take this with you." }
