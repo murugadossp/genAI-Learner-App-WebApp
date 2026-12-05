@@ -233,9 +233,9 @@ export default function Lesson() {
           <p>
             Scaling often means growing the model, its data and its compute
             together. Bigger often helped, but some reports suggest each further
-            doubling of compute buys less, and gains can come with trade-offs.
-            Treat bigger as one lever among several, not as the answer to every
-            problem.
+            doubling of compute buys less on the measures they track, and gains
+            can come with trade-offs. Treat bigger as one lever among several,
+            not as the answer to every problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">
