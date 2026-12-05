@@ -132,8 +132,9 @@ export default function Lesson() {
           </li>
           <li>
             Houlsby and colleagues (2019) added adapters to BERT-Large, a large
-            language model. Per task, the adapters needed about 3.6% as many
-            trained parameters as full fine-tuning would. On GLUE, a set of
+            language model. Across the GLUE tasks, the adapters trained about
+            3.6% as many parameters per task as full fine-tuning would, on
+            average. The adapter size varied by task. On GLUE, a set of
             language-understanding tests, their mean score was 80.0 against 80.4
             for full fine-tuning.
           </li>

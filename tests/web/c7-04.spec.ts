@@ -28,6 +28,7 @@ for (const width of [390, 768, 1440]) {
       page.on("pageerror", (error) => errors.push(error.message));
 
       await page.goto("/learn/genai-basics/c7-04");
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
       await expect(page.locator(".eyebrow").first()).toContainText(
         "Multimodal, Adaptation and Alignment / Lesson 04",
@@ -233,6 +234,7 @@ for (const theme of ["light", "dark"] as const) {
       theme,
     );
     await page.goto("/learn/genai-basics/c7-04");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const lab = page.getByTestId("adapter-lab");
     const block = lab.getByTestId("lab-block").first();
     const status = block.locator("span").nth(2);
