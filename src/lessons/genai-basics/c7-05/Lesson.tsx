@@ -79,9 +79,9 @@ export default function Lesson() {
           performance. Here, the curve uses an invented score instead. In this
           lesson, <strong>quality</strong> is an illustrative score for how well
           a model does a set of tasks. It is not one standard measure. Published
-          studies often measure narrower things, such as a model&apos;s loss, a
-          measure of how well it predicts the next word in test text. Do not
-          compare them with this curve.
+          studies often measure narrower things, such as loss, a measure of how
+          well a model predicts test examples (for text, the next word). Do not
+          compare those studies with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
@@ -123,10 +123,9 @@ export default function Lesson() {
         <p>
           Running example: a team is training its support-email model with more
           compute, one step at a time. Its training budget is fixed, so it can
-          afford only some steps. Each step is one training run at that size,
-          and the compute bar shows that run&apos;s total compute. It tracks one
-          error: the model keeps mixing up refund dates in its replies. Try the
-          lab in this order:
+          afford only some steps. Each step is one training run with the total
+          compute shown in the compute bar. It tracks one error: the model keeps
+          mixing up refund dates in its replies. Try the lab in this order:
         </p>
         <ol className={styles.flow}>
           <li>Move the slider from step 1 to step 2 and read the gain.</li>
@@ -140,10 +139,11 @@ export default function Lesson() {
         </ol>
         <ScaleLab />
         <p>
-          The team can take the next step while its expected gain still
-          justifies the extra cost within its budget, and should stop once it
-          does not. The lab does not decide that for them, and a smaller gain on
-          refund dates may still matter more than a larger gain elsewhere.
+          The team can run the next step while its expected gain still justifies
+          that run&apos;s cost within its budget, and should stop once it does
+          not. The lab does not decide that for them. A small overall gain could
+          still matter more than a large one if it reduces the refund-date
+          mistakes.
         </p>
       </section>
       <section id="flattening">
@@ -220,7 +220,7 @@ export default function Lesson() {
         ]}
         correct={1}
         wrongFeedback={[
-          "Overall quality can rise while one kind of mistake stays. An overall score can hide specific errors, so the team should check them directly.",
+          "Overall quality can rise while one kind of mistake still happens. An overall score can hide specific errors, so the team should check them directly.",
           "",
           "The remaining mistake does not show what caused it. It could come from the training data or the training methods.",
         ]}
