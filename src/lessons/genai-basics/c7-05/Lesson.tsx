@@ -65,9 +65,9 @@ export default function Lesson() {
           <h3>A loose picture</h3>
           <p>
             Picture a school that grows by adding students, teaching hours and
-            classrooms at the same time. More of each can help, but the school
-            usually needs to grow all three together. This is only a picture: a
-            model is not a school.
+            classrooms at the same time. More of each can help, and growing all
+            three together is one common plan. This is only a picture: a model
+            is not a school.
           </p>
         </div>
       </section>
@@ -124,8 +124,9 @@ export default function Lesson() {
           Running example: a team is training its support-email model with more
           compute, one step at a time. Its training budget is fixed, so it can
           afford only some steps. Each step is one training run with the total
-          compute shown in the compute bar. It tracks one error: the model keeps
-          mixing up refund dates in its replies. Try the lab in this order:
+          compute shown in the compute bar. The team tracks one error: the model
+          keeps mixing up refund dates in its replies. Try the lab in this
+          order:
         </p>
         <ol className={styles.flow}>
           <li>Move the slider from step 1 to step 2 and read the gain.</li>
@@ -232,10 +233,11 @@ export default function Lesson() {
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
             Scaling often means growing the model, its data and its compute
-            together. Bigger often helped, but some reports suggest each further
-            doubling of compute buys less on the measures they track, and gains
-            can come with trade-offs. Treat bigger as one lever among several,
-            not as the answer to every problem.
+            together. Bigger often helped, but some reports suggest that each
+            further doubling in size, data and compute together buys less on the
+            measures they track, and gains can come with trade-offs. Treat
+            bigger as one lever among several, not as the answer to every
+            problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">

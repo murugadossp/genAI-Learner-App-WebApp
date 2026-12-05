@@ -114,7 +114,9 @@ test("c7-05 scaling lab: slider, status, reset, keyboard and theme persistence",
 
   await slider.fill("5");
   await expect(status).toContainText("Gain from this step: very small");
-  await expect(lab.getByText("Each step doubles the total")).toBeVisible();
+  await expect(
+    lab.getByText("Each step's run uses twice the compute of the step before."),
+  ).toBeVisible();
 
   // Keyboard: focus the slider and step back with the arrow key.
   await slider.focus();
