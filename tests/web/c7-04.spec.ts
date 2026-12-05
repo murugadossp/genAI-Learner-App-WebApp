@@ -77,24 +77,33 @@ for (const width of [390, 768, 1440]) {
 
       // Local overflow: the lab, the knowledge check and the figure must not
       // clip their own content (page-level width alone does not catch this).
-      for (const selector of [
-        '[data-testid="adapter-lab"]',
-        "#check",
-        "#new-examples figure",
-        "#lab",
-      ]) {
-        await expect
-          .poll(() =>
-            page
-              .locator(selector)
-              .first()
-              .evaluate((element) => {
-                const el = element as HTMLElement;
-                return el.scrollWidth <= el.clientWidth + 1;
-              }),
-          )
-          .toBe(true);
-      }
+      const assertNoLocalOverflow = async () => {
+        for (const selector of [
+          '[data-testid="adapter-lab"]',
+          "#check",
+          "#new-examples figure",
+          "#lab",
+        ]) {
+          await expect
+            .poll(() =>
+              page
+                .locator(selector)
+                .first()
+                .evaluate((element) => {
+                  const el = element as HTMLElement;
+                  return el.scrollWidth <= el.clientWidth + 1;
+                }),
+            )
+            .toBe(true);
+        }
+      };
+      await assertNoLocalOverflow();
+      // Adapter mode shows the badges and longer counts, so check it too.
+      await page
+        .getByRole("radio", { name: /Adapter \(small add-on\)/ })
+        .check({ force: true });
+      await page.getByRole("button", { name: "Train on new examples" }).click();
+      await assertNoLocalOverflow();
 
       await page.evaluate(() => window.scrollTo(0, 0));
       const shot = join(screenshotDir, `c7-04-${width}-${theme}.png`);

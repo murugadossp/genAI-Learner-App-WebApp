@@ -52,10 +52,13 @@ export default function Lesson() {
           A model’s weights and <strong>biases</strong> (a learned offset added
           to each neuron’s total) are together called its{" "}
           <strong>parameters</strong>. A parameter that training is not allowed
-          to change is <strong>frozen</strong>. An <strong>adapter</strong> is a
-          small trainable add-on attached to a frozen base model. The next
-          section compares two ways to train: <strong>full fine-tuning</strong>,
-          where every weight and bias may change, and adapters.
+          to change is <strong>frozen</strong>.
+        </p>
+        <p>
+          An <strong>adapter</strong> is a small trainable add-on attached to a
+          frozen base model. The next section compares two ways to train:{" "}
+          <strong>full fine-tuning</strong>, where every weight and bias may
+          change, and adapters.
         </p>
         <div className={styles.example}>
           <strong>Running example: Spoke &amp; Gear</strong>
