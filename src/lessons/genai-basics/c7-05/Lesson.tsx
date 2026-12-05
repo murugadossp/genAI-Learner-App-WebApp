@@ -19,7 +19,8 @@ export default function Lesson() {
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>
-          Some reports say bigger helped when three inputs grew together.
+          Some reports say bigger helped when size, data and compute grew
+          together.
         </h2>
         <p>
           Over recent years, many teams made models larger and trained them on
@@ -27,7 +28,7 @@ export default function Lesson() {
           and making models larger with more data and computing power has become
           a common way for teams building artificial intelligence (AI) to plan.
           This lesson covers, in order: scaling, data, compute, parameters,
-          diminishing returns, trade-offs, and other levers. Each is explained
+          diminishing returns, other levers, and trade-offs. Each is explained
           in the section where it is used.
         </p>
       </section>
@@ -51,7 +52,7 @@ export default function Lesson() {
           </li>
           <li>
             <strong>Compute</strong> is the arithmetic done during training. It
-            takes time on specialised computer chips.
+            can take a long time, often on specialised computer chips.
           </li>
           <li>
             <strong>Parameters</strong> are the adjustable numbers a model
@@ -109,11 +110,12 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Each extra step tends to buy less.</h2>
         <p>
           A <strong>gain</strong> is the rise in quality from one step to the
-          next. <strong>Diminishing returns</strong> means each further increase
-          in an input, such as each doubling of compute, gives a smaller gain
-          than the one before. In this toy, the input we track is training
-          compute, and each step is a doubling. Each doubling adds more compute
-          than the one before, yet it gives a smaller gain.
+          next. <strong>Diminishing returns</strong> means each further equal
+          step in an input gives a smaller gain than the one before. Here, an
+          equal step multiplies the input by the same factor. In this toy, the
+          input we track is training compute, and each step is a doubling. Each
+          doubling adds more compute than the one before, yet it gives a smaller
+          gain.
         </p>
         <p>
           Running example: a team is training its support-email model with more
@@ -160,7 +162,10 @@ export default function Lesson() {
           model. Scaling is one lever. Others include:
         </p>
         <ul className={styles.terms}>
-          <li>Better data: cleaner, more relevant or more varied text.</li>
+          <li>
+            Better data: cleaner, more relevant or more varied material, such as
+            text or images.
+          </li>
           <li>
             Better training methods: ways to get more from the same compute.
           </li>
@@ -212,7 +217,7 @@ export default function Lesson() {
         wrongFeedback={[
           "Overall quality can rise while one kind of mistake stays. An overall score can hide specific errors, so the team should check them directly.",
           "",
-          "One mistake does not show what caused it. It could come from the training data, the training methods or how the task is written.",
+          "The remaining mistake does not show what caused it. It could come from the training data, the training methods or how the task is written.",
         ]}
         explanation="The scenario shows that overall quality improved and one kind of mistake remained. It does not show the cause, so the team should check the data, the training and the task."
       />
@@ -222,10 +227,9 @@ export default function Lesson() {
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
             Scaling often means growing the model, its data and its compute
-            together. Bigger often helped, but each equal extra step (such as
-            each doubling of compute) tends to buy less, and gains can come with
-            trade-offs. Treat bigger as one lever among several, not as the
-            answer to every problem.
+            together. Bigger often helped, but each further doubling of compute
+            tends to buy less, and gains can come with trade-offs. Treat bigger
+            as one lever among several, not as the answer to every problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">

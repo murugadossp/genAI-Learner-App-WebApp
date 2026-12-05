@@ -83,7 +83,8 @@ export function ScaleLab() {
             Illustrative curve. Across the horizontal axis, each step doubles
             training compute, and the points are evenly spaced. The vertical
             axis is illustrative quality. Quality rises with each step and the
-            rise slows. Axes are not measured values.
+            rise slows. The quality values are invented for teaching, and the
+            step sizes are set by this simulation.
           </figcaption>
         </figure>
         <div className={styles.readout}>
