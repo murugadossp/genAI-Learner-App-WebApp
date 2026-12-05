@@ -93,9 +93,10 @@ export default function Lesson() {
             + (1 − signal share) × 2, where the signal share is the fraction of
             the picture kept (from 0 to 1). A signal share of 1 gives 9. A
             signal share of 0.5 gives 5.5. A signal share of 0 gives 2. The
-            original DDPM method uses a fixed schedule of steps; other methods
-            vary the noise levels or step sizes, and the straight line here is a
-            simplification that keeps the arithmetic easy.
+            original DDPM method sets the amount of noise to add at each step in
+            advance; other methods vary the noise levels or step sizes, and the
+            straight line here is a simplification that keeps the arithmetic
+            easy.
           </p>
         </div>
         <figure className={styles.figure}>
@@ -105,9 +106,9 @@ export default function Lesson() {
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
-            The arrows show how noise builds up. During training, the model gets
-            a noisy picture built directly at one sampled step. The picture is
-            an illustration; the lab uses the 6x6 grid.
+            The arrows show how noise builds up. In DDPM training, the model
+            gets a noisy picture built directly at one sampled step. The picture
+            is an illustration; the lab uses the 6x6 grid.
           </figcaption>
         </figure>
         <p>
