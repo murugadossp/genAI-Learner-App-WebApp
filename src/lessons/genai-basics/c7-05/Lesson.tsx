@@ -38,15 +38,16 @@ export default function Lesson() {
         <p>
           <strong>Scaling</strong> means growing a model&apos;s size (its
           parameter count, defined in the list below), its training data (the
-          amount and kind of text it learns from), or its training compute (the
-          arithmetic done during training), on purpose. Often all three grow
-          together. The lab below changes only training compute, to show the
-          shape of the improvements. Scaling is a plan, not a single setting.
+          amount and kind of material it learns from, such as text), or its
+          training compute (the arithmetic done during training), on purpose.
+          Often all three grow together. The lab below changes only training
+          compute, to show the shape of the improvements. Scaling is a plan, not
+          a single setting.
         </p>
         <ul className={styles.terms}>
           <li>
-            <strong>Data</strong> is the amount and kind of text a model is
-            trained on.
+            <strong>Data</strong> is the amount and kind of material, such as
+            text or images, a model is trained on.
           </li>
           <li>
             <strong>Compute</strong> is the arithmetic done during training. It
@@ -82,8 +83,9 @@ export default function Lesson() {
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
-          (see c2-05), and more data and compute give it more examples to learn
-          those patterns from. This is a general idea, not a measured result.
+          (see c2-05), and more data gives it more examples to learn those
+          patterns from. More compute gives more training effort, which can also
+          help. This is a general idea, not a measured result.
         </p>
         <figure className={styles.figure}>
           <Image
@@ -108,10 +110,10 @@ export default function Lesson() {
         <p>
           A <strong>gain</strong> is the rise in quality from one step to the
           next. <strong>Diminishing returns</strong> means each further increase
-          in an input gives a smaller gain than the one before. In this toy, the
-          input we track is training compute, and each step is a doubling. Each
-          doubling adds more compute than the one before, yet it gives a smaller
-          gain.
+          in an input, such as each doubling of compute, gives a smaller gain
+          than the one before. In this toy, the input we track is training
+          compute, and each step is a doubling. Each doubling adds more compute
+          than the one before, yet it gives a smaller gain.
         </p>
         <p>
           Running example: a team is training its support-email model with more
@@ -165,7 +167,10 @@ export default function Lesson() {
           <li>
             <strong>Tuning</strong>: adjusting a trained model for a task.
           </li>
-          <li>A smaller model that is well trained.</li>
+          <li>
+            A smaller model, trained well, instead of only making the model
+            larger.
+          </li>
         </ul>
         <p>
           A <strong>trade-off</strong> is a gain in one thing that costs
@@ -200,16 +205,16 @@ export default function Lesson() {
         question="A team's model is larger than before and its overall quality improved, but it still makes one kind of mistake on its task. What is the best reading?"
         options={[
           "Overall quality improved, so every kind of mistake must have improved too, and the team can stop checking.",
-          "Gains from size may be small here, so the team should also check the data, the training and the task, since the mistake does not show its cause.",
+          "The overall improvement does not show what caused the remaining mistake, so the team should also check the data, the training and the task.",
           "The mistake proves the model has too few parameters, so the team should add parameters.",
         ]}
         correct={1}
         wrongFeedback={[
-          "Overall quality can rise while one kind of mistake stays. An average hides specific errors, so the team should check them directly.",
+          "Overall quality can rise while one kind of mistake stays. An overall score can hide specific errors, so the team should check them directly.",
           "",
-          "One mistake does not show what caused it. It could come from the data, the training or the task.",
+          "One mistake does not show what caused it. It could come from the training data, the training methods or how the task is written.",
         ]}
-        explanation="Gains from size can slow, so other levers may target the mistake. The scenario shows that overall quality improved and one mistake remained. It does not show the cause."
+        explanation="The scenario shows that overall quality improved and one kind of mistake remained. It does not show the cause, so the team should check the data, the training and the task."
       />
       <section id="takeaway">
         <div className="takeaway-card">
@@ -217,9 +222,10 @@ export default function Lesson() {
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
             Scaling often means growing the model, its data and its compute
-            together. Bigger often helped, but each extra step tends to buy
-            less, and gains can come with trade-offs. Treat bigger as one lever
-            among several, not as the answer to every problem.
+            together. Bigger often helped, but each equal extra step (such as
+            each doubling of compute) tends to buy less, and gains can come with
+            trade-offs. Treat bigger as one lever among several, not as the
+            answer to every problem.
           </p>
         </div>
         <Link className="text-link" href="/learn/genai-basics/c2-05">

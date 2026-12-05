@@ -21,7 +21,7 @@ function gainSentence(step: number) {
   if (step === 2)
     return "Gain from this step: large. It is the first gain, so it sets the comparison.";
   const label = gainWords[Math.min(step - 2, gainWords.length - 1)];
-  return `Gain from this step: ${label}, smaller than the step before it.`;
+  return `Gain from this step: ${label}, smaller than the gain from the step before.`;
 }
 
 export function ScaleLab() {
@@ -80,8 +80,10 @@ export function ScaleLab() {
             <circle cx={x(step)} cy={y(step)} r="6" className={styles.dot} />
           </svg>
           <figcaption className="micro">
-            Illustrative curve. Quality rises with each step and the rise slows.
-            Axes are not measured values.
+            Illustrative curve. Across the horizontal axis, each step doubles
+            training compute, and the points are evenly spaced. The vertical
+            axis is illustrative quality. Quality rises with each step and the
+            rise slows. Axes are not measured values.
           </figcaption>
         </figure>
         <div className={styles.readout}>
@@ -95,7 +97,7 @@ export function ScaleLab() {
           </p>
           <p className="micro">
             The curve shows overall quality. The team tracks refund-date
-            mistakes separately, and an average can hide them.
+            mistakes separately, and an overall score can hide them.
           </p>
           <p className="micro">
             Total training compute at this step, relative to step 5 (full bar)

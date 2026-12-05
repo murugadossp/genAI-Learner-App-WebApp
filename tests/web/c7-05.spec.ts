@@ -108,7 +108,9 @@ test("c7-05 scaling lab: slider, status, reset, keyboard and theme persistence",
 
   await slider.fill("3");
   await expect(status).toContainText("Gain from this step: medium");
-  await expect(status).toContainText("smaller than the step before");
+  await expect(status).toContainText(
+    "smaller than the gain from the step before",
+  );
 
   await slider.fill("5");
   await expect(status).toContainText("Gain from this step: very small");
@@ -172,7 +174,9 @@ test("c7-05 quiz: wrong feedback per option, retry and correct answer", async ({
     .check();
   await checkButton.click();
   await expect(feedback).toContainText("Not quite.");
-  await expect(feedback).toContainText("An average hides specific errors");
+  await expect(feedback).toContainText(
+    "An overall score can hide specific errors",
+  );
   await expect(quiz.getByRole("button", { name: "Try again" })).toBeVisible();
 
   // Retry clears the answer and returns focus to the first option.
@@ -186,15 +190,17 @@ test("c7-05 quiz: wrong feedback per option, retry and correct answer", async ({
     .check();
   await checkButton.click();
   await expect(feedback).toContainText("Not quite.");
-  await expect(feedback).toContainText("It could come from the data");
+  await expect(feedback).toContainText("It could come from the training data");
 
   await quiz.getByRole("button", { name: "Try again" }).click();
 
   // Option B: the correct reading.
   await quiz
-    .getByRole("radio", { name: /Gains from size may be small here/ })
+    .getByRole("radio", {
+      name: /The overall improvement does not show what caused/,
+    })
     .check();
   await checkButton.click();
   await expect(feedback).toContainText("Correct.");
-  await expect(feedback).toContainText("other levers may target the mistake");
+  await expect(feedback).toContainText("It does not show the cause");
 });
