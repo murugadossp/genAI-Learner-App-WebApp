@@ -30,8 +30,8 @@ export function ProbeLab() {
   const probeSaysRain = current.s1 > 0.5;
   const probeMatches = probeSaysRain === current.rain;
   const explanation = current.rain
-    ? "Yes, because the message mentions rain."
-    : "No, because the message does not mention rain.";
+    ? "Yes: the message mentions rain."
+    : "No: the message does not mention rain.";
 
   return (
     <div
@@ -140,7 +140,7 @@ export function ProbeLab() {
           is high for rain messages, but the answer never reads it. The probe
           says rain when S1 is above 0.5.
         </p>
-        <table>
+        <table tabIndex={0}>
           <caption>Invented toy values for the four messages</caption>
           <thead>
             <tr>

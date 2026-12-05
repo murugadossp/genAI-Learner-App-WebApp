@@ -110,9 +110,7 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   await expect(lab.getByText("Says: rain")).toBeVisible();
   await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
 
-  await expect(
-    lab.getByText("Yes, because the message mentions rain."),
-  ).toBeVisible();
+  await expect(lab.getByText("Yes: the message mentions rain.")).toBeVisible();
   const s1 = lab.getByRole("button", { name: "Switch off S1" });
   await s1.click();
   await expect(s1).toHaveAttribute("aria-pressed", "true");
