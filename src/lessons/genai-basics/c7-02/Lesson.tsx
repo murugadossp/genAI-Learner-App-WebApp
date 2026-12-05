@@ -80,10 +80,11 @@ export default function Lesson() {
           The <strong>forward process</strong> weakens the original picture's
           contribution, called the image signal, and adds random noise at each
           step. The last step is close to pure noise. During training of a{" "}
-          <strong>denoising diffusion probabilistic model</strong> (DDPM), the
-          network gets the step number and a noisy picture made directly at that
-          randomly chosen step. It learns to predict the noise used to make the
-          picture.
+          <strong>denoising diffusion probabilistic model</strong> (DDPM), each
+          training example gets a step chosen uniformly at random and a noisy
+          picture made directly at that step. The network receives the step
+          number and the noisy picture, and learns to predict the noise used to
+          make it.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
@@ -161,9 +162,9 @@ export default function Lesson() {
           />
           <figcaption className="micro">
             One simplified step is shown. The figure leaves out rescaling and
-            fresh noise. The sampler repeats its update until a new picture
-            appears. The figure also leaves out the text prompt that text-guided
-            models take.
+            fresh noise. The sampler repeats its update through the final
+            scheduled step. The figure also leaves out the text prompt that
+            text-guided models take.
           </figcaption>
         </figure>
         <p>
@@ -229,7 +230,7 @@ export default function Lesson() {
           <li>Move to step 10. The grid shows the ball.</li>
           <li>
             Press Back to static, then move the slider one step at a time. Find
-            the first step where the centre cell (row 2, column 2) reads above 7
+            the first step where the worked cell (row 2, column 2) reads above 7
             in the readout.
           </li>
         </ol>
