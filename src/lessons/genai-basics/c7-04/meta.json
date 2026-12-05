@@ -6,7 +6,7 @@
   "sections": [
     {
       "id": "new-examples",
-      "title": "Fine-tuning changes the weights with new examples."
+      "title": "Fine-tuning changes a model’s numbers using new examples."
     },
     {
       "id": "full-or-adapter",

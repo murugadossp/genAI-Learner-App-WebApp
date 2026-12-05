@@ -15,16 +15,17 @@ export default function Lesson() {
         href: "/course/chapter-7",
       }}
       title="Fine-tuning and adapters"
-      lead="A trained model can be trained again on a set of new examples. Do you change every internal number, or only a small add-on? And can this kind of training teach the model new facts?"
+      lead="Can a trained model learn from new examples? Do you change every internal number, or only a small add-on, and can that teach it new facts?"
     >
       <section id="new-examples">
         <h2 tabIndex={-1}>
-          Fine-tuning changes the weights with new examples.
+          Fine-tuning changes a model’s numbers using new examples.
         </h2>
         <p>
           <strong>Fine-tuning</strong> means continuing to train an existing
-          model, called the <strong>base model</strong>, on a smaller set of new
-          examples. A common format is a message paired with the reply you want.
+          model, called the <strong>base model</strong> (the large model in the
+          diagram), on a smaller set of new examples. A common format is a
+          message paired with the reply you want.
         </p>
         <p>
           In each training step, the model reads the message and is scored on
@@ -104,10 +105,11 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            The diagram has two separate flows. Train: new examples train the
-            adapter while the large model stays frozen. Answer: a new question
-            goes into the model, and the adapted answer comes out. The next
-            sections compare the two training options and count the weights.
+            The diagram has two separate flows. The large model in the image is
+            the base model in the text. Train: new examples train the adapter
+            while the large model stays frozen. Answer: a new question goes into
+            the model, and the adapted answer comes out. The next sections
+            compare the two training options and count the weights.
           </figcaption>
         </figure>
       </section>
@@ -169,14 +171,13 @@ export default function Lesson() {
           </li>
           <li>
             Houlsby and colleagues (2019) added adapters to BERT-Large, a large
-            language model. Across the GLUE tasks, the adapters trained about
-            3.6% as many parameters per task as full fine-tuning would, on
-            average.
+            language model. Across the GLUE tasks (a set of
+            language-understanding tests), the adapters trained about 3.6% as
+            many parameters per task as full fine-tuning would, on average.
           </li>
           <li>
-            The adapter size varied by task. On GLUE, a set of
-            language-understanding tests, their mean score was 80.0 against 80.4
-            for full fine-tuning.
+            The adapter size varied by task. On GLUE, their mean score was 80.0
+            against 80.4 for full fine-tuning.
           </li>
         </ul>
         <p>
@@ -192,10 +193,7 @@ export default function Lesson() {
           They can change the model in fewer ways. That limit alone does not say
           which method performs better.
         </p>
-      </section>
 
-      <section id="lab">
-        <h2 tabIndex={-1}>Attach an adapter and see what trains.</h2>
         <div className={styles.example}>
           <strong>Worked example: count the trainable weights</strong>
           <p>
@@ -221,6 +219,10 @@ export default function Lesson() {
             </li>
           </ol>
         </div>
+      </section>
+
+      <section id="lab">
+        <h2 tabIndex={-1}>Attach an adapter and see what trains.</h2>
         <p>The lab below uses invented toy numbers, not a real model.</p>
         <p>
           The stack has six blocks, and each block has 1,000 weights. In adapter
@@ -325,7 +327,7 @@ export default function Lesson() {
           "Because the model is frozen, nothing it writes can change after release.",
         ]}
         correct={2}
-        explanation="Reply style is a pattern that training can teach, so an adapter trained on house-style examples fits that goal. Changed facts are better supplied as current text in the prompt or a retrieved document, because training does not reliably store facts. Then a later change of hours means updating that text, not retraining."
+        explanation="Reply style is a pattern that training can teach, so an adapter trained on house-style examples fits that goal. Changed facts are better supplied as current text in the prompt or a retrieved document, because training does not reliably store facts, so a later change of hours means updating that text, not retraining."
         wrongFeedback={[
           "Training can shift how a model answers, but it does not reliably store a fact for later recall. A rephrased question may get a blurred or wrong answer, and a one-time fine-tune cannot keep up with later hours changes.",
           "An adapter is a small trained part that can shape reply style, so it is not limited to speed. The claim that full fine-tuning is the only way to change style is also wrong.",
