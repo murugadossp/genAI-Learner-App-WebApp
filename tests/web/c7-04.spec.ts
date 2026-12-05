@@ -75,6 +75,27 @@ for (const width of [390, 768, 1440]) {
         )
         .toBe(true);
 
+      // Local overflow: the lab, the knowledge check and the figure must not
+      // clip their own content (page-level width alone does not catch this).
+      for (const selector of [
+        '[data-testid="adapter-lab"]',
+        "#check",
+        "#new-examples figure",
+        "#lab",
+      ]) {
+        await expect
+          .poll(() =>
+            page
+              .locator(selector)
+              .first()
+              .evaluate((element) => {
+                const el = element as HTMLElement;
+                return el.scrollWidth <= el.clientWidth + 1;
+              }),
+          )
+          .toBe(true);
+      }
+
       await page.evaluate(() => window.scrollTo(0, 0));
       const shot = join(screenshotDir, `c7-04-${width}-${theme}.png`);
       rmSync(shot, { force: true });
@@ -197,6 +218,14 @@ test("c7-04 quiz feedback, retry, and theme switch keeps lab state", async ({
   await expect(
     lab.getByRole("radio", { name: /Adapter \(small add-on\)/ }),
   ).toBeChecked();
+  for (let i = 0; i < 6; i++) {
+    await expect(lab.getByTestId("lab-block").nth(i)).toContainText(
+      "Unchanged (frozen)",
+    );
+    await expect(lab.getByTestId("lab-block").nth(i)).toContainText(
+      "Adapter: 50 weights, updated",
+    );
+  }
   await expect(lab.getByRole("status")).toContainText(
     "The base blocks are unchanged",
   );
