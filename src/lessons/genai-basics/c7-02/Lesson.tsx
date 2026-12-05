@@ -60,9 +60,9 @@ export default function Lesson() {
           methods. <strong>Autoregressive</strong> models write an image piece
           by piece in a sequence, usually in a fixed order (some models use
           other orders). <strong>GANs</strong> (generative adversarial networks)
-          train a generator against a discriminator that tries to tell its
-          outputs from real pictures. Diffusion is a major family, but it is not
-          the only one.
+          train a generator, an image-making network, against a discriminator
+          that tries to tell its outputs from real pictures. Diffusion is a
+          major family, but it is not the only one.
         </p>
         <p>
           Think of two ways to build a sandcastle: carve one from a block, or
@@ -137,10 +137,9 @@ export default function Lesson() {
           less noisy, picture. It repeats until the last step. In the standard
           DDPM method, the update subtracts a weighted noise prediction,
           multiplies the result by a factor set by the step number, and adds
-          fresh noise at every step except the final one. The one-step picture
-          below is therefore a simplified sampler step: it shows the inputs and
-          output of a simplified sampler step. The figure leaves out rescaling
-          and fresh noise.
+          fresh noise at every step except the final one. The figure below shows
+          the inputs and output of one simplified sampler step. It leaves out
+          rescaling and fresh noise.
         </p>
         <p>
           The original DDPM paper uses 1,000 steps in its experiments. Faster
