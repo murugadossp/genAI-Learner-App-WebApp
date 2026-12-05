@@ -21,8 +21,8 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Asking why is not the same as looking inside.</h2>
         <p>
           There are two ways to get an account of an answer. You can ask the
-          model to explain itself, or you can look at the numbers it computed on
-          the way.
+          system to explain itself, or you can look at the numbers it computed
+          on the way.
         </p>
         <p>Both can be useful, and neither gives a complete picture.</p>
         <p>This lesson defines these terms in order:</p>
@@ -48,8 +48,8 @@ export default function Lesson() {
             a model;
           </li>
           <li>
-            <strong>probe</strong>: a simple rule that tries to read a property
-            from internal signals;
+            <strong>probe</strong>: a rule that tries to read a property from
+            internal signals (in this lesson, a simple one);
           </li>
           <li>
             <strong>test</strong>: changing one internal signal and watching
@@ -247,7 +247,7 @@ export default function Lesson() {
         explanation="The probe predicts rain from S1 on these examples. The switch-off test left the answer YES, and in this toy the answer rule reads only S2."
         wrongFeedback={[
           "A probe that predicts rain from S1 shows that S1 can be read for rain on these examples, not that the answer uses it. On a rainy message in the lab, switching S1 off left the answer unchanged, so this test gives no sign that the answer uses S1.",
-          "Reading a signal does not show that the answer uses it. That needs a test, like switching the signal off.",
+          "Reading a signal does not show that the answer uses it. That needs a test, like switching the signal off, or other evidence.",
           "",
           "The lab lets you compare a written explanation with the probe and the switch tests. It does not show that no model can be explained.",
         ]}

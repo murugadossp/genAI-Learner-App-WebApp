@@ -63,6 +63,7 @@ export function ProbeLab() {
             }
             onClick={() => setMessageId(m.id)}
           >
+            <span aria-hidden="true">{messageId === m.id ? "● " : "○ "}</span>
             {m.text}
           </button>
         ))}
@@ -104,7 +105,7 @@ export function ProbeLab() {
           }
           onClick={() => setOffS1(!offS1)}
         >
-          Switch off S1
+          <span aria-hidden="true">{offS1 ? "● " : "○ "}</span>Switch off S1
         </button>
         <button
           type="button"
@@ -116,7 +117,7 @@ export function ProbeLab() {
           }
           onClick={() => setOffS2(!offS2)}
         >
-          Switch off S2
+          <span aria-hidden="true">{offS2 ? "● " : "○ "}</span>Switch off S2
         </button>
       </div>
       <p className="micro">
