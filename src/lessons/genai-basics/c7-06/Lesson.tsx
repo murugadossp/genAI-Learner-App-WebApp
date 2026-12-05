@@ -142,9 +142,11 @@ export default function Lesson() {
       <section id="probe">
         <h2 tabIndex={-1}>A probe reads a signal; reading is not using.</h2>
         <p>
-          In this lesson, a <strong>probe</strong> is a simple rule fitted to
-          internal signals. Published probes can be more complex. It tries to
-          read a property from them, such as whether a message is about rain.
+          In this lesson, a <strong>probe</strong> is a simple rule whose
+          numbers are chosen by fitting it to examples (adjusting them until its
+          predictions match the examples). Published probes can be more complex.
+          It tries to read a property from them, such as whether a message is
+          about rain.
         </p>
         <p>
           A probe is a way to look inside, but it reads only the signals it is
@@ -159,6 +161,12 @@ export default function Lesson() {
           It does not show that the model uses that signal to decide its answer.
           Those are two different questions, and a test, or other evidence, is
           needed for the second one.
+        </p>
+        <p>
+          Everyday example: a dark sky can predict rain, and so can a barometer
+          reading, but the barometer does not make it rain. Reading a signal
+          tells you what it tracks; only a test tells you whether a decision
+          uses it.
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.
