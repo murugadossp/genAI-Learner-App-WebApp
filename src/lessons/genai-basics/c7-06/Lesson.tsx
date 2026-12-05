@@ -15,7 +15,7 @@ export default function Lesson() {
         href: "/course/chapter-7",
       }}
       title="Interpretability: what we can and cannot see"
-      lead="Studying what happens inside a model is called interpretability. A model can also write an explanation of its answer, but that text is not a direct view of the calculation that produced the answer."
+      lead="Interpretability is the study of what happens inside a system that learns to answer questions. The system can also write an explanation of its answer, but that text is not a direct view of the calculation that produced the answer."
     >
       <section id="roadmap">
         <h2 tabIndex={-1}>Asking why is not the same as looking inside.</h2>
@@ -142,9 +142,9 @@ export default function Lesson() {
       <section id="probe">
         <h2 tabIndex={-1}>A probe reads a signal; reading is not using.</h2>
         <p>
-          A <strong>probe</strong> is a simple rule fitted to internal signals.
-          It tries to read a property from them, such as whether a message is
-          about rain.
+          In this lesson, a <strong>probe</strong> is a simple rule fitted to
+          internal signals. Published probes can be more complex. It tries to
+          read a property from them, such as whether a message is about rain.
         </p>
         <p>
           A probe is a way to look inside, but it reads only the signals it is
@@ -214,8 +214,8 @@ export default function Lesson() {
             really happened inside).
           </li>
           <li>
-            A real model has very many internal signals. A probe or a test
-            covers only a few of them at a time.
+            A real model has very many internal signals, and a probe or a test
+            in this lesson covers only a few of them at a time.
           </li>
         </ul>
         <p>

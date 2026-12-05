@@ -68,7 +68,7 @@ export function ProbeLab() {
         ))}
       </div>
 
-      <dl className={styles.probeReadout}>
+      <dl className={styles.probeReadout} aria-live="polite">
         <div>
           <dt>Probe on signal S1 (normal run)</dt>
           <dd>
@@ -85,9 +85,7 @@ export function ProbeLab() {
         </div>
         <div>
           <dt>Model answer with the current switches: bring an umbrella?</dt>
-          <dd aria-live="polite" data-testid="toy-answer">
-            {answerYes ? "YES" : "NO"}
-          </dd>
+          <dd data-testid="toy-answer">{answerYes ? "YES" : "NO"}</dd>
         </div>
       </dl>
 
@@ -149,7 +147,7 @@ export function ProbeLab() {
               <th scope="col">Rain?</th>
               <th scope="col">S1</th>
               <th scope="col">S2</th>
-              <th scope="col">Answer</th>
+              <th scope="col">Normal-run answer</th>
             </tr>
           </thead>
           <tbody>

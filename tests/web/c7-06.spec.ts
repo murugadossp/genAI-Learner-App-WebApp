@@ -143,6 +143,7 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
     const [hi, lo] = [luminance(a), luminance(b)].sort((x, y) => y - x);
     return (hi + 0.05) / (lo + 0.05);
   };
+  await page.mouse.move(0, 0);
   const before = await readColors();
   await active.hover();
   const after = await readColors();
