@@ -1,0 +1,22 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c7-06",
+  "title": "Interpretability: what we can and cannot see",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Asking why is not the same as looking inside."
+    },
+    { "id": "idea", "title": "A model’s internals are numbers in between." },
+    {
+      "id": "explanation",
+      "title": "A written explanation is one more output."
+    },
+    { "id": "probe", "title": "A probe reads a signal; reading is not using." },
+    { "id": "lab", "title": "Try the toy in this order." },
+    { "id": "limits", "title": "What these tools cannot show." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Keep the limits in view." }
+  ]
+}
