@@ -1,0 +1,22 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c9-06",
+  "title": "Failure recovery and safe stopping",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "vocabulary", "title": "Seven words for a failed step." },
+    { "id": "failure", "title": "A timeout does not say what happened." },
+    { "id": "retry", "title": "Check the refund before you repeat it." },
+    {
+      "id": "compensation",
+      "title": "A correction is a new action, not an undo."
+    },
+    {
+      "id": "limit",
+      "title": "At the limit, ask a person or stop with a report."
+    },
+    { "id": "try-it", "title": "Handle the refund run, one stage at a time." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
