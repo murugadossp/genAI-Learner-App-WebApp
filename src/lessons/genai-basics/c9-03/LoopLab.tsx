@@ -30,6 +30,14 @@ const stages: Stage[] = [
     decision: "No observations yet.",
     options: [
       {
+        label: "Book Room 2 without checking",
+        ok: false,
+        feedback:
+          "Not quite. The agent has verified neither Room 2's availability nor its equipment. A guess can miss a goal condition.",
+        action: "book Room 2",
+        result: [],
+      },
+      {
         label: "Search rooms with at least 4 seats",
         ok: true,
         feedback:
@@ -41,14 +49,6 @@ const stages: Stage[] = [
           "Room 3: 8 seats, screen, free 2 to 3 pm.",
           "Room 5: 6 seats, screen, booked 2 to 3 pm.",
         ],
-      },
-      {
-        label: "Book Room 2 without checking",
-        ok: false,
-        feedback:
-          "Not quite. The agent has verified neither Room 2's availability nor its equipment. A guess can miss a goal condition.",
-        action: "book Room 2",
-        result: [],
       },
       {
         label: "Tell the user no room is free",
@@ -63,16 +63,6 @@ const stages: Stage[] = [
   {
     decision: "Latest observation: the search results.",
     options: [
-      {
-        label: "Book Room 3",
-        ok: true,
-        feedback:
-          "Right. The search showed Room 3 as the only free room with a screen and at least 4 seats. The booking can still fail if someone else takes it first.",
-        action: "book Room 3 for 2 to 3 pm",
-        result: [
-          "Booking failed: Room 3 was taken for 2 to 3 pm a moment ago.",
-        ],
-      },
       {
         label: "Book Room 2, since it has 4 seats",
         ok: false,
@@ -89,11 +79,29 @@ const stages: Stage[] = [
         action: "book Room 1",
         result: [],
       },
+      {
+        label: "Book Room 3",
+        ok: true,
+        feedback:
+          "Right. The search showed Room 3 as the only free room with a screen and at least 4 seats. The booking can still fail if someone else takes it first.",
+        action: "book Room 3 for 2 to 3 pm",
+        result: [
+          "Booking failed: Room 3 was taken for 2 to 3 pm a moment ago.",
+        ],
+      },
     ],
   },
   {
     decision: "Latest observation: the booking failed.",
     options: [
+      {
+        label: "Stop and report the failure",
+        ok: false,
+        feedback:
+          "Not quite. The goal is still unmet, and a fresh search can show another free room.",
+        action: "report to the user",
+        result: [],
+      },
       {
         label: "Search rooms again with the same goal",
         ok: true,
@@ -115,19 +123,18 @@ const stages: Stage[] = [
         action: "book Room 3 for 2 to 3 pm",
         result: [],
       },
-      {
-        label: "Stop and report the failure",
-        ok: false,
-        feedback:
-          "Not quite. The goal is still unmet, and a fresh search can show another free room.",
-        action: "report to the user",
-        result: [],
-      },
     ],
   },
   {
     decision: "Latest observation: the new search results.",
     options: [
+      {
+        label: "Book Room 2, since it is free",
+        ok: false,
+        feedback: "Not quite. Room 2 has no screen, so it misses the goal.",
+        action: "book Room 2",
+        result: [],
+      },
       {
         label: "Book Room 5",
         ok: true,
@@ -136,13 +143,6 @@ const stages: Stage[] = [
           "Right. The search showed Room 5 with 6 seats and a screen, free 2 to 3 pm. The booking confirmation makes the goal check pass.",
         action: "book Room 5 for 2 to 3 pm",
         result: ["Booked Room 5, 2 to 3 pm."],
-      },
-      {
-        label: "Book Room 2, since it is free",
-        ok: false,
-        feedback: "Not quite. Room 2 has no screen, so it misses the goal.",
-        action: "book Room 2",
-        result: [],
       },
       {
         label: "Stop: no room with a screen is free",
