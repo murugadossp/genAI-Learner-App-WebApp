@@ -49,9 +49,12 @@ for (const width of [390, 768, 1440])
         name: /^A\. A customer asks/,
       });
       await itemA.getByLabel("Never run from the agent").check();
-      await expect(
-        page.getByText(/^Not quite\. Looking up a status is in scope/),
-      ).toBeVisible();
+      const feedbackA = page.getByText(
+        /^Not quite\. Looking up a status is in scope/,
+      );
+      await expect(feedbackA).toBeVisible();
+      // The explanation is announced when it changes, not only shown.
+      await expect(feedbackA).toHaveAttribute("aria-live", "polite");
       await itemA.getByLabel("Run and log").check();
       await expect(
         page.getByText(/^Right\. The lookup is in scope/),
@@ -61,10 +64,16 @@ for (const width of [390, 768, 1440])
       ).toBeVisible();
 
       // Lab theme persistence: a theme change keeps the answered control.
+      const themeBefore = await page.evaluate(
+        () => document.documentElement.dataset.theme,
+      );
       await page
         .getByRole("button", { name: "Switch color theme" })
         .first()
         .click();
+      await expect
+        .poll(() => page.evaluate(() => document.documentElement.dataset.theme))
+        .not.toBe(themeBefore);
       await expect(itemA.getByLabel("Run and log")).toBeChecked();
       await expect(
         page.getByText("1 of 5 correct (1 answered)."),
@@ -91,8 +100,10 @@ for (const width of [390, 768, 1440])
         page.getByText("5 of 5 correct (5 answered)."),
       ).toBeVisible();
 
-      // Reset clears the lab.
-      await page.getByRole("button", { name: "Reset" }).click();
+      // Reset clears the lab and keeps keyboard focus on the Reset button.
+      const reset = page.getByRole("button", { name: "Reset" });
+      await reset.click();
+      await expect(reset).toBeFocused();
       await expect(
         page.getByText("Choose a control for each action."),
       ).toBeVisible();

@@ -103,15 +103,16 @@ export function Lab() {
                   ))}
                 </div>
               </fieldset>
-              {a !== null && (
-                <p
-                  id={feedbackId}
-                  className={styles.itemFeedback}
-                  data-ok={a === item.answer ? "true" : "false"}
-                >
-                  {item.feedback[a]}
-                </p>
-              )}
+              <p
+                id={feedbackId}
+                className={styles.itemFeedback}
+                aria-live="polite"
+                data-ok={
+                  a === null ? undefined : a === item.answer ? "true" : "false"
+                }
+              >
+                {a === null ? "" : item.feedback[a]}
+              </p>
             </li>
           );
         })}
@@ -122,11 +123,7 @@ export function Lab() {
             ? "Choose a control for each action."
             : `${right} of ${items.length} correct (${answered} answered).`}
         </span>
-        <button
-          type="button"
-          onClick={() => setAnswers(items.map(() => null))}
-          disabled={answered === 0}
-        >
+        <button type="button" onClick={() => setAnswers(items.map(() => null))}>
           Reset
         </button>
       </div>

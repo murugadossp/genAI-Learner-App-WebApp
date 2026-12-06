@@ -154,6 +154,10 @@
   color: var(--ink);
 }
 
+.itemFeedback:empty {
+  margin: 0;
+}
+
 .itemFeedback[data-ok="true"] {
   font-weight: 600;
   background: var(--accent-soft);

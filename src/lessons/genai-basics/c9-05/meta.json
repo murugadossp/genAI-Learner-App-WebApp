@@ -4,7 +4,7 @@
   "title": "Permissions and approval gates",
   "webStatus": "draft",
   "sections": [
-    { "id": "key-terms", "title": "Four ideas before any rule: key terms." },
+    { "id": "key-terms", "title": "Key terms: each one defined once." },
     { "id": "scope", "title": "A promise is not a permission." },
     { "id": "risk", "title": "Ask what each action can undo." },
     { "id": "gate", "title": "Place the gate where a person can check it." },
