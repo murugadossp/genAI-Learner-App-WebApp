@@ -79,9 +79,10 @@ export default function Lesson() {
           performance. Here, the curve uses an invented score instead. In this
           lesson, <strong>quality</strong> is an illustrative score for how well
           a model does a set of tasks. It is not one standard measure. Published
-          studies often measure narrower things, such as loss, a measure of how
-          well a model predicts test examples (for many text models, the next
-          word). Do not compare those studies with this curve.
+          studies often measure narrower things, such as loss, a score that is
+          lower when a model fits test examples better. For many text models,
+          loss measures how well the next word is predicted. Do not compare
+          those studies with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
@@ -152,8 +153,9 @@ export default function Lesson() {
         <p>
           One idea that researchers discuss: common patterns in data are learned
           first, and rarer patterns may need much more data and compute to
-          learn. If that holds, each extra step mostly reaches rarer cases. This
-          is a hypothesis, not a proven law, and this lesson does not test it.
+          learn. If that holds, each extra step mostly reaches rarer cases,
+          which may move an overall average less. This is a hypothesis, not a
+          proven law, and this lesson does not test it.
         </p>
         <p>
           For the team in the running example, overall quality may keep rising
@@ -234,7 +236,7 @@ export default function Lesson() {
           <p>
             Scaling often means growing the model, its data and its compute
             together. Bigger often helped, but some reports suggest that each
-            further doubling in size, data and compute together buys less on the
+            further step up in size, data and compute together buys less on the
             measures they track, and gains can come with trade-offs. Treat
             bigger as one lever among several, not as the answer to every
             problem.
