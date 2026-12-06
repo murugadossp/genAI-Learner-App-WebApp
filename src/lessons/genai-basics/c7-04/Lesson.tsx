@@ -159,8 +159,9 @@ export default function Lesson() {
           common PEFT method. During training, the original weights stay frozen.
         </p>
         <p>
-          LoRA trains two small grids of numbers, called matrices. Their product
-          supplies a correction to selected weights.
+          For each weight matrix it adapts, LoRA trains two small grids of
+          numbers, called matrices. Their product supplies a correction to
+          selected weights.
         </p>
         <p>
           Two research papers give concrete figures. These are results from the
@@ -295,8 +296,8 @@ export default function Lesson() {
           </p>
           <p>
             Asked in a different way, it may give an answer that matches neither
-            page, such as a made-up closing time. These replies are
-            illustrative, not measured results.
+            the old hours nor the new ones, such as a made-up closing time.
+            These replies are illustrative, not measured results.
           </p>
         </div>
         <p>

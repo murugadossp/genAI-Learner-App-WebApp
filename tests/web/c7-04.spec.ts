@@ -171,6 +171,8 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
   );
   for (let i = 0; i < 6; i++) {
     await expect(blocks.nth(i)).toContainText("Frozen base block");
+    await expect(blocks.nth(i)).toContainText("trainable");
+    await expect(blocks.nth(i)).not.toContainText("updated");
   }
 });
 
