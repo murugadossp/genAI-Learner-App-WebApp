@@ -46,10 +46,6 @@
   line-height: 1;
 }
 
-.flowNote {
-  margin: 0.75rem 0 0;
-}
-
 .lab {
   border: 1px solid var(--line);
   border-radius: 12px;

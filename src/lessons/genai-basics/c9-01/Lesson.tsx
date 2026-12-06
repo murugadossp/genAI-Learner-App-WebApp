@@ -106,7 +106,11 @@ export default function Lesson() {
           <figcaption id="flow-title" className={styles.flowCaption}>
             <strong>Tool call in, four stages in order.</strong>
           </figcaption>
-          <ol className={styles.flow} aria-label="Four stages in order">
+          <ol
+            className={styles.flow}
+            role="list"
+            aria-label="Four stages in order"
+          >
             <li className={styles.step}>
               <strong>1. Validate</strong>
               <span>
