@@ -225,11 +225,14 @@ export default function TraceLab() {
       </div>
 
       <div className={styles.proposal}>
-        <p>
+        <p id="trace-call">
           The model proposes: <code>{proposal.call}</code>
         </p>
 
-        <fieldset className={styles.predict} aria-describedby="trace-feedback">
+        <fieldset
+          className={styles.predict}
+          aria-describedby="trace-call trace-feedback"
+        >
           <legend>
             Predict the outcome. The first Next check locks in your prediction
             and scores it.

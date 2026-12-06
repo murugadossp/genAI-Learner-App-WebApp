@@ -180,6 +180,14 @@ for (const width of [390, 768, 1440])
         "The model only proposes the request",
       );
       await check.getByRole("button", { name: "Try again" }).click();
+      // Retry clears the previous answer and its feedback.
+      await expect(
+        check.getByRole("radio", { name: /The tool runs at once/ }),
+      ).not.toBeChecked();
+      await expect(check.getByRole("status")).toHaveText("");
+      await expect(
+        check.getByRole("button", { name: "Check answer →" }),
+      ).toBeDisabled();
       await check
         .getByRole("radio", {
           name: /Software checks that the shop offers issue_refund/,
