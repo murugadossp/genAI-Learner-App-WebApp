@@ -79,7 +79,8 @@ export default function Lesson() {
         <p>
           The <strong>forward process</strong> weakens the original picture's
           contribution, called the image signal, and adds random noise at each
-          step. The last step is close to pure noise. During training of a{" "}
+          step. With the schedule used in the original DDPM paper, the last step
+          is close to pure noise. During training of a{" "}
           <strong>denoising diffusion probabilistic model</strong> (DDPM), each
           training example gets a step chosen uniformly at random and a noisy
           picture made directly at that step. The network receives the step
@@ -103,7 +104,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={forwardNoisingImage}
-            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise."
+            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise. Analogy: like TV static slowly covering a photo."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -125,11 +126,11 @@ export default function Lesson() {
         </h2>
         <p>
           In the standard setup described here, a <strong>denoiser</strong> is a
-          neural network trained to predict the noise in a noisy picture. It
-          takes the current picture and the current step number, and for
-          text-guided images also the encoded <strong>text prompt</strong> (the
-          prompt represented as numbers by an encoder, as in Lesson 7.1). It
-          outputs its noise prediction.
+          model trained to predict the noise in a noisy picture. It takes the
+          current picture and the current step number, and for text-guided
+          images also the encoded <strong>text prompt</strong> (the prompt
+          represented as numbers by an encoder, as in Lesson 7.1). It outputs
+          its noise prediction.
         </p>
         <p>
           A <strong>sampler</strong> is the loop that makes a new image. It
