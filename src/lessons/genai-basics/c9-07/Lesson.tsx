@@ -195,7 +195,7 @@ export default function Lesson() {
           <Image
             src={measureImg}
             alt="Banner: Record every run's outcome, cost and time. A flow from left to right: a card labelled Task set, an arrow to a card labelled Run each task more than once, then arrows to three outcome chips labelled Completed, Not completed and Unsafe action. A grey chip labelled Cost and time sits below them with no arrow. The Analogy card says a parcel sorter puts each parcel into exactly one pile. Key takeaways: Every run ends in exactly one outcome. Record four measures for every run. Keep a trace of each run."
-            sizes="(max-width: 760px) 100vw, 560px"
+            sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
             Each run lands in one outcome. Cost and time are recorded for every
