@@ -47,7 +47,7 @@ export default function Lesson() {
 
       <section id="families">
         <h2 tabIndex={-1}>
-          Not every image generation model is a diffusion model.
+          Image generation models can make pictures in different ways.
         </h2>
         <p>
           <strong>Noise</strong> here means random variation, like the static on
