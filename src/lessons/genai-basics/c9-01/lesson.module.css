@@ -196,3 +196,9 @@ button.tab[aria-pressed="true"]:not(:disabled):hover {
     transform: translateY(-50%);
   }
 }
+
+.takeawayLink {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

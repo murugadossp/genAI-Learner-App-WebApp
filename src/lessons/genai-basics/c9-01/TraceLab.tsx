@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import styles from "./lesson.module.css";
 
 type Outcome =
@@ -143,6 +143,7 @@ function stageStatus(p: Proposal, i: number, step: number): string {
 
 export default function TraceLab() {
   const [selected, setSelected] = useState<Proposal["id"]>("A");
+  const stagesRef = useRef<HTMLOListElement>(null);
   const [states, setStates] = useState<Record<string, ProposalState>>({});
   const proposal = PROPOSALS.find((p) => p.id === selected) as Proposal;
   const state = states[proposal.id] ?? EMPTY;
@@ -252,6 +253,9 @@ export default function TraceLab() {
               ? "Press Next check to lock in your prediction."
               : ""}
           {locked && state.step >= reasonStep ? ` Why: ${proposal.reason}` : ""}
+          {locked && state.step > 0
+            ? ` ${proposal.stages[state.step - 1].name}: ${stageStatus(proposal, state.step - 1, state.step)}.`
+            : ""}
         </div>
 
         <div className={styles.stepRow}>
@@ -259,11 +263,12 @@ export default function TraceLab() {
             type="button"
             className="button"
             disabled={!predicted || state.step >= max}
-            onClick={() =>
-              locked
-                ? update({ step: state.step + 1 })
-                : update({ first: state.prediction, step: 1 })
-            }
+            onClick={() => {
+              const nextStep = locked ? state.step + 1 : 1;
+              if (locked) update({ step: nextStep });
+              else update({ first: state.prediction, step: nextStep });
+              if (nextStep >= max) stagesRef.current?.focus();
+            }}
           >
             Next check →
           </button>
@@ -276,7 +281,12 @@ export default function TraceLab() {
           </span>
         </div>
 
-        <ol className={styles.stages} aria-label="Checks for this proposal">
+        <ol
+          ref={stagesRef}
+          tabIndex={-1}
+          className={styles.stages}
+          aria-label="Checks for this proposal"
+        >
           {proposal.stages.map((stage, i) => (
             <li
               key={stage.name}

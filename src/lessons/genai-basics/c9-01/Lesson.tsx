@@ -236,7 +236,12 @@ export default function Lesson() {
         </p>
         <p>
           Next:{" "}
-          <Link href="/learn/genai-basics/c9-02">Workflows versus agents</Link>{" "}
+          <Link
+            className={styles.takeawayLink}
+            href="/learn/genai-basics/c9-02"
+          >
+            Workflows versus agents
+          </Link>{" "}
           looks at who chooses the next step.
         </p>
       </section>

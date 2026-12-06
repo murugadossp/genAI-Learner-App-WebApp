@@ -38,10 +38,9 @@ for (const width of [390, 768, 1440])
       await page.goto("/learn/genai-basics/c9-01");
 
       // Chapter context and section order match meta.json.
-      await expect(page.locator(".eyebrow").first()).toContainText(
-        "Tools and Agents Fundamentals",
-      );
-      await expect(page.locator(".eyebrow").first()).toContainText("Lesson 01");
+      await expect(
+        page.getByText(/Tools and Agents Fundamentals \/ Lesson 01/),
+      ).toBeVisible();
       const ids = await page
         .locator("article section[id]")
         .evaluateAll((els) => els.map((e) => e.id));
@@ -127,6 +126,9 @@ for (const width of [390, 768, 1440])
       );
       await expect(feedback).toContainText("Why:");
       await expect(feedback).toContainText("has not run");
+      await expect(feedback).toContainText(
+        "Authorise: Paused: waiting for approval.",
+      );
       await expect(next).toBeDisabled();
       await expect(page.getByTestId("score")).toContainText("1 of 4 correct");
 
@@ -154,6 +156,18 @@ for (const width of [390, 768, 1440])
       await expect(lab.getByTestId("stage").nth(1)).toHaveAttribute(
         "data-status",
         "Not reached",
+      );
+      await expect(
+        lab.getByRole("list", { name: "Checks for this proposal" }),
+      ).toBeFocused();
+
+      // Proposal A keeps its locked prediction and its progress when revisited.
+      await lab.getByRole("button", { name: "Proposal A" }).click();
+      await expect(lab.getByLabel("tool runs", { exact: true })).toBeChecked();
+      await expect(lab.getByLabel("tool runs", { exact: true })).toBeDisabled();
+      await expect(lab.getByTestId("stage").nth(3)).toHaveAttribute(
+        "data-status",
+        "Sent to model",
       );
 
       // Knowledge check: a wrong option gets its own feedback, then retry.
@@ -187,15 +201,25 @@ for (const width of [390, 768, 1440])
     });
   }
 
-test("c9-01: theme change keeps lab and quiz state", async ({ page }) => {
+test("c9-01: theme switch keeps lab and quiz state", async ({ page }) => {
   await setup(page, 1440, "light");
   await page.goto("/learn/genai-basics/c9-01");
   const lab = page.getByTestId("trace-lab");
   await lab.getByLabel("tool runs", { exact: true }).check();
   await lab.getByRole("button", { name: "Next check →" }).click();
-  await page.emulateMedia({ colorScheme: "dark" });
+  const check = page.locator("#check");
+  await check.getByRole("radio", { name: /The model re-reads/ }).check();
+  await check.getByRole("button", { name: "Check answer →" }).click();
+  await expect(check.getByRole("status")).toContainText("Not quite");
+
+  await page.getByRole("button", { name: "Switch color theme" }).click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(lab.getByLabel("tool runs", { exact: true })).toBeChecked();
   await expect(page.getByTestId("score")).toContainText("1 of 4 correct");
+  await expect(
+    check.getByRole("radio", { name: /The model re-reads/ }),
+  ).toBeChecked();
+  await expect(check.getByRole("status")).toContainText("Not quite");
 });
 
 test("c9-01: active proposal button keeps readable contrast on hover", async ({
