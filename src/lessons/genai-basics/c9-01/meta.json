@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c9-01",
   "title": "Tool calling and structured actions",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "proposal",

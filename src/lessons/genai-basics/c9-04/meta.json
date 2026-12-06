@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c9-04",
   "title": "Agent state, memory and planning",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "vocabulary", "title": "Who holds what?" },
     { "id": "state", "title": "State: what a run holds while it works." },
