@@ -125,15 +125,14 @@ export function ProbeLab() {
         </button>
       </div>
       <p className="micro" role="status" data-testid="lab-status">
-        Message: {current.text} Probe:{" "}
-        {probeSaysRain ? "says rain" : "says no rain"}
-        {probeMatches ? " (matches the message)" : " (does not match)"}. Written
-        explanation: {explanation} Switches: S1 {offS1 ? "off" : "on"}, S2{" "}
-        {offS2 ? "off" : "on"}. Answer:{" "}
+        Normal run: probe on S1 {probeSaysRain ? "says rain" : "says no rain"}
+        {probeMatches ? " (matches the message)" : " (does not match)"}; written
+        explanation: {explanation} With the current switches (S1{" "}
+        {offS1 ? "off" : "on"}, S2 {offS2 ? "off" : "on"}), answer:{" "}
         {answerYes
           ? "YES: bring an umbrella"
           : "NO: leave the umbrella at home"}
-        .
+        . Message: {current.text}
       </p>
       <p className="micro">
         Switching a signal off sets it to 0 for the toy's answer. The switch is

@@ -124,7 +124,7 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
     "YES: bring an umbrella",
   );
   await expect(lab.getByTestId("lab-status")).toContainText(
-    "Switches: S1 off, S2 on. Answer: YES: bring an umbrella.",
+    "With the current switches (S1 off, S2 on), answer: YES: bring an umbrella.",
   );
   await s1.click();
   await expect(s1).toHaveAttribute("aria-pressed", "false");
