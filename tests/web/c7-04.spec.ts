@@ -152,6 +152,7 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
   await expect(lab.getByRole("status")).toContainText(
     "The base blocks are frozen",
   );
+  await expect(lab.getByRole("status")).toContainText("Training was reset.");
 
   await train.click();
   for (let i = 0; i < 6; i++) {
