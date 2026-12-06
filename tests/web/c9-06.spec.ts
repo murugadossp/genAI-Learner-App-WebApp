@@ -189,6 +189,9 @@ for (const width of [390, 768, 1440])
       const stopCheck = page.locator("section.knowledge-check", {
         hasText: "The lookup tool is down",
       });
+      await expect(stopCheck.locator("legend")).toContainText(
+        "its one repeat also failed",
+      );
       await stopCheck
         .getByRole("radio", { name: /Retry the refund now/ })
         .check();

@@ -84,7 +84,8 @@ export default function Lesson() {
           <ul className={styles.rules}>
             <li>
               The refund tool treats each refund request as a separate refund. A
-              second request makes a second refund.
+              request that succeeds issues a refund, so a repeat can duplicate a
+              refund the first request already issued.
             </li>
             <li>
               A refund is either recorded at once or never made. After an error
@@ -139,8 +140,9 @@ export default function Lesson() {
         </p>
         <p>
           <strong>Worked example:</strong> suppose the run retries the refund
-          straight away. If the first refund was recorded, the second request
-          makes a second refund. The customer gets $80 back on a $40 duplicate.
+          straight away. If the first refund was already issued, the second
+          request issues another refund. The customer gets $80 back on a $40
+          duplicate.
         </p>
         <p>
           In this example, the fix is a lookup first. This lookup does not
@@ -160,6 +162,10 @@ export default function Lesson() {
             is still unused.
           </figcaption>
         </figure>
+        <div className="callout">
+          <strong>Everyday example:</strong> check your bank before paying a
+          bill twice. A second payment is a second charge.
+        </div>
         <p>After a failed refund step, the run does this:</p>
         <ol>
           <li>
