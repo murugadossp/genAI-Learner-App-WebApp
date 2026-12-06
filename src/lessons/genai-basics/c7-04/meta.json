@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c7-04",
   "title": "Fine-tuning and adapters",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "new-examples",

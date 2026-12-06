@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c9-05",
   "title": "Permissions and approval gates",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "key-terms", "title": "Key terms: each one defined once." },
     { "id": "scope", "title": "A promise is not a permission." },

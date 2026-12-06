@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c9-07",
   "title": "Evaluating agents across runs",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "one-run",
