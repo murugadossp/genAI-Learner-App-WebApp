@@ -117,6 +117,10 @@ for (const width of [390, 768, 1440])
       await expect(page.getByTestId("lab-knowledge")).toContainText(
         "Booking failed: Room 3",
       );
+      // The fresh search shows Room 5 as free, which the next option relies on.
+      await expect(page.getByTestId("lab-knowledge")).toContainText(
+        "Room 5: 6 seats, screen, free 2 to 3 pm.",
+      );
 
       // Final step reaches the goal check.
       const lab4 = page.locator("fieldset", {
