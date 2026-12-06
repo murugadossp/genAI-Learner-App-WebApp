@@ -48,9 +48,24 @@ for (const width of [390, 768, 1440])
       await lab.getByLabel("Search rooms with at least 4 seats").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(feedback).toContainText("Right.");
-      await expect(
-        page.getByText("Room 3: 8 seats, screen, free 2 to 3 pm.").first(),
-      ).toBeVisible();
+      // The run log records the completed round, and focus moves to the new step.
+      await expect(page.locator("ol[aria-label='Run log']")).toContainText(
+        "search rooms (at least 4 seats)",
+      );
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.activeElement?.textContent?.includes(
+                "What the agent knows now",
+              ) ?? false,
+          ),
+        )
+        .toBe(true);
+      const midOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(midOverflow).toBeLessThanOrEqual(1);
 
       // Wrong second action: booking Room 2 (no screen).
       const lab2 = page.locator("fieldset", {

@@ -1,5 +1,5 @@
 "use client";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import styles from "./lesson.module.css";
 
 type Option = {
@@ -185,6 +185,18 @@ export function LoopLab() {
   } | null>(null);
   const [message, setMessage] = useState("");
   const [done, setDone] = useState(false);
+  const focusRef = useRef<HTMLDivElement>(null);
+  const doneRef = useRef<HTMLParagraphElement>(null);
+  const firstRender = useRef(true);
+  // After a correct step, a reset or the end of the run, move focus to the new
+  // step (or the goal check), so keyboard users are not left on a removed button.
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    (focusRef.current ?? doneRef.current)?.focus();
+  }, [stage, done]);
   const finished = done;
   const current = finished ? null : stages[stage];
 
@@ -266,7 +278,7 @@ export function LoopLab() {
 
       {current && (
         <>
-          <div className={styles.observed}>
+          <div className={styles.observed} ref={focusRef} tabIndex={-1}>
             <strong>What the agent knows now</strong>
             <ul>
               {observed.map((o) => (
@@ -284,6 +296,7 @@ export function LoopLab() {
                   checked={choice === i}
                   onChange={() => {
                     setChoice(i);
+                    setMessage("");
                     setFeedback(null);
                   }}
                 />
@@ -305,7 +318,7 @@ export function LoopLab() {
       )}
 
       {finished && (
-        <p className={styles.done}>
+        <p className={styles.done} ref={doneRef} tabIndex={-1}>
           Goal check: Room 5 has 6 seats (at least 4), a screen, and is booked
           for 2 to 3 pm. The goal is met, so the loop stops.
         </p>
