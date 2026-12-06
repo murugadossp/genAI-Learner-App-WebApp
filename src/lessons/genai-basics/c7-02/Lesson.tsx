@@ -79,12 +79,13 @@ export default function Lesson() {
         <p>
           The <strong>forward process</strong> weakens the original picture's
           contribution, called the image signal, and adds random noise at each
-          step. With the schedule in the original denoising diffusion
-          probabilistic model (DDPM) paper, the last step is close to pure
-          noise. In DDPM training, each time a training image is sampled, a step
-          is chosen uniformly at random and a noisy picture is made directly at
-          that step. The model receives the step number and the noisy picture,
-          and learns to predict the noise used to make it.
+          step. In the original denoising diffusion probabilistic model (DDPM)
+          paper, a schedule sets how much noise to add at each step. By the last
+          step, the picture is close to pure noise. In DDPM training, each time
+          a training image is sampled, a step is chosen uniformly at random and
+          a noisy picture is made directly at that step. The model receives the
+          step number and the noisy picture, and learns to predict the noise
+          used to make it.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
