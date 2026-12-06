@@ -316,10 +316,10 @@ export default function Lesson() {
         <h2 tabIndex={-1}>Take this with you.</h2>
         <p>
           A diffusion model learns to undo noise. Standard iterative diffusion
-          starts from static and uses repeated sampler updates to turn it into a
-          picture (a simplified picture of the sampler). The output is produced
-          from learned weights, but a close copy of a training image can still
-          happen.
+          starts from static and turns it into a picture with repeated sampler
+          updates. The figure shows one simplified update. The output is
+          produced from learned weights, but a close copy of a training image
+          can still happen.
         </p>
       </section>
     </LessonFrame>
