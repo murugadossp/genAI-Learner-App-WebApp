@@ -89,15 +89,16 @@ export default function Lesson() {
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
           <p>
-            The clean cell at row 2, column 2 is 9 (bright). Its noise value is
-            2. The lab mixes them with a straight line: shown = signal share × 9
-            + (1 − signal share) × 2, where the signal share is the fraction of
-            the picture kept (from 0 to 1). A signal share of 1 gives 9. A
-            signal share of 0.5 gives 5.5. A signal share of 0 gives 2. The
-            original DDPM method sets the amount of noise to add at each step in
-            advance; other methods vary the noise levels or step sizes, and the
-            straight line here is a simplification that keeps the arithmetic
-            easy.
+            The clean cell at row 2, column 2 is 9 (bright). Rows and columns
+            count from 0, so this is the third row and third column. Its noise
+            value is 2. The lab mixes them with a straight line: shown = signal
+            share × 9 + (1 − signal share) × 2, where the signal share is the
+            fraction of the picture kept (from 0 to 1). A signal share of 1
+            gives 9. A signal share of 0.5 gives 5.5. A signal share of 0 gives
+            2. The original DDPM method sets the amount of noise to add at each
+            step in advance; other methods vary the noise levels or step sizes,
+            and the straight line here is a simplification that keeps the
+            arithmetic easy.
           </p>
         </div>
         <figure className={styles.figure}>
@@ -163,7 +164,8 @@ export default function Lesson() {
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
-            One simplified step is shown. The figure leaves out rescaling and
+            One simplified step is shown. The change is exaggerated so you can
+            see the direction of the update. The figure leaves out rescaling and
             fresh noise. The sampler repeats its update through the final
             scheduled step. The figure also leaves out the text prompt that
             text-guided models take.
@@ -226,8 +228,7 @@ export default function Lesson() {
           <li>Leave the step at 0. The grid is static.</li>
           <li>
             Move the slider to step 5. Read the cell at row 2, column 2 in the
-            readout. Rows and columns count from 0, so this is the third row and
-            third column.
+            readout.
           </li>
           <li>Move to step 10. The grid shows the ball.</li>
           <li>
