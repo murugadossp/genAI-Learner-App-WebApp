@@ -1,0 +1,198 @@
+.flowBox {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 1rem;
+  margin: 1.25rem 0;
+}
+
+.flowCaption {
+  margin: 0 0 0.75rem;
+}
+
+.flow {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.step {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  padding: 0.6rem 0.8rem;
+}
+
+.step strong {
+  display: block;
+  color: var(--ink);
+}
+
+.step span {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.step + .step::before {
+  content: "↓";
+  position: absolute;
+  top: -0.85rem;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--muted);
+  line-height: 1;
+}
+
+.flowNote {
+  margin: 0.75rem 0 0;
+}
+
+.lab {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--panel);
+  padding: 1rem;
+  margin: 1rem 0;
+  display: grid;
+  gap: 1rem;
+}
+
+.rules {
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  border-radius: 8px;
+  padding: 0.75rem 1rem;
+}
+
+.rules h3 {
+  margin: 0 0 0.4rem;
+  font-size: 1rem;
+}
+
+.rules ul {
+  margin: 0;
+  padding-left: 1.1rem;
+}
+
+.rules p {
+  margin: 0.5rem 0 0;
+}
+
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.tab {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--paper);
+  color: var(--ink);
+  padding: 0.35rem 0.9rem;
+  cursor: pointer;
+  font: inherit;
+}
+
+button.tab[aria-pressed="true"],
+button.tab[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent-soft) !important;
+  color: var(--ink) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.proposal {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.proposal > p {
+  margin: 0;
+}
+
+.predict {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.predict legend {
+  font-weight: 600;
+  padding: 0;
+  margin-bottom: 0.4rem;
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.feedback {
+  min-height: 1.5rem;
+  margin: 0;
+}
+
+.stepRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.stages {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.5rem;
+}
+
+.stage {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 0.6rem 0.8rem;
+  display: grid;
+  gap: 0.2rem;
+}
+
+.stage strong {
+  color: var(--ink);
+}
+
+.status {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.stage p {
+  margin: 0;
+}
+
+.score {
+  margin: 0;
+  font-weight: 600;
+}
+
+@media (min-width: 760px) {
+  .flow {
+    grid-auto-flow: column;
+    grid-auto-columns: 1fr;
+    gap: 1.2rem;
+  }
+
+  .step + .step::before {
+    content: "→";
+    top: 50%;
+    left: -0.9rem;
+    transform: translateY(-50%);
+  }
+}
