@@ -30,8 +30,8 @@ export default function Lesson() {
         </p>
         <p>
           An <strong>image generation model</strong> is a model trained to
-          produce a picture. A <strong>text prompt</strong> is the words a user
-          types to ask for one, such as &ldquo;a glowing ball on a dark
+          produce a picture. A <strong>text prompt</strong> is a written request
+          to the model, such as &ldquo;a glowing ball on a dark
           background.&rdquo;
         </p>
         <div className={styles.example}>
@@ -79,13 +79,12 @@ export default function Lesson() {
         <p>
           The <strong>forward process</strong> weakens the original picture's
           contribution, called the image signal, and adds random noise at each
-          step. With the schedule used in the original DDPM paper, the last step
-          is close to pure noise. During training of a{" "}
-          <strong>denoising diffusion probabilistic model</strong> (DDPM), each
-          training example gets a step chosen uniformly at random and a noisy
-          picture made directly at that step. The network receives the step
-          number and the noisy picture, and learns to predict the noise used to
-          make it.
+          step. With the schedule in the original denoising diffusion
+          probabilistic model (DDPM) paper, the last step is close to pure
+          noise. In DDPM training, each time a training image is sampled, a step
+          is chosen uniformly at random and a noisy picture is made directly at
+          that step. The network receives the step number and the noisy picture,
+          and learns to predict the noise used to make it.
         </p>
         <div className={styles.example}>
           <strong>Worked example: one cell of the ball</strong>
@@ -151,14 +150,14 @@ export default function Lesson() {
           choice.
         </p>
         <p>
-          Many systems run this loop in a latent space: a compressed, smaller
-          representation of the picture. The result is decoded back into pixels.
+          Many systems run this loop in latent space, a space of compact image
+          representations. A decoder turns the final representation into pixels.
           This costs less compute (Rombach et al., 2022).
         </p>
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. One simplified step; the sampler repeats it."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. One simplified step; the sampler repeats it. Analogy: like sharpening a blurry photo bit by bit."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
