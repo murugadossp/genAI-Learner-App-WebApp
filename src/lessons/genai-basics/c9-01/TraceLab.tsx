@@ -1,5 +1,5 @@
 "use client";
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import styles from "./lesson.module.css";
 
 type Outcome =
@@ -144,6 +144,7 @@ function stageStatus(p: Proposal, i: number, step: number): string {
 export default function TraceLab() {
   const [selected, setSelected] = useState<Proposal["id"]>("A");
   const stagesRef = useRef<HTMLOListElement>(null);
+  const pendingFocus = useRef(false);
   const [states, setStates] = useState<Record<string, ProposalState>>({});
   const proposal = PROPOSALS.find((p) => p.id === selected) as Proposal;
   const state = states[proposal.id] ?? EMPTY;
@@ -161,6 +162,14 @@ export default function TraceLab() {
     locked && state.step < reasonStep && stopIndex(proposal) !== 0
       ? " Use Next check to see which stage decides it."
       : "";
+
+  // Move focus to the stage list only after the finished state has rendered.
+  useEffect(() => {
+    if (pendingFocus.current && state.step >= max) {
+      pendingFocus.current = false;
+      stagesRef.current?.focus();
+    }
+  });
 
   function update(patch: Partial<ProposalState>) {
     setStates((prev) => ({
@@ -268,7 +277,7 @@ export default function TraceLab() {
               const nextStep = locked ? state.step + 1 : 1;
               if (locked) update({ step: nextStep });
               else update({ first: state.prediction, step: nextStep });
-              if (nextStep >= max) stagesRef.current?.focus();
+              if (nextStep >= max) pendingFocus.current = true;
             }}
           >
             Next check →
@@ -284,6 +293,7 @@ export default function TraceLab() {
 
         <ol
           ref={stagesRef}
+          role="list"
           tabIndex={-1}
           className={styles.stages}
           aria-label="Checks for this proposal"
