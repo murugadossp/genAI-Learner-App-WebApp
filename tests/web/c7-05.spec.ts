@@ -151,7 +151,7 @@ test("c7-05 scaling lab: slider, status, reset, keyboard and theme persistence",
   );
   await expect(meter.locator("div").first()).toHaveAttribute(
     "style",
-    /width: 6\.25%/,
+    /(?:^|;\s*)width: 6\.25%/,
   );
   await slider.fill("4");
   await expect(meter).toHaveAttribute(
@@ -160,7 +160,7 @@ test("c7-05 scaling lab: slider, status, reset, keyboard and theme persistence",
   );
   await expect(meter.locator("div").first()).toHaveAttribute(
     "style",
-    /width: 50%/,
+    /(?:^|;\s*)width: 50%/,
   );
 });
 
