@@ -17,11 +17,17 @@ for (const width of [390, 768, 1440])
       page.on("pageerror", (e) => problems.push(e.message));
 
       await page.goto("/learn/genai-basics/c9-03");
-      // Loading the page (after hydration) does not move focus into the lab.
-      await page.waitForLoadState("networkidle");
-      await expect(
-        page.getByRole("button", { name: "Run this action →" }),
-      ).toBeVisible();
+      // Loading the page does not move focus into the lab. Wait until React has
+      // hydrated the Run button (React attaches __reactFiber keys to nodes).
+      await expect
+        .poll(() =>
+          page
+            .getByRole("button", { name: "Run this action →" })
+            .evaluate((el) =>
+              Object.keys(el).some((k) => k.startsWith("__reactFiber")),
+            ),
+        )
+        .toBe(true);
       expect(
         await page.evaluate(
           () =>
@@ -53,7 +59,9 @@ for (const width of [390, 768, 1440])
       const feedback = page.getByTestId("lab-feedback");
       // Lab feedback is the one live status in the lab (the quiz has its own).
       await expect(feedback).toHaveAttribute("role", "status");
-      await expect(page.getByRole("status")).toHaveCount(2);
+      // Exactly two live regions on the page: the lab feedback and the knowledge check.
+      await expect(page.locator("article [aria-live]")).toHaveCount(2);
+      await expect(page.locator("article [role='status']")).toHaveCount(2);
       await lab.getByLabel("Book Room 2 without checking").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(feedback).toContainText("Not quite");
@@ -158,18 +166,25 @@ for (const width of [390, 768, 1440])
       // Theme switch changes the theme and keeps the lab round and the check answer.
       await lab.getByLabel("Search rooms with at least 4 seats").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
+      const round2 = page.locator("legend", {
+        hasText: "Latest observation: the search results.",
+      });
+      await expect(round2).toBeVisible();
       const themeBefore = await page.evaluate(
         () => document.documentElement.dataset.theme ?? "",
       );
+      expect(themeBefore).toBe(theme);
       await page
         .getByRole("button", { name: "Switch color theme" })
         .first()
         .click();
+      const themeAfter = theme === "light" ? "dark" : "light";
       await expect
         .poll(() =>
           page.evaluate(() => document.documentElement.dataset.theme ?? ""),
         )
-        .not.toBe(themeBefore);
+        .toBe(themeAfter);
+      await expect(round2).toBeVisible();
       await expect(page.locator("ol[aria-label='Run log']")).toContainText(
         "search rooms (at least 4 seats)",
       );
