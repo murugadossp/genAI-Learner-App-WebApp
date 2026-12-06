@@ -1,0 +1,25 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c9-04",
+  "title": "Agent state, memory and planning",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "vocabulary", "title": "Who holds what?" },
+    { "id": "state", "title": "State: what a run holds while it works." },
+    {
+      "id": "memory",
+      "title": "Memory: information kept outside working data."
+    },
+    {
+      "id": "plan",
+      "title": "A plan: the next steps, revised when results arrive."
+    },
+    {
+      "id": "weights",
+      "title": "Weights: the model's numbers, changed by training."
+    },
+    { "id": "try-it", "title": "Sort five items." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
