@@ -81,8 +81,9 @@ export default function Lesson() {
           a model does a set of tasks. It is not one standard measure. Published
           studies often measure narrower things, such as loss, a score that is
           lower when a model fits test examples (examples kept aside to check
-          it) better. For many text models, loss measures how well the next word
-          is predicted. Do not compare those studies with this curve.
+          it) better. For many text models, loss measures how well the next
+          token is predicted. A token is a word or part of one. Do not compare
+          those studies with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns

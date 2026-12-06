@@ -149,10 +149,18 @@ test("c7-05 scaling lab: slider, status, reset, keyboard and theme persistence",
     "aria-valuetext",
     "Step 1 of 5: one sixteenth of the step 5 amount",
   );
+  await expect(meter.locator("div").first()).toHaveAttribute(
+    "style",
+    /width: 6\.25%/,
+  );
   await slider.fill("4");
   await expect(meter).toHaveAttribute(
     "aria-valuetext",
     "Step 4 of 5: one half of the step 5 amount",
+  );
+  await expect(meter.locator("div").first()).toHaveAttribute(
+    "style",
+    /width: 50%/,
   );
 });
 

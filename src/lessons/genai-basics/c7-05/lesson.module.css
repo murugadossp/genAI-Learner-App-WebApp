@@ -148,7 +148,7 @@
   height: 14px;
   border-radius: 999px;
   background: var(--bg);
-  border: 1px solid var(--line);
+  border: 1px solid var(--muted);
   overflow: hidden;
   margin: 0.35rem 0;
 }
