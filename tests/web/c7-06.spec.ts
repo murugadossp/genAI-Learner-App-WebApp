@@ -189,6 +189,7 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   const themeAfterFirst = await themeNow();
   await expect(active).toHaveAttribute("aria-pressed", "true");
   await expect(selected).toHaveAttribute("aria-pressed", "true");
+  await expect(s1).toHaveAttribute("aria-pressed", "false");
   await expect(lab.getByTestId("toy-answer")).toHaveText(
     "NO: leave the umbrella at home",
   );
@@ -196,6 +197,7 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   await expect.poll(themeNow).not.toBe(themeAfterFirst);
   await expect(active).toHaveAttribute("aria-pressed", "true");
   await expect(selected).toHaveAttribute("aria-pressed", "true");
+  await expect(s1).toHaveAttribute("aria-pressed", "false");
   await expect(lab.getByTestId("toy-answer")).toHaveText(
     "NO: leave the umbrella at home",
   );

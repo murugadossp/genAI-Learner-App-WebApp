@@ -142,9 +142,7 @@ export default function Lesson() {
       <section id="probe">
         <h2 tabIndex={-1}>A probe reads a signal; reading is not using.</h2>
         <p>
-          In this lesson, a <strong>probe</strong> is a simple rule. It reads
-          signal S1 and says rain when S1 is above 0.5; that cutoff is fixed by
-          the lesson. Some published probes have numbers chosen by fitting them
+          In this lesson, a <strong>probe</strong> is a simple rule. It reads one signal, S1, and says rain when S1 is above 0.5; that cutoff is fixed by the lesson. Some published probes have numbers chosen by fitting them
           to examples, adjusting them so their predictions match the examples as
           closely as they can, which can leave some examples wrong. A probe
           tries to read a property, such as whether a message is about rain,
@@ -210,9 +208,7 @@ export default function Lesson() {
         <h2 tabIndex={-1}>What these tools cannot show.</h2>
         <ul>
           <li>
-            A probe shows that a property can be predicted from the signals it
-            reads, on the examples tested. It does not show that the model uses
-            them.
+            A probe that succeeds shows that a property can be predicted from the signals it reads, on the examples tested. It does not show that the model uses them.
           </li>
           <li>
             A test shows only whether the answer changed when one signal was set
