@@ -125,7 +125,10 @@ export function ProbeLab() {
         </button>
       </div>
       <p className="micro" role="status" data-testid="lab-status">
-        {current.text} Switches: S1 {offS1 ? "off" : "on"}, S2{" "}
+        Message: {current.text} Probe:{" "}
+        {probeSaysRain ? "says rain" : "says no rain"}
+        {probeMatches ? " (matches the message)" : " (does not match)"}. Written
+        explanation: {explanation} Switches: S1 {offS1 ? "off" : "on"}, S2{" "}
         {offS2 ? "off" : "on"}. Answer:{" "}
         {answerYes
           ? "YES: bring an umbrella"

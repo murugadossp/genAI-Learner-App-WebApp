@@ -114,7 +114,9 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
     "YES: bring an umbrella",
   );
 
-  await expect(lab.getByText("Yes: the message mentions rain.")).toBeVisible();
+  await expect(
+    lab.locator("dd").getByText("Yes: the message mentions rain."),
+  ).toBeVisible();
   const s1 = lab.getByRole("button", { name: "Switch off S1" });
   await s1.click();
   await expect(s1).toHaveAttribute("aria-pressed", "true");
@@ -228,4 +230,22 @@ test("c7-06 quiz: wrong feedback, retry and correct answer", async ({
   await quiz.getByRole("radio", { name: OPTIONS[2] }).check();
   await checkButton.click();
   await expect(quiz.getByRole("status")).toContainText("Correct.");
+});
+
+test("c7-06 reveal table: opens and fits at 390px", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 900 });
+  await page.goto("/learn/genai-basics/c7-06");
+  const reveal = page.locator("#lab details");
+  await reveal.locator("summary").click();
+  const table = reveal.locator("table");
+  await expect(table).toBeVisible();
+  await expect(table).toHaveAttribute("tabindex", "0");
+  const overflow = await page.evaluate(
+    () =>
+      document.documentElement.scrollWidth -
+      document.documentElement.clientWidth,
+  );
+  expect(overflow).toBeLessThanOrEqual(1);
+  await table.focus();
+  await expect(table).toBeFocused();
 });

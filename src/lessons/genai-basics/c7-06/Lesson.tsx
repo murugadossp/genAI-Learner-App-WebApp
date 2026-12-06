@@ -165,12 +165,12 @@ export default function Lesson() {
           needed for the second one.
         </p>
         <p>
-          Everyday example: a dark sky can predict rain, and so can a barometer
-          reading, which often falls before rain. The barometer does not make it
-          rain. A reading can predict an outcome on the examples tested without
-          showing what it measures or whether a decision uses it. A test, or
-          other evidence such as a written rule for the decision, answers the
-          second question.
+          Everyday example: a dark sky can predict rain, and so can a barometer,
+          which measures air pressure and often falls before rain. The barometer
+          does not make it rain. A reading can predict an outcome on the
+          examples tested without showing what it measures or whether a decision
+          uses it. A test, or other evidence such as a written rule for the
+          decision, answers the second question.
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.
