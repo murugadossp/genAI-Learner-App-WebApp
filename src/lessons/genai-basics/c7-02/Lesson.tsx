@@ -140,11 +140,11 @@ export default function Lesson() {
           starts from random static, asks the denoiser for its prediction, and
           uses that prediction and the step number to compute the next, usually
           less noisy, picture. It repeats until the last step. In the standard
-          DDPM method, the update subtracts a weighted noise prediction,
-          multiplies the result by a factor set by the step number, and adds
-          fresh noise at every step except the final one. The figure below shows
-          the inputs and output of one simplified sampler step. It leaves out
-          rescaling and fresh noise.
+          DDPM method, the update subtracts the predicted noise scaled by a
+          step-dependent weight, multiplies the result by a factor set by the
+          step number, and adds fresh noise at every step except the final one.
+          The figure below shows the inputs and output of one simplified sampler
+          step. It leaves out rescaling and fresh noise.
         </p>
         <p>
           The original DDPM paper uses 1,000 steps in its experiments. Faster
