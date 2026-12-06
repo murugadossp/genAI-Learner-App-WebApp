@@ -67,7 +67,7 @@ export default function Lesson() {
           <ol>
             <li>
               The example message is “Are you open on Sunday?” and the target
-              reply is “Yes, 10 a.m. to 4 p.m. Want directions?”
+              reply is “Hi there! Yes, 10 a.m. to 4 p.m. Want directions?”
             </li>
             <li>
               The model reads the message and predicts the reply one word at a
