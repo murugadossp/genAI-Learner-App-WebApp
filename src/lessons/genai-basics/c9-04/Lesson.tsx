@@ -118,7 +118,7 @@ export default function Lesson() {
         <figure className={`${styles.figure} ${styles.wide}`}>
           <Image
             src={memoryImg}
-            alt="A square diagram labelled Run, with Working data inside. An arrow goes from Working data down to Checkpoint (same run resumes). Another arrow goes from the run to Store (later runs read it), and an arrow goes from Store to Later run."
+            alt="Diagram titled Agent memory: A checkpoint serves the same run. A store serves later runs. A Run card holds Working data. An orange arrow goes down to Checkpoint (Same run resumes). A green arrow goes down to Store (Later runs read it), and a blue arrow goes from Store to Later run. A dashed arrow labelled Copy in goes from Store back into Working data. Bottom cards: Analogy, a contact saved in your phone stays after you hang up; and Key takeaways."
             sizes="(max-width: 760px) 100vw, 560px"
           />
           <figcaption className="micro">
@@ -164,7 +164,7 @@ export default function Lesson() {
         <figure className={`${styles.figure} ${styles.wide}`}>
           <Image
             src={planImg}
-            alt="Three boxes in a row. The first says Plan 1: check liability, draft summary. An arrow leads to a box that says Result: signature page missing. A second arrow leads to a box that says Plan 2: ask for missing page."
+            alt="Diagram titled A plan changes when a result arrives: The next steps change. The model is not retrained. Plan 1 (check liability, then draft summary) leads through a New result arrow to Result (signature page missing), then an arrow leads to Plan 2 (ask for missing page). Bottom cards: Analogy, a cancelled train, you take the next route instead; and Key takeaways."
             sizes="(max-width: 760px) 100vw, 560px"
           />
           <figcaption className="micro">
