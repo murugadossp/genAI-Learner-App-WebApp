@@ -29,8 +29,8 @@ export default function Lesson() {
           <strong>sampler</strong>, and <strong>memorisation</strong>.
         </p>
         <p>
-          An <strong>image generation model</strong> is a neural network that
-          produces a picture. A <strong>text prompt</strong> is the words a user
+          An <strong>image generation model</strong> is a model trained to
+          produce a picture. A <strong>text prompt</strong> is the words a user
           types to ask for one, such as &ldquo;a glowing ball on a dark
           background.&rdquo;
         </p>
