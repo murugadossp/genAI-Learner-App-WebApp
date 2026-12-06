@@ -29,9 +29,9 @@ export default function Lesson() {
         </p>
         <p>
           In each training step, the model reads the message and is scored on
-          how well it predicts the target reply. The result adjusts the
-          trainable <strong>weights</strong>, the numbers that set how strongly
-          each input counts.
+          how well it predicts each word of the target reply, in turn. The
+          result adjusts the trainable <strong>weights</strong>, the numbers
+          that set how strongly each input counts.
         </p>
         <p>
           Across many examples, training nudges them so that target replies
@@ -70,13 +70,15 @@ export default function Lesson() {
               reply is “Yes, 10 a.m. to 4 p.m. Want directions?”
             </li>
             <li>
-              The model writes its own reply. Suppose it writes “Yes, we open at
-              10.”
+              The model reads the message and predicts the reply one word at a
+              time, using the words before each position. Suppose that at the
+              step for “10” it predicts “11” instead.
             </li>
             <li>
-              Training scores the gap between its reply and the target, and
-              adjusts the trainable weights a little so the target becomes more
-              likely. Repeating this over many examples is fine-tuning.
+              Training scores each step by how much probability the model gave
+              the target word, and adjusts the trainable weights a little so
+              that target becomes more likely. Repeating this over many examples
+              is fine-tuning.
             </li>
           </ol>
         </div>
