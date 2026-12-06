@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c9-07",
+  "title": "Evaluating agents across runs",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "one-run",
+      "title": "One good run is one sample."
+    },
+    {
+      "id": "task-set",
+      "title": "Pick tasks that look like real use."
+    },
+    {
+      "id": "repeat",
+      "title": "Run each task more than once."
+    },
+    {
+      "id": "measure",
+      "title": "Record every run's outcome, cost and time."
+    },
+    {
+      "id": "compare",
+      "title": "Compare agents on the same conditions."
+    },
+    {
+      "id": "table",
+      "title": "Score a multi-run table."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
