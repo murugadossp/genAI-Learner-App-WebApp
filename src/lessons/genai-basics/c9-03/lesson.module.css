@@ -1,3 +1,16 @@
+.figure {
+  margin: 22px 0;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
 .loop {
   list-style: none;
   padding: 0;

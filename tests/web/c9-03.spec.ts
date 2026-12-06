@@ -33,6 +33,15 @@ for (const width of [390, 768, 1440])
         .evaluateAll((els) => els.map((e) => e.id));
       expect(ids).toEqual(meta.sections.map((s) => s.id));
 
+      // The explainer image renders with descriptive alt text.
+      const img = page.locator("article figure img");
+      await expect(img).toHaveCount(1);
+      await expect(img).toBeVisible();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(0);
+      expect((await img.getAttribute("alt"))?.length ?? 0).toBeGreaterThan(40);
+
       // Chapter context and back link use the curriculum chapter title.
       await expect(page.locator("article .eyebrow").first()).toContainText(
         "Tools and Agents Fundamentals / Lesson 03",

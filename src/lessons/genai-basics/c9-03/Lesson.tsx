@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LessonFrame } from "../../LessonFrame";
 import { Check } from "../../Check";
+import agentLoopImg from "./images/agent-loop.webp";
 import styles from "./lesson.module.css";
 import { LoopLab } from "./LoopLab";
 
@@ -60,6 +62,18 @@ export default function Lesson() {
             is reached, the loop stops. Otherwise go back to step 1.
           </li>
         </ol>
+        <figure className={styles.figure}>
+          <Image
+            src={agentLoopImg}
+            alt="Diagram titled The agent loop: Check the goal after every result. A soft-blue Goal card reads Book a room for 4 people, 2 to 3 pm, with a screen. Four stage cards run left to right: 1. Decide, 2. Act with search_rooms, 3. Observe with Room 3 free, and 4. Goal check with check and hourglass icons. A No arrow returns from Goal check to Decide. A Yes arrow leads to a green Stop card. Bottom cards: Analogy, a route app reroutes as traffic reports arrive, and stops at the destination; and Key takeaways."
+            sizes="(max-width: 768px) 100vw, 720px"
+          />
+          <figcaption className="micro">
+            One round of the loop: the agent decides, acts, observes, then
+            checks the goal. The hourglass stands for the builder&apos;s limit,
+            which can also stop the loop.
+          </figcaption>
+        </figure>
         <p>
           The last lesson showed that a model can choose the next step while a
           system runs. This lesson looks inside that loop, one round at a time.
