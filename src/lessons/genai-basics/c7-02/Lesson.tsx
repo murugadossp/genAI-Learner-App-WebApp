@@ -162,7 +162,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. DDPM rescales at each step and adds fresh noise except at the final step. One simplified step; the sampler repeats it. Analogy: like sharpening a blurry photo bit by bit."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. DDPM rescales at each step and adds fresh noise except at the final step. The sampler repeats its full update. Analogy: like sharpening a blurry photo bit by bit."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
