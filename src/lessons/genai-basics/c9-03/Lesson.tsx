@@ -174,12 +174,12 @@ export default function Lesson() {
 
       <section id="stop">
         <h2 tabIndex={-1}>Stop when the goal is met or a limit is reached.</h2>
-        <p>The loop has two ways to stop in this example:</p>
+        <p>The loop can stop in two ways:</p>
         <ul>
           <li>The goal check passes. The conditions are met.</li>
           <li>
             A limit set by the builder is reached, such as a maximum number of
-            rounds.
+            rounds. This lab sets none, so it stops only at the goal check.
           </li>
         </ul>
         <p>
