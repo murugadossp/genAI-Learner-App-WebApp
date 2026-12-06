@@ -1,0 +1,127 @@
+import { test, expect } from "@playwright/test";
+import meta from "../../src/lessons/genai-basics/c9-03/meta.json";
+
+for (const width of [390, 768, 1440])
+  for (const theme of ["light", "dark"] as const) {
+    test(`${width}px ${theme}: c9-03 agent loop lesson`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.addInitScript(
+        (t) => localStorage.setItem("genai-theme", t),
+        theme,
+      );
+      const problems: string[] = [];
+      page.on("console", (m) => {
+        if (m.type() === "error") problems.push(m.text());
+      });
+      page.on("pageerror", (e) => problems.push(e.message));
+
+      await page.goto("/learn/genai-basics/c9-03");
+
+      // Section order matches meta.json.
+      const ids = await page
+        .locator("article section[id]")
+        .evaluateAll((els) => els.map((e) => e.id));
+      expect(ids).toEqual(meta.sections.map((s) => s.id));
+
+      // Chapter context and back link use the curriculum chapter title.
+      await expect(page.locator("article .eyebrow").first()).toContainText(
+        "Tools and Agents Fundamentals / Lesson 03",
+      );
+      await expect(
+        page.getByRole("link", {
+          name: "Back to Tools and Agents Fundamentals →",
+        }),
+      ).toHaveAttribute("href", "/course/chapter-9");
+
+      // Lab: a wrong first action gives feedback and changes nothing.
+      const lab = page.locator("fieldset", {
+        hasText: "What is the next action? (No observations yet.)",
+      });
+      const feedback = page.getByTestId("lab-feedback");
+      await lab.getByLabel("Book Room 2 without checking").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(feedback).toContainText("Not quite");
+      await expect(page.locator("ol[aria-label='Run log']")).toHaveCount(0);
+
+      // The right first action reveals the search results and advances.
+      await lab.getByLabel("Search rooms with at least 4 seats").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(feedback).toContainText("Right.");
+      await expect(
+        page.getByText("Room 3: 8 seats, screen, free 2 to 3 pm.").first(),
+      ).toBeVisible();
+
+      // Wrong second action: booking Room 2 (no screen).
+      const lab2 = page.locator("fieldset", {
+        hasText: "Latest observation: the search results.",
+      });
+      await lab2.getByLabel("Book Room 2, since it has 4 seats").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(feedback).toContainText("no screen");
+      await lab2.getByLabel("Book Room 3").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(feedback).toContainText("only free room");
+
+      // Failed booking is observed; repeating it is wrong, searching again is right.
+      const lab3 = page.locator("fieldset", {
+        hasText: "Latest observation: the booking failed.",
+      });
+      await lab3.getByLabel("Book Room 3 again").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(feedback).toContainText("ignores it");
+      await lab3.getByLabel("Search rooms again with the same goal").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(feedback).toContainText("Right.");
+
+      // Final step reaches the goal check.
+      const lab4 = page.locator("fieldset", {
+        hasText: "Latest observation: the new search results.",
+      });
+      await lab4.getByLabel("Book Room 5").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      await expect(
+        page.getByText(/The goal is met, so the loop stops/),
+      ).toBeVisible();
+
+      // Reset restores the first step.
+      await page.getByRole("button", { name: "Reset" }).click();
+      await expect(
+        page.locator("fieldset", {
+          hasText: "What is the next action? (No observations yet.)",
+        }),
+      ).toBeVisible();
+      await expect(
+        page.getByText(/The goal is met, so the loop stops/),
+      ).toHaveCount(0);
+
+      // Knowledge check: a wrong option gives its own feedback, then retry.
+      const check = page.locator("#check");
+      await check
+        .getByRole("radio", { name: /Send the two copies to Printer 2 again/ })
+        .check();
+      await check.getByRole("button", { name: "Check answer →" }).click();
+      await expect(check.getByRole("status")).toContainText("out of paper");
+      await check.getByRole("button", { name: "Try again" }).click();
+      await check
+        .getByRole("radio", { name: /Send the two copies to Printer 1/ })
+        .check();
+      await check.getByRole("button", { name: "Check answer →" }).click();
+      await expect(check.getByRole("status")).toContainText("Correct.");
+
+      // Theme switch keeps the knowledge check answer.
+      await page
+        .getByRole("button", { name: "Switch color theme" })
+        .first()
+        .click();
+      await expect(check.getByRole("status")).toContainText("Correct.");
+
+      // No horizontal page overflow at this width.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+
+      expect(problems).toEqual([]);
+    });
+  }

@@ -1,0 +1,20 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c9-03",
+  "title": "The agent loop: goals, observations and actions",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "roadmap", "title": "Five parts of one loop." },
+    { "id": "goal", "title": "Start with a goal you can check." },
+    { "id": "observe", "title": "Each action returns an observation." },
+    { "id": "decide", "title": "The next action uses the newest result." },
+    { "id": "revise", "title": "A new observation can change the plan." },
+    {
+      "id": "stop",
+      "title": "Stop when the goal is met or a limit is reached."
+    },
+    { "id": "try-it", "title": "Advance one loop step at a time." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
