@@ -179,7 +179,8 @@ export default function Lesson() {
           <li>The goal check passes. The conditions are met.</li>
           <li>
             A limit set by the builder is reached, such as a maximum number of
-            rounds. This lab sets none, so it stops only at the goal check.
+            rounds. The lab has no round limit. It stops when the goal check
+            passes.
           </li>
         </ul>
         <p>
