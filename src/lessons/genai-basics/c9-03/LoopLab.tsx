@@ -13,17 +13,17 @@ type Option = {
 
 type Stage = {
   decision: string;
-  observed: string[];
   options: Option[];
 };
+
+const startObserved: string[] = [
+  "Goal: book a room for 4 people from 2:00 to 3:00 pm, with a screen.",
+  "No room has been checked yet.",
+];
 
 const stages: Stage[] = [
   {
     decision: "No observations yet.",
-    observed: [
-      "Goal: book a room for 4 people from 2:00 to 3:00 pm, with a screen.",
-      "No room has been checked yet.",
-    ],
     options: [
       {
         label: "Search rooms with at least 4 seats",
@@ -58,12 +58,6 @@ const stages: Stage[] = [
   },
   {
     decision: "Latest observation: the search results.",
-    observed: [
-      "Room 1: 4 seats, screen, booked 2 to 3 pm.",
-      "Room 2: 4 seats, no screen, free.",
-      "Room 3: 8 seats, screen, free 2 to 3 pm.",
-      "Room 5: 6 seats, screen, booked 2 to 3 pm.",
-    ],
     options: [
       {
         label: "Book Room 3",
@@ -95,10 +89,6 @@ const stages: Stage[] = [
   },
   {
     decision: "Latest observation: the booking failed.",
-    observed: [
-      "Booking failed: Room 3 was taken for 2 to 3 pm a moment ago.",
-      "The goal is unchanged: 4 seats, a screen, 2 pm.",
-    ],
     options: [
       {
         label: "Search rooms again with the same goal",
@@ -133,10 +123,6 @@ const stages: Stage[] = [
   },
   {
     decision: "Latest observation: the new search results.",
-    observed: [
-      "Room 5: 6 seats, screen, free 2 to 3 pm.",
-      "Room 2: 4 seats, no screen, free.",
-    ],
     options: [
       {
         label: "Book Room 5",
@@ -175,10 +161,15 @@ type Round = {
 
 export function LoopLab() {
   const uid = useId();
+  const rootRef = useRef<HTMLDivElement>(null);
+  // Marks the lab as hydrated so tests can wait for it without React internals.
+  useEffect(() => {
+    if (rootRef.current) rootRef.current.dataset.hydrated = "true";
+  }, []);
   const [stage, setStage] = useState(0);
   const [choice, setChoice] = useState<number | null>(null);
   const [rounds, setRounds] = useState<Round[]>([]);
-  const [observed, setObserved] = useState<string[]>(stages[0].observed);
+  const [observed, setObserved] = useState<string[]>(startObserved);
   const [feedback, setFeedback] = useState<{
     ok: boolean;
     text: string;
@@ -241,14 +232,14 @@ export function LoopLab() {
     setDone(false);
     setChoice(null);
     setRounds([]);
-    setObserved(stages[0].observed);
+    setObserved(startObserved);
     setFeedback(null);
   };
 
   const feedbackId = `${uid}-feedback`;
 
   return (
-    <div className={styles.lab}>
+    <div className={styles.lab} ref={rootRef}>
       <div className={styles.labHead}>
         <strong>
           Goal: book a room with at least 4 seats and a screen, 2:00 to 3:00 pm
@@ -274,7 +265,12 @@ export function LoopLab() {
 
       {current && (
         <>
-          <div className={styles.observed} ref={focusRef} tabIndex={-1}>
+          <div
+            className={styles.observed}
+            ref={focusRef}
+            tabIndex={-1}
+            data-testid="lab-knowledge"
+          >
             <strong>What the agent knows now</strong>
             <ul>
               {observed.map((o) => (
@@ -328,7 +324,12 @@ export function LoopLab() {
         className={styles.feedback}
         data-ok={feedback?.ok ?? false}
       >
-        {feedback ? (feedback.ok ? "✓ " : "↻ ") + feedback.text : ""}
+        {feedback && (
+          <>
+            <span aria-hidden="true">{feedback.ok ? "✓ " : "↻ "}</span>
+            {feedback.text}
+          </>
+        )}
       </div>
 
       <div className={styles.actions}>

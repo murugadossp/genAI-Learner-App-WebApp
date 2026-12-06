@@ -17,17 +17,8 @@ for (const width of [390, 768, 1440])
       page.on("pageerror", (e) => problems.push(e.message));
 
       await page.goto("/learn/genai-basics/c9-03");
-      // Loading the page does not move focus into the lab. Wait until React has
-      // hydrated the Run button (React attaches __reactFiber keys to nodes).
-      await expect
-        .poll(() =>
-          page
-            .getByRole("button", { name: "Run this action →" })
-            .evaluate((el) =>
-              Object.keys(el).some((k) => k.startsWith("__reactFiber")),
-            ),
-        )
-        .toBe(true);
+      // Loading the page does not move focus into the lab. Wait until the lab has hydrated.
+      await expect(page.locator("[data-hydrated='true']")).toHaveCount(1);
       expect(
         await page.evaluate(
           () =>
@@ -66,6 +57,9 @@ for (const width of [390, 768, 1440])
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(feedback).toContainText("Not quite");
       await expect(page.locator("ol[aria-label='Run log']")).toHaveCount(0);
+      await expect(
+        lab.getByLabel("Search rooms with at least 4 seats"),
+      ).toBeVisible();
 
       // The right first action reveals the search results and advances.
       await lab.getByLabel("Search rooms with at least 4 seats").check();
@@ -77,11 +71,7 @@ for (const width of [390, 768, 1440])
       await expect(page.locator("ol[aria-label='Run log']")).toContainText(
         "search rooms (at least 4 seats)",
       );
-      await expect(
-        page
-          .getByText("What the agent knows now", { exact: true })
-          .locator("xpath=.."),
-      ).toBeFocused();
+      await expect(page.getByTestId("lab-knowledge")).toBeFocused();
       const midOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
@@ -136,18 +126,10 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByText(/The goal is met, so the loop stops/),
       ).toHaveCount(0);
-      await expect(
-        page
-          .getByText("What the agent knows now", { exact: true })
-          .locator("xpath=.."),
-      ).toBeFocused();
+      await expect(page.getByTestId("lab-knowledge")).toBeFocused();
       // Reset from step one also returns focus to the step.
       await page.getByRole("button", { name: "Reset" }).click();
-      await expect(
-        page
-          .getByText("What the agent knows now", { exact: true })
-          .locator("xpath=.."),
-      ).toBeFocused();
+      await expect(page.getByTestId("lab-knowledge")).toBeFocused();
 
       // Knowledge check: a wrong option gives its own feedback, then retry.
       const check = page.locator("#check");
