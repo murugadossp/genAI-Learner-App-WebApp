@@ -183,7 +183,7 @@ export function LoopLab() {
     ok: boolean;
     text: string;
   } | null>(null);
-  const [message, setMessage] = useState("");
+
   const [done, setDone] = useState(false);
   const focusRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLParagraphElement>(null);
@@ -202,7 +202,6 @@ export function LoopLab() {
     const option = current.options[choice];
     if (!option.ok) {
       setFeedback({ ok: false, text: option.feedback });
-      setMessage(option.feedback);
       return;
     }
     const b = option.booking;
@@ -227,7 +226,6 @@ export function LoopLab() {
       ? option.feedback
       : `${option.feedback} Goal check: not met yet, so the loop goes on.`;
     setFeedback({ ok: true, text });
-    setMessage(text);
     setChoice(null);
     if (stage + 1 < stages.length) {
       setObserved(option.result);
@@ -245,7 +243,6 @@ export function LoopLab() {
     setRounds([]);
     setObserved(stages[0].observed);
     setFeedback(null);
-    setMessage("Lab reset. The first step is back.");
   };
 
   const feedbackId = `${uid}-feedback`;
@@ -295,7 +292,6 @@ export function LoopLab() {
                   checked={choice === i}
                   onChange={() => {
                     setChoice(i);
-                    setMessage("");
                     setFeedback(null);
                   }}
                 />
@@ -326,6 +322,9 @@ export function LoopLab() {
       <div
         id={feedbackId}
         data-testid="lab-feedback"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
         className={styles.feedback}
         data-ok={feedback?.ok ?? false}
       >
@@ -340,9 +339,6 @@ export function LoopLab() {
         <button type="button" onClick={reset}>
           Reset
         </button>
-      </div>
-      <div role="status" aria-live="polite" className="visually-hidden">
-        {message}
       </div>
       <p className="micro">
         The rooms, times and cancellation are invented for this lesson. Other

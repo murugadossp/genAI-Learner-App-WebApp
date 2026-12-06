@@ -17,6 +17,12 @@ for (const width of [390, 768, 1440])
       page.on("pageerror", (e) => problems.push(e.message));
 
       await page.goto("/learn/genai-basics/c9-03");
+      // Loading the page does not move focus into the lab.
+      await expect(
+        page
+          .getByText("What the agent knows now", { exact: true })
+          .locator("xpath=.."),
+      ).not.toBeFocused();
 
       // Section order matches meta.json.
       const ids = await page
@@ -46,22 +52,19 @@ for (const width of [390, 768, 1440])
 
       // The right first action reveals the search results and advances.
       await lab.getByLabel("Search rooms with at least 4 seats").check();
-      await page.getByRole("button", { name: "Run this action →" }).click();
+      // Keyboard path: Enter on the focused Run button.
+      await page.getByRole("button", { name: "Run this action →" }).focus();
+      await page.keyboard.press("Enter");
       await expect(feedback).toContainText("Right.");
       // The run log records the completed round, and focus moves to the new step.
       await expect(page.locator("ol[aria-label='Run log']")).toContainText(
         "search rooms (at least 4 seats)",
       );
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.activeElement?.textContent?.includes(
-                "What the agent knows now",
-              ) ?? false,
-          ),
-        )
-        .toBe(true);
+      await expect(
+        page
+          .getByText("What the agent knows now", { exact: true })
+          .locator("xpath=.."),
+      ).toBeFocused();
       const midOverflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
@@ -98,16 +101,9 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByText(/The goal is met, so the loop stops/),
       ).toBeVisible();
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.activeElement?.textContent?.includes(
-                "Goal check: Room 5",
-              ) ?? false,
-          ),
-        )
-        .toBe(true);
+      await expect(
+        page.getByText(/Goal check: Room 5 has 6 seats/),
+      ).toBeFocused();
 
       // Reset restores the first step.
       await page.getByRole("button", { name: "Reset" }).click();
@@ -119,28 +115,18 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByText(/The goal is met, so the loop stops/),
       ).toHaveCount(0);
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.activeElement?.textContent?.includes(
-                "What the agent knows now",
-              ) ?? false,
-          ),
-        )
-        .toBe(true);
+      await expect(
+        page
+          .getByText("What the agent knows now", { exact: true })
+          .locator("xpath=.."),
+      ).toBeFocused();
       // Reset from step one also returns focus to the step.
       await page.getByRole("button", { name: "Reset" }).click();
-      await expect
-        .poll(() =>
-          page.evaluate(
-            () =>
-              document.activeElement?.textContent?.includes(
-                "What the agent knows now",
-              ) ?? false,
-          ),
-        )
-        .toBe(true);
+      await expect(
+        page
+          .getByText("What the agent knows now", { exact: true })
+          .locator("xpath=.."),
+      ).toBeFocused();
 
       // Knowledge check: a wrong option gives its own feedback, then retry.
       const check = page.locator("#check");
@@ -156,11 +142,24 @@ for (const width of [390, 768, 1440])
       await check.getByRole("button", { name: "Check answer →" }).click();
       await expect(check.getByRole("status")).toContainText("Correct.");
 
-      // Theme switch keeps the knowledge check answer.
+      // Theme switch changes the theme and keeps the lab round and the check answer.
+      await lab.getByLabel("Search rooms with at least 4 seats").check();
+      await page.getByRole("button", { name: "Run this action →" }).click();
+      const themeBefore = await page.evaluate(
+        () => document.documentElement.dataset.theme ?? "",
+      );
       await page
         .getByRole("button", { name: "Switch color theme" })
         .first()
         .click();
+      await expect
+        .poll(() =>
+          page.evaluate(() => document.documentElement.dataset.theme ?? ""),
+        )
+        .not.toBe(themeBefore);
+      await expect(page.locator("ol[aria-label='Run log']")).toContainText(
+        "search rooms (at least 4 seats)",
+      );
       await expect(check.getByRole("status")).toContainText("Correct.");
 
       // No horizontal page overflow at this width.
