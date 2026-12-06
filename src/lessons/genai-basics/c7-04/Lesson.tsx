@@ -309,14 +309,15 @@ export default function Lesson() {
         <p>Two better options for facts that change:</p>
         <ul>
           <li>
-            Put the current hours in the prompt, which is the question plus any
-            instructions or reference text sent with it. The hours can come from
-            a maintained source such as the shop’s hours page.
+            Put the current hours directly in the prompt, which is the question
+            plus any instructions or reference text sent with it. This suits a
+            short, known set of hours that you can paste in.
           </li>
           <li>
-            Use <strong>retrieval</strong>: look up the relevant text from a
-            document store and add it to the prompt before the model answers.
-            Then a change of hours means updating that text, not retraining.
+            Use <strong>retrieval</strong>: an app looks up the relevant text
+            from a document store, such as the shop’s maintained hours page, and
+            adds it to the prompt before the model answers. Then a change of
+            hours means updating that text, not retraining.
           </li>
         </ul>
       </section>

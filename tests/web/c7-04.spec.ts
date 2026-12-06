@@ -164,6 +164,11 @@ test("c7-04 adapter lab: full vs adapter, train, counts, reset", async ({
   await expect(lab.getByRole("status")).toContainText(
     "The base blocks are unchanged; 6 adapters were updated.",
   );
+  // Repeat training in the same mode: the live message must change.
+  await lab.getByRole("button", { name: "Train on new examples" }).click();
+  await expect(lab.getByRole("status")).toContainText(
+    "Training run 2 done. The base blocks are unchanged; 6 adapters were updated.",
+  );
 
   await lab.getByRole("button", { name: "Reset" }).click();
   await expect(lab.getByRole("status")).toContainText(

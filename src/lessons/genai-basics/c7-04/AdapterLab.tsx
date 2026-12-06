@@ -31,10 +31,12 @@ export function AdapterLab() {
     setMode(next);
     setTrained(false);
     setRuns(0);
+    const cleared = trained ? " Training was reset." : "";
     setAnnouncement(
-      next === "full"
+      (next === "full"
         ? "Full fine-tuning selected. Every block is trainable."
-        : "Adapter selected. The base blocks are frozen; each block gets a small trainable adapter.",
+        : "Adapter selected. The base blocks are frozen; each block gets a small trainable adapter.") +
+        cleared,
     );
   }
 
