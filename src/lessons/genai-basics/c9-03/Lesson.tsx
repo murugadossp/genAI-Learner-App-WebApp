@@ -47,7 +47,7 @@ export default function Lesson() {
           </li>
         </ul>
         <p>Each round of the loop runs in this order:</p>
-        <ol className={styles.loop}>
+        <ol className={styles.loop} role="list">
           <li>Decide the next action.</li>
           <li>
             Act: carry out the chosen action. In this example, each action is a

@@ -63,8 +63,12 @@ for (const width of [390, 768, 1440])
 
       // The right first action reveals the search results and advances.
       await lab.getByLabel("Search rooms with at least 4 seats").check();
-      // Keyboard path: Enter on the focused Run button.
-      await page.getByRole("button", { name: "Run this action →" }).focus();
+      // Keyboard path: Tab from the chosen option reaches Run, and Enter runs it.
+      await lab.getByLabel("Search rooms with at least 4 seats").focus();
+      await page.keyboard.press("Tab");
+      await expect(
+        page.getByRole("button", { name: "Run this action →" }),
+      ).toBeFocused();
       await page.keyboard.press("Enter");
       await expect(feedback).toContainText("Right.");
       // The run log records the completed round, and focus moves to the new step.
