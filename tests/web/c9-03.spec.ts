@@ -51,7 +51,10 @@ for (const width of [390, 768, 1440])
       // Lab feedback is the one live status in the lab (the quiz has its own).
       await expect(feedback).toHaveAttribute("role", "status");
       // Exactly two live regions on the page: the lab feedback and the knowledge check.
-      await expect(page.locator("[data-testid='lab-feedback']")).toHaveCount(1);
+      await expect(
+        page.locator("#try-it [data-testid='lab-feedback']"),
+      ).toHaveCount(1);
+      await expect(page.locator("#try-it [role='status']")).toHaveCount(1);
       await expect(page.locator("#check [role='status']")).toHaveCount(1);
       await lab.getByLabel("Book Room 2 without checking").check();
       await page.getByRole("button", { name: "Run this action →" }).click();

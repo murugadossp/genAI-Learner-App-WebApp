@@ -223,12 +223,11 @@ export function LoopLab() {
       setObserved((prev) => {
         // A fresh room list replaces the old one; other notes are kept.
         const freshRooms = option.result.some((r) => r.startsWith("Room "));
-        const kept = prev.filter(
-          (o) =>
-            o !== goalLine &&
-            o !== notChecked &&
-            !(freshRooms && o.startsWith("Room ")),
-        );
+        const kept = prev
+          .filter((o) => o !== goalLine && o !== notChecked)
+          .filter((o) => !(freshRooms && o.startsWith("Room ")))
+          // Room lines that a new result does not replace are marked as earlier.
+          .map((o) => (o.startsWith("Room ") ? `Earlier: ${o}` : o));
         return [goalLine, ...kept, ...option.result];
       });
     }
