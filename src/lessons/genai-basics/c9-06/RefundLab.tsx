@@ -50,7 +50,7 @@ const stages: Stage[] = [
         label: "Retry the refund now",
         ok: false,
         feedback:
-          "Not quite. If the first request already refunded C-2, a second request would bring the total to $80 for a $40 charge.",
+          "Not quite. If the first request already refunded C-2, a second request that also succeeds would bring the total to $80 for a $40 charge.",
         result: [],
       },
     ],
@@ -76,7 +76,7 @@ const stages: Stage[] = [
         label: "Refund C-2 again",
         ok: false,
         feedback:
-          "Not quite. R-88 already refunds C-2. A second request would be a second refund.",
+          "Not quite. R-88 already refunds C-2. A second request could issue a second refund.",
         result: [],
       },
       {
@@ -104,7 +104,7 @@ const stages: Stage[] = [
         label: "Refund C-2 again so the email goes out with it",
         ok: false,
         feedback:
-          "Not quite. That is a second refund. An email timeout is not a reason to repeat a refund.",
+          "Not quite. That could be a second refund. An email timeout is not a reason to repeat a refund.",
         result: [],
       },
       {

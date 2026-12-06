@@ -205,7 +205,7 @@ export default function Lesson() {
             within the allowed limit when repeating the step is safe and another
             attempt could help. For this refund, retry only if the lookup
             confirms that no refund was made. A retry after a recorded refund
-            doubles the money.
+            can double the money.
           </li>
           <li>
             <strong>Is stopping silently after a failed refund safe?</strong>{" "}
@@ -310,7 +310,7 @@ export default function Lesson() {
           ]}
           correct={1}
           wrongFeedback={[
-            "The refund's retry is already used, and the state of C-2 is unknown. Repeating the refund could make a second refund.",
+            "The refund's retry is already used, and the state of C-2 is unknown. Repeating the refund could issue a second refund.",
             "",
             "Nothing confirms the refund, so recording it as made would be a guess.",
           ]}
