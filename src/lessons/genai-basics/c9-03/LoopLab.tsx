@@ -16,10 +16,10 @@ type Stage = {
   options: Option[];
 };
 
-const startObserved: string[] = [
-  "Goal: book a room for 4 people from 2:00 to 3:00 pm, with a screen.",
-  "No room has been checked yet.",
-];
+const goalLine =
+  "Goal: book a room for 4 people from 2:00 to 3:00 pm, with a screen.";
+const notChecked = "No room has been checked yet.";
+const startObserved: string[] = [goalLine, notChecked];
 
 const stages: Stage[] = [
   {
@@ -186,7 +186,7 @@ export function LoopLab() {
     (focusRef.current ?? doneRef.current)?.focus();
   }, [focusTick]);
   const finished = done;
-  const current = finished ? null : stages[stage];
+  const current = finished ? null : (stages[stage] ?? null);
 
   const run = () => {
     if (!current || choice === null) return;
@@ -219,7 +219,18 @@ export function LoopLab() {
     setFeedback({ ok: true, text });
     setChoice(null);
     if (stage + 1 < stages.length) {
-      setObserved(option.result);
+      // Keep earlier results: the loop plans from everything it has seen so far.
+      setObserved((prev) => {
+        // A fresh room list replaces the old one; other notes are kept.
+        const freshRooms = option.result.some((r) => r.startsWith("Room "));
+        const kept = prev.filter(
+          (o) =>
+            o !== goalLine &&
+            o !== notChecked &&
+            !(freshRooms && o.startsWith("Room ")),
+        );
+        return [goalLine, ...kept, ...option.result];
+      });
     }
     setDone(goalMet);
     setStage(stage + 1);
@@ -236,8 +247,6 @@ export function LoopLab() {
     setFeedback(null);
   };
 
-  const feedbackId = `${uid}-feedback`;
-
   return (
     <div className={styles.lab} ref={rootRef}>
       <div className={styles.labHead}>
@@ -250,7 +259,7 @@ export function LoopLab() {
       {rounds.length > 0 && (
         <>
           <p className="micro">Run log:</p>
-          <ol className={styles.trace} aria-label="Run log">
+          <ol className={styles.trace} role="list" aria-label="Run log">
             {rounds.map((r, i) => (
               <li className={styles.traceItem} key={`${r.action}-${i}`}>
                 <strong>Round {i + 1}.</strong> Decide: {r.decision}. Act:{" "}
@@ -273,12 +282,12 @@ export function LoopLab() {
           >
             <strong>What the agent knows now</strong>
             <ul>
-              {observed.map((o) => (
-                <li key={o}>{o}</li>
+              {observed.map((o, i) => (
+                <li key={i}>{o}</li>
               ))}
             </ul>
           </div>
-          <fieldset className={styles.choices} aria-describedby={feedbackId}>
+          <fieldset className={styles.choices}>
             <legend>What is the next action? ({current.decision})</legend>
             {current.options.map((option, i) => (
               <label className={styles.choice} key={option.label}>
@@ -316,7 +325,6 @@ export function LoopLab() {
       )}
 
       <div
-        id={feedbackId}
         data-testid="lab-feedback"
         role="status"
         aria-live="polite"
