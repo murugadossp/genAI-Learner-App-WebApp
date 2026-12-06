@@ -222,7 +222,7 @@ export default function Lesson() {
 
       <Check
         id="check"
-        question="A print job's plan was to send two copies to Printer 2. That job did not print and was cleared from the queue. The newest observation says Printer 2 is out of paper and Printer 1 is ready. The goal is two copies on any ready printer. No limit has been reached, so the loop can take another step. What fits the loop?"
+        question="Imagine a print job whose plan was to send two copies to Printer 2. That job did not print and was cleared from the queue. The newest observation says Printer 2 is out of paper and Printer 1 is ready. The goal is two copies on any ready printer. No limit has been reached, so the loop can take another step. What fits the loop?"
         options={[
           "Send the two copies to Printer 2 again, because the plan named it.",
           "Send the two copies to Printer 1.",

@@ -94,6 +94,10 @@ for (const width of [390, 768, 1440])
       await lab2.getByLabel("Book Room 3").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(feedback).toContainText("only free room");
+      // Before the second search, the earlier room list is still on the panel.
+      await expect(page.getByTestId("lab-knowledge")).toContainText(
+        "Earlier: Room 3: 8 seats, screen, free 2 to 3 pm.",
+      );
 
       // Failed booking is observed; repeating it is wrong, searching again is right.
       const lab3 = page.locator("fieldset", {
