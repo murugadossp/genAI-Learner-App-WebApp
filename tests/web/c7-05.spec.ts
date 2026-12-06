@@ -6,7 +6,7 @@ import meta from "../../src/lessons/genai-basics/c7-05/meta.json";
 const screenshotDir = "test-results/c7-05-rendered";
 
 const IMAGE_ALT =
-  /^Illustrative chart with the labels Scaling: diminishing gains, Quality on the vertical axis and Model size.*then extra adds little.*Key takeaways/;
+  /^Illustrative chart with the labels Scaling: diminishing gains, Quality on the vertical axis and Scale \(compute, data, parameters\).*then extra adds little.*Key takeaways/;
 
 for (const width of [390, 768, 1440])
   for (const theme of ["light", "dark"] as const) {

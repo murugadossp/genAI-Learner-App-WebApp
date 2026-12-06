@@ -93,12 +93,12 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={scalingImg}
-            alt="Illustrative chart with the labels Scaling: diminishing gains, Quality on the vertical axis and Model size on the horizontal axis. A purple curve rises and flattens, with a shaded section labelled Gains slow down and the caption Illustrative curve. Below it, an Analogy card shows a watering can and plant, with the point that more water helps, then extra adds little. Key takeaways lists three points."
+            alt="Illustrative chart with the labels Scaling: diminishing gains, Quality on the vertical axis and Scale (compute, data, parameters) on the horizontal axis. A purple curve rises and flattens, with a shaded section labelled Gains slow down and the caption Illustrative curve. Below it, an Analogy card shows a watering can and plant, with the point that more water helps, then extra adds little. Key takeaways lists three points."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustrative curve, not measured data. Model size stands in for all
-            three inputs growing together.
+            Illustrative curve, not measured data. Scale stands in for compute,
+            data and parameters growing together.
           </figcaption>
         </figure>
         <p>
