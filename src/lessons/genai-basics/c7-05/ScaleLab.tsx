@@ -19,7 +19,7 @@ function gainSentence(step: number) {
   if (step === 1)
     return "This is the starting point, so there is no earlier step to compare with.";
   if (step === 2)
-    return "Gain from this step: large. It is the first gain, so it sets the comparison.";
+    return "Gain from this step: large. It is the first gain, so the next gain is compared with it.";
   const label = gainWords[Math.min(step - 2, gainWords.length - 1)];
   return `Gain from this step: ${label}, smaller than the gain from the step before.`;
 }

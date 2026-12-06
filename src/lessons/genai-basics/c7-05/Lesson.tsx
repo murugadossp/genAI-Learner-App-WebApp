@@ -80,9 +80,9 @@ export default function Lesson() {
           lesson, <strong>quality</strong> is an illustrative score for how well
           a model does a set of tasks. It is not one standard measure. Published
           studies often measure narrower things, such as loss, a score that is
-          lower when a model fits test examples better. For many text models,
-          loss measures how well the next word is predicted. Do not compare
-          those studies with this curve.
+          lower when a model fits test examples (examples kept aside to check
+          it) better. For many text models, loss measures how well the next word
+          is predicted. Do not compare those studies with this curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
@@ -235,10 +235,10 @@ export default function Lesson() {
           <h2 tabIndex={-1}>Take this with you.</h2>
           <p>
             Scaling often means growing the model, its data and its compute
-            together. Bigger often helped, but some reports suggest that each
-            further step up in size, data and compute together buys less on the
-            measures they track, and gains can come with trade-offs. Treat
-            bigger as one lever among several, not as the answer to every
+            together. Growing all three often helped, but some reports suggest
+            that each further step up in size, data and compute together buys
+            less on the measures they track, and gains can come with trade-offs.
+            Treat bigger as one lever among several, not as the answer to every
             problem.
           </p>
         </div>
