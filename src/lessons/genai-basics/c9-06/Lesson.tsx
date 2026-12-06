@@ -140,9 +140,8 @@ export default function Lesson() {
         </p>
         <p>
           <strong>Worked example:</strong> suppose the run retries the refund
-          straight away. If the first refund was already issued, the second
-          request issues another refund. The customer gets $80 back on a $40
-          duplicate.
+          straight away. If the first refund was already issued and the second
+          request also succeeds, the customer gets $80 back on a $40 duplicate.
         </p>
         <p>
           In this example, the fix is a lookup first. This lookup does not
