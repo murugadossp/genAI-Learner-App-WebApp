@@ -142,12 +142,13 @@ export default function Lesson() {
       <section id="probe">
         <h2 tabIndex={-1}>A probe reads a signal; reading is not using.</h2>
         <p>
-          In this lesson, a <strong>probe</strong> is a simple rule whose
-          numbers are chosen by fitting it to examples: adjusting them so that
-          its predictions match the examples as closely as they can, which can
-          leave some examples wrong. The threshold in this toy (0.5) is fixed by
-          the lesson, not fitted. Published probes can be more complex. It tries
-          to read a property from them, such as whether a message is about rain.
+          In this lesson, a <strong>probe</strong> is a simple rule. It reads
+          signal S1 and says rain when S1 is above 0.5; that cutoff is fixed by
+          the lesson. Some published probes have numbers chosen by fitting them
+          to examples, adjusting them so their predictions match the examples as
+          closely as they can, which can leave some examples wrong. A probe
+          tries to read a property, such as whether a message is about rain,
+          from the signals.
         </p>
         <p>
           A probe is a way to look inside, but it reads only the signals it is

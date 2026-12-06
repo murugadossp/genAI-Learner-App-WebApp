@@ -121,6 +121,9 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   await expect(lab.getByTestId("toy-answer")).toHaveText(
     "YES: bring an umbrella",
   );
+  await expect(lab.getByTestId("lab-status")).toContainText(
+    "Switches: S1 off, S2 on. Answer: YES: bring an umbrella.",
+  );
   await s1.click();
   await expect(s1).toHaveAttribute("aria-pressed", "false");
   await lab.getByRole("button", { name: "Switch off S2" }).click();
@@ -174,6 +177,7 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   expect(contrast(after.text, after.background)).toBeGreaterThanOrEqual(4.5);
 
   // Switching theme keeps the lab state, in both directions.
+  const selected = lab.getByRole("button", { name: "Sunny with light wind." });
   const themeToggle = page
     .getByRole("button", { name: "Switch color theme" })
     .first();
@@ -182,12 +186,16 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   const themeBefore = await themeNow();
   await themeToggle.click();
   await expect.poll(themeNow).not.toBe(themeBefore);
+  const themeAfterFirst = await themeNow();
   await expect(active).toHaveAttribute("aria-pressed", "true");
+  await expect(selected).toHaveAttribute("aria-pressed", "true");
   await expect(lab.getByTestId("toy-answer")).toHaveText(
     "NO: leave the umbrella at home",
   );
   await themeToggle.click();
+  await expect.poll(themeNow).not.toBe(themeAfterFirst);
   await expect(active).toHaveAttribute("aria-pressed", "true");
+  await expect(selected).toHaveAttribute("aria-pressed", "true");
   await expect(lab.getByTestId("toy-answer")).toHaveText(
     "NO: leave the umbrella at home",
   );
@@ -202,6 +210,12 @@ test("c7-06 quiz: wrong feedback, retry and correct answer", async ({
   await expect(checkButton).toBeDisabled();
 
   await quiz.getByRole("radio", { name: OPTIONS[0] }).check();
+  const themeToggle = page
+    .getByRole("button", { name: "Switch color theme" })
+    .first();
+  await themeToggle.click();
+  await themeToggle.click();
+  await expect(quiz.getByRole("radio", { name: OPTIONS[0] })).toBeChecked();
   await checkButton.click();
   await expect(quiz.getByRole("status")).toContainText("Not quite.");
 

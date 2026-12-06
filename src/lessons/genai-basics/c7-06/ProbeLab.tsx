@@ -69,7 +69,7 @@ export function ProbeLab() {
         ))}
       </div>
 
-      <dl className={styles.probeReadout} aria-live="polite">
+      <dl className={styles.probeReadout}>
         <div>
           <dt>Probe on signal S1 (normal run)</dt>
           <dd>
@@ -124,6 +124,14 @@ export function ProbeLab() {
           <span aria-hidden="true">{offS2 ? "● " : "○ "}</span>Switch off S2
         </button>
       </div>
+      <p className="micro" role="status" data-testid="lab-status">
+        {current.text} Switches: S1 {offS1 ? "off" : "on"}, S2{" "}
+        {offS2 ? "off" : "on"}. Answer:{" "}
+        {answerYes
+          ? "YES: bring an umbrella"
+          : "NO: leave the umbrella at home"}
+        .
+      </p>
       <p className="micro">
         Switching a signal off sets it to 0 for the toy's answer. The switch is
         a test: it shows whether the answer changes when that signal is removed.
