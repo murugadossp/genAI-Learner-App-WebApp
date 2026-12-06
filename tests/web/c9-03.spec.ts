@@ -17,12 +17,18 @@ for (const width of [390, 768, 1440])
       page.on("pageerror", (e) => problems.push(e.message));
 
       await page.goto("/learn/genai-basics/c9-03");
-      // Loading the page does not move focus into the lab.
+      // Loading the page (after hydration) does not move focus into the lab.
+      await page.waitForLoadState("networkidle");
       await expect(
-        page
-          .getByText("What the agent knows now", { exact: true })
-          .locator("xpath=.."),
-      ).not.toBeFocused();
+        page.getByRole("button", { name: "Run this action →" }),
+      ).toBeVisible();
+      expect(
+        await page.evaluate(
+          () =>
+            document.activeElement === document.body ||
+            document.activeElement === document.documentElement,
+        ),
+      ).toBe(true);
 
       // Section order matches meta.json.
       const ids = await page
@@ -45,6 +51,9 @@ for (const width of [390, 768, 1440])
         hasText: "What is the next action? (No observations yet.)",
       });
       const feedback = page.getByTestId("lab-feedback");
+      // Lab feedback is the one live status in the lab (the quiz has its own).
+      await expect(feedback).toHaveAttribute("role", "status");
+      await expect(page.getByRole("status")).toHaveCount(2);
       await lab.getByLabel("Book Room 2 without checking").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(feedback).toContainText("Not quite");
@@ -104,6 +113,10 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByText(/Goal check: Room 5 has 6 seats/),
       ).toBeFocused();
+      const fullOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(fullOverflow).toBeLessThanOrEqual(1);
 
       // Reset restores the first step.
       await page.getByRole("button", { name: "Reset" }).click();
