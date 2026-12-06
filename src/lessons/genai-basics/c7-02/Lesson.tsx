@@ -103,7 +103,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={forwardNoisingImage}
-            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. The last step is close to pure noise. Analogy: like TV static slowly covering a photo."
+            alt="Forward noising: a glowing ball on a dark square is covered by more static at each step. Four frames labelled Clean image, Add a little noise, Mostly noise, and Nearly pure noise, with one shared label, Add noise step by step, above the arrows. Key takeaways: Each step adds random noise. Later steps hide the picture. With the original DDPM schedule, the last step is close to pure noise. Analogy: like TV static slowly covering a photo."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -256,12 +256,13 @@ export default function Lesson() {
         </p>
         <p>
           That does not rule out close copies. <strong>Memorisation</strong>{" "}
-          means a model reproduces a training image closely. Carlini et al.
-          (2023) reported that image diffusion models, including Stable
-          Diffusion and Imagen, emitted some training images in their tests,
-          including photos of individual people and trademarked logos. Repeated
-          images in the training data were one factor the authors examined. This
-          lesson does not give the exact conditions under which that happens.
+          means the model learned enough about a specific training image to
+          reproduce a near-copy. Carlini et al. (2023) reported that image
+          diffusion models, including Stable Diffusion and Imagen, emitted some
+          training images in their tests, including photos of individual people
+          and trademarked logos. Repeated images in the training data were one
+          factor the authors examined. This lesson does not give the exact
+          conditions under which that happens.
         </p>
         <p>
           Analogy: a cook who learned from many recipes can invent new dishes,
@@ -282,8 +283,8 @@ export default function Lesson() {
                 Can a generated image be a close copy of a training image?
               </dt>
               <dd>
-                Yes, sometimes. That is memorisation, and it is why researchers
-                study it.
+                Yes, sometimes. A near-copy can be evidence of memorisation, and
+                it is why researchers study it.
               </dd>
             </div>
           </dl>
