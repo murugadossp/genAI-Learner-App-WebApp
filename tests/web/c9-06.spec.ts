@@ -5,7 +5,7 @@ for (const width of [390, 768, 1440])
   for (const theme of ["light", "dark"] as const) {
     test(`${width}px ${theme}: c9-06 failure recovery lesson`, async ({
       page,
-    }) => {
+    }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: theme });
       await page.addInitScript(
@@ -87,7 +87,15 @@ for (const width of [390, 768, 1440])
       await expect(page.getByTestId("lab-known")).toContainText(
         "Lookup: refund R-88, $40, recorded on C-2.",
       );
-      await expect(page.getByTestId("lab-known")).toBeFocused();
+      // Focus moves to the new stage; the next Tab reaches its first choice.
+      const stage2Set = page.locator("fieldset", {
+        hasText: "Stage 2. Latest observation",
+      });
+      await expect(stage2Set).toBeFocused();
+      await page.keyboard.press("Tab");
+      await expect(
+        stage2Set.getByLabel("Record R-88 and send the confirmation email"),
+      ).toBeFocused();
 
       // Stage 2: refunding again is wrong; recording and emailing is right.
       const stage2 = page.locator("fieldset", {
@@ -128,6 +136,17 @@ for (const width of [390, 768, 1440])
       await page.getByRole("button", { name: "Run this response →" }).click();
       await expect(page.getByTestId("lab-end")).toBeFocused();
       await expect(page.getByTestId("lab-end")).toContainText("not a success");
+      // The run-end state fits 390 px too (checked before Reset, as the lab is longest here).
+      const endOverflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(endOverflow).toBeLessThanOrEqual(1);
+      if (width === 390) {
+        await page.screenshot({
+          path: testInfo.outputPath(`c9-06-handoff-390-${theme}.png`),
+          fullPage: true,
+        });
+      }
       const log = page.locator("ol[aria-label='Run log'] li");
       await expect(log).toHaveCount(4);
 
@@ -164,6 +183,24 @@ for (const width of [390, 768, 1440])
       await expect(page.getByTestId("lab-end")).toBeVisible();
       await expect(page.locator("ol[aria-label='Run log'] li")).toHaveCount(4);
       await expect(check.getByRole("status")).toContainText("Correct.");
+
+      // The second check (stop with a report) works the same way.
+      const stopCheck = page.locator("section.knowledge-check", {
+        hasText: "The lookup tool is down",
+      });
+      await stopCheck
+        .getByRole("radio", { name: /Retry the refund now/ })
+        .check();
+      await stopCheck.getByRole("button", { name: "Check answer →" }).click();
+      await expect(stopCheck.getByRole("status")).toContainText(
+        "second refund",
+      );
+      await stopCheck.getByRole("button", { name: "Try again" }).click();
+      await stopCheck
+        .getByRole("radio", { name: /Stop and write a report/ })
+        .check();
+      await stopCheck.getByRole("button", { name: "Check answer →" }).click();
+      await expect(stopCheck.getByRole("status")).toContainText("Correct.");
 
       // Reset restores the first stage and clears the log.
       await page.getByRole("button", { name: "Reset" }).click();

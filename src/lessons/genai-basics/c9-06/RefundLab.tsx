@@ -179,14 +179,15 @@ export function RefundLab() {
   } | null>(null);
   const [finished, setFinished] = useState(false);
   const [focusTick, setFocusTick] = useState(0);
-  const focusRef = useRef<HTMLDivElement>(null);
+  const stageRef = useRef<HTMLFieldSetElement>(null);
+  const feedbackId = useId();
   const endRef = useRef<HTMLParagraphElement>(null);
 
   // Focus moves to the new stage after a correct response, Reset, or the end of the run.
   // Only a user action raises focusTick, so mounting never moves focus.
   useEffect(() => {
     if (focusTick === 0) return;
-    (endRef.current ?? focusRef.current)?.focus();
+    (endRef.current ?? stageRef.current)?.focus();
   }, [focusTick]);
 
   const current = finished ? null : (stages[stage] ?? null);
@@ -246,7 +247,12 @@ export function RefundLab() {
           the email is not confirmed. A person takes over from here.
         </p>
       ) : current ? (
-        <fieldset className={styles.choices}>
+        <fieldset
+          ref={stageRef}
+          tabIndex={-1}
+          aria-describedby={feedbackId}
+          className={`${styles.choices} ${styles.focusable}`}
+        >
           <legend>{current.situation}</legend>
           {current.options.map((option, i) => (
             <label className={styles.choice} key={option.label}>
@@ -273,12 +279,7 @@ export function RefundLab() {
         </div>
       )}
 
-      <div
-        ref={focusRef}
-        tabIndex={-1}
-        className={styles.known}
-        data-testid="lab-known"
-      >
+      <div className={styles.known} data-testid="lab-known">
         <strong>What the run knows now</strong>
         <ul>
           {known.map((line, i) => (
@@ -288,6 +289,7 @@ export function RefundLab() {
       </div>
 
       <div
+        id={feedbackId}
         role="status"
         aria-live="polite"
         aria-atomic="true"

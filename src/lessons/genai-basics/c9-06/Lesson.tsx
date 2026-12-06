@@ -295,6 +295,22 @@ export default function Lesson() {
           that the email was sent. How to pick a limit is a later topic. This
           lesson uses one fixed limit so that the choices are easy to follow.
         </p>
+        <Check
+          title="Check this decision."
+          question="The lookup tool is down, so the refund for C-2 cannot be checked. Nobody is on duty to take over. Retries used on the refund: 1 of 1. Which response fits?"
+          options={[
+            "Retry the refund now, since the lookup cannot check it.",
+            "Stop and write a report: the refund for C-2 is unconfirmed, and the lookup tool is down.",
+            "Mark the refund as made and send the confirmation email.",
+          ]}
+          correct={1}
+          wrongFeedback={[
+            "The refund's retry is already used, and the state of C-2 is unknown. Repeating the refund could make a second refund.",
+            "",
+            "Nothing confirms the refund, so recording it as made would be a guess.",
+          ]}
+          explanation="No safe move remains and nobody can take over. The run stops and writes down what is confirmed and what still needs checking."
+        />
       </section>
 
       <section id="try-it">
