@@ -82,7 +82,7 @@ export default function Lesson() {
           step. In the original denoising diffusion probabilistic model (DDPM)
           paper, a schedule sets how much noise to add at each step. By the last
           step, the picture is close to pure noise. In DDPM training, each time
-          a training image is sampled, a step is chosen uniformly at random and
+          a training image is selected, a step is chosen uniformly at random and
           a noisy picture is made directly at that step. The model receives the
           step number and the noisy picture, and learns to predict the noise
           used to make it.
@@ -112,8 +112,8 @@ export default function Lesson() {
             The arrows show the image signal weakening as noise is added. With
             the original DDPM schedule, the last frame is close to pure noise.
             In DDPM training, the model gets a noisy picture built directly at
-            one sampled step. The picture is an illustration; the lab uses the
-            6x6 grid.
+            one randomly chosen step. The picture is an illustration; the lab
+            uses the 6x6 grid.
           </figcaption>
         </figure>
         <p>
@@ -161,7 +161,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={denoisingImage}
-            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. Some samplers also rescale and add fresh noise. One simplified step; the sampler repeats it. Analogy: like sharpening a blurry photo bit by bit."
+            alt="One denoising step: a frame of static labelled Noisy picture and a Step number input both enter a Denoiser box, which outputs Predicts the noise. That output points down into a step labelled Simplified sampler step. The noisy picture and the step number also go into that step, giving a frame labelled Less noisy picture. Key takeaways: The denoiser predicts the noise. DDPM rescales at each step and adds fresh noise except at the final step. One simplified step; the sampler repeats it. Analogy: like sharpening a blurry photo bit by bit."
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
