@@ -169,8 +169,11 @@ export default function Lesson() {
           which measures air pressure and often falls before rain. The barometer
           does not make it rain. A reading can predict an outcome on the
           examples tested without showing what it measures or whether a decision
-          uses it. A test, or other evidence such as a written rule for the
-          decision, answers the second question.
+          uses it. A switch-off test can show that a decision depends on a
+          signal when the answer changes. If the answer stays the same, the test
+          does not settle it, because another signal may give the same answer. A
+          written rule for the decision, or other evidence, is needed for the
+          second question.
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.

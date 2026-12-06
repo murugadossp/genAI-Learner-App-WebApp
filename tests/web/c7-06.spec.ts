@@ -132,6 +132,14 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   await expect(lab.getByTestId("toy-answer")).toHaveText(
     "NO: leave the umbrella at home",
   );
+  // With S2 off, the probe and explanation still show the normal run.
+  await expect(lab.getByText("Says: rain")).toBeVisible();
+  await expect(
+    lab.locator("dd").getByText("Yes: the message mentions rain."),
+  ).toBeVisible();
+  await expect(lab.getByTestId("lab-status")).toContainText(
+    "Normal run: probe on S1 says rain",
+  );
 
   // Turning S2 back on, then choosing a dry message: the answer stays NO.
   await lab.getByRole("button", { name: "Switch off S2" }).click();
