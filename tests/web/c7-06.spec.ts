@@ -104,21 +104,46 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
     lab.getByRole("button", { name: "Sunny with light wind." }),
   ).toHaveAttribute("aria-pressed", "true");
   await expect(lab.getByText("Says: no rain")).toBeVisible();
-  await expect(lab.getByTestId("toy-answer")).toHaveText("NO");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "NO: leave the umbrella at home",
+  );
 
   await lab.getByRole("button", { name: "Rain all afternoon." }).click();
   await expect(lab.getByText("Says: rain")).toBeVisible();
-  await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "YES: bring an umbrella",
+  );
 
   await expect(lab.getByText("Yes: the message mentions rain.")).toBeVisible();
   const s1 = lab.getByRole("button", { name: "Switch off S1" });
   await s1.click();
   await expect(s1).toHaveAttribute("aria-pressed", "true");
-  await expect(lab.getByTestId("toy-answer")).toHaveText("YES");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "YES: bring an umbrella",
+  );
   await s1.click();
   await expect(s1).toHaveAttribute("aria-pressed", "false");
   await lab.getByRole("button", { name: "Switch off S2" }).click();
-  await expect(lab.getByTestId("toy-answer")).toHaveText("NO");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "NO: leave the umbrella at home",
+  );
+
+  // Turning S2 back on, then choosing a dry message: the answer stays NO.
+  await lab.getByRole("button", { name: "Switch off S2" }).click();
+  await expect(
+    lab.getByRole("button", { name: "Switch off S2" }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "YES: bring an umbrella",
+  );
+  await lab.getByRole("button", { name: "Sunny with light wind." }).click();
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "NO: leave the umbrella at home",
+  );
+  await lab.getByRole("button", { name: "Switch off S2" }).click();
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "NO: leave the umbrella at home",
+  );
 
   // Hover over an active pressed button keeps readable text on its background.
   const active = lab.getByRole("button", {
@@ -147,6 +172,25 @@ test("c7-06 toy lab: probe, explanation and switch-off tests", async ({
   const after = await readColors();
   expect(after.background).toBe(before.background);
   expect(contrast(after.text, after.background)).toBeGreaterThanOrEqual(4.5);
+
+  // Switching theme keeps the lab state, in both directions.
+  const themeToggle = page
+    .getByRole("button", { name: "Switch color theme" })
+    .first();
+  const themeNow = () =>
+    page.evaluate(() => document.documentElement.dataset.theme);
+  const themeBefore = await themeNow();
+  await themeToggle.click();
+  await expect.poll(themeNow).not.toBe(themeBefore);
+  await expect(active).toHaveAttribute("aria-pressed", "true");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "NO: leave the umbrella at home",
+  );
+  await themeToggle.click();
+  await expect(active).toHaveAttribute("aria-pressed", "true");
+  await expect(lab.getByTestId("toy-answer")).toHaveText(
+    "NO: leave the umbrella at home",
+  );
 });
 
 test("c7-06 quiz: wrong feedback, retry and correct answer", async ({

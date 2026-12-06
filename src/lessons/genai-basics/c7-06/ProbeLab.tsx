@@ -86,7 +86,11 @@ export function ProbeLab() {
         </div>
         <div>
           <dt>Model answer with the current switches: bring an umbrella?</dt>
-          <dd data-testid="toy-answer">{answerYes ? "YES" : "NO"}</dd>
+          <dd data-testid="toy-answer">
+            {answerYes
+              ? "YES: bring an umbrella"
+              : "NO: leave the umbrella at home"}
+          </dd>
         </div>
       </dl>
 
