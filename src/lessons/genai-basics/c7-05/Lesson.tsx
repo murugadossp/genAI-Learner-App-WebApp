@@ -82,8 +82,9 @@ export default function Lesson() {
           studies often measure narrower things, such as loss, a score that is
           lower when a model fits test examples (examples kept aside to check
           it) better. For many text models, loss measures how well the next
-          token is predicted. A token is a word or part of one. Do not compare
-          those studies with this curve.
+          token is predicted. A token is a unit of text: a whole word, part of a
+          word or a punctuation mark. Do not compare those studies with this
+          curve.
         </p>
         <p>
           In broad terms, more parameters give a model more room to fit patterns
