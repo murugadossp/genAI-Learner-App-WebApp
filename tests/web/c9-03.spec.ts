@@ -113,6 +113,10 @@ for (const width of [390, 768, 1440])
       await expect(page.getByTestId("lab-knowledge")).not.toContainText(
         "Room 3: 8 seats, screen, free",
       );
+      // The failed booking is still a past observation, so the panel keeps it.
+      await expect(page.getByTestId("lab-knowledge")).toContainText(
+        "Booking failed: Room 3",
+      );
 
       // Final step reaches the goal check.
       const lab4 = page.locator("fieldset", {
