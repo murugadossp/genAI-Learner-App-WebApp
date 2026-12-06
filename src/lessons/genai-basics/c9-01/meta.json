@@ -1,0 +1,17 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c9-01",
+  "title": "Tool calling and structured actions",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "proposal",
+      "title": "The model writes a request; the software decides."
+    },
+    { "id": "gates", "title": "Two checks come before the tool runs." },
+    { "id": "trace", "title": "Predict, then step through four proposals." },
+    { "id": "limits", "title": "What the checks cannot do." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
