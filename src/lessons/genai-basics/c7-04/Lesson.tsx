@@ -30,12 +30,13 @@ export default function Lesson() {
         <p>
           In each training step, the model reads the message and is scored on
           how well it predicts the target reply. The result adjusts the
-          trainable <strong>weights</strong>.
+          trainable <strong>weights</strong>, the numbers that set how strongly
+          each input counts.
         </p>
         <p>
           Across many examples, training nudges them so that target replies
-          become more likely. Weights are the numbers that set how strongly each
-          input counts, as in the neurons from{" "}
+          become more likely. These are the same kind of numbers as in the
+          neurons from{" "}
           <Link className="text-link" href="/learn/genai-basics/c6-01">
             lesson 6.1
           </Link>
