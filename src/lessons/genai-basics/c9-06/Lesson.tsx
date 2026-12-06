@@ -53,7 +53,8 @@ export default function Lesson() {
           </li>
           <li>
             <strong>Compensation:</strong> a new action that corrects an effect
-            that already happened. It does not remove the first action.
+            that already happened. In this example, it does not remove the first
+            action.
           </li>
           <li>
             <strong>Handoff:</strong> the run ends and passes its task, with a
@@ -89,9 +90,9 @@ export default function Lesson() {
             </li>
             <li>
               A refund is either recorded at once or never made. After an error
-              reply or a timeout, a lookup on C-2 shows the true state: a
-              recorded refund, or none. Real services can have pending states
-              (still being processed), so this is a simplification.
+              reply or a timeout, a successful lookup on C-2 shows the true
+              state: a recorded refund, or none. Real services can have pending
+              states (still being processed), so this is a simplification.
             </li>
             <li>
               A repeated confirmation email is harmless here. The refund is the
@@ -151,7 +152,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={retryImg}
-            alt="Diagram titled Check the refund before you repeat it, with the subtitle Look up first, then decide. A red Refund request failed card leads to a lavender card Look up refunds on C-2. Two arrows split from it: the upper one leads to Refund found, then Record it, then continue; the lower one leads to No refund found and retry unused, then Retry once (1 of 1). No arrow points back into the lookup. Bottom cards: Analogy, check your bank before paying a bill twice; and Key takeaways."
+            alt="Diagram titled Check the refund before you repeat it, with the subtitle Look up first, then decide. A pink Refund request failed card leads to a lavender card Look up refunds on C-2. Two arrows split from it: the upper one leads to Refund found, then Record it, then continue; the lower one leads to No refund found and retry unused, then Retry once (1 of 1). No arrow points back into the lookup. Bottom cards: Analogy, check your bank before paying a bill twice; and Key takeaways."
             sizes="(max-width: 768px) 100vw, 720px"
           />
           <figcaption className="micro">
@@ -233,7 +234,7 @@ export default function Lesson() {
         <p>
           <strong>Compensation</strong> is that new action. Here it is a
           correction email that states the $40 refund. The first email stays
-          sent. The correction does not remove it.
+          sent. In this example, the correction does not remove it.
         </p>
         <figure className={styles.figure}>
           <Image
@@ -243,7 +244,7 @@ export default function Lesson() {
           />
           <figcaption className="micro">
             The correction comes after the first email. It is a second action,
-            and it does not remove the first.
+            and, in this example, in this example, it does not remove the first.
           </figcaption>
         </figure>
         <p>
@@ -286,9 +287,9 @@ export default function Lesson() {
           down what is confirmed and what still needs checking.
         </p>
         <p>
-          <strong>Stop with no report</strong> is wrong after a failure that may
-          have changed something, because the next person needs to know what was
-          confirmed and what still needs checking.
+          <strong>Stop with no report</strong> is, in this example, wrong after
+          a failure that may have changed something, because the next person
+          needs to know what was confirmed and what still needs checking.
         </p>
         <div className="callout">
           <strong>Everyday example:</strong> a cashier cannot finish a card
@@ -367,7 +368,7 @@ export default function Lesson() {
             retrying that step. If the run cannot continue safely, hand off with
             a report if someone can take over. Otherwise, stop with the report.
             When an effect has already happened, a correction is a new action;
-            it does not remove the first.
+            in this example, it does not remove the first.
           </p>
         </div>
         <Link className="text-link" href="/course/chapter-9">

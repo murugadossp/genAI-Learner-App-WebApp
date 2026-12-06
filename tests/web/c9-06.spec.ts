@@ -70,9 +70,11 @@ for (const width of [390, 768, 1440])
       await stage1.getByLabel("Retry the refund now").check();
       await page.getByRole("button", { name: "Run this response →" }).click();
       await expect(feedback).toContainText(
-        "the first request already refunded C-2",
+        "you do not know whether the first request refunded C-2",
       );
-      await expect(stage1).toHaveAccessibleDescription(/already refunded C-2/);
+      await expect(stage1).toHaveAccessibleDescription(
+        /do not know whether the first request refunded C-2/,
+      );
       await expect(page.locator("ol[aria-label='Run log'] li")).toHaveCount(0);
 
       // Keyboard path: the correct lookup, Tab to Run, Enter.

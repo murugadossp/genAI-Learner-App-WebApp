@@ -50,7 +50,7 @@ const stages: Stage[] = [
         label: "Retry the refund now",
         ok: false,
         feedback:
-          "Not quite. If the first request already refunded C-2, a second request that also succeeds would bring the total to $80 for a $40 charge.",
+          "Not yet. The lookup has not run, so you do not know whether the first request refunded C-2. If it did, a second request that also succeeds would bring the total to $80 for a $40 charge.",
         result: [],
       },
     ],
