@@ -59,6 +59,15 @@ for (const width of [390, 768, 1440])
       await expect(stages.nth(2)).toContainText("Run tool");
       await expect(stages.nth(3)).toContainText("Result to model");
 
+      // The explainer image renders with descriptive alt text.
+      const img = page.locator("article figure img");
+      await expect(img).toHaveCount(1);
+      await expect(img).toBeVisible();
+      await expect
+        .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+        .toBeGreaterThan(0);
+      expect((await img.getAttribute("alt"))?.length ?? 0).toBeGreaterThan(40);
+
       // Lab: the stepper stays locked until a prediction is made.
       const lab = page.getByTestId("trace-lab");
       const next = lab.getByRole("button", { name: "Next check →" });

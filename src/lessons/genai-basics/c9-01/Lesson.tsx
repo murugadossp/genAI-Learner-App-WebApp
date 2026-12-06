@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { LessonFrame } from "../../LessonFrame";
 import { Check } from "../../Check";
+import toolCallingImg from "./images/tool-calling.webp";
 import styles from "./lesson.module.css";
 import TraceLab from "./TraceLab";
 
@@ -138,6 +140,17 @@ export default function Lesson() {
               </span>
             </li>
           </ol>
+        </figure>
+        <figure className={styles.figure}>
+          <Image
+            src={toolCallingImg}
+            alt="Diagram titled Tool call in, four stages in order: The model proposes. Software decides. A blue Model proposes card holds the tool call issue_refund(order_id=ORD-1042, amount_usd=80). Arrows lead left to right through four stage cards: 1. Validate, 2. Authorise, 3. Run tool, and 4. Result to model. Red Stops request arrows drop from Validate and Authorise. A green arrow returns the result to the model card. Bottom cards: Analogy, a clerk checks the form and the account before fetching the item, and Key takeaways."
+            sizes="(max-width: 768px) 100vw, 720px"
+          />
+          <figcaption className="micro">
+            The model&apos;s request moves through four stages in order. The
+            result goes back to the model only after the tool runs.
+          </figcaption>
         </figure>
         <p>
           Validation and authorisation both happen before the tool runs. If
