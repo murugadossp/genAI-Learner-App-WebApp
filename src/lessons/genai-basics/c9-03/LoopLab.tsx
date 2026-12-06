@@ -21,6 +21,10 @@ const goalLine =
 const notChecked = "No room has been checked yet.";
 const startObserved: string[] = [goalLine, notChecked];
 
+// A room line, possibly already marked as earlier.
+const isRoomLine = (o: string) =>
+  o.replace(/^Earlier: /, "").startsWith("Room ");
+
 const stages: Stage[] = [
   {
     decision: "No observations yet.",
@@ -225,9 +229,9 @@ export function LoopLab() {
         const freshRooms = option.result.some((r) => r.startsWith("Room "));
         const kept = prev
           .filter((o) => o !== goalLine && o !== notChecked)
-          .filter((o) => !(freshRooms && o.startsWith("Room ")))
+          .filter((o) => !(freshRooms && isRoomLine(o)))
           // Room lines that a new result does not replace are marked as earlier.
-          .map((o) => (o.startsWith("Room ") ? `Earlier: ${o}` : o));
+          .map((o) => (isRoomLine(o) ? `Earlier: ${o}` : o));
         return [goalLine, ...kept, ...option.result];
       });
     }

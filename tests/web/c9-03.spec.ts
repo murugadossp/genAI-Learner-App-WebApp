@@ -105,6 +105,14 @@ for (const width of [390, 768, 1440])
       await lab3.getByLabel("Search rooms again with the same goal").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(feedback).toContainText("Right.");
+      // The fresh room list replaces the old one: the earlier "free" line for
+      // Room 3 is gone and no line is left marked "Earlier".
+      await expect(page.getByTestId("lab-knowledge")).not.toContainText(
+        "Earlier:",
+      );
+      await expect(page.getByTestId("lab-knowledge")).not.toContainText(
+        "Room 3: 8 seats, screen, free",
+      );
 
       // Final step reaches the goal check.
       const lab4 = page.locator("fieldset", {
