@@ -158,6 +158,8 @@ for (const width of [390, 768, 1440])
         page.getByText(/The goal is met, so the loop stops/),
       ).toHaveCount(0);
       await expect(page.getByTestId("lab-knowledge")).toBeFocused();
+      // Reset clears the run log too.
+      await expect(page.locator("ol[aria-label='Run log'] li")).toHaveCount(0);
       // Reset from step one also returns focus to the step.
       await page.getByRole("button", { name: "Reset" }).click();
       await expect(page.getByTestId("lab-knowledge")).toBeFocused();
