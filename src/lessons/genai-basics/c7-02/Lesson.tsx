@@ -83,7 +83,7 @@ export default function Lesson() {
           probabilistic model (DDPM) paper, the last step is close to pure
           noise. In DDPM training, each time a training image is sampled, a step
           is chosen uniformly at random and a noisy picture is made directly at
-          that step. The network receives the step number and the noisy picture,
+          that step. The model receives the step number and the noisy picture,
           and learns to predict the noise used to make it.
         </p>
         <div className={styles.example}>
@@ -107,9 +107,11 @@ export default function Lesson() {
             sizes="(max-width: 760px) 100vw, 720px"
           />
           <figcaption className="micro">
-            The arrows show how noise builds up. In DDPM training, the model
-            gets a noisy picture built directly at one sampled step. The picture
-            is an illustration; the lab uses the 6x6 grid.
+            The arrows show the image signal weakening as noise is added. With
+            the original DDPM schedule, the last frame is close to pure noise.
+            In DDPM training, the model gets a noisy picture built directly at
+            one sampled step. The picture is an illustration; the lab uses the
+            6x6 grid.
           </figcaption>
         </figure>
         <p>
