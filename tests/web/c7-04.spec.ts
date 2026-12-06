@@ -1,11 +1,5 @@
-import { mkdirSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { join } from "node:path";
 import { test, expect } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c7-04/meta.json";
-
-const screenshotDir = join(tmpdir(), "c7-04-rendered");
-mkdirSync(screenshotDir, { recursive: true });
 
 const IMAGE_ALT =
   "Diagram titled Fine-tuning with an adapter with two separate flows. Train: new examples feed a small adapter block clipped onto a frozen large model, whose original weights stay fixed. Answer: a new question enters the same frozen model, which gives an adapted answer; the training examples are not on this path. The bottom panels show a clip-on lens analogy and three takeaways, including that fine-tuning does not reliably add facts.";
@@ -14,7 +8,7 @@ for (const width of [390, 768, 1440]) {
   for (const theme of ["light", "dark"] as const) {
     test(`${width}px ${theme}: c7-04 layout, image, and metadata`, async ({
       page,
-    }) => {
+    }, testInfo) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: theme });
       await page.addInitScript(
@@ -106,8 +100,8 @@ for (const width of [390, 768, 1440]) {
       await assertNoLocalOverflow();
 
       await page.evaluate(() => window.scrollTo(0, 0));
-      const shot = join(screenshotDir, `c7-04-${width}-${theme}.png`);
-      rmSync(shot, { force: true });
+      // Per-test output path: concurrent runs cannot overwrite each other.
+      const shot = testInfo.outputPath(`c7-04-${width}-${theme}.png`);
       await page.screenshot({ path: shot, fullPage: true });
       expect(errors).toEqual([]);
     });
