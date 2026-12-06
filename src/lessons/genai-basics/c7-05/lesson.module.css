@@ -1,0 +1,166 @@
+.figure {
+  margin: 1.35rem 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.terms {
+  padding-left: 1.2rem;
+}
+
+.terms li + li {
+  margin-top: 0.35rem;
+}
+
+.flow {
+  padding-left: 1.3rem;
+}
+
+.flow li + li {
+  margin-top: 0.3rem;
+}
+
+.analogy,
+.quickQuestions {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 1rem 1.15rem;
+  margin: 1rem 0;
+}
+
+.analogy h3,
+.quickQuestions h3 {
+  margin-top: 0;
+}
+
+.analogy p {
+  margin-bottom: 0;
+}
+
+.quickQuestions dl {
+  margin-bottom: 0;
+}
+
+.quickQuestions dl > div + div {
+  margin-top: 0.9rem;
+}
+
+.quickQuestions dt {
+  font-weight: 700;
+}
+
+.quickQuestions dd {
+  margin: 0.25rem 0 0;
+}
+
+.lab {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  padding: 1rem;
+  margin: 1rem 0;
+}
+
+.labControls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1rem;
+  align-items: center;
+}
+
+.sliderLabel {
+  font-weight: 700;
+  min-width: 11rem;
+}
+
+.slider {
+  flex: 1 1 12rem;
+  min-height: 44px;
+  accent-color: var(--accent);
+}
+
+.resetButton {
+  min-height: 44px;
+}
+
+.labGrid {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+@media (min-width: 900px) {
+  .labGrid {
+    grid-template-columns: 1.3fr 1fr;
+  }
+}
+
+.plot {
+  margin: 0;
+  min-width: 0;
+}
+
+.curveSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+
+.axis {
+  stroke: var(--ink);
+  stroke-width: 2;
+}
+
+.curve {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.dot {
+  fill: var(--ink);
+}
+
+.readout {
+  min-width: 0;
+}
+
+.gain {
+  margin: 0 0 0.75rem;
+  padding: 0.7rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  background: var(--accent-soft);
+  border-radius: 0 9px 9px 0;
+}
+
+.barTrack {
+  height: 14px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1px solid var(--muted);
+  overflow: hidden;
+  margin: 0.35rem 0;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .barFill {
+    transition: none;
+  }
+}
