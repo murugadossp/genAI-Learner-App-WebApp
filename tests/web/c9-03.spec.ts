@@ -129,6 +129,9 @@ for (const width of [390, 768, 1440])
       await lab4.getByLabel("Book Room 5").check();
       await page.getByRole("button", { name: "Run this action →" }).click();
       await expect(
+        page.locator("ol[aria-label='Run log'] li").nth(3),
+      ).toContainText("Booked Room 5, 2 to 3 pm.");
+      await expect(
         page.getByText(/The goal is met, so the loop stops/),
       ).toBeVisible();
       await expect(

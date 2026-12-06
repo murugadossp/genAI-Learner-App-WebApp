@@ -78,7 +78,7 @@ export default function Lesson() {
           <li>The booking runs from 2:00 to 3:00 pm.</li>
         </ul>
         <p>
-          The loop uses two tools in this example: <code>search_rooms</code>
+          The loop uses two tools in this example: <code>search_rooms</code>{" "}
           lists rooms with at least the requested seats, and reports for each
           room whether it has a screen and whether it is free from 2 to 3 pm,
           and <code>book_room</code> books one room. The goal check asks whether
