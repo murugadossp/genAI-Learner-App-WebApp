@@ -226,7 +226,7 @@ export default function Lesson() {
         ]}
       />
 
-      <section id="takeaway" className="takeaway">
+      <section id="takeaway" className="takeaway-card">
         <h2 tabIndex={-1}>Take this with you.</h2>
         <p>
           <strong>

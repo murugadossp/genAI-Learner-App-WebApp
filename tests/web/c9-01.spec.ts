@@ -50,7 +50,9 @@ for (const width of [390, 768, 1440])
       ).toBeVisible();
 
       // The flow lists the four stages in order.
-      const stages = page.locator("ol[aria-label='Four stages in order'] li");
+      const stages = page
+        .getByRole("list", { name: "Four stages in order" })
+        .getByRole("listitem");
       await expect(stages).toHaveCount(4);
       await expect(stages.nth(0)).toContainText("Validate");
       await expect(stages.nth(1)).toContainText("Authorise");
@@ -216,6 +218,11 @@ test("c9-01: theme switch keeps lab and quiz state", async ({ page }) => {
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
   await expect(lab.getByLabel("tool runs", { exact: true })).toBeChecked();
   await expect(page.getByTestId("score")).toContainText("1 of 4 correct");
+  await expect(lab.getByLabel("tool runs", { exact: true })).toBeDisabled();
+  await expect(lab.getByTestId("stage").nth(0)).toHaveAttribute(
+    "data-status",
+    "Passed",
+  );
   await expect(
     check.getByRole("radio", { name: /The model re-reads/ }),
   ).toBeChecked();
