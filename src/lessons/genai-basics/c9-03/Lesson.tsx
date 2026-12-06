@@ -174,7 +174,7 @@ export default function Lesson() {
 
       <section id="stop">
         <h2 tabIndex={-1}>Stop when the goal is met or a limit is reached.</h2>
-        <p>The loop can stop in two ways:</p>
+        <p>This lesson focuses on two stopping conditions:</p>
         <ul>
           <li>The goal check passes. The conditions are met.</li>
           <li>
