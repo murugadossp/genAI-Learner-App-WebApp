@@ -98,6 +98,16 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByText(/The goal is met, so the loop stops/),
       ).toBeVisible();
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.activeElement?.textContent?.includes(
+                "Goal check: Room 5",
+              ) ?? false,
+          ),
+        )
+        .toBe(true);
 
       // Reset restores the first step.
       await page.getByRole("button", { name: "Reset" }).click();
@@ -109,6 +119,28 @@ for (const width of [390, 768, 1440])
       await expect(
         page.getByText(/The goal is met, so the loop stops/),
       ).toHaveCount(0);
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.activeElement?.textContent?.includes(
+                "What the agent knows now",
+              ) ?? false,
+          ),
+        )
+        .toBe(true);
+      // Reset from step one also returns focus to the step.
+      await page.getByRole("button", { name: "Reset" }).click();
+      await expect
+        .poll(() =>
+          page.evaluate(
+            () =>
+              document.activeElement?.textContent?.includes(
+                "What the agent knows now",
+              ) ?? false,
+          ),
+        )
+        .toBe(true);
 
       // Knowledge check: a wrong option gives its own feedback, then retry.
       const check = page.locator("#check");

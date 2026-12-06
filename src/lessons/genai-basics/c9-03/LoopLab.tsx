@@ -187,16 +187,13 @@ export function LoopLab() {
   const [done, setDone] = useState(false);
   const focusRef = useRef<HTMLDivElement>(null);
   const doneRef = useRef<HTMLParagraphElement>(null);
-  const firstRender = useRef(true);
-  // After a correct step, a reset or the end of the run, move focus to the new
-  // step (or the goal check), so keyboard users are not left on a removed button.
+  // Focus moves to the new step after a correct action, Reset, or the end of the
+  // run. Only a user action raises focusTick, so mounting never moves focus.
+  const [focusTick, setFocusTick] = useState(0);
   useEffect(() => {
-    if (firstRender.current) {
-      firstRender.current = false;
-      return;
-    }
+    if (focusTick === 0) return;
     (focusRef.current ?? doneRef.current)?.focus();
-  }, [stage, done]);
+  }, [focusTick]);
   const finished = done;
   const current = finished ? null : stages[stage];
 
@@ -237,9 +234,11 @@ export function LoopLab() {
     }
     setDone(goalMet);
     setStage(stage + 1);
+    setFocusTick((t) => t + 1);
   };
 
   const reset = () => {
+    setFocusTick((t) => t + 1);
     setStage(0);
     setDone(false);
     setChoice(null);
