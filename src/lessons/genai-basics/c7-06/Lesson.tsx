@@ -142,13 +142,13 @@ export default function Lesson() {
       <section id="probe">
         <h2 tabIndex={-1}>A probe reads a signal; reading is not using.</h2>
         <p>
-          In this lesson, a <strong>probe</strong> is a simple rule. It reads
-          one signal, S1, and says rain when S1 is above 0.5; that cutoff is
-          fixed by the lesson. Some published probes have numbers chosen by
-          fitting them to examples, adjusting them so their predictions match
-          the examples as closely as they can, which can leave some examples
-          wrong. A probe tries to read a property, such as whether a message is
-          about rain, from the signals.
+          In this lesson, a <strong>probe</strong> is a simple rule. It reads a
+          signal, called S1 in the toy below, and says rain when S1 is above
+          0.5; that cutoff is fixed by the lesson. Some published probes have
+          numbers chosen by fitting them to examples, adjusting them so their
+          predictions match the examples as closely as they can, which can leave
+          some examples wrong. A probe tries to read a property, such as whether
+          a message is about rain, from the signals.
         </p>
         <p>
           A probe is a way to look inside, but it reads only the signals it is
@@ -166,10 +166,11 @@ export default function Lesson() {
         </p>
         <p>
           Everyday example: a dark sky can predict rain, and so can a barometer
-          reading, which tracks air pressure and often falls before rain. The
-          barometer does not make it rain. Reading a signal tells you what it
-          tracks; a test, or other evidence such as a written rule for the
-          decision, tells you whether the decision uses it.
+          reading, which often falls before rain. The barometer does not make it
+          rain. A reading can predict an outcome on the examples tested without
+          showing what it measures or whether a decision uses it. A test, or
+          other evidence such as a written rule for the decision, answers the
+          second question.
         </p>
         <p>
           The toy below has two internal signals, S1 and S2. A probe reads S1.
