@@ -72,6 +72,7 @@ for (const width of [390, 768, 1440])
       await expect(feedback).toContainText(
         "the first request already refunded C-2",
       );
+      await expect(stage1).toHaveAccessibleDescription(/already refunded C-2/);
       await expect(page.locator("ol[aria-label='Run log'] li")).toHaveCount(0);
 
       // Keyboard path: the correct lookup, Tab to Run, Enter.

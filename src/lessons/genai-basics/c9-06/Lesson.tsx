@@ -297,7 +297,7 @@ export default function Lesson() {
         </p>
         <Check
           title="Check this decision."
-          question="The lookup tool is down, so the refund for C-2 cannot be checked. Nobody is on duty to take over. Retries used on the refund: 1 of 1. Which response fits?"
+          question="The refund for C-2 timed out and its retry is used. The lookup failed, its one repeat also failed, and the lookup tool is down. Nobody is on duty to take over. Which response fits?"
           options={[
             "Retry the refund now, since the lookup cannot check it.",
             "Stop and write a report: the refund for C-2 is unconfirmed, and the lookup tool is down.",
@@ -309,7 +309,7 @@ export default function Lesson() {
             "",
             "Nothing confirms the refund, so recording it as made would be a guess.",
           ]}
-          explanation="No safe move remains and nobody can take over. The run stops and writes down what is confirmed and what still needs checking."
+          explanation="The lookup and its one repeat both failed, and nobody can take over. The run stops and writes down what is confirmed and what still needs checking."
         />
       </section>
 
