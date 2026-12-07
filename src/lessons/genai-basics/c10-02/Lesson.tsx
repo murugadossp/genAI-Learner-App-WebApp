@@ -152,7 +152,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={repeat_limits_img}
-            alt="Two bars, one per candidate, each with its own score dot. A bracket spans only the gap between the two scores, with the label Gap inside spread: run more."
+            alt="Two ranges across repeated runs, one per candidate, each with its own score dot. A bracket spans only the gap between the two scores, with the label Gap inside spread: run more."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">

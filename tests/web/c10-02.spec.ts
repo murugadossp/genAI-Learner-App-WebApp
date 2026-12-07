@@ -26,12 +26,16 @@ for (const width of [390, 768, 1440])
       expect(ids).toEqual(meta.sections.map((s) => s.id));
 
       // Every lesson figure renders with a loaded image and descriptive alt text.
-      const figures = page.locator("article figure img");
+      await expect(page.locator("article figure img")).toHaveCount(4);
       // Each concept figure renders with a loaded image and its expected alt text.
       await expectFigure(page, "test-set", /^A test set card/);
       await expectFigure(page, "same-rules", /^One shared test set/);
       await expectFigure(page, "cost", /^Model calls, retries/);
-      await expectFigure(page, "repeat-limits", /^Two bars/);
+      await expectFigure(
+        page,
+        "repeat-limits",
+        /^Two ranges across repeated runs/,
+      );
 
       const lab = page.locator("section#lab");
       const rows = lab.getByTestId("gate-row");
@@ -89,6 +93,9 @@ for (const width of [390, 768, 1440])
 async function expectFigure(page: Page, section: string, alt: RegExp) {
   const figure = page.locator(`section#${section} figure img`);
   await expect(figure).toHaveCount(1);
+  await expect(figure.locator("xpath=..").locator("figcaption")).toHaveText(
+    /\S/,
+  );
   await figure.scrollIntoViewIfNeeded();
   await expect
     .poll(() =>
