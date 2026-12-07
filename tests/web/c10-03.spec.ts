@@ -37,6 +37,8 @@ for (const width of [390, 768, 1440])
       await expect(result).toContainText("Best-fit lever: Prompt");
       await lab.getByRole("button", { name: "Tone drift" }).click();
       await expect(result).toContainText("Best-fit lever: Fine-tuning");
+      await lab.getByRole("button", { name: "Huge volume" }).click();
+      await expect(result).toContainText("Best-fit lever: Fine-tuning");
       await lab.getByRole("button", { name: "Need a source" }).click();
       await expect(result).toContainText("Best-fit lever: Retrieval");
 

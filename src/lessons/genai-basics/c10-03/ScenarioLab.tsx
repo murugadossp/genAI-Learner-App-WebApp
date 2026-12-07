@@ -68,7 +68,7 @@ export function ScenarioLab() {
           </button>
         ))}
       </div>
-      <div className={styles.labResult} aria-live="polite">
+      <div className={styles.labResult} aria-live="polite" aria-atomic="true">
         <p>
           <strong>Situation:</strong> {current.situation}
         </p>

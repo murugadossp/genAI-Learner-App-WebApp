@@ -152,25 +152,24 @@ export default function Lesson() {
         </dl>
       </section>
 
-      <section id="check">
-        <Check
-          question="The new return window takes effect the day it is announced, and answers must use it at once. Retraining takes several days per run. Which lever keeps the answers current?"
-          options={[
-            "Fine-tune the model again every time the policy changes",
-            "Retrieve the current policy text for each question",
-            "Write the policy into the prompt once and leave it",
-            "Raise the model's temperature (randomness) so answers vary more",
-          ]}
-          correct={1}
-          explanation="The new text takes effect at once, so retrieval supplies the current policy text with each question. Fine-tuning needs a new training run, which takes days. A policy pasted into the prompt goes stale until someone edits it, and temperature controls randomness, not access to facts."
-          wrongFeedback={[
-            "Fine-tuning learns from its training data, and each update needs a new training run that takes days. It cannot keep up with a change that takes effect at once.",
-            "",
-            "A policy pasted into the prompt goes stale at the next change, until someone edits it.",
-            "Temperature controls how random the output is. It gives the model no access to the current policy.",
-          ]}
-        />
-      </section>
+      <Check
+        id="check"
+        question="The new return window takes effect the day it is announced, and answers must use it at once. Retraining takes several days per run. Which lever keeps the answers current?"
+        options={[
+          "Fine-tune the model again every time the policy changes",
+          "Retrieve the current policy text for each question",
+          "Write the policy into the prompt once and leave it",
+          "Raise the model's temperature (randomness) so answers vary more",
+        ]}
+        correct={1}
+        explanation="The new text takes effect at once, so retrieval supplies the current policy text with each question. Fine-tuning needs a new training run, which takes days. A policy pasted into the prompt goes stale until someone edits it, and temperature controls randomness, not access to facts."
+        wrongFeedback={[
+          "Fine-tuning learns from its training data, and each update needs a new training run that takes days. It cannot keep up with a change that takes effect at once.",
+          "",
+          "A policy pasted into the prompt goes stale at the next change, until someone edits it.",
+          "Temperature controls how random the output is. It gives the model no access to the current policy.",
+        ]}
+      />
 
       <section id="takeaway" className={styles.takeaway}>
         <h2 tabIndex={-1}>Take this with you.</h2>
