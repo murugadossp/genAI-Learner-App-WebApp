@@ -26,7 +26,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            The three levers, each with what it changes.
           </figcaption>
         </figure>
         <ul>
@@ -57,11 +57,12 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={gap_img}
-            alt="A failing answer splits into a knowledge gap for wrong or changing facts, which leads to use retrieval, and a behaviour gap with right facts and wrong format or tone, which leads to start with the prompt."
+            alt="A failing answer splits into a knowledge gap for wrong or changing facts, which leads to use retrieval when facts change, and a behaviour gap for facts already given with wrong format, tone or use, which leads to start with the prompt."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Wrong facts point to retrieval; right facts with wrong format point
+            to the prompt.
           </figcaption>
         </figure>
         <p>
@@ -115,7 +116,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            The four retrieval steps, from question to cited answer.
           </figcaption>
         </figure>
         <p>The steps for the policy assistant:</p>
@@ -146,7 +147,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Fine-tuning changes behaviour; facts are hard to control and update.
           </figcaption>
         </figure>
         <p>
@@ -180,7 +181,8 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Prompt and retrieval first; fine-tuning only if tone or format is
+            still wrong.
           </figcaption>
         </figure>
         <p>
