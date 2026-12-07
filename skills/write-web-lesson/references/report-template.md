@@ -36,6 +36,7 @@ List anything uncertain that a subject-matter reviewer should check.
 
 ## 5. Decisions and deviations
 
+- Practitioner sources surveyed: [source — idea taken from it, or idea deliberately not used and why; or note if web search was unavailable]
 - [Decision, alternative considered, reason]
 - [Departure from the skill, template or plan, and why]
 
