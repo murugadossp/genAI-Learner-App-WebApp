@@ -1,3 +1,8 @@
+import Image from "next/image";
+import test_set_img from "./images/test-set.webp";
+import same_rules_img from "./images/same-rules.webp";
+import cost_img from "./images/cost.webp";
+import repeat_limits_img from "./images/repeat-limits.webp";
 import { LessonFrame } from "../../LessonFrame";
 import { Check } from "../../Check";
 import { GateLab } from "./GateLab";
@@ -38,6 +43,16 @@ export default function Lesson() {
 
       <section id="test-set">
         <h2 tabIndex={-1}>Write the test set before you look at any model.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={test_set_img}
+            alt="A test set card lists real messages, hard cases on purpose and correct answers. An arrow leads to a held-out part, shown as a sealed envelope for the final check only."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           An <strong>evaluation set</strong> (or test set) is a list of
           representative inputs, each with the correct answer or a written
@@ -66,6 +81,16 @@ export default function Lesson() {
 
       <section id="same-rules">
         <h2 tabIndex={-1}>Give every candidate the same test and rules.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={same_rules_img}
+            alt="One shared test set feeds three candidates, each marked Same scoring: the keyword rules baseline, a small model and a large model."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           Run the baseline and each model on the same messages, with the same
           scoring. Give each model a fair prompt, since a prompt written for one
@@ -81,6 +106,16 @@ export default function Lesson() {
 
       <section id="cost">
         <h2 tabIndex={-1}>Measure cost per accepted message.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={cost_img}
+            alt="Model calls, retries and human review add up to total cost, which is divided by messages handled correctly to give cost per accepted message."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           Price per token (a token is a small chunk of text the model reads or
           writes) is only one part of the cost. Count retries, human review and
@@ -114,6 +149,16 @@ export default function Lesson() {
 
       <section id="repeat-limits">
         <h2 tabIndex={-1}>Single results can mislead.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={repeat_limits_img}
+            alt="Two overlapping result bars for Candidate A and Candidate B, with a bracket marking the spread of repeated runs and the label Gap inside spread: run more."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           If two candidates differ by less than the spread you see between
           repeated runs, that gap calls for caution. Run more repeats, or add
