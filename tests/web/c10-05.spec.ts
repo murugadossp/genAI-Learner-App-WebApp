@@ -1,4 +1,4 @@
-import { test, expect, type Page } from "@playwright/test";
+import { test, expect, type Locator, type Page } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c10-05/meta.json";
 
 for (const width of [390, 768, 1440])
@@ -33,25 +33,30 @@ for (const width of [390, 768, 1440])
       await expectFigure(page, "rubric", /^Comparison of Vague rating/);
       await expectFigure(page, "graders", /^Three side-by-side cards/);
 
-      // Interactive rubric lab: score "Invented date" and compare with graders.
+      // Interactive rubric lab: score "Case 1: Arrival time" using keyboard + click and compare with graders.
       const lab = page.getByTestId("rubric-lab");
       const compareBtn = lab.getByRole("button", {
         name: "Compare with graders",
       });
       await expect(compareBtn).toBeDisabled();
 
-      await lab
+      // Keyboard activation and focus on first criterion's Fail button.
+      const c1Fail = lab
         .getByRole("group", { name: "1. Matches the order record" })
-        .getByRole("button", { name: "Fail" })
-        .click();
+        .getByRole("button", { name: "Fail" });
+      await c1Fail.focus();
+      await expect(c1Fail).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(c1Fail).toHaveAttribute("aria-pressed", "true");
+
       await lab
         .getByRole("group", { name: "2. Addresses the customer's question" })
         .getByRole("button", { name: "Pass" })
         .click();
-      await lab
+      const c3Pass = lab
         .getByRole("group", { name: "3. Follows format rules" })
-        .getByRole("button", { name: "Pass" })
-        .click();
+        .getByRole("button", { name: "Pass" });
+      await c3Pass.click();
 
       await expect(compareBtn).toBeEnabled();
       await compareBtn.click();
@@ -64,34 +69,20 @@ for (const width of [390, 768, 1440])
         "Format only: Pass (2 criteria not checked)",
       );
 
-      // Hovering an active pressed button maintains contrasting text and background.
+      // Hovering both active pressed button types maintains >= 4.5:1 WCAG contrast.
       const activeTab = lab.getByRole("button", {
         name: "Case 1: Arrival time",
       });
       await expect(activeTab).toHaveAttribute("aria-pressed", "true");
-      await activeTab.hover();
-      const tabStyle = await activeTab.evaluate((el) => {
-        const s = getComputedStyle(el);
-        return { bg: s.backgroundColor, color: s.color };
-      });
-      expect(tabStyle.color).not.toBe(tabStyle.bg);
-      // Should stay on accent fill, not fall back to --panel.
-      const panelBg = await page.evaluate(() => {
-        const div = document.createElement("div");
-        div.style.backgroundColor = "var(--panel)";
-        document.body.appendChild(div);
-        const bg = getComputedStyle(div).backgroundColor;
-        div.remove();
-        return bg;
-      });
-      expect(tabStyle.bg).not.toBe(panelBg);
+      await expectHoverContrast(activeTab, 4.5);
+      await expectHoverContrast(c3Pass, 4.5);
 
       // Reset clears the current case's marks and hides the comparison.
       await lab.getByRole("button", { name: "Reset case" }).click();
       await expect(compareBtn).toBeDisabled();
       await expect(comparison).toHaveCount(0);
 
-      // Switch to "Case 3: Address change" and verify theme toggle preserves lab state.
+      // Switch to "Case 3: Address change" and score it.
       await lab.getByRole("button", { name: "Case 3: Address change" }).click();
       await lab
         .getByRole("group", { name: "1. Matches the order record" })
@@ -110,15 +101,6 @@ for (const width of [390, 768, 1440])
         "Grader comparison: Case 3: Address change",
       );
 
-      // Toggle theme via the header button and verify lab state persists.
-      const themeBtn = page.getByRole("button", { name: /theme/i });
-      if ((await themeBtn.count()) > 0) {
-        await themeBtn.first().click();
-        await expect(comparison).toContainText(
-          "Grader comparison: Case 3: Address change",
-        );
-      }
-
       // Knowledge check: wrong feedback, retry, then correct answer.
       const check = page.locator("#check");
       await check
@@ -135,6 +117,22 @@ for (const width of [390, 768, 1440])
       await check.getByRole("button", { name: "Check answer →" }).click();
       await expect(check.getByRole("status")).toContainText("Correct.");
 
+      // Toggle theme and assert the theme actually changed while both lab and quiz states persist.
+      const themeBtn = page.getByRole("button", {
+        name: "Switch color theme",
+      });
+      await expect(themeBtn).toHaveCount(1);
+      const expectedNextTheme = theme === "light" ? "dark" : "light";
+      await themeBtn.click();
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        expectedNextTheme,
+      );
+      await expect(comparison).toContainText(
+        "Grader comparison: Case 3: Address change",
+      );
+      await expect(check.getByRole("status")).toContainText("Correct.");
+
       // Bounded horizontal overflow.
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
@@ -144,6 +142,28 @@ for (const width of [390, 768, 1440])
       expect(problems).toEqual([]);
     });
   }
+
+async function expectHoverContrast(locator: Locator, minRatio: number) {
+  await locator.hover();
+  const ratio = await locator.evaluate((el) => {
+    const s = getComputedStyle(el);
+    const parseRgb = (str: string) => {
+      const m = str.match(/\d+(\.\d+)?/g);
+      return m ? m.slice(0, 3).map(Number) : [0, 0, 0];
+    };
+    const lum = ([r, g, b]: number[]) => {
+      const toLin = (c: number) => {
+        const v = c / 255;
+        return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+    };
+    const l1 = lum(parseRgb(s.color));
+    const l2 = lum(parseRgb(s.backgroundColor));
+    return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+  });
+  expect(ratio).toBeGreaterThanOrEqual(minRatio);
+}
 
 async function expectFigure(page: Page, section: string, alt: RegExp) {
   const figure = page.locator(`section#${section} figure img`);

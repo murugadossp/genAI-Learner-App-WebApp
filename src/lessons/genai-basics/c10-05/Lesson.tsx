@@ -72,7 +72,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={test_set_img}
-            alt="Three input groups — Common cases such as Where is my parcel, Edge cases such as Missing apartment, and Past failures such as Invented date — flowing into a Representative test set card."
+            alt="Three input groups — Common cases such as Where is my parcel, Edge cases such as Missing apartment, and Past failures such as Depot hold, no date (kept after an earlier version invented a delivery date) — flowing into a Representative test set card."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">

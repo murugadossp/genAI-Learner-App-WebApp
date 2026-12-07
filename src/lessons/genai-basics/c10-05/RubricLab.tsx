@@ -360,85 +360,86 @@ export function RubricLab() {
         </button>
       </div>
 
-      <div aria-live="polite" aria-atomic="true">
-        {isRevealed && userOverall !== null && (
-          <div className={styles.comparison} data-testid="grader-comparison">
-            <h3>
-              Grader comparison: {activeCase.tabLabel} (Your overall:{" "}
-              {formatVerdict(userOverall)})
-            </h3>
-            <p className={styles.comparisonSummary}>
-              {matchesHuman
-                ? "Your criterion scores match the example human review."
-                : "Your scores differ from the example human review on at least one criterion—check the breakdown below."}{" "}
-              {activeCase.takeaway}
-            </p>
+      {isRevealed && userOverall !== null && (
+        <div className={styles.comparison} data-testid="grader-comparison">
+          <h3>
+            Grader comparison: {activeCase.tabLabel} (Your overall:{" "}
+            {formatVerdict(userOverall)})
+          </h3>
+          <p
+            className={styles.comparisonSummary}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+          >
+            {matchesHuman
+              ? "Your criterion scores match the example human review."
+              : "Your scores differ from the example human review on at least one criterion—check the breakdown below."}{" "}
+            {activeCase.takeaway}
+          </p>
 
-            <div className={styles.graderGrid}>
-              <div className={styles.graderCard}>
-                <h4>Code check</h4>
-                <p className={styles.graderOverall}>
-                  {activeCase.codeCheck.summary}
-                </p>
-                <ul className={styles.graderList}>
-                  {CRITERIA.map((c) => (
-                    <li key={c.id}>
-                      {c.label.split(". ")[1]}:{" "}
-                      <strong>
-                        {formatVerdict(activeCase.codeCheck.scores[c.id])}
-                      </strong>
-                    </li>
-                  ))}
-                </ul>
-                <p className={styles.graderNote}>{activeCase.codeCheck.note}</p>
-              </div>
+          <div className={styles.graderGrid}>
+            <div className={styles.graderCard}>
+              <h4>Code check</h4>
+              <p className={styles.graderOverall}>
+                {activeCase.codeCheck.summary}
+              </p>
+              <ul className={styles.graderList}>
+                {CRITERIA.map((c) => (
+                  <li key={c.id}>
+                    {c.label.split(". ")[1]}:{" "}
+                    <strong>
+                      {formatVerdict(activeCase.codeCheck.scores[c.id])}
+                    </strong>
+                  </li>
+                ))}
+              </ul>
+              <p className={styles.graderNote}>{activeCase.codeCheck.note}</p>
+            </div>
 
-              <div className={styles.graderCard}>
-                <h4>Model-based check (illustrative)</h4>
-                <p className={styles.graderOverall}>
-                  Overall: {formatVerdict(activeCase.modelCheck.overall)}
-                </p>
-                <ul className={styles.graderList}>
-                  {CRITERIA.map((c) => (
-                    <li key={c.id}>
-                      {c.label.split(". ")[1]}:{" "}
-                      <strong>
-                        {formatVerdict(activeCase.modelCheck.scores[c.id])}
-                      </strong>
-                    </li>
-                  ))}
-                </ul>
-                <p className={styles.graderNote}>
-                  {activeCase.modelCheck.note}
-                </p>
-              </div>
+            <div className={styles.graderCard}>
+              <h4>Model-based check (illustrative)</h4>
+              <p className={styles.graderOverall}>
+                Overall: {formatVerdict(activeCase.modelCheck.overall)}
+              </p>
+              <ul className={styles.graderList}>
+                {CRITERIA.map((c) => (
+                  <li key={c.id}>
+                    {c.label.split(". ")[1]}:{" "}
+                    <strong>
+                      {formatVerdict(activeCase.modelCheck.scores[c.id])}
+                    </strong>
+                  </li>
+                ))}
+              </ul>
+              <p className={styles.graderNote}>{activeCase.modelCheck.note}</p>
+            </div>
 
-              <div className={styles.graderCard}>
-                <h4>Example human review</h4>
-                <p className={styles.graderOverall}>
-                  Overall: {formatVerdict(activeCase.humanReview.overall)}
-                </p>
-                <ul className={styles.graderList}>
-                  {CRITERIA.map((c) => (
-                    <li key={c.id}>
-                      {c.label.split(". ")[1]}:{" "}
-                      <strong>
-                        {formatVerdict(activeCase.humanReview.scores[c.id])}
-                      </strong>{" "}
-                      — {activeCase.humanReview.reasons[c.id]}
-                    </li>
-                  ))}
-                </ul>
-                <p className={styles.graderNote}>
-                  Shown as one example human judgment: even human reviewers can
-                  disagree when a rubric is vague, which is why written
-                  pass/fail criteria matter.
-                </p>
-              </div>
+            <div className={styles.graderCard}>
+              <h4>Example human review</h4>
+              <p className={styles.graderOverall}>
+                Overall: {formatVerdict(activeCase.humanReview.overall)}
+              </p>
+              <ul className={styles.graderList}>
+                {CRITERIA.map((c) => (
+                  <li key={c.id}>
+                    {c.label.split(". ")[1]}:{" "}
+                    <strong>
+                      {formatVerdict(activeCase.humanReview.scores[c.id])}
+                    </strong>{" "}
+                    — {activeCase.humanReview.reasons[c.id]}
+                  </li>
+                ))}
+              </ul>
+              <p className={styles.graderNote}>
+                Shown as one example human judgment: even human reviewers can
+                disagree when a rubric is vague, which is why written pass/fail
+                criteria matter.
+              </p>
             </div>
           </div>
-        )}
-      </div>
+        </div>
+      )}
     </div>
   );
 }
