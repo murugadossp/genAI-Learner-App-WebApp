@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c10-02",
   "title": "Choosing a model and a baseline",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "baseline", "title": "Start with the simplest method that works." },
     {

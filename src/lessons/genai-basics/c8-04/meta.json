@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c8-04",
   "title": "Chunking documents for retrieval",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",

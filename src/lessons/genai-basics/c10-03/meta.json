@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c10-03",
   "title": "Prompting, retrieval and fine-tuning",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "three-levers", "title": "Three levers change what a model does." },
     { "id": "gap", "title": "Find which gap you have." },
