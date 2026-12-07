@@ -1,3 +1,9 @@
+import Image from "next/image";
+import three_levers_img from "./images/three-levers.webp";
+import gap_img from "./images/gap.webp";
+import retrieval_img from "./images/retrieval.webp";
+import finetune_img from "./images/finetune.webp";
+import combine_img from "./images/combine.webp";
 import { LessonFrame } from "../../LessonFrame";
 import { Check } from "../../Check";
 import { ScenarioLab } from "./ScenarioLab";
@@ -13,6 +19,16 @@ export default function Lesson() {
     >
       <section id="three-levers">
         <h2 tabIndex={-1}>Three levers change what a model does.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={three_levers_img}
+            alt="Three cards: prompting with instructions and examples, retrieval that finds relevant text, and fine-tuning trained on example answers."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <ul>
           <li>
             <strong>Prompting:</strong> you change the instructions and examples
@@ -38,6 +54,16 @@ export default function Lesson() {
 
       <section id="gap">
         <h2 tabIndex={-1}>Find which gap you have.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={gap_img}
+            alt="A failing answer splits into a knowledge gap for wrong or changing facts, which leads to use retrieval, and a behaviour gap with right facts and wrong format or tone, which leads to start with the prompt."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           The running example is a shop policy assistant. It answers questions
           about the shop&apos;s return policy. The old policy text said:
@@ -82,6 +108,16 @@ export default function Lesson() {
 
       <section id="retrieval">
         <h2 tabIndex={-1}>Retrieval supplies changing facts and a source.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={retrieval_img}
+            alt="Four steps: a customer asks a question, the system searches current policy text, matching lines are added to the request, and the answer cites the line used."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>The steps for the policy assistant:</p>
         <ol>
           <li>The customer asks a question.</li>
@@ -103,6 +139,16 @@ export default function Lesson() {
 
       <section id="finetune">
         <h2 tabIndex={-1}>Fine-tuning changes behaviour more than facts.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={finetune_img}
+            alt="Example answers go into further training, which changes behaviour such as format, tone and steps. A warning notes that facts are hard to control and update."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           Fine-tuning needs example data. OpenAI&apos;s optimisation guide
           suggests starting with 50 or more good examples and a test set.
@@ -127,6 +173,16 @@ export default function Lesson() {
 
       <section id="combine">
         <h2 tabIndex={-1}>The levers can be combined.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={combine_img}
+            alt="A clear prompt and retrieval feed the replies. A decision asks whether tone or format is still wrong, and a yes branch leads to consider fine-tuning."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           The shop assistant can use a clear prompt and retrieval together. For
           the shop assistant, consider fine-tuning if replies still miss the
