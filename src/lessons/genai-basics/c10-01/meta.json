@@ -1,0 +1,20 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c10-01",
+  "title": "Does this problem need AI",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "start", "title": "Start with the problem, not the model." },
+    {
+      "id": "three-tools",
+      "title": "Rules, lookups and AI handle different inputs."
+    },
+    { "id": "error-cost", "title": "Ask what one wrong answer costs." },
+    { "id": "fit-test", "title": "Try the fit test." },
+    { "id": "baseline", "title": "Compare with the simplest version first." },
+    { "id": "limits", "title": "AI brings risks you must plan for." },
+    { "id": "quick-questions", "title": "Quick questions." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
