@@ -25,6 +25,28 @@ for (const width of [390, 768, 1440])
         .evaluateAll((els) => els.map((e) => e.id));
       expect(ids).toEqual(meta.sections.map((s) => s.id));
 
+      // Every lesson figure renders with a loaded image and descriptive alt text.
+      const figures = page.locator("article figure img");
+      // next/image loads lazily: scroll each figure into view before checking it.
+      for (const figure of await figures.all())
+        await figure.scrollIntoViewIfNeeded();
+      await expect(figures).toHaveCount(4);
+      await expect
+        .poll(() =>
+          figures.evaluateAll((els) =>
+            els.every(
+              (el) =>
+                (el as HTMLImageElement).complete &&
+                (el as HTMLImageElement).naturalWidth > 0,
+            ),
+          ),
+        )
+        .toBe(true);
+      for (const alt of await figures.evaluateAll((els) =>
+        els.map((el) => el.getAttribute("alt") ?? ""),
+      ))
+        expect(alt.length).toBeGreaterThan(40);
+
       // Fit test: answering all four questions gives a result.
       const fit = page.locator("section#fit-test");
       await expect(

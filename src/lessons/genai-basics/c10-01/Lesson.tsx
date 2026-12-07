@@ -1,3 +1,8 @@
+import Image from "next/image";
+import three_tools_img from "./images/three-tools.webp";
+import error_cost_img from "./images/error-cost.webp";
+import baseline_img from "./images/baseline.webp";
+import limits_img from "./images/limits.webp";
 import { LessonFrame } from "../../LessonFrame";
 import { Check } from "../../Check";
 import { FitTest } from "./FitTest";
@@ -48,6 +53,16 @@ export default function Lesson() {
 
       <section id="three-tools">
         <h2 tabIndex={-1}>Rules, lookups and AI handle different inputs.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={three_tools_img}
+            alt="Three cards: Rules with if-then logic, Lookup by exact key with order 4417 and an order record, and AI reading a parcel message."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>Three kinds of tool cover many product tasks:</p>
         <ul>
           <li>
@@ -77,6 +92,16 @@ export default function Lesson() {
 
       <section id="error-cost">
         <h2 tabIndex={-1}>Ask what one wrong answer costs.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={error_cost_img}
+            alt="Two cards: a similar product suggestion that is cheap, visible and easy to ignore, and an automatic refund sent to the wrong customer that is costly and hard to undo."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>Accuracy alone does not decide the choice. Ask four questions:</p>
         <ul>
           <li>What does one wrong answer cost?</li>
@@ -110,6 +135,16 @@ export default function Lesson() {
 
       <section id="baseline">
         <h2 tabIndex={-1}>Compare with the simplest version first.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={baseline_img}
+            alt="Three steps with arrows: Baseline as a keyword list, then Measure against success criteria, then Add a model only if it earns its place."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           Before you build a model, build the simplest version that could work
           and measure it. This is the <strong>baseline</strong>. It might be a
@@ -125,6 +160,16 @@ export default function Lesson() {
 
       <section id="limits">
         <h2 tabIndex={-1}>AI brings risks you must plan for.</h2>
+        <figure className={styles.figure}>
+          <Image
+            src={limits_img}
+            alt="Four steps with arrows: test on realistic examples, watch what it gets wrong, a person reviews costly cases, and a fallback sends cases to a support agent."
+            sizes="(min-width: 760px) 720px, 100vw"
+          />
+          <figcaption className="micro">
+            Illustration of the text in this section.
+          </figcaption>
+        </figure>
         <p>
           A model can give a wrong answer that looks confident. Its mistakes can
           be harder to predict than a rule&apos;s. If you use AI, plan for
