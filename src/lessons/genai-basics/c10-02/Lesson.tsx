@@ -50,7 +50,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            The test set, and its held-out part kept for the final check.
           </figcaption>
         </figure>
         <p>
@@ -88,7 +88,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            One test set and the same scoring for every candidate.
           </figcaption>
         </figure>
         <p>
@@ -113,7 +113,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Total cost divided by messages handled correctly.
           </figcaption>
         </figure>
         <p>
@@ -152,11 +152,12 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={repeat_limits_img}
-            alt="Two overlapping result bars for Candidate A and Candidate B, with a bracket marking the spread of repeated runs and the label Gap inside spread: run more."
+            alt="Two bars, one per candidate, each with its own score dot. A bracket spans only the gap between the two scores, with the label Gap inside spread: run more."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            A gap between scores inside the spread of repeated runs needs more
+            runs.
           </figcaption>
         </figure>
         <p>

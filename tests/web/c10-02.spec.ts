@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
 import meta from "../../src/lessons/genai-basics/c10-02/meta.json";
 
 for (const width of [390, 768, 1440])
@@ -27,25 +27,11 @@ for (const width of [390, 768, 1440])
 
       // Every lesson figure renders with a loaded image and descriptive alt text.
       const figures = page.locator("article figure img");
-      // next/image loads lazily: scroll each figure into view before checking it.
-      for (const figure of await figures.all())
-        await figure.scrollIntoViewIfNeeded();
-      await expect(figures).toHaveCount(4);
-      await expect
-        .poll(() =>
-          figures.evaluateAll((els) =>
-            els.every(
-              (el) =>
-                (el as HTMLImageElement).complete &&
-                (el as HTMLImageElement).naturalWidth > 0,
-            ),
-          ),
-        )
-        .toBe(true);
-      for (const alt of await figures.evaluateAll((els) =>
-        els.map((el) => el.getAttribute("alt") ?? ""),
-      ))
-        expect(alt.length).toBeGreaterThan(40);
+      // Each concept figure renders with a loaded image and its expected alt text.
+      await expectFigure(page, "test-set", /^A test set card/);
+      await expectFigure(page, "same-rules", /^One shared test set/);
+      await expectFigure(page, "cost", /^Model calls, retries/);
+      await expectFigure(page, "repeat-limits", /^Two bars/);
 
       const lab = page.locator("section#lab");
       const rows = lab.getByTestId("gate-row");
@@ -99,3 +85,20 @@ for (const width of [390, 768, 1440])
       expect(problems).toEqual([]);
     });
   }
+
+async function expectFigure(page: Page, section: string, alt: RegExp) {
+  const figure = page.locator(`section#${section} figure img`);
+  await expect(figure).toHaveCount(1);
+  await figure.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      figure.evaluate(
+        (el) =>
+          (el as HTMLImageElement).complete &&
+          (el as HTMLImageElement).naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+  await expect(figure).toHaveAttribute("alt", alt);
+  expect(((await figure.getAttribute("alt")) ?? "").length).toBeGreaterThan(40);
+}
