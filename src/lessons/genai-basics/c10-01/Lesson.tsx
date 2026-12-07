@@ -56,7 +56,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={three_tools_img}
-            alt="Three cards: Rules with if-then logic, Lookup by exact key with order 4417 and an order record, and AI reading a parcel message."
+            alt="Three cards: Rules with if-then logic, where the same input gives the same answer; Lookup by exact key with order 4417 and an order record; and AI reading a parcel message."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
@@ -99,7 +99,8 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Cheap, visible errors compared with costly, hidden ones.
+            Cheap, visible errors compared with costly errors that are hard to
+            undo.
           </figcaption>
         </figure>
         <p>Accuracy alone does not decide the choice. Ask four questions:</p>
