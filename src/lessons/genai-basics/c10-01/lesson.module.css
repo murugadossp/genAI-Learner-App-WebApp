@@ -89,7 +89,7 @@
   max-width: 760px;
   height: auto;
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: var(--radius);
   background: var(--panel);
 }
 

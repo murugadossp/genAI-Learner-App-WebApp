@@ -60,7 +60,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Each tool and the kind of input it fits.
           </figcaption>
         </figure>
         <p>Three kinds of tool cover many product tasks:</p>
@@ -99,7 +99,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Cheap, visible errors compared with costly, hidden ones.
           </figcaption>
         </figure>
         <p>Accuracy alone does not decide the choice. Ask four questions:</p>
@@ -142,7 +142,8 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            Baseline first, then measure, then add a model only if it earns its
+            place.
           </figcaption>
         </figure>
         <p>
@@ -167,7 +168,7 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Illustration of the text in this section.
+            The four checks: test, watch, review and fall back.
           </figcaption>
         </figure>
         <p>
