@@ -1,0 +1,27 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c10-03",
+  "title": "Prompting, retrieval and fine-tuning",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "three-levers", "title": "Three levers change what a model does." },
+    { "id": "gap", "title": "Find which gap you have." },
+    {
+      "id": "prompt-first",
+      "title": "Start with the prompt and keep it for comparison."
+    },
+    {
+      "id": "retrieval",
+      "title": "Retrieval supplies changing facts and a source."
+    },
+    {
+      "id": "finetune",
+      "title": "Fine-tuning changes behaviour more than facts."
+    },
+    { "id": "lab", "title": "Match the gap to the lever." },
+    { "id": "combine", "title": "The levers can be combined." },
+    { "id": "quick-questions", "title": "Quick questions." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
