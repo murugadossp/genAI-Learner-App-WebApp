@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c10-01",
   "title": "Does this problem need AI",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "start", "title": "Start with the problem, not the model." },
     {

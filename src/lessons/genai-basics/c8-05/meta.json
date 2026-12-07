@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c8-05",
   "title": "Candidate retrieval and reranking",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",
