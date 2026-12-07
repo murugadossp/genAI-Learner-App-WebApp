@@ -61,8 +61,8 @@ export default function Lesson() {
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
-            Wrong facts point to retrieval; right facts with wrong format point
-            to the prompt.
+            Wrong or changing facts point to retrieval; facts already given,
+            with a wrong format, point to the prompt.
           </figcaption>
         </figure>
         <p>
