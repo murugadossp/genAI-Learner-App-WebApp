@@ -154,25 +154,24 @@ export default function Lesson() {
         </dl>
       </section>
 
-      <section id="check">
-        <Check
-          question="The shop's order records store each order's latest shipment status under its order number. A customer writes: 'Where is order 4417?' Which tool fits best?"
-          options={[
-            "An AI chatbot that guesses the order status from the message",
-            "A lookup of order records by order number",
-            "A set of rules that decides refunds",
-            "A person reading every message, with no system at all",
-          ]}
-          correct={1}
-          explanation="The order number is an exact key, so a lookup of the stored records returns the latest recorded status. A chatbot working from the message alone could only guess, and a refund rule checks policy, not shipment status."
-          wrongFeedback={[
-            "A chatbot reads the message and may guess. The status is already stored under the order number, so a guess adds risk and no benefit.",
-            "",
-            "This rule checks refund eligibility. The customer is asking for the shipment status, which a refund rule does not hold.",
-            "A person could look it up, but the order number lets the system find the stored status directly.",
-          ]}
-        />
-      </section>
+      <Check
+        id="check"
+        question="The shop's order records store each order's latest shipment status under its order number. A customer writes: 'Where is order 4417?' Which tool fits best?"
+        options={[
+          "An AI chatbot that guesses the order status from the message",
+          "A lookup of order records by order number",
+          "A set of rules that decides refunds",
+          "A person reading every message, with no system at all",
+        ]}
+        correct={1}
+        explanation="The order number is an exact key, so a lookup of the stored records returns the latest recorded status. A chatbot working from the message alone could only guess, and a refund rule checks policy, not shipment status."
+        wrongFeedback={[
+          "A chatbot reads the message and may guess. The status is already stored under the order number, so a guess adds risk and no benefit.",
+          "",
+          "This rule checks refund eligibility. The customer is asking for the shipment status, which a refund rule does not hold.",
+          "A person could look it up, but the order number lets the system find the stored status directly.",
+        ]}
+      />
 
       <section id="takeaway" className={styles.takeaway}>
         <h2 tabIndex={-1}>Take this with you.</h2>

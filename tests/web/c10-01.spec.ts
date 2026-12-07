@@ -64,6 +64,23 @@ for (const width of [390, 768, 1440])
         "Answer all four questions",
       );
 
+      // Every outcome of the fit test has a visible result.
+      await questions.nth(0).getByRole("button", { name: "Yes" }).click();
+      await questions.nth(1).getByRole("button", { name: "No" }).click();
+      await questions.nth(2).getByRole("button", { name: "No" }).click();
+      await questions.nth(3).getByRole("button", { name: "No" }).click();
+      await expect(fit.locator('[aria-live="polite"]')).toContainText("Rules");
+      await questions.nth(0).getByRole("button", { name: "No" }).click();
+      await questions.nth(2).getByRole("button", { name: "Yes" }).click();
+      await expect(fit.locator('[aria-live="polite"]')).toContainText(
+        "AI only with a human check",
+      );
+      await questions.nth(2).getByRole("button", { name: "No" }).click();
+      await expect(fit.locator('[aria-live="polite"]')).toContainText(
+        "start with manual review",
+      );
+      await fit.getByRole("button", { name: "Reset" }).click();
+
       // Knowledge check: wrong option gives its own feedback, then retry.
       const check = page.locator("#check");
       await check.getByRole("radio", { name: /AI chatbot/ }).check();

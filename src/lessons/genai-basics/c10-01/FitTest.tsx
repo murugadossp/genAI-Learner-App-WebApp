@@ -100,7 +100,7 @@ export function FitTest() {
           </li>
         ))}
       </ol>
-      <div className={styles.fitResult} aria-live="polite">
+      <div className={styles.fitResult} aria-live="polite" aria-atomic="true">
         {result ? (
           <>
             <strong>{result.label}</strong>
