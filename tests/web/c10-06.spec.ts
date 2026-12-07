@@ -1,0 +1,163 @@
+import { test, expect, type Page } from "@playwright/test";
+import meta from "../../src/lessons/genai-basics/c10-06/meta.json";
+
+for (const width of [390, 768, 1440])
+  for (const theme of ["light", "dark"] as const) {
+    test(`${width}px ${theme}: c10-06 defining quality and success criteria`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height: 900 });
+      await page.emulateMedia({ colorScheme: theme });
+      await page.addInitScript(
+        (t) => localStorage.setItem("genai-theme", t),
+        theme,
+      );
+      const problems: string[] = [];
+      page.on("console", (m) => {
+        if (m.type() === "error") problems.push(m.text());
+      });
+      page.on("pageerror", (e) => problems.push(e.message));
+
+      await page.goto("/learn/genai-basics/c10-06");
+
+      // Sections render in exact meta.json order.
+      const ids = await page
+        .locator("article section[id]")
+        .evaluateAll((els) => els.map((e) => e.id));
+      expect(ids).toEqual(meta.sections.map((s) => s.id));
+
+      // All three concept figures load with descriptive alt text (>40 chars).
+      await expect(page.locator("article figure img")).toHaveCount(3);
+      await expectFigure(page, "demo-trap", /^Demo versus evaluation:/);
+      await expectFigure(
+        page,
+        "four-parts",
+        /^Vague goal Fast, helpful replies/,
+      );
+      await expectFigure(
+        page,
+        "error-and-escalation",
+        /^Two horizontal tracks:/,
+      );
+
+      // Interactive Goal Rewriter lab.
+      const lab = page.locator("section#lab");
+      const feedback = lab.locator('[aria-live="polite"]');
+
+      await expect(lab).toContainText("Clear rules built: 0 of 4");
+
+      // Step 1: Coverage — test a weak rewrite first, then the clear rewrite.
+      await lab
+        .getByRole("button", { name: "Answer every message a patient sends." })
+        .click();
+      await expect(feedback).toContainText("Needs work — too broad");
+
+      const covClear = lab.getByRole("button", {
+        name: /Answer only routine hours, parking/,
+      });
+      await covClear.click();
+      await expect(covClear).toHaveAttribute("aria-pressed", "true");
+      await expect(feedback).toContainText("Clear and checkable");
+      await expect(lab).toContainText("Clear rules built: 1 of 4");
+
+      // Hovering a pressed tab button keeps readable contrast.
+      const activeTab = lab.getByRole("button", { name: "1. Coverage" });
+      await activeTab.hover();
+      const tabStyle = await activeTab.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bg: s.backgroundColor, color: s.color };
+      });
+      expect(tabStyle.color).not.toBe(tabStyle.bg);
+
+      // Hovering a pressed option button keeps readable contrast.
+      await covClear.hover();
+      const optStyle = await covClear.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bg: s.backgroundColor, color: s.color };
+      });
+      expect(optStyle.color).not.toBe(optStyle.bg);
+
+      // Step 2: User impact.
+      await lab.getByRole("button", { name: "2. User impact" }).click();
+      await lab
+        .getByRole("button", { name: /Label stiff wording on routine info/ })
+        .click();
+      await expect(lab).toContainText("Clear rules built: 2 of 4");
+
+      // Step 3: Acceptable error.
+      await lab.getByRole("button", { name: "3. Acceptable error" }).click();
+      await lab
+        .getByRole("button", { name: /Allow minor phrasing flaws/ })
+        .click();
+      await expect(lab).toContainText("Clear rules built: 3 of 4");
+
+      // Step 4: Escalation.
+      await lab.getByRole("button", { name: "4. Escalation" }).click();
+      await lab
+        .getByRole("button", { name: /Keep the patient's message/ })
+        .click();
+      await expect(lab).toContainText("Clear rules built: 4 of 4");
+
+      // Theme switch preserves lab state.
+      const themeToggle = page.getByRole("button", {
+        name: /Switch to (dark|light) theme/i,
+      });
+      if ((await themeToggle.count()) > 0) {
+        await themeToggle.first().click();
+        await expect(lab).toContainText("Clear rules built: 4 of 4");
+        await themeToggle.first().click();
+      }
+
+      // Reset clears all selections.
+      await lab.getByRole("button", { name: "Reset all" }).click();
+      await expect(lab).toContainText("Clear rules built: 0 of 4");
+
+      // Knowledge check: wrong option gives specific feedback, then retry -> correct.
+      const check = page.locator("#check");
+      await check
+        .getByRole("radio", {
+          name: /Running the same five opening-hours and parking/,
+        })
+        .check();
+      await check.getByRole("button", { name: "Check answer →" }).click();
+      await expect(check.getByRole("status")).toContainText(
+        "only tests those five cases",
+      );
+      await check.getByRole("button", { name: "Try again" }).click();
+      await check
+        .getByRole("radio", {
+          name: /Observable pass-and-fail rules for what the assistant should handle alone/,
+        })
+        .check();
+      await check.getByRole("button", { name: "Check answer →" }).click();
+      await expect(check.getByRole("status")).toContainText("Correct.");
+
+      // No horizontal overflow.
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflow).toBeLessThanOrEqual(1);
+
+      expect(problems).toEqual([]);
+    });
+  }
+
+async function expectFigure(page: Page, section: string, alt: RegExp) {
+  const figure = page.locator(`section#${section} figure img`);
+  await expect(figure).toHaveCount(1);
+  await expect(figure.locator("xpath=..").locator("figcaption")).toHaveText(
+    /\S/,
+  );
+  await figure.scrollIntoViewIfNeeded();
+  await expect
+    .poll(() =>
+      figure.evaluate(
+        (el) =>
+          (el as HTMLImageElement).complete &&
+          (el as HTMLImageElement).naturalWidth > 0,
+      ),
+    )
+    .toBe(true);
+  await expect(figure).toHaveAttribute("alt", alt);
+  expect(((await figure.getAttribute("alt")) ?? "").length).toBeGreaterThan(40);
+}

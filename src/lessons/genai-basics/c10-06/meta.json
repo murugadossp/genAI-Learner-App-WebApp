@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c10-06",
+  "title": "Defining quality and success criteria",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "demo-trap",
+      "title": "A working demo is not an evaluation."
+    },
+    {
+      "id": "four-parts",
+      "title": "Turn a vague goal into four checkable rules."
+    },
+    {
+      "id": "error-and-escalation",
+      "title": "Match acceptable error and escalation to user impact."
+    },
+    {
+      "id": "lab",
+      "title": "Rewrite an underspecified goal."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
