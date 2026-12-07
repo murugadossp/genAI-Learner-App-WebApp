@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c8-04",
+  "title": "Chunking documents for retrieval",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Split documents into focused, self-contained chunks."
+    },
+    {
+      "id": "why-chunk",
+      "title": "Whole documents can blur search and crowd the context window."
+    },
+    {
+      "id": "size-tradeoff",
+      "title": "Smaller chunks are not always better."
+    },
+    {
+      "id": "boundaries-and-overlap",
+      "title": "Use natural boundaries first, and add small overlap when needed."
+    },
+    {
+      "id": "explore",
+      "title": "Move chunk boundaries on the travel policy."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions on chunking."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}

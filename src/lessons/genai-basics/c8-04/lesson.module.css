@@ -1,0 +1,404 @@
+.figure {
+  margin: 24px 0;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  display: block;
+}
+
+.figure figcaption {
+  margin-top: 8px;
+}
+
+.termList {
+  display: grid;
+  gap: 10px;
+  padding-left: 0;
+  list-style: none;
+  margin: 18px 0 22px;
+}
+
+.termList li {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px 15px;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.policyCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin: 18px 0;
+}
+
+.policyCard h3 {
+  font-size: 15px;
+  margin: 0 0 10px;
+}
+
+.policySections {
+  display: grid;
+  gap: 10px;
+}
+
+.policySection {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 11px 14px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.policyHeading {
+  display: block;
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.exampleBox {
+  background: var(--panel);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  padding: 14px 16px;
+  margin: 16px 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.compactList {
+  margin: 8px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 6px;
+}
+
+.tryList {
+  margin: 12px 0 20px;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.labWrap {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.labHeader {
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+  padding: 13px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.labTag {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.labBody {
+  padding: 20px;
+  display: grid;
+  gap: 18px;
+}
+
+.queryBar {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  line-height: 1.55;
+}
+
+.controlsBlock {
+  display: grid;
+  gap: 12px;
+}
+
+.controlsLabel {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+
+.strategyGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.strategyBtn,
+.toggleBtn {
+  background: var(--bg);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.strategyBtn:hover:not(:disabled),
+.toggleBtn:hover:not(:disabled) {
+  border-color: var(--accent);
+}
+
+button.strategyBtn[aria-pressed="true"],
+button.strategyBtn[aria-pressed="true"]:not(:disabled):hover,
+button.toggleBtn[aria-pressed="true"],
+button.toggleBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.toggleBtn:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.secondaryRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.resetBtn {
+  margin-left: auto;
+  font-size: 13px;
+  padding: 8px 13px;
+}
+
+.summaryBox {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 16px;
+  display: grid;
+  gap: 10px;
+}
+
+.metricsRow {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  padding: 10px 12px;
+}
+
+.metricLabel {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  margin-bottom: 2px;
+}
+
+.metricValue {
+  display: block;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.statusRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
+}
+
+.statusComplete {
+  border-color: var(--green);
+}
+
+.statusWarn {
+  border-color: var(--orange);
+}
+
+.statusExplanation {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.chunkGrid {
+  display: grid;
+  gap: 10px;
+}
+
+.chunkCard {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: grid;
+  gap: 6px;
+}
+
+.chunkRetrieved {
+  background: var(--paper);
+  border: 2px solid var(--accent);
+}
+
+.chunkMeta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.chunkTitle {
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.retrievedBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--accent);
+}
+
+.overlapTag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  margin-right: 6px;
+}
+
+.chunkText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.disclosureTop {
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 14px;
+  margin: 0;
+}
+
+.qaList {
+  display: grid;
+  gap: 12px;
+  margin: 18px 0;
+}
+
+.qaItem {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 15px 18px;
+}
+
+.qaItem h3 {
+  font-size: 16px;
+  margin: 0 0 6px;
+}
+
+.qaItem p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+}
+
+.takeawayCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.takeawayCard ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+@media (max-width: 600px) {
+  .labBody {
+    padding: 15px;
+  }
+
+  .metricsRow {
+    grid-template-columns: 1fr;
+  }
+
+  .resetBtn {
+    margin-left: 0;
+  }
+}
