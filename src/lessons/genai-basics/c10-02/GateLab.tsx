@@ -106,7 +106,12 @@ export function GateLab() {
         time. Access (whether your data may go to the provider) is a yes-or-no
         gate in a real project; this lab does not model it.
       </p>
-      <div className={styles.tableWrap}>
+      <div
+        className={styles.tableWrap}
+        role="region"
+        aria-label="Candidate comparison table"
+        tabIndex={0}
+      >
         <table className={styles.labTable}>
           <caption>Candidates on the same 100-message test set</caption>
           <thead>
@@ -137,7 +142,7 @@ export function GateLab() {
           </tbody>
         </table>
       </div>
-      <div className={styles.labResult} aria-live="polite">
+      <div className={styles.labResult} aria-live="polite" aria-atomic="true">
         {cheapest ? (
           <strong>Cheapest passing candidate: {cheapest.name}.</strong>
         ) : (

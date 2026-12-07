@@ -144,25 +144,24 @@ export default function Lesson() {
         </dl>
       </section>
 
-      <section id="check">
-        <Check
-          question="On the same 100 test messages, the keyword baseline gets 86 right and costs nothing per message. A large model gets 93 right but costs far more per message. The team's gate is at least 90 right, and a small cost limit. Which choice follows the method?"
-          options={[
-            "Pick the large model, because it is the most accurate",
-            "Keep the baseline without testing anything else",
-            "Test candidates against the gates, then choose the cheapest one that passes all of them",
-            "Ship whichever model responds fastest, whatever its accuracy",
-          ]}
-          correct={2}
-          explanation="Set the gates first, then choose the cheapest candidate that passes them all. The baseline fails the accuracy gate, and the large model may fail the cost limit."
-          wrongFeedback={[
-            "Accuracy is only one gate. A model that fails the cost limit is out, however accurate it is.",
-            "The baseline got 86 right and needed 90, so keeping it would ignore a failed accuracy requirement.",
-            "",
-            "Speed is only one measure. A fast model that misses the accuracy gate is not acceptable.",
-          ]}
-        />
-      </section>
+      <Check
+        id="check"
+        question="On the same 100 test messages, the keyword baseline gets 86 right and costs nothing per message. A large model gets 93 right but costs far more per message. The team's gate is at least 90 right, and a small cost limit. Which choice follows the method?"
+        options={[
+          "Pick the large model, because it is the most accurate",
+          "Keep the baseline without testing anything else",
+          "Test candidates against the gates, then choose the cheapest one that passes all of them",
+          "Ship whichever model responds fastest, whatever its accuracy",
+        ]}
+        correct={2}
+        explanation="Set the gates first, then choose the cheapest candidate that passes them all. The baseline fails the accuracy gate, and the large model may fail the cost limit."
+        wrongFeedback={[
+          "Accuracy is only one gate. A model that fails the cost limit is out, however accurate it is.",
+          "The baseline got 86 right and needed 90, so keeping it would ignore a failed accuracy requirement.",
+          "",
+          "Speed is only one measure. A fast model that misses the accuracy gate is not acceptable.",
+        ]}
+      />
 
       <section id="takeaway" className={styles.takeaway}>
         <h2 tabIndex={-1}>Take this with you.</h2>

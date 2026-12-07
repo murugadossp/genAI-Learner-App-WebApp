@@ -95,3 +95,14 @@
   border-radius: var(--radius);
   background: var(--panel);
 }
+
+.tableWrap:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.labTable caption {
+  caption-side: top;
+  text-align: left;
+  padding-bottom: 0.4rem;
+}
