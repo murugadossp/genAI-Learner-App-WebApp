@@ -1,0 +1,23 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c10-02",
+  "title": "Choosing a model and a baseline",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "baseline", "title": "Start with the simplest method that works." },
+    {
+      "id": "test-set",
+      "title": "Write the test set before you look at any model."
+    },
+    {
+      "id": "same-rules",
+      "title": "Give every candidate the same test and rules."
+    },
+    { "id": "cost", "title": "Measure cost per accepted message." },
+    { "id": "lab", "title": "Try the gates." },
+    { "id": "repeat-limits", "title": "Single results can mislead." },
+    { "id": "quick-questions", "title": "Quick questions." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
