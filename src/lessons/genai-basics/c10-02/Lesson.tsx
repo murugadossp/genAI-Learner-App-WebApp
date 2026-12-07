@@ -12,7 +12,7 @@ export default function Lesson() {
   return (
     <LessonFrame
       number="10.2"
-      chapter={{ label: "Designing AI Features", href: "/studio" }}
+      chapter={{ label: "Designing AI Features", href: "/course/chapter-10" }}
       title="Choosing a model and a baseline"
       lead="A model is a candidate, not an answer. Compare it with a simple baseline, on your own test cases, with clear limits for quality, cost and speed."
     >

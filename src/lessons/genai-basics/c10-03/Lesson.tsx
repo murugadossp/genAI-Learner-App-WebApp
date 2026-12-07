@@ -13,7 +13,7 @@ export default function Lesson() {
   return (
     <LessonFrame
       number="10.3"
-      chapter={{ label: "Designing AI Features", href: "/studio" }}
+      chapter={{ label: "Designing AI Features", href: "/course/chapter-10" }}
       title="Prompting, retrieval and fine-tuning"
       lead="When a model gets something wrong, the fix depends on the gap. Some gaps need better instructions, some need current facts, and some need the model to learn a behaviour."
     >

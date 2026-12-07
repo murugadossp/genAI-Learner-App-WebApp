@@ -12,7 +12,7 @@ export default function Lesson() {
   return (
     <LessonFrame
       number="10.1"
-      chapter={{ label: "Designing AI Features", href: "/studio" }}
+      chapter={{ label: "Designing AI Features", href: "/course/chapter-10" }}
       title="Does this problem need AI"
       lead="Before you choose a model, decide whether a model is needed. Rules, lookups and ordinary software are often better, cheaper and easier to check."
     >
