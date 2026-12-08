@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-01",
+  "title": "Cost, latency and quality trade-offs",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "three-way-tradeoff",
+      "title": "Balance cost, latency, and end-to-end quality for the job."
+    },
+    {
+      "id": "streaming-vs-total",
+      "title": "Streaming shows text early while total completion waits for the end."
+    },
+    {
+      "id": "cost-per-success",
+      "title": "Measure cost per successful task, not price per call."
+    },
+    {
+      "id": "lab",
+      "title": "Match a setup to the workload."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
