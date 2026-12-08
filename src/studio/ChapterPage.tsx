@@ -16,18 +16,21 @@ const moduleLabel = (key: string) =>
 
 // One course page for any chapter. Copy comes from chapterCopy.ts when a
 // chapter has hand-written text, otherwise from the curriculum itself.
-export default function ChapterPage({
+export function buildChapterCopy({
   chapterId,
   module,
 }: {
   chapterId: number | string;
   module: string;
-}) {
+}): ChapterCopy {
   const chapter: {
+    id: number | string;
     title: string;
     purpose?: string;
     lessons: { slug: string; title: string; learner_summary?: string }[];
-  } = curriculum.chapters.find((item) => item.id === chapterId)!;
+  } = curriculum.chapters.find(
+    (item) => String(item.id) === String(chapterId),
+  )!;
   const available = chapter.lessons.filter((lesson) =>
     webLessons.some(
       (item) => item.module === module && item.lessonId === lesson.slug,
@@ -43,12 +46,12 @@ export default function ChapterPage({
         item.webStatus === "published",
     ),
   );
-  const override = chapterCopy[String(chapterId)] ?? {};
-  const copy: ChapterCopy = {
-    chapterId,
+  const override = chapterCopy[String(chapter.id)] ?? {};
+  return {
+    chapterId: chapter.id,
     module,
     icon: override.icon,
-    eyebrow: `${moduleLabel(module)} / Chapter ${chapterId}`,
+    eyebrow: `${moduleLabel(module)} / Chapter ${chapter.id}`,
     subtitle: override.subtitle ?? chapter.purpose ?? chapter.title,
     callout: override.callout ?? chapter.purpose ?? chapter.title,
     asideTitle: override.asideTitle ?? chapter.title,
@@ -59,5 +62,14 @@ export default function ChapterPage({
         .map((lesson) => lesson.learner_summary ?? lesson.title),
     startHref: firstPublished ? `/learn/${module}/${firstPublished.slug}` : "/",
   };
-  return <ChapterCourse copy={copy} />;
+}
+
+export default function ChapterPage({
+  chapterId,
+  module,
+}: {
+  chapterId: number | string;
+  module: string;
+}) {
+  return <ChapterCourse copy={buildChapterCopy({ chapterId, module })} />;
 }
