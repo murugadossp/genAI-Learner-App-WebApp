@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-04",
+  "title": "Caching, batching and model routing",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "four-levers",
+      "title": "Four ways to cut cost without shrinking the model."
+    },
+    {
+      "id": "caching",
+      "title": "Prompt caching vs. semantic caching: exact prefix vs. similar meaning."
+    },
+    {
+      "id": "batching",
+      "title": "Batching trades instant speed for lower cost on background work."
+    },
+    {
+      "id": "routing",
+      "title": "Model routing sends simple work to smaller models and hard work to stronger ones."
+    },
+    {
+      "id": "lab",
+      "title": "Match each workload to a safe lever."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
