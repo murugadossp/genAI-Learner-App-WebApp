@@ -140,6 +140,79 @@ export default function Lesson() {
             JSON or an edge-case rule.
           </p>
         </div>
+        <h3>Inside the numbers: where rounding error comes from</h3>
+        <p>
+          To see why fewer bits add error, take three sample 16-bit weights (
+          <code>0.1834</code>, <code>-0.7412</code>, <code>0.5198</code>) and
+          map them onto symmetric integer buckets using a shared{" "}
+          <strong>scale factor</strong> (largest absolute weight divided by the
+          maximum bucket):
+        </p>
+        <div className={styles.tableWrap} data-testid="quant-math-table">
+          <table className={styles.dataTable}>
+            <thead>
+              <tr>
+                <th scope="col">Original (16-bit)</th>
+                <th scope="col">INT8 bucket (−127..127)</th>
+                <th scope="col">INT8 restored (error)</th>
+                <th scope="col">INT4 bucket (−7..7)</th>
+                <th scope="col">INT4 restored (error)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td className={styles.numCell}>+0.1834</td>
+                <td className={styles.numCell}>+31</td>
+                <td className={styles.numCell}>+0.1809 (−0.0025)</td>
+                <td className={styles.numCell}>+2</td>
+                <td className={styles.numCell}>+0.2118 (+0.0284)</td>
+              </tr>
+              <tr>
+                <td className={styles.numCell}>−0.7412</td>
+                <td className={styles.numCell}>−127</td>
+                <td className={styles.numCell}>−0.7412 (0.0000)</td>
+                <td className={styles.numCell}>−7</td>
+                <td className={styles.numCell}>−0.7412 (0.0000)</td>
+              </tr>
+              <tr>
+                <td className={styles.numCell}>+0.5198</td>
+                <td className={styles.numCell}>+89</td>
+                <td className={styles.numCell}>+0.5194 (−0.0004)</td>
+                <td className={styles.numCell}>+5</td>
+                <td className={styles.numCell}>+0.5294 (+0.0096)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p className="micro">
+          Symmetric absmax example: <code>INT8</code> scale ={" "}
+          <code>0.7412 / 127 ≈ 0.00584</code>; <code>INT4</code> scale ={" "}
+          <code>0.7412 / 7 ≈ 0.1059</code>. For <code>+0.1834</code>, the 4-bit
+          step size is over 18× coarser, turning a tiny <code>−0.0025</code>{" "}
+          shift at 8-bit into a <code>+0.0284</code> shift at 4-bit. Real
+          production formats often use group-wise scales or floating-point 8-bit
+          (<code>FP8</code>), but the same precision trade-off applies.
+        </p>
+        <div className={styles.exampleBox}>
+          <p>
+            <strong>Real-world formats you will encounter:</strong>
+          </p>
+          <p>
+            • <strong>16-bit (FP16 / BF16):</strong> typical uncompressed
+            serving baseline on server GPUs.
+          </p>
+          <p>
+            • <strong>8-bit (INT8 / FP8):</strong> widely used in production
+            serving on GPUs with native 8-bit support, roughly halving weight
+            storage while staying close to baseline on many tasks.
+          </p>
+          <p>
+            • <strong>4-bit (GGUF, AWQ, GPTQ):</strong> common formats that let
+            7B–8B open-weight models fit on a laptop or a single consumer GPU
+            rather than a larger server GPU, trading extra rounding risk for a
+            ~4× drop in ideal weight storage.
+          </p>
+        </div>
         <p>
           In everyday life, saving a high-resolution photo as a heavily
           compressed image shrinks the file size dramatically, yet fine details
@@ -201,11 +274,77 @@ export default function Lesson() {
           </p>
         </div>
         <p>
-          Real teams often combine both techniques—first distilling a smaller
-          student, then quantising its weights. A third compression family,{" "}
-          <strong>pruning</strong> (removing selected weights or structures),
-          also exists in practice and is left outside this lesson.
+          A common real-world pattern combines both methods: run a large
+          frontier teacher on verified task prompts, fine-tune a small 3B–8B
+          open-weight student on the curated outputs, and then quantise the
+          student to 8-bit or 4-bit—re-evaluating after each step so you know
+          which step introduced any regression.
         </p>
+        <h3>Comparing compression methods at a glance</h3>
+        <p>
+          A third compression family, <strong>pruning</strong> (removing
+          selected weights or structures), also exists in practice. Its
+          mathematics is outside this lesson, but seeing all three side by side
+          clarifies when each fits:
+        </p>
+        <div className={styles.tableWrap} data-testid="methods-compare-table">
+          <table className={styles.dataTable}>
+            <thead>
+              <tr>
+                <th scope="col">Method</th>
+                <th scope="col">What changes</th>
+                <th scope="col">Typical size cut</th>
+                <th scope="col">Training / data needed</th>
+                <th scope="col">Where it shines</th>
+                <th scope="col">Main failure mode</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <strong>Quantisation</strong>
+                </td>
+                <td>Same parameter count; fewer bits per affected weight</td>
+                <td>~2× (8-bit) to ~4× (4-bit) ideal weight storage</td>
+                <td>None to small calibration sample (post-training)</td>
+                <td>
+                  Fastest drop-in memory cut for local or self-hosted GPUs
+                </td>
+                <td>
+                  Rounding drift on strict formats, math, or tight edge-case
+                  rules
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Distillation</strong>
+                </td>
+                <td>New smaller student model trained from a larger teacher</td>
+                <td>Often 5×–20× fewer parameters (task-dependent)</td>
+                <td>Curated teacher examples + student training run</td>
+                <td>High-volume, narrow tasks with clear quality examples</td>
+                <td>
+                  Blind spots on unseen phrasings outside the training mix
+                </td>
+              </tr>
+              <tr>
+                <td>
+                  <strong>Pruning</strong>
+                </td>
+                <td>Removes selected weights, neurons, or layers</td>
+                <td>Modest unless paired with retraining (~1.2×–2×)</td>
+                <td>Usually needs recovery fine-tuning after removal</td>
+                <td>
+                  Structured speedups when hardware supports pruned shapes
+                </td>
+                <td>
+                  Sharp quality drop if critical pathways are removed without
+                  recovery
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
       </section>
 
       <section id="re-evaluation">
@@ -237,17 +376,85 @@ export default function Lesson() {
           </figcaption>
         </figure>
         <p>
-          Broad scores can hide task-specific regressions, so a re-evaluation
-          suite typically tests three things:
+          Broad scores can hide task-specific regressions, so teams follow a
+          concrete <strong>4-step re-evaluation protocol</strong> before
+          shipping any compressed candidate:
         </p>
+        <ol>
+          <li>
+            <strong>Lock test conditions:</strong> keep the exact same prompts,
+            decoding settings (such as temperature and maximum reply length),
+            and target serving hardware so differences come from the model, not
+            the harness.
+          </li>
+          <li>
+            <strong>Run a paired baseline-vs-compressed diff:</strong> test both
+            models on the exact same holdout cases across strict format/JSON
+            validity, tool-call and edge-case rules, safety/refusal behaviour,
+            and long-context accuracy—inspecting every case where the baseline
+            passed and the compressed candidate flipped to fail.
+          </li>
+          <li>
+            <strong>Check tail latency and peak VRAM:</strong> measure{" "}
+            <strong>p95 latency</strong> (the slower 95th-percentile replies,
+            not only <strong>median reply latency</strong>—the middle response
+            time) and <strong>peak VRAM</strong> (total GPU memory for model
+            weights plus the <strong>KV cache</strong>—per-request attention
+            memory that grows with context length and concurrent users).
+          </li>
+          <li>
+            <strong>Decide from the failing slice:</strong> ship if both task
+            and resource gates pass; step up precision (such as 4-bit to 8-bit)
+            or improve calibration if quantisation broke formatting or rules; or
+            expand and clean the distillation dataset if a student missed an
+            unfamiliar slice.
+          </li>
+        </ol>
+        <div className={styles.diffBox} data-testid="paired-diff-example">
+          <p>
+            <strong>
+              Paired before-vs-after diff (illustrative, Case 2 ticket):
+            </strong>{" "}
+            &ldquo;Order #7710 says delivered, but the box arrived empty.&rdquo;
+          </p>
+          <div className={styles.outputGrid}>
+            <div className={styles.outputBlock}>
+              <span className={styles.outputLabel}>
+                16-bit baseline · Pass (strict JSON)
+              </span>
+              <pre className={styles.codeSnippet}>
+                {
+                  '{"category": "shipping", "order_id": "7710", "needs_human": false}'
+                }
+              </pre>
+            </div>
+            <div className={styles.outputBlock}>
+              <span className={styles.outputLabel}>
+                4-bit candidate · Fail (parser error)
+              </span>
+              <pre className={styles.codeSnippet}>
+                {
+                  'Here is the JSON:\n```json\n{"category": "shipping", "order_id": "7710", "needs_human": false}\n```'
+                }
+              </pre>
+            </div>
+          </div>
+          <p className="micro">
+            To a human reader, both replies identify the right ticket fields. To
+            a strict <strong>parser</strong> (the program reading the JSON), the
+            4-bit candidate&apos;s extra prose and{" "}
+            <strong>Markdown code fence</strong> (triple-backtick wrapper) cause
+            an immediate failure—a regression that a broad benchmark score can
+            completely hide.
+          </p>
+        </div>
         <div className={styles.cardGrid}>
           <div className={styles.infoCard}>
             <h3>1. Strict formats</h3>
             <p>
-              Wrapping JSON in a <strong>Markdown code fence</strong>{" "}
-              (triple-backtick formatting) or adding extra prose breaks a strict{" "}
-              <strong>parser</strong> (the program reading the JSON) even when
-              the reply looks sensible to a human.
+              Wrapping JSON in a Markdown code fence or adding extra prose
+              breaks strict parsers even when the reply looks sensible to a
+              human.
             </p>
           </div>
           <div className={styles.infoCard}>
@@ -269,9 +476,9 @@ export default function Lesson() {
         </div>
         <p>
           Always measure <strong>median reply latency</strong> (the middle
-          response time across test requests on the same hardware) and memory
-          footprint alongside your holdout suite: a model that passes every
-          ticket but blows your latency budget still cannot ship.
+          response time across test requests on the same hardware), p95 tail
+          latency, and peak memory alongside your holdout suite: a model that
+          passes every ticket but blows your resource budget still cannot ship.
         </p>
       </section>
 

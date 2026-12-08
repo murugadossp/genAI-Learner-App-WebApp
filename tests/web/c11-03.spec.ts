@@ -45,6 +45,17 @@ for (const width of [390, 768, 1440])
         /^Flow from Compressed candidate/,
       );
 
+      // Concrete quantisation table, compression comparison table, and paired diff render cleanly.
+      await expect(page.getByTestId("quant-math-table")).toContainText(
+        "+0.2118 (+0.0284)",
+      );
+      await expect(page.getByTestId("methods-compare-table")).toContainText(
+        "Pruning",
+      );
+      await expect(page.getByTestId("paired-diff-example")).toContainText(
+        "16-bit baseline · Pass (strict JSON)",
+      );
+
       // Interactive compression lab: start on Baseline, keyboard-switch to 4-bit, run re-evaluation.
       const lab = page.getByTestId("compression-lab");
       const baselineBtn = lab.getByRole("button", {
