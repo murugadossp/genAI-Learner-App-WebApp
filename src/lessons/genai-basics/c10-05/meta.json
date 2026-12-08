@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c10-05",
   "title": "Task-specific evaluation",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "roadmap", "title": "Why public benchmarks are not enough." },
     { "id": "test-set", "title": "Build a test set from real user cases." },

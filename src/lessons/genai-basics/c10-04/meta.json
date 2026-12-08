@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c10-04",
   "title": "Fine-tuning and adaptation fundamentals",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",
