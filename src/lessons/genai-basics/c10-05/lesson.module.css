@@ -1,0 +1,322 @@
+.figure {
+  margin: 1.25rem 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 0.4rem;
+}
+
+.exampleBox {
+  margin: 1rem 0;
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.exampleBox p {
+  margin: 0.35rem 0;
+}
+
+.exampleBox p:first-child {
+  margin-top: 0;
+}
+
+.exampleBox p:last-child {
+  margin-bottom: 0;
+}
+
+.cardGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.85rem;
+  margin: 1rem 0;
+}
+
+.methodCard {
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.methodCard h3 {
+  margin: 0 0 0.45rem;
+  font-size: 1rem;
+}
+
+.methodCard p {
+  margin: 0.35rem 0;
+  font-size: 0.94rem;
+}
+
+.methodCard p:last-child {
+  margin-bottom: 0;
+}
+
+.lab {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.labNote {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.caseTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.caseTab {
+  min-height: 44px;
+  padding: 0.45rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+button.caseTab[aria-pressed="true"],
+button.caseTab[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.caseTab:focus-visible,
+.scoreBtn:focus-visible,
+.actionBtn:focus-visible,
+.resetBtn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.caseCard {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.caseRow {
+  margin: 0;
+  font-size: 0.95rem;
+}
+
+.replyQuote {
+  margin: 0.2rem 0 0;
+  padding: 0.7rem 0.85rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0.5rem;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.95rem;
+}
+
+.wordMeta {
+  margin: 0.25rem 0 0;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.rubricList {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rubricRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.criterionInfo {
+  flex: 1 1 220px;
+}
+
+.criterionTitle {
+  display: block;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.criterionHint {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 0.15rem;
+}
+
+.toggleGroup {
+  display: flex;
+  gap: 0.45rem;
+}
+
+.scoreBtn {
+  min-height: 44px;
+  min-width: 68px;
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+button.scoreBtn[aria-pressed="true"],
+button.scoreBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent);
+  font-weight: 600;
+}
+
+.labActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.actionBtn {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.actionBtn:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  filter: brightness(0.95);
+}
+
+.actionBtn:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  border-color: var(--line);
+  cursor: not-allowed;
+}
+
+.resetBtn {
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.comparison {
+  display: grid;
+  gap: 0.85rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.comparison h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.comparisonSummary {
+  margin: 0;
+  font-size: 0.94rem;
+}
+
+.graderGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.7rem;
+}
+
+.graderCard {
+  padding: 0.8rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.graderCard h4 {
+  margin: 0 0 0.4rem;
+  font-size: 0.95rem;
+}
+
+.graderOverall {
+  margin: 0 0 0.45rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.graderList {
+  margin: 0;
+  padding-left: 1.1rem;
+  font-size: 0.88rem;
+  display: grid;
+  gap: 0.25rem;
+}
+
+.graderNote {
+  margin: 0.5rem 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.quick dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.quick dt {
+  font-weight: 600;
+}
+
+.quick dd {
+  margin: 0 0 0.5rem;
+}
+
+.takeaway {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+}

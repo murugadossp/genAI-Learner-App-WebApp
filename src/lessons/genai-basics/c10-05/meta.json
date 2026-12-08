@@ -1,0 +1,19 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c10-05",
+  "title": "Task-specific evaluation",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "roadmap", "title": "Why public benchmarks are not enough." },
+    { "id": "test-set", "title": "Build a test set from real user cases." },
+    { "id": "rubric", "title": "Write a concrete rubric." },
+    {
+      "id": "graders",
+      "title": "Compare automated checks and human review."
+    },
+    { "id": "lab", "title": "Score outputs with a rubric." },
+    { "id": "quick-questions", "title": "Quick questions." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
