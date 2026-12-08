@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-07",
+  "title": "Feedback and improvement loops",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "why-thumbs-fail",
+      "title": "A thumbs-down button is not an improvement loop."
+    },
+    {
+      "id": "explicit-vs-implicit",
+      "title": "Combine explicit ratings with implicit clues."
+    },
+    {
+      "id": "triage-with-traces",
+      "title": "Triage signals with traces before changing anything."
+    },
+    {
+      "id": "failures-to-tests",
+      "title": "Turn validated failures into reusable evaluation tests."
+    },
+    {
+      "id": "lab",
+      "title": "Triage CityBike Help feedback and build tests."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
