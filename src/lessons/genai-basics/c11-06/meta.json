@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-06",
+  "title": "Tracing, monitoring and drift",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "why-uptime-misses",
+      "title": "200 OK does not mean the answer is right."
+    },
+    {
+      "id": "request-traces",
+      "title": "Traces show what happened inside one request."
+    },
+    {
+      "id": "live-monitoring-and-drift",
+      "title": "Monitoring spots shifts; baseline checks show what changed."
+    },
+    {
+      "id": "lab",
+      "title": "Investigate three live anomalies."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
