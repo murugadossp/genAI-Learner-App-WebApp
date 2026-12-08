@@ -1,0 +1,254 @@
+.figure {
+  margin: 1.25rem 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  max-width: 760px;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 0.4rem;
+}
+
+.callout {
+  padding: 0.9rem 1.05rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  margin: 1rem 0;
+}
+
+.callout h3 {
+  margin-top: 0;
+  margin-bottom: 0.4rem;
+  font-size: 1rem;
+}
+
+.callout p:last-child,
+.callout ul:last-child,
+.callout ol:last-child {
+  margin-bottom: 0;
+}
+
+.lab {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.labHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.labTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+.resetBtn {
+  min-height: 44px;
+  padding: 0.35rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.controlGroup {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.groupLabel {
+  margin: 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+}
+
+.buttonRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choiceBtn {
+  min-height: 44px;
+  padding: 0.5rem 0.85rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font-weight: 500;
+  text-align: left;
+  line-height: 1.35;
+}
+
+.choiceBtn[aria-pressed="true"],
+button.choiceBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent-soft) !important;
+  color: var(--ink) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.choiceBtn:focus-visible,
+.resetBtn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.scenarioCard {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  font-size: 0.92rem;
+}
+
+.scenarioCard p {
+  margin: 0;
+}
+
+.policyGrid {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.traceCard {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0.95rem 1rem;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.traceCard[data-outcome="warn"] {
+  border-left-color: var(--orange);
+}
+
+.traceCard[data-outcome="fail"] {
+  border-left-color: var(--orange);
+}
+
+.traceHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.traceHeader h3 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.outcomeBadge {
+  display: inline-block;
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.outcomeSummary {
+  margin: 0;
+  font-weight: 500;
+}
+
+.traceList {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.traceStep {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.65rem;
+  align-items: start;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 0.92rem;
+}
+
+.timeChip {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.12rem 0.45rem;
+  border-radius: 6px;
+  background: var(--panel);
+  color: var(--ink);
+  white-space: nowrap;
+}
+
+.stepDetail {
+  margin: 0;
+}
+
+.patronResult {
+  padding: 0.75rem 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+  font-size: 0.92rem;
+}
+
+.patronResult p {
+  margin: 0;
+}
+
+.disclosure {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+
+.quick dl {
+  display: grid;
+  gap: 0.5rem;
+}
+
+.quick dt {
+  font-weight: 600;
+}
+
+.quick dd {
+  margin: 0 0 0.5rem;
+}
+
+.takeaway {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  background: var(--panel);
+}

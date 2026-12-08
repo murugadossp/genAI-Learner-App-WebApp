@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-05",
+  "title": "Reliability, rate limits and graceful fallbacks",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "why-calls-fail",
+      "title": "Plan for slowdowns, limits, and outages."
+    },
+    {
+      "id": "bounded-retries",
+      "title": "Retry only temporary errors, with backoff and jitter."
+    },
+    {
+      "id": "layered-fallbacks",
+      "title": "Step down from a fallback model to a non-AI path."
+    },
+    {
+      "id": "lab",
+      "title": "Trace a request through your reliability plan."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
