@@ -1,0 +1,28 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-03",
+  "title": "Model compression and re-evaluation",
+  "webStatus": "draft",
+  "sections": [
+    { "id": "roadmap", "title": "Why smaller models need fresh checks." },
+    {
+      "id": "quantisation",
+      "title": "Quantisation: same parameter count, fewer bits."
+    },
+    {
+      "id": "distillation",
+      "title": "Distillation: a smaller student learns from a teacher."
+    },
+    {
+      "id": "re-evaluation",
+      "title": "Why general scores miss compression regressions."
+    },
+    {
+      "id": "lab",
+      "title": "Compare compressed candidates before shipping."
+    },
+    { "id": "quick-questions", "title": "Quick questions." },
+    { "id": "check", "title": "Check your understanding." },
+    { "id": "takeaway", "title": "Take this with you." }
+  ]
+}
