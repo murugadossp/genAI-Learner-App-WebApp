@@ -75,6 +75,20 @@ for (const width of [390, 768, 1440])
         );
       }
 
+      // Pass/fail metric badges meet WCAG AA contrast (>= 4.5) in both themes.
+      const badges = lab.locator("[data-status] > span[data-status]");
+      const badgeCount = await badges.count();
+      expect(badgeCount).toBe(3);
+      for (let i = 0; i < badgeCount; i++) {
+        const badgeStyle = await badges.nth(i).evaluate((el) => {
+          const s = getComputedStyle(el);
+          return { bg: s.backgroundColor, color: s.color };
+        });
+        expect(
+          contrastRatio(badgeStyle.color, badgeStyle.bg),
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+
       // Switch to Refund ticket extraction -> Balanced-Mid fails 85% bar; Frontier-Large passes.
       await lab
         .getByRole("button", { name: "Refund ticket extraction" })
@@ -128,15 +142,34 @@ for (const width of [390, 768, 1440])
       await themeToggle.click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-      // Reset simulator restores default state.
-      await lab.getByRole("button", { name: "Reset simulator" }).click();
+      // Switch to non-default model and streaming before testing Reset so all three setters are verified.
+      await lab.getByRole("button", { name: /Frontier-Large/ }).click();
+      await lab.getByRole("button", { name: "Streaming ON" }).click();
+      await lab.getByRole("button", { name: "Reset simulator" }).focus();
+      await page.keyboard.press("Enter");
+      await expect(
+        lab.getByRole("button", { name: "Live order-status chat" }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect(
+        lab.getByRole("button", { name: /Budget-Small/ }),
+      ).toHaveAttribute("aria-pressed", "true");
+      await expect(
+        lab.getByRole("button", { name: "Streaming OFF" }),
+      ).toHaveAttribute("aria-pressed", "true");
       await expect(status).toContainText("Misses 1 of 3 workload targets");
 
-      // No horizontal overflow.
+      // No document overflow and no horizontal scroll inside the refund table wrapper.
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
       expect(overflow).toBeLessThanOrEqual(1);
+      const tableOverflow = await page
+        .locator("#cost-per-success table")
+        .evaluate((el) => {
+          const wrap = el.parentElement;
+          return wrap ? wrap.scrollWidth - wrap.clientWidth : 0;
+        });
+      expect(tableOverflow).toBeLessThanOrEqual(1);
 
       expect(problems).toEqual([]);
     });

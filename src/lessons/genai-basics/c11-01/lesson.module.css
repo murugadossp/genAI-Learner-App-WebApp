@@ -75,6 +75,17 @@
   white-space: nowrap;
 }
 
+@media (max-width: 480px) {
+  .table {
+    font-size: 0.82rem;
+  }
+
+  .table th,
+  .table td {
+    padding: 0.45rem 0.35rem;
+  }
+}
+
 .lab {
   display: grid;
   gap: 1rem;
@@ -197,15 +208,17 @@ button.choiceBtn[aria-pressed="true"]:not(:disabled):hover {
   border-radius: 999px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--highlight-ink);
+  background: var(--panel);
+  color: var(--ink);
+  border: 2px solid var(--line);
 }
 
 .badge[data-status="pass"] {
-  background: var(--green);
+  border-color: var(--green);
 }
 
 .badge[data-status="fail"] {
-  background: var(--orange);
+  border-color: var(--orange);
 }
 
 .verdict {

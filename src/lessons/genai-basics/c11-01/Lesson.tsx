@@ -162,7 +162,7 @@ export default function Lesson() {
               <tr>
                 <th scope="col">Setup</th>
                 <th scope="col">Per call</th>
-                <th scope="col">Success / 100</th>
+                <th scope="col">Successes</th>
                 <th scope="col">Cost / win</th>
               </tr>
             </thead>
