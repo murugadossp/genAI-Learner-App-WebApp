@@ -138,13 +138,13 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={caching_comparison_img}
-            alt="Prompt Caching vs. Semantic Caching: top row flows Shared handbook plus New question through Exact prefix hit to Fresh answer; bottom row flows Similar public FAQ through Meaning match to Reused answer tagged Public and fresh only, with Analogy and Key takeaways cards below."
+            alt="Prompt Caching vs. Semantic Caching: top row flows Shared handbook plus New question through Exact prefix hit to Fresh answer; bottom row flows Similar question through Meaning match to Reused answer tagged Scope, policy and fresh, with Analogy and Key takeaways cards below."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
             Prompt caching reuses exact prefix work to generate a fresh reply;
-            semantic caching reuses a finished answer for closely matching
-            public questions.
+            semantic caching reuses a finished answer only when authorized
+            scope, matching policy conditions, and freshness all hold.
           </figcaption>
         </figure>
         <p>

@@ -39,6 +39,11 @@ for (const width of [390, 768, 1440])
       // Interactive Workload Matcher lab.
       const lab = page.getByTestId("workload-matcher-lab");
       const feedback = lab.locator('[aria-live="polite"]');
+      const feedbackId = await feedback.getAttribute("id");
+      expect(feedbackId).toBeTruthy();
+      await expect(
+        lab.getByRole("group", { name: /Choose a lever for/ }),
+      ).toHaveAttribute("aria-describedby", feedbackId!);
 
       await expect(lab.getByTestId("safe-count")).toContainText(
         "Safe matches: 0 of 5",
@@ -144,13 +149,19 @@ for (const width of [390, 768, 1440])
       await themeToggle.click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
+      // No horizontal overflow while feedback and metric cards are visible.
+      const overflowWithCards = await page.evaluate(
+        () => document.documentElement.scrollWidth - window.innerWidth,
+      );
+      expect(overflowWithCards).toBeLessThanOrEqual(1);
+
       // Reset clears all lab selections.
       await lab.getByRole("button", { name: "Reset lab" }).click();
       await expect(lab.getByTestId("safe-count")).toContainText(
         "Safe matches: 0 of 5",
       );
 
-      // No horizontal overflow.
+      // No horizontal overflow after reset.
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
