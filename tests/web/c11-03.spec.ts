@@ -46,12 +46,28 @@ for (const width of [390, 768, 1440])
       );
 
       // Concrete quantisation table, compression comparison table, and paired diff render cleanly.
-      await expect(page.getByTestId("quant-math-table")).toContainText(
-        "+0.2118 (+0.0284)",
-      );
-      await expect(page.getByTestId("methods-compare-table")).toContainText(
-        "Pruning",
-      );
+      const quantTable = page.getByTestId("quant-math-table");
+      const methodsTable = page.getByTestId("methods-compare-table");
+      await expect(quantTable).toContainText("+0.2118 (+0.0284)");
+      await expect(quantTable).toHaveAttribute("tabindex", "0");
+      await expect(quantTable).toHaveAttribute("role", "region");
+      await expect(methodsTable).toContainText("Pruning");
+      await expect(methodsTable).toHaveAttribute("tabindex", "0");
+      await expect(methodsTable).toHaveAttribute("role", "region");
+      if (width === 390) {
+        await quantTable.focus();
+        await expect(quantTable).toBeFocused();
+        await page.keyboard.press("ArrowRight");
+        await expect
+          .poll(() => quantTable.evaluate((el) => el.scrollLeft))
+          .toBeGreaterThan(0);
+        await methodsTable.focus();
+        await expect(methodsTable).toBeFocused();
+        await page.keyboard.press("ArrowRight");
+        await expect
+          .poll(() => methodsTable.evaluate((el) => el.scrollLeft))
+          .toBeGreaterThan(0);
+      }
       await expect(page.getByTestId("paired-diff-example")).toContainText(
         "16-bit baseline · Pass (strict JSON)",
       );

@@ -45,6 +45,11 @@
   background: var(--paper);
 }
 
+.tableWrap:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
 .dataTable {
   width: 100%;
   min-width: 540px;

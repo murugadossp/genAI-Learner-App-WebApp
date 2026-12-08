@@ -146,9 +146,20 @@ export default function Lesson() {
           <code>0.1834</code>, <code>-0.7412</code>, <code>0.5198</code>) and
           map them onto symmetric integer buckets using a shared{" "}
           <strong>scale factor</strong> (largest absolute weight divided by the
-          maximum bucket):
+          maximum bucket). For each weight, divide by the scale, round to the
+          nearest integer bucket, then multiply back by the scale—with signed
+          error defined as <strong>restored − original</strong> (for example, at{" "}
+          <code>INT4</code>, <code>+0.1834 / 0.1059 ≈ +1.73</code> rounds to
+          bucket <code>+2</code>, restoring <code>+0.2118</code>, error{" "}
+          <code>+0.0284</code>):
         </p>
-        <div className={styles.tableWrap} data-testid="quant-math-table">
+        <div
+          className={styles.tableWrap}
+          tabIndex={0}
+          role="region"
+          aria-label="Sample weight quantisation table"
+          data-testid="quant-math-table"
+        >
           <table className={styles.dataTable}>
             <thead>
               <tr>
@@ -207,10 +218,14 @@ export default function Lesson() {
             storage while staying close to baseline on many tasks.
           </p>
           <p>
-            • <strong>4-bit (GGUF, AWQ, GPTQ):</strong> common formats that let
-            7B–8B open-weight models fit on a laptop or a single consumer GPU
-            rather than a larger server GPU, trading extra rounding risk for a
-            ~4× drop in ideal weight storage.
+            • <strong>4-bit (AWQ, GPTQ, and 4-bit GGUF files):</strong>{" "}
+            <code>AWQ</code> and <code>GPTQ</code> are common 4-bit quantisation
+            methods, and <code>GGUF</code> is a file container that supports
+            multiple precisions (frequently distributed in 4-bit variants for
+            local runtimes). Cutting ideal weight storage by ~4× often lets
+            7B–8B open-weight checkpoints fit on a laptop or single consumer
+            GPU—subject to available RAM/VRAM, runtime overhead, and context
+            length.
           </p>
         </div>
         <p>
@@ -287,13 +302,19 @@ export default function Lesson() {
           mathematics is outside this lesson, but seeing all three side by side
           clarifies when each fits:
         </p>
-        <div className={styles.tableWrap} data-testid="methods-compare-table">
+        <div
+          className={styles.tableWrap}
+          tabIndex={0}
+          role="region"
+          aria-label="Comparison of compression methods"
+          data-testid="methods-compare-table"
+        >
           <table className={styles.dataTable}>
             <thead>
               <tr>
                 <th scope="col">Method</th>
                 <th scope="col">What changes</th>
-                <th scope="col">Typical size cut</th>
+                <th scope="col">Illustrative size reduction</th>
                 <th scope="col">Training / data needed</th>
                 <th scope="col">Where it shines</th>
                 <th scope="col">Main failure mode</th>
@@ -305,7 +326,10 @@ export default function Lesson() {
                   <strong>Quantisation</strong>
                 </td>
                 <td>Same parameter count; fewer bits per affected weight</td>
-                <td>~2× (8-bit) to ~4× (4-bit) ideal weight storage</td>
+                <td>
+                  ~2× (8-bit) to ~4× (4-bit) ideal weight-storage bytes (same
+                  parameter count)
+                </td>
                 <td>None to small calibration sample (post-training)</td>
                 <td>
                   Fastest drop-in memory cut for local or self-hosted GPUs
@@ -320,7 +344,10 @@ export default function Lesson() {
                   <strong>Distillation</strong>
                 </td>
                 <td>New smaller student model trained from a larger teacher</td>
-                <td>Often 5×–20× fewer parameters (task-dependent)</td>
+                <td>
+                  Often several-fold fewer parameters (depends on the chosen
+                  student size)
+                </td>
                 <td>Curated teacher examples + student training run</td>
                 <td>High-volume, narrow tasks with clear quality examples</td>
                 <td>
@@ -332,7 +359,10 @@ export default function Lesson() {
                   <strong>Pruning</strong>
                 </td>
                 <td>Removes selected weights, neurons, or layers</td>
-                <td>Modest unless paired with retraining (~1.2×–2×)</td>
+                <td>
+                  Varies by sparsity target and hardware support (often modest
+                  without retraining)
+                </td>
                 <td>Usually needs recovery fine-tuning after removal</td>
                 <td>
                   Structured speedups when hardware supports pruned shapes
@@ -384,8 +414,9 @@ export default function Lesson() {
           <li>
             <strong>Lock test conditions:</strong> keep the exact same prompts,
             decoding settings (such as temperature and maximum reply length),
-            and target serving hardware so differences come from the model, not
-            the harness.
+            target serving hardware, request rate, concurrency, and serving
+            configuration so differences come from the model, not the harness or
+            load.
           </li>
           <li>
             <strong>Run a paired baseline-vs-compressed diff:</strong> test both
@@ -396,11 +427,13 @@ export default function Lesson() {
           </li>
           <li>
             <strong>Check tail latency and peak VRAM:</strong> measure{" "}
-            <strong>p95 latency</strong> (the slower 95th-percentile replies,
-            not only <strong>median reply latency</strong>—the middle response
-            time) and <strong>peak VRAM</strong> (total GPU memory for model
-            weights plus the <strong>KV cache</strong>—per-request attention
-            memory that grows with context length and concurrent users).
+            <strong>p95 latency</strong> (the response time that about 95% of
+            requests meet or beat, not only{" "}
+            <strong>median reply latency</strong>—the middle response time) and{" "}
+            <strong>peak VRAM</strong> (total GPU memory for model weights, the{" "}
+            <strong>KV cache</strong>—per-request attention memory that grows
+            with context length and concurrent users—activations, and runtime
+            buffers) under the same representative load.
           </li>
           <li>
             <strong>Decide from the failing slice:</strong> ship if both task
