@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import styles from "./lesson.module.css";
 
 interface HoldoutCase {
@@ -256,6 +257,7 @@ export function CompressionLab() {
   const [selectedId, setSelectedId] = useState<string>(CANDIDATES[0].id);
   const [revealed, setRevealed] = useState<boolean>(false);
   const [statusMessage, setStatusMessage] = useState<string>("");
+  const verdictRef = useRef<HTMLParagraphElement>(null);
 
   const candidate =
     CANDIDATES.find((c) => c.id === selectedId) ?? CANDIDATES[0];
@@ -276,10 +278,13 @@ export function CompressionLab() {
   }
 
   function handleReveal() {
-    setRevealed(true);
-    setStatusMessage(
-      `Re-evaluation complete for ${candidate.name}: ${passCount} of 4 holdout tickets passed. ${candidate.verdictTitle}.`,
-    );
+    flushSync(() => {
+      setRevealed(true);
+      setStatusMessage(
+        `Re-evaluation complete for ${candidate.name}: ${passCount} of 4 holdout tickets passed. ${candidate.verdictTitle}.`,
+      );
+    });
+    verdictRef.current?.focus();
   }
 
   function handleReset() {
@@ -381,7 +386,12 @@ export function CompressionLab() {
               candidate.passesGate ? styles.verdictPass : styles.verdictHold
             }`}
           >
-            <p className={styles.verdictTitle}>
+            <p
+              ref={verdictRef}
+              tabIndex={-1}
+              className={styles.verdictTitle}
+              data-testid="verdict-heading"
+            >
               {candidate.verdictTitle} ({passCount}/4 holdout passes)
             </p>
             <p className={styles.verdictBody}>{candidate.verdictBody}</p>

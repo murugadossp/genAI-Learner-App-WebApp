@@ -21,11 +21,13 @@ export default function Lesson() {
         <p>
           <strong>Model compression</strong> shrinks an original full-size{" "}
           <strong>baseline</strong> model so it uses less memory and compute.
-          Unlike lossless file zipping, compressing a model&apos;s{" "}
-          <strong>weights</strong> (its learned numbers, also called{" "}
-          <strong>parameters</strong>) changes how it computes replies, so its
-          outputs and <strong>latency</strong> (reply time) must be checked
-          fresh.
+          Two common methods are <strong>quantisation</strong> (storing learned
+          numbers with fewer bits) and <strong>distillation</strong> (training a
+          smaller student model from a larger teacher). Unlike lossless file
+          zipping, compressing a model&apos;s <strong>weights</strong> (its
+          learned numbers, also called <strong>parameters</strong>) changes how
+          it computes replies, so its outputs and <strong>latency</strong>{" "}
+          (reply time) must be checked fresh.
         </p>
         <p>
           In this lesson, we follow one running example: a{" "}

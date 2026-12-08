@@ -76,12 +76,25 @@ for (const width of [390, 768, 1440])
       // Hovering active pressed tab maintains >= 4.5:1 WCAG contrast.
       await expectHoverContrast(quant4Btn, 4.5);
 
-      // Run task re-evaluation and verify 2/4 failure reveal for 4-bit.
-      await runBtn.click();
+      // Run task re-evaluation via keyboard Enter, verify focus moves to verdict, and check 2/4 failure reveal for 4-bit.
+      await runBtn.focus();
+      await expect(runBtn).toBeFocused();
+      await page.keyboard.press("Enter");
       const results = lab.getByTestId("reeval-results");
+      const verdictHeading = lab.getByTestId("verdict-heading");
+      await expect(verdictHeading).toBeFocused();
       await expect(results).toContainText("2/4 holdout passes");
       await expect(results).toContainText("Markdown code fence");
       await expect(results).toContainText("duplicate charge");
+      await expect(lab.getByRole("status")).toContainText(
+        "Re-evaluation complete for Quantised (4-bit): 2 of 4 holdout tickets passed.",
+      );
+
+      // Verify Pass and Fail badges both meet >= 4.5:1 WCAG AA text contrast in light and dark themes.
+      const passBadge = results.getByText("Pass", { exact: true }).first();
+      const failBadge = results.getByText("Fail", { exact: true }).first();
+      await expectContrast(passBadge, 4.5);
+      await expectContrast(failBadge, 4.5);
 
       // Switch to Distilled student and verify Case 4 failure.
       await distilledBtn.click();
@@ -149,6 +162,10 @@ for (const width of [390, 768, 1440])
 
 async function expectHoverContrast(locator: Locator, minRatio: number) {
   await locator.hover();
+  await expectContrast(locator, minRatio);
+}
+
+async function expectContrast(locator: Locator, minRatio: number) {
   const ratio = await locator.evaluate((el) => {
     const s = getComputedStyle(el);
     const parseRgb = (str: string) => {

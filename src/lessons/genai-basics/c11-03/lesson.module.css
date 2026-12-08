@@ -278,15 +278,17 @@ button.actionBtn:not(:disabled):hover {
   font-weight: 600;
   padding: 0.15rem 0.6rem;
   border-radius: 999px;
-  color: var(--highlight-ink);
+  background: var(--paper);
+  color: var(--ink);
+  border: 2px solid var(--line);
 }
 
 .badgePass {
-  background: var(--green);
+  border-color: var(--green);
 }
 
 .badgeFail {
-  background: var(--orange);
+  border-color: var(--orange);
 }
 
 .ticketText {
