@@ -218,7 +218,7 @@ const INCIDENTS: Incident[] = [
       },
     ],
     cohortSummary:
-      "Prompt template, 80-word rule, retrieved docs, and topic mix stayed unchanged, and Search store docs stayed fast (0.3 s p95, 0.2% timeouts). An unpinned model alias moved from snapshot v04-01 to v06-15; length_warning flags on scored non-fallback replies rose from 3% to 24% (accounting for 21 of the 22 percentage-point rise in total failures, while adding ~0.3 s to p95).",
+      "Prompt template, 80-word rule, retrieved docs, and topic mix stayed unchanged, and Search store docs stayed fast (0.3 s p95, 0.2% timeouts). An unpinned model alias moved from snapshot v04-01 to v06-15; length_warning flags on scored non-fallback replies rose from 3% to 24% (accounting for 21 of the 22 percentage-point rise in total failures; overall p95 also ticked up from 1.8 s to 2.1 s, within the alert threshold).",
     traceParent:
       "Handle request · 2.0 s · HTTP 200 OK · Query: “When should I repot basil?”",
     spans: [

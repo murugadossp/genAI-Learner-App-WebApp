@@ -63,12 +63,13 @@ export default function Lesson() {
       <section id="request-traces">
         <h2 tabIndex={-1}>Traces show what happened inside one request.</h2>
         <p>
-          A <strong>trace</strong> records the full lifecycle of one customer
-          request from start to finish. Each step inside that trace is a{" "}
-          <strong>span</strong> showing when it ran, how long it took, its
-          execution status, and key metadata such as which document was
-          retrieved or which <strong>model snapshot</strong> (specific dated
-          model version, like <code>v04-01</code>) generated the text.
+          A <strong>trace</strong> records the instrumented steps of one
+          customer request (real traces can be partial when an untracked step
+          runs or fails). Each recorded step is a <strong>span</strong> showing
+          when it ran, how long it took, its execution status, and whatever
+          metadata that step logs — such as a retrieved document or{" "}
+          <strong>model snapshot</strong> (specific dated model version, like{" "}
+          <code>v04-01</code>).
         </p>
         <p>
           In BrightLeaf, one top-level parent span (<code>Handle request</code>)
@@ -271,7 +272,7 @@ export default function Lesson() {
         explanation="Comparing sampled failing and passing traces across baseline and live windows lets you see which step shifted — such as new customer topics, stale retrieved docs, or a newer model snapshot."
         wrongFeedback={[
           "Looking only at failed live replies shows symptoms, not what shifted compared with the baseline week.",
-          "p95 latency stayed steady at 1.8 s, so slow-request latency traces will not explain a silent quality drop.",
+          "Comparing slow requests against last month's p95 does not compare quality outcomes across baseline and live windows, and a steady overall p95 alone cannot rule out a subgroup latency issue.",
           "",
           "Re-scoring next week only checks whether the drop persists; it does not locate which pipeline step changed.",
         ]}

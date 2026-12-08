@@ -8,10 +8,11 @@ for (const width of [390, 768, 1440])
     }) => {
       await page.setViewportSize({ width, height: 900 });
       await page.emulateMedia({ colorScheme: theme });
-      await page.addInitScript(
-        (t) => localStorage.setItem("genai-theme", t),
-        theme,
-      );
+      await page.addInitScript((t) => {
+        if (!localStorage.getItem("genai-theme")) {
+          localStorage.setItem("genai-theme", t);
+        }
+      }, theme);
       const problems: string[] = [];
       page.on("console", (m) => {
         if (m.type() === "error") problems.push(m.text());
@@ -127,14 +128,13 @@ for (const width of [390, 768, 1440])
         .click();
       await expect(lab).toContainText("Anomalies diagnosed: 3 of 3");
 
-      // Theme toggle preserves lab progress.
-      await page.getByRole("button", { name: "Switch color theme" }).click();
-      await expect(lab).toContainText("Anomalies diagnosed: 3 of 3");
-      await page.getByRole("button", { name: "Switch color theme" }).click();
-
-      // Reset lab clears state.
-      await lab.getByRole("button", { name: "Reset lab" }).click();
-      await expect(lab).toContainText("Anomalies diagnosed: 0 of 3");
+      // Check no horizontal overflow while the trace panel is expanded.
+      const expandedOverflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(expandedOverflow).toBeLessThanOrEqual(1);
 
       // Knowledge check: wrong option gives specific feedback, retry -> correct.
       const check = page.locator("#check");
@@ -156,7 +156,30 @@ for (const width of [390, 768, 1440])
       await check.getByRole("button", { name: "Check answer →" }).click();
       await expect(check.getByRole("status")).toContainText("Correct.");
 
-      // No horizontal overflow.
+      // Theme toggle switches data-theme and preserves both lab and quiz state.
+      const toggledTheme = theme === "light" ? "dark" : "light";
+      await page.getByRole("button", { name: "Switch color theme" }).click();
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        toggledTheme,
+      );
+      await expect(lab).toContainText("Anomalies diagnosed: 3 of 3");
+      await expect(check.getByRole("status")).toContainText("Correct.");
+
+      // Reset lab clears state.
+      await lab.getByRole("button", { name: "Reset lab" }).click();
+      await expect(lab).toContainText("Anomalies diagnosed: 0 of 3");
+
+      // Theme choice persists across reload.
+      await page.reload();
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-theme",
+        toggledTheme,
+      );
+      await page.getByRole("button", { name: "Switch color theme" }).click();
+      await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
+
+      // No horizontal overflow after reset.
       const overflow = await page.evaluate(
         () =>
           document.documentElement.scrollWidth -
