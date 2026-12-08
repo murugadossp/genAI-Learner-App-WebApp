@@ -1,0 +1,40 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c10-04",
+  "title": "Fine-tuning and adaptation fundamentals",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "What adaptation changes, and what can break."
+    },
+    {
+      "id": "what-changes",
+      "title": "Fine-tuning shifts behaviour patterns, not just one reply."
+    },
+    {
+      "id": "regressions",
+      "title": "Why fine-tuning can harm other cases."
+    },
+    {
+      "id": "two-part-check",
+      "title": "Check before and after on both target and non-target cases."
+    },
+    {
+      "id": "lab",
+      "title": "Inspect before-and-after cases."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
