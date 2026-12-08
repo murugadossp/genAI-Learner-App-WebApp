@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-01",
   "title": "Cost, latency and quality trade-offs",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "three-way-tradeoff",

@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-03",
   "title": "Model compression and re-evaluation",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     { "id": "roadmap", "title": "Why smaller models need fresh checks." },
     {
