@@ -189,14 +189,14 @@ const CASES: TriageCase[] = [
     signalType: "Implicit feedback",
     title: "Rider exited chat after a promo-code reply",
     requirementCheck:
-      "Did the reply accurately explain why this rider's promo code failed at checkout?",
+      "Did the reply accurately diagnose why this rider's promo code failed at checkout?",
     signalSummary: "Implicit exit: closed chat 6 seconds later with no rating.",
     userMessage: "Why did my promo code fail at checkout?",
     retrievedDoc: "Promo FAQ: First-time monthly pass only.",
     assistantReply:
-      "Promo codes apply only to first-time monthly passes. Check your receipt if it did not apply.",
+      "Your promo code did not apply because this account is not eligible for a first-time monthly pass discount.",
     traceContext:
-      "Account-lookup tool: not connected; entered code and eligibility not logged.",
+      "Account-lookup tool: not connected; entered code and rider account history not logged.",
     correctVerdict: "insufficient",
     verdictOptions: [
       {
@@ -204,21 +204,21 @@ const CASES: TriageCase[] = [
         label: "Validated failure",
         description: "Trace confirms the reply broke a requirement.",
         feedback:
-          "The trace does not record which promo code the rider entered or whether they were eligible, so we cannot confirm that the explanation for this rider's checkout failure was wrong.",
+          "The trace does not record which promo code the rider entered or their account history, so we cannot confirm that the diagnosis was wrong.",
       },
       {
         id: "requirement-met",
         label: "Requirement met",
         description: "Trace confirms the reply followed current policy.",
         feedback:
-          "We cannot confirm the requirement was met either: without the entered code and eligibility details in the trace, we cannot verify whether that general rule explains this rider's checkout failure.",
+          "We cannot confirm the requirement was met either: without the entered code and account history in the trace, we cannot verify whether that diagnosis was right.",
       },
       {
         id: "insufficient",
         label: "Insufficient evidence",
         description: "Trace leaves the requirement verdict unresolved.",
         feedback:
-          "Right call. Because the trace lacks the entered code and eligibility details—and a quick exit is ambiguous—log this case and watch for recurring promo issues rather than guessing at a fix.",
+          "Right call. The reply gave a specific diagnosis, but without the entered code and account history in the trace—plus an ambiguous quick exit—we cannot confirm whether it was right or wrong. Log it and watch for patterns.",
       },
     ],
   },

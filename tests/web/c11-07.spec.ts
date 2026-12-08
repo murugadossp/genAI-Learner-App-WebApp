@@ -41,6 +41,18 @@ for (const width of [390, 768, 1440])
       await expect(lab).toContainText("Cases triaged: 0 of 4");
       await expect(lab).toContainText("Tests queued: 0 of 2");
 
+      // Verdict group links to its aria-live="polite" feedback region via aria-describedby.
+      const verdictGroup = lab.getByRole("group", {
+        name: "Triage verdict options",
+      });
+      const verdictFeedbackId =
+        await verdictGroup.getAttribute("aria-describedby");
+      expect(verdictFeedbackId).toBeTruthy();
+      await expect(lab.locator(`[id="${verdictFeedbackId}"]`)).toHaveAttribute(
+        "aria-live",
+        "polite",
+      );
+
       // Case 1: Explicit thumbs-down -> try wrong verdict first, then Requirement met.
       await lab.getByRole("button", { name: /^Validated failure/ }).click();
       await expect(lab).toContainText("Re-check the trace");
@@ -97,6 +109,14 @@ for (const width of [390, 768, 1440])
         })
         .click();
       await expect(lab).toContainText("Tests queued: 2 of 2");
+
+      // Check overflow while Step B options and populated queue are visible.
+      const populatedOverflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(populatedOverflow).toBeLessThanOrEqual(2);
 
       // Case 4: Implicit promo-code exit -> Insufficient evidence.
       await lab.getByRole("button", { name: /4\. Promo-code exit/ }).click();
