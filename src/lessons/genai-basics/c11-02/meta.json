@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-02",
+  "title": "Deployment choices: APIs, self-hosting and local",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "three-modes",
+      "title": "One model, three places it can run."
+    },
+    {
+      "id": "control-and-data",
+      "title": "Where data travels—and what you can customize."
+    },
+    {
+      "id": "cost-and-ops",
+      "title": "Pay-per-use versus running capacity and ops work."
+    },
+    {
+      "id": "lab",
+      "title": "Match the deployment to the workload."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
