@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-04",
   "title": "Caching, batching and model routing",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "four-levers",

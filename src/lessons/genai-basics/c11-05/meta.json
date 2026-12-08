@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-05",
   "title": "Reliability, rate limits and graceful fallbacks",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "why-calls-fail",

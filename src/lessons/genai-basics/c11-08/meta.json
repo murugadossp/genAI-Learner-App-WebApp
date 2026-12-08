@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-08",
   "title": "Experiments, staged releases and rollback",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "release-gap",

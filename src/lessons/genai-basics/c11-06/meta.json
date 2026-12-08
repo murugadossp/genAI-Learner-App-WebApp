@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-06",
   "title": "Tracing, monitoring and drift",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "why-uptime-misses",

@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c11-02",
   "title": "Deployment choices: APIs, self-hosting and local",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "three-modes",
