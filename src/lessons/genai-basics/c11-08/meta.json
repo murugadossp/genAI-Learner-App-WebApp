@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c11-08",
+  "title": "Experiments, staged releases and rollback",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "release-gap",
+      "title": "Offline checks are a starting gate, not a launch."
+    },
+    {
+      "id": "offline-and-shadow",
+      "title": "Test with offline replay, then shadow live traffic."
+    },
+    {
+      "id": "canary-and-rollback",
+      "title": "Roll out in stages and wire fast rollback triggers."
+    },
+    {
+      "id": "lab",
+      "title": "Guide a staged release—and decide when to roll back."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
