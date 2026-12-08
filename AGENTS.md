@@ -36,7 +36,7 @@ Run `format:check` and `typecheck` before opening a PR. New code must be Prettie
 - Lesson images are WebP. New lessons use WebP. When a lesson's images are modified, convert that lesson's JPEG or PNG images to WebP and update their references and tests. Shipped images in lessons that are not modified stay as they are. The conversion script is in `skills/write-web-lesson/scripts/to_webp.py`.
 - `Check` props: `question`, `options`, `correct` (index), `explanation`, `wrongFeedback` (array indexed by option), optional `id`, `title`. Vary the correct answer's position.
 - Use `next/link` for internal links, semantic theme tokens (`app/tokens.css`) and visible focus. Keep live regions restrained and support light and dark themes.
-- Known hardcoding: `LessonFrame` shows a fixed "How GenAI works / Lesson N" label and `/course` links, and `src/studio/Course.tsx` is fixed to chapter 2 and `genai-basics`. Generalise these (with defaults, so existing lessons render unchanged) before adding a lesson in another chapter or module.
+- `LessonFrame` accepts `chapter` (`{ label, href }`), `chapterLabel`, `courseHref`, and `courseLabel` (defaulting to "How GenAI works" and `/course`). `src/studio/Course.tsx` delegates to `ChapterPage` with optional `chapterId` and `module` props (defaulting to chapter `2` and `genai-basics`); chapter course routes (`/course/chapter-*`) are generated from the curriculum by `scripts/prepare-routes.mjs`.
 
 ## Boundaries
 

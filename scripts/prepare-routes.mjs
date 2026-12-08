@@ -38,7 +38,12 @@ const routes = [
     'import LandingPage from "../src/studio/LandingPage";\nexport default function Page(){return <LandingPage />}\n',
   ],
   ["app/studio/page.tsx", "../../src/studio/Studio", true],
-  ["app/course/page.tsx", "../../src/studio/Course", true],
+  [
+    "app/course/page.tsx",
+    "../../src/studio/Course",
+    true,
+    'import Course from "../../src/studio/Course";\nexport default function Page(){return <Course />}\n',
+  ],
   // One course page per chapter that has web lessons. Public once the chapter
   // has a published lesson; the page itself is built from the curriculum.
   ...chapterRoutes().map((chapter) => [
