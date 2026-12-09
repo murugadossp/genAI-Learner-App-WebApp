@@ -237,12 +237,13 @@ test("c12-01: theme switch keeps lab and quiz state", async ({ page }) => {
   await expect(check.getByRole("status")).toContainText("Not quite.");
 });
 
-test("c12-01: active item button keeps readable contrast on hover", async ({
-  page,
-}) => {
-  for (const theme of ["light", "dark"] as const) {
+for (const theme of ["light", "dark"] as const) {
+  test(`c12-01: ${theme} active item button keeps readable contrast on hover`, async ({
+    page,
+  }) => {
     await setup(page, 1440, theme);
     await page.goto("/learn/genai-basics/c12-01");
+    await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
     const active = page
       .getByTestId("spot-lab")
       .getByRole("button", { name: "Item 1" });
@@ -255,5 +256,38 @@ test("c12-01: active item button keeps readable contrast on hover", async ({
     expect(contrast(colours.text, colours.background)).toBeGreaterThanOrEqual(
       4.5,
     );
-  }
+  });
+}
+
+test("c12-01: keyboard navigation operates lab controls", async ({ page }) => {
+  await setup(page, 1440, "light");
+  await page.goto("/learn/genai-basics/c12-01");
+
+  const spot = page.getByTestId("spot-lab");
+  const item2 = spot.getByRole("button", { name: "Item 2" });
+  await item2.focus();
+  await page.keyboard.press("Enter");
+  await expect(item2).toHaveAttribute("aria-pressed", "true");
+
+  const benignRadio = spot.getByRole("radio", { name: /Benign data/ });
+  await benignRadio.focus();
+  await page.keyboard.press("Space");
+  await expect(benignRadio).toBeChecked();
+
+  const checkBtn = spot.getByRole("button", { name: "Check classification" });
+  await checkBtn.focus();
+  await page.keyboard.press("Enter");
+  await expect(page.getByTestId("spot-feedback")).toContainText("Right.");
+
+  const defense = page.getByTestId("defense-lab");
+  const approvalToggle = defense.getByRole("checkbox", {
+    name: /Human approval/,
+  });
+  await approvalToggle.focus();
+  await page.keyboard.press("Space");
+  await expect(approvalToggle).toBeChecked();
+  await expect(page.getByTestId("defense-outcome")).toHaveAttribute(
+    "data-outcome",
+    "paused",
+  );
 });
