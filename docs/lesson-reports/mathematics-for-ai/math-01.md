@@ -23,9 +23,9 @@
   - `src/lessons/mathematics-for-ai/math-01/Lesson.tsx`
   - `src/lessons/mathematics-for-ai/math-01/VectorSimilarityLab.tsx`
   - `src/lessons/mathematics-for-ai/math-01/lesson.module.css`
-  - `src/lessons/mathematics-for-ai/math-01/images/vector-length-direction.webp` (1200×800, 55 KB)
+  - `src/lessons/mathematics-for-ai/math-01/images/vector-length-direction.webp` (1200×800, 63 KB)
   - `src/lessons/mathematics-for-ai/math-01/images/dot-vs-cosine.webp` (1200×800, 50 KB)
-  - `src/lessons/mathematics-for-ai/math-01/images/distance-and-normalization.webp` (1200×800, 72 KB)
+  - `src/lessons/mathematics-for-ai/math-01/images/distance-and-normalization.webp` (1200×800, 68 KB)
   - `tests/web/math-01.spec.ts`
   - `docs/lesson-reports/mathematics-for-ai/math-01.md`
 - **Content added after user feedback (if any):** none.

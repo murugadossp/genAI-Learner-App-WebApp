@@ -235,6 +235,14 @@ test("math-01 interactive vector lab, zero-vector edge case, hover contrast, the
   await expect(presetA).toHaveAttribute("aria-pressed", "true");
   await expect(distCard).toContainText("0.00");
 
+  // Keyboard focus + Enter on a preset button works (still in normalized mode: dot = cos = 0.96).
+  const presetB = lab.getByRole("button", { name: "b (4, 3)" });
+  await presetB.focus();
+  await expect(presetB).toBeFocused();
+  await page.keyboard.press("Enter");
+  await expect(presetB).toHaveAttribute("aria-pressed", "true");
+  await expect(lab.getByTestId("metric-dot-value")).toHaveText("0.96");
+
   // Reset restores raw mode on a (6, 8).
   await lab.getByRole("button", { name: "Reset" }).click();
   await expect(normBtn).toHaveAttribute("aria-pressed", "false");
@@ -242,7 +250,7 @@ test("math-01 interactive vector lab, zero-vector edge case, hover contrast, the
   await expect(dotCard).toContainText("50.00");
   await expect(distCard).toContainText("5.00");
 
-  // Knowledge check: wrong -> retry -> correct.
+  // Knowledge check: wrong -> retry (focus returns to radio group) -> correct -> theme switch preserves quiz state.
   const quiz = page.locator("#check");
   const feedback = quiz.getByRole("status");
   await quiz
@@ -255,12 +263,21 @@ test("math-01 interactive vector lab, zero-vector edge case, hover contrast, the
   await expect(feedback).toContainText("30 down to 15");
 
   await quiz.getByRole("button", { name: "Try again" }).click();
+  await expect(quiz.locator('input[type="radio"]').first()).toBeFocused();
   await quiz
     .getByLabel(
       /Only the dot-product ranking flips \(X now beats Y'\), while the cosine-similarity ranking stays the same/,
     )
     .check();
   await quiz.getByRole("button", { name: "Check answer" }).click();
+  await expect(feedback).toContainText("Correct.");
+  await expect(feedback).toContainText("15 / (5 × 5) = 0.60");
+
+  // Theme switch preserves quiz state and feedback.
+  await page
+    .getByRole("button", { name: "Switch color theme" })
+    .first()
+    .click();
   await expect(feedback).toContainText("Correct.");
   await expect(feedback).toContainText("15 / (5 × 5) = 0.60");
 });

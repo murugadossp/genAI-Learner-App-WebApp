@@ -225,7 +225,7 @@
   width: 12px;
   height: 4px;
   border-radius: 2px;
-  background: var(--vec-v, #0d9488);
+  background: var(--vec-v, #0f766e);
 }
 
 :global(html[data-theme="dark"]) .plotCard {

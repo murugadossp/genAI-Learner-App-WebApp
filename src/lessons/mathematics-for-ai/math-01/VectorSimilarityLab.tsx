@@ -247,7 +247,7 @@ export function VectorSimilarityLab() {
                   markerHeight="6"
                   orient="auto-start-reverse"
                 >
-                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vec-v, #0d9488)" />
+                  <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--vec-v, #0f766e)" />
                 </marker>
               </defs>
 
@@ -347,12 +347,12 @@ export function VectorSimilarityLab() {
                   y1="150"
                   x2={vSvg.x}
                   y2={vSvg.y}
-                  stroke="var(--vec-v, #0d9488)"
+                  stroke="var(--vec-v, #0f766e)"
                   strokeWidth="3"
                   markerEnd="url(#arrow-v)"
                 />
               ) : (
-                <circle cx="150" cy="150" r="5" fill="var(--vec-v, #0d9488)" />
+                <circle cx="150" cy="150" r="5" fill="var(--vec-v, #0f766e)" />
               )}
 
               {/* Vector q */}
@@ -395,7 +395,7 @@ export function VectorSimilarityLab() {
                 y={vSvg.y + 14}
                 fontSize="11"
                 fontWeight="700"
-                fill="var(--vec-v, #0d9488)"
+                fill="var(--vec-v, #0f766e)"
               >
                 {normalized && !isZero ? "v̂" : "v"}
               </text>
