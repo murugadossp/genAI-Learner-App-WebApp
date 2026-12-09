@@ -1,0 +1,44 @@
+{
+  "module": "mathematics-for-ai",
+  "lessonId": "math-03",
+  "title": "Functions and graphs",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Functions and graphs: Turning rules into pictures."
+    },
+    {
+      "id": "function-rule",
+      "title": "A function maps each input to one output."
+    },
+    {
+      "id": "graph-points",
+      "title": "A graph plots every input-output pair as a point."
+    },
+    {
+      "id": "slope-intercept",
+      "title": "Slope tilts the line; intercept shifts it up or down."
+    },
+    {
+      "id": "linear-nonlinear",
+      "title": "Straight lines cannot bend; AI adds nonlinear curves."
+    },
+    {
+      "id": "practice",
+      "title": "Practice: Read a rule and its numbers."
+    },
+    {
+      "id": "lab",
+      "title": "Explore the Function Grapher Lab."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
