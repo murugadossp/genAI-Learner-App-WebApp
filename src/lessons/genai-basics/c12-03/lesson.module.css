@@ -1,0 +1,392 @@
+.figure {
+  margin: 20px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+}
+
+.exampleBox {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.exampleBox p {
+  margin: 0;
+}
+
+.exampleBox p + p {
+  margin-top: 8px;
+}
+
+.tryList {
+  margin: 12px 0 18px;
+  padding-left: 20px;
+}
+
+.tryList li + li {
+  margin-top: 6px;
+}
+
+.labCard {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.labHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.labStatus {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.policyGroup {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.policyBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  text-align: left;
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+  transition:
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.policyBtnTitle {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.policyBtnSub {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+button.policyBtn[aria-pressed="true"],
+button.policyBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+button.policyBtn[aria-pressed="true"] .policyBtnSub {
+  color: var(--on-accent);
+  opacity: 0.92;
+}
+
+.policySummary {
+  padding: 12px 14px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 14px;
+  font-size: 0.93rem;
+}
+
+.policySummary p {
+  margin: 0;
+}
+
+.policySummary p + p {
+  margin-top: 8px;
+}
+
+.caveat {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  background: var(--paper);
+  font-size: 0.88rem;
+  margin-top: 10px;
+}
+
+.groupGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.groupCard {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.groupCard h3 {
+  margin: 0 0 8px;
+  font-size: 1rem;
+}
+
+.statList {
+  display: grid;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.statRow {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.statValue {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.metricCard {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.metricHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.metricTitle {
+  font-weight: 700;
+  font-size: 0.93rem;
+  margin: 0;
+}
+
+.badgeMet {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--green);
+  white-space: nowrap;
+}
+
+.badgeGap {
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--orange);
+  white-space: nowrap;
+}
+
+.metricDesc {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 0;
+}
+
+.barGroup {
+  display: grid;
+  gap: 6px;
+}
+
+.barLabelRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.84rem;
+}
+
+.barTrack {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.barFillNorth {
+  height: 100%;
+  background: var(--accent);
+}
+
+.barFillSouth {
+  height: 100%;
+  background: var(--ink);
+  opacity: 0.75;
+}
+
+.auditBox {
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+}
+
+.auditBox h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.auditList {
+  display: grid;
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.auditItem {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.auditPrompt {
+  margin: 0 0 10px;
+  font-weight: 600;
+  font-size: 0.94rem;
+}
+
+.auditChoices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choiceBtn {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button.choiceBtn[aria-pressed="true"],
+button.choiceBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.auditFeedback {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 0.88rem;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.auditFeedbackOk {
+  border-left: 4px solid var(--green);
+}
+
+.auditFeedbackRetry {
+  border-left: 4px solid var(--orange);
+}
+
+.labFooter {
+  margin-top: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.resetBtn {
+  padding: 8px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.disclosure {
+  margin: 12px 0 0;
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+.qaList {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.qaCard {
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.qaCard h3 {
+  margin: 0 0 6px;
+  font-size: 1rem;
+}
+
+.qaCard p {
+  margin: 0;
+}
