@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-01",
+  "title": "Prompt injection and unsafe tool use",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "one-context",
+      "title": "Instructions and data meet in one context."
+    },
+    {
+      "id": "direct-vs-indirect",
+      "title": "Direct and indirect prompt injection."
+    },
+    {
+      "id": "tool-defenses",
+      "title": "Limit what a redirected system can do."
+    },
+    {
+      "id": "lab",
+      "title": "Spot the injection, then lock down the tools."
+    },
+    {
+      "id": "limits",
+      "title": "What these defenses cannot solve alone."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
