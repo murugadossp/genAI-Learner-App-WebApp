@@ -46,8 +46,8 @@ const PRESETS: Preset[] = [
 const INITIAL_MATRIX: Matrix2x2 = PRESETS[0].matrix;
 const INITIAL_VECTOR = { x: 2, y: 1 };
 
-const MIN_GRID = -5;
-const MAX_GRID = 5;
+const MIN_GRID = -6;
+const MAX_GRID = 6;
 const VIEW_SIZE = 320;
 const PAD = 20;
 const SCALE = (VIEW_SIZE - PAD * 2) / (MAX_GRID - MIN_GRID);
@@ -102,9 +102,10 @@ export function MatrixLab() {
     setVec(INITIAL_VECTOR);
   };
 
-  const gridTicks = [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+  const gridTicks = [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5];
 
   // Transformed unit square corners: (0,0), (a,c), (a+b,c+d), (b,d)
+  // Because matrix entries are clamped to [-3, 3], all corners stay within [-6, 6].
   const polyPoints = [
     [0, 0],
     [matrix.a, matrix.c],
@@ -113,6 +114,15 @@ export function MatrixLab() {
   ]
     .map(([px, py]) => `${toSvgX(px)},${toSvgY(py)}`)
     .join(" ");
+
+  const det = matrix.a * matrix.d - matrix.b * matrix.c;
+  const cornersText = `(0, 0), (${matrix.a}, ${matrix.c}), (${matrix.a + matrix.b}, ${matrix.c + matrix.d}), (${matrix.b}, ${matrix.d})`;
+  const shapeSummary =
+    matrix.a === 0 && matrix.b === 0 && matrix.c === 0 && matrix.d === 0
+      ? "Unit square collapses to the single point (0, 0)."
+      : det === 0
+        ? `Unit square flattens onto a straight line through (0, 0) with corners ${cornersText}.`
+        : `Unit square maps to a parallelogram with corners ${cornersText}.`;
 
   const maxAbs = Math.max(Math.abs(outX), Math.abs(outY));
   const rayScale = maxAbs > MAX_GRID ? MAX_GRID / maxAbs : 1;
@@ -163,7 +173,7 @@ export function MatrixLab() {
               viewBox={`0 0 ${VIEW_SIZE} ${VIEW_SIZE}`}
               className={styles.svg}
               role="img"
-              aria-label={`2D coordinate grid showing original vector [${vec.x}, ${vec.y}] and transformed output vector [${outX}, ${outY}] after applying matrix [[${matrix.a}, ${matrix.b}], [${matrix.c}, ${matrix.d}]].`}
+              aria-label={`2D coordinate grid showing original vector [${vec.x}, ${vec.y}] and transformed output vector [${outX}, ${outY}] after applying matrix [[${matrix.a}, ${matrix.b}], [${matrix.c}, ${matrix.d}]]. ${shapeSummary}`}
             >
               <defs>
                 <marker
@@ -274,7 +284,7 @@ export function MatrixLab() {
 
               {/* Axis labels */}
               <text
-                x={toSvgX(4.6)}
+                x={toSvgX(5.6)}
                 y={toSvgY(0) - 6}
                 fontSize="11"
                 fill="var(--muted)"
@@ -284,7 +294,7 @@ export function MatrixLab() {
               </text>
               <text
                 x={toSvgX(0) + 6}
-                y={toSvgY(4.5)}
+                y={toSvgY(5.4)}
                 fontSize="11"
                 fill="var(--muted)"
               >
@@ -398,12 +408,13 @@ export function MatrixLab() {
             <div className={styles.calcResult}>
               Output vector: [{outX}, {outY}]
             </div>
+            <div className="micro">{shapeSummary}</div>
             {activePreset && (
               <div className="micro">{activePreset.summary}</div>
             )}
             {clipped && (
               <div className="micro">
-                Note: The arrow tip extends past the ±5 preview grid, though the
+                Note: The arrow tip extends past the ±6 preview grid, though the
                 exact coordinates [{outX}, {outY}] are shown above.
               </div>
             )}

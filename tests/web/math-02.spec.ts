@@ -98,7 +98,11 @@ for (const width of [390, 768, 1440]) {
         "#lab [role='region'][aria-label='Matrix Transformation Studio']",
       );
       await expect(lab).toBeVisible();
-      await expect(lab).toContainText("Output vector: [4, 1]");
+      const liveCalc = lab.locator("[aria-live='polite']");
+      await expect(liveCalc).toContainText("Output vector: [4, 1]");
+      await expect(liveCalc).toContainText(
+        "Unit square maps to a parallelogram",
+      );
 
       // Switch to Rotate 90° via keyboard
       const rotateBtn = lab.getByRole("button", { name: "Rotate 90°" });
@@ -137,10 +141,14 @@ for (const width of [390, 768, 1440]) {
       await expect(lab).toContainText("Output vector: [3, 1]");
       await lab.getByRole("button", { name: "Squash to x-axis" }).click();
       await expect(lab).toContainText("Output vector: [2, 0]");
+      await expect(liveCalc).toContainText(
+        "Unit square flattens onto a straight line",
+      );
 
       // Edit Row 1, Col 1 (+1 -> 2) => [4, 0]
       await lab.getByRole("button", { name: "Increase Row 1, Col 1" }).click();
       await expect(lab).toContainText("Output vector: [4, 0]");
+      await expect(liveCalc).toContainText("(2, 0)");
 
       // Final check: wrong feedback + retry + keyboard correct
       const check = page.locator("#check");

@@ -57,7 +57,7 @@ No unverified claims remain for subject-matter review.
   - **Gilbert Strang, *Introduction to Linear Algebra* (MIT 18.06):** Took the dual row-by-vector dot product and column-destination intuition. Deliberately omitted column spaces, null spaces, and Gaussian elimination as out of scope.
   - **Goodfellow, Bengio, Courville, *Deep Learning*, Ch. 2:** Took the dense-layer weight matrix `W × x` connection and explicit boundary to bias and non-linear activations. Deliberately omitted eigendecomposition, SVD, norms, and matrix calculus as out of scope.
 - **Decision — asymmetric worked matrix `[[2, 3], [1, -1]]` on `[2, 1]`:** Chosen over a symmetric matrix so transposing `W` (`[5, 5]`), swapping columns (`[8, -1]`), and summing rows without `x` (`[5, 0]`) all yield distinct wrong answers from `[7, 1]`.
-- **Decision — uniform ray scaling for out-of-bounds lab vectors:** Instead of independently clamping `x` and `y` at `±5` (which bends arrow direction), the SVG scales the drawn arrow uniformly along its ray to meet the `±5` grid border while displaying exact coordinates above.
+- **Decision — uniform ray scaling for out-of-bounds lab vectors and ±6 grid bounds:** Using a `±6` preview grid guarantees the transformed unit square (`(a + b, c + d)` for entries in `[-3, 3]`) never clips for any matrix setting. For larger output vectors `M × v`, the SVG scales the drawn arrow uniformly along its ray to meet the `±6` grid border while displaying exact coordinates and the transformed unit-square shape/corners in both the SVG `aria-label` and the live calculation panel.
 - **Departure from template:** None.
 
 ## 6. Verification evidence
@@ -124,9 +124,9 @@ Screenshots saved at: scratch folder during verification (not committed to repo)
 
 ## 7. Not tested / limitations
 
-- Manual screen-reader pass: not done (ARIA roles, `aria-describedby`, `aria-pressed`, and `aria-live="polite"` were verified via Playwright only).
+- Manual screen-reader pass: not done (ARIA `role="status"` / `aria-describedby` on quizzes, `aria-live="polite"` on the lab calculation panel, `aria-pressed` on preset buttons, and dynamic SVG `aria-label` text were verified via Playwright; local container overflow was inspected in 390/768/1440px screenshots in addition to Playwright's page-level overflow check).
 - Real-device or other-browser checks: not done (verified in headless Chromium via Playwright at 390, 768, and 1440px).
-- Known limitations of the simulation or content: `MatrixLab` is intentionally restricted to 2 × 2 integer matrices (−3 to 3) and 2D integer vectors (−2 to 2) on a ±5 preview grid (with uniform ray clipping for larger outputs) so learners can verify every calculation by hand.
+- Known limitations of the simulation or content: `MatrixLab` is intentionally restricted to 2 × 2 integer matrices (−3 to 3) and 2D integer vectors (−2 to 2) on a ±6 preview grid (keeping the entire transformed unit square in view for every matrix setting, with uniform ray clipping for larger output vectors) so learners can verify every calculation by hand.
 
 ## 8. Publication readiness
 

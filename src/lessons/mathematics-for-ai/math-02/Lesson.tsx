@@ -367,6 +367,24 @@ Output: [8, -2] (length 2)`}
         </figure>
 
         <div className={styles.callout}>
+          <div className={styles.calloutTitle}>
+            Worked dense-layer example (illustrative)
+          </div>
+          <p>
+            Reuse the <code>2 × 3</code> matrix from earlier as a layer&apos;s
+            weight matrix <code>W</code>: Neuron 1 has weights{" "}
+            <code>[1, 0, 2]</code> and Neuron 2 has weights{" "}
+            <code>[0, 1, -1]</code>. Given an input feature vector{" "}
+            <code>x = [2, 1, 3]</code>:
+          </p>
+          <div className={styles.mathBlock}>
+            {`Neuron 1 (Row 1): 1×2 + 0×1 + 2×3  =  8
+Neuron 2 (Row 2): 0×2 + 1×1 + (-1)×3 = -2
+Layer weighted sums: W × x = [8, -2]`}
+          </div>
+        </div>
+
+        <div className={styles.callout}>
           <div className={styles.calloutTitle}>What comes next in a layer</div>
           <p>
             Matrix multiplication handles the linear combination{" "}
