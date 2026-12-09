@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c12-07",
   "title": "Misuse and red-team testing",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "misuse-vs-normal",
