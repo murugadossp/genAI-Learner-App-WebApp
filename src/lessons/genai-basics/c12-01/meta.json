@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c12-01",
   "title": "Prompt injection and unsafe tool use",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "one-context",

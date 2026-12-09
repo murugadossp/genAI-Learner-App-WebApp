@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c12-03",
   "title": "Fairness and discrimination",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "neutral-data-myth",

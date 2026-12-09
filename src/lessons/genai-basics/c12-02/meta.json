@@ -2,7 +2,7 @@
   "module": "genai-basics",
   "lessonId": "c12-02",
   "title": "Privacy and sensitive data",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "prompts-not-private",
