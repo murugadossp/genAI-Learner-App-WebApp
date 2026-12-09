@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-09",
+  "title": "Capstone: design and evaluate an AI feature",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "feature-list-gap",
+      "title": "Why a feature list is not a design."
+    },
+    {
+      "id": "scope-and-safety",
+      "title": "Link user need, cost, permissions, and safety."
+    },
+    {
+      "id": "oversight-and-eval",
+      "title": "Plan human review, fallbacks, tests, and fairness."
+    },
+    {
+      "id": "lab",
+      "title": "Complete the ParcelHelp Draft capstone checklist."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
