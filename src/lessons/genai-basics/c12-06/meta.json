@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-06",
+  "title": "Explainability and transparency",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "two-questions",
+      "title": "Two different questions: one result vs. the whole system."
+    },
+    {
+      "id": "fluent-vs-faithful",
+      "title": "A fluent explanation is not always the real mechanism."
+    },
+    {
+      "id": "system-documentation",
+      "title": "Document the system with model cards and system cards."
+    },
+    {
+      "id": "lab",
+      "title": "Compare explanations, run probes, and check the cards."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
