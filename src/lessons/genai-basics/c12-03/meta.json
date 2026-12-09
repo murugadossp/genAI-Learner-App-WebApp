@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-03",
+  "title": "Fairness and discrimination",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "neutral-data-myth",
+      "title": "Why 'neutral' data still creates unfair outcomes."
+    },
+    {
+      "id": "data-and-proxies",
+      "title": "How missing data and proxy features recreate group gaps."
+    },
+    {
+      "id": "labels-and-decisions",
+      "title": "How historical labels and cutoffs shape who gets chosen."
+    },
+    {
+      "id": "lab",
+      "title": "Compare fairness measures on GrantScreen."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
