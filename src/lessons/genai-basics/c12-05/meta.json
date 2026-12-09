@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-05",
+  "title": "Misinformation and synthetic media",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "why-claims-mislead",
+      "title": "Misleading posts do not always need AI—and detectors miss both ways."
+    },
+    {
+      "id": "provenance-and-context",
+      "title": "Provenance tracks a file's history, not whether a claim is true."
+    },
+    {
+      "id": "evidence-path",
+      "title": "Follow the evidence path outside the post."
+    },
+    {
+      "id": "lab",
+      "title": "Inspect a claim and its evidence path."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
