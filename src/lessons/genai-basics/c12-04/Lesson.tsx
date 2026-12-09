@@ -126,7 +126,7 @@ export default function Lesson() {
         <figure className={styles.figure}>
           <Image
             src={inputs_and_tool_terms_img}
-            alt="Two Independent Gates Before Release: parallel tracks for Input & source license (Example: CC BY-NC 4.0, branching to Stop: no commercial reuse) and Model & service terms (Example: Research-only license, branching to Stop: excludes commercial sale). Both green pass arrows meet at Continue to remaining checks."
+            alt="Two Independent Gates Before Release: parallel gates for Input & source license (Check source reuse rights, with red branch Stop: e.g., CC BY-NC 4.0 and green branch If commercial reuse permitted) and Model & service terms (Check tool or model license, with red branch Stop: e.g., Research-only license and green branch If commercial sale allowed). Both green pass arrows meet at Continue to remaining checks."
             sizes="(min-width: 760px) 720px, 100vw"
           />
           <figcaption className="micro">
