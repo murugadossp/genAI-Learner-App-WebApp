@@ -56,14 +56,25 @@ for (const width of [390, 768, 1440])
       const lab = page.getByTestId("privacy-audit-lab");
       const feedback = lab.getByRole("status");
 
+      // Both fieldsets link to the live feedback element via aria-describedby.
+      const feedbackId = await feedback.getAttribute("id");
+      expect(feedbackId).toBeTruthy();
+      const describedByIds = await lab
+        .locator("fieldset")
+        .evaluateAll((els) =>
+          els.map((el) => el.getAttribute("aria-describedby")),
+        );
+      expect(describedByIds).toEqual([feedbackId, feedbackId]);
+
       await expect(lab).toContainText("Risks audited: 0 of 5");
 
-      // Card 1: test wrong event type, then Collect + wrong safeguard, then correct safeguard.
+      // Card 1: test wrong event type, then keyboard-activate Collect + wrong safeguard, then correct safeguard.
       await lab.getByRole("button", { name: /^Send\b/ }).click();
       await expect(feedback).toContainText("Not Send.");
 
       const collectBtn = lab.getByRole("button", { name: /^Collect\b/ });
-      await collectBtn.click();
+      await collectBtn.focus();
+      await page.keyboard.press("Enter");
       await expect(collectBtn).toHaveAttribute("aria-pressed", "true");
       await expect(feedback).toContainText("Event type Collect is right");
 
@@ -177,8 +188,10 @@ for (const width of [390, 768, 1440])
       await themeToggle.click();
       await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-      // Reset clears all lab selections and returns focus to the first tab.
-      await lab.getByRole("button", { name: "Reset audit" }).click();
+      // Reset via keyboard clears all lab selections and returns focus to the first tab.
+      const resetBtn = lab.getByRole("button", { name: "Reset audit" });
+      await resetBtn.focus();
+      await page.keyboard.press("Space");
       await expect(lab).toContainText("Risks audited: 0 of 5");
       await expect(activeTab).toBeFocused();
 
