@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-04",
+  "title": "Copyright, ownership and provenance",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "why-not-free",
+      "title": "AI output is not automatically free to use."
+    },
+    {
+      "id": "inputs-and-terms",
+      "title": "Check what went in and what the tool's terms allow."
+    },
+    {
+      "id": "ownership-and-provenance",
+      "title": "Separate permission to use from copyright and provenance."
+    },
+    {
+      "id": "lab",
+      "title": "Choose the next rights or terms check."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
