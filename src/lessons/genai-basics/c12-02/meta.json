@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-02",
+  "title": "Privacy and sensitive data",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "prompts-not-private",
+      "title": "A prompt is not a private scratchpad."
+    },
+    {
+      "id": "collect-and-send",
+      "title": "Minimize what you collect and check where it is sent."
+    },
+    {
+      "id": "store-and-expose",
+      "title": "Trace where copies are stored—and who they can expose."
+    },
+    {
+      "id": "lab",
+      "title": "Audit ClinicDesk: mark each privacy risk."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
