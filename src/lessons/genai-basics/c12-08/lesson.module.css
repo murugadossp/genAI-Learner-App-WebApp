@@ -1,0 +1,320 @@
+.figure {
+  margin: 20px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+}
+
+.exampleBox {
+  margin: 16px 0;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.exampleBox p {
+  margin: 0;
+}
+
+.exampleBox p + p {
+  margin-top: 8px;
+}
+
+.tryList {
+  margin: 12px 0 18px;
+  padding-left: 20px;
+}
+
+.tryList li + li {
+  margin-top: 6px;
+}
+
+.roleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 10px;
+  margin: 14px 0 18px;
+}
+
+.roleCard {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+}
+
+.roleCardTitle {
+  margin: 0 0 4px;
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.roleCardMeta {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.roleCard p {
+  margin: 0;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.labCard {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+}
+
+.labHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.labStatus {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+}
+
+.scenarioTabs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(165px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.scenarioBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.scenarioBtnTitle {
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+.scenarioBtnSub {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+button.scenarioBtn[aria-pressed="true"],
+button.scenarioBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+button.scenarioBtn[aria-pressed="true"] .scenarioBtnSub {
+  color: var(--on-accent);
+  opacity: 0.92;
+}
+
+.scenarioBrief {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.scenarioBrief h3 {
+  margin: 0 0 6px;
+  font-size: 1.02rem;
+}
+
+.scenarioBrief p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.scenarioBrief p + p {
+  margin-top: 8px;
+}
+
+.questionBlock {
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  margin-bottom: 12px;
+}
+
+.questionBlock fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+}
+
+.questionBlock legend {
+  font-weight: 700;
+  font-size: 0.95rem;
+  margin-bottom: 10px;
+  color: var(--ink);
+}
+
+.promptTypeBadge {
+  display: inline-block;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--accent-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.optionList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.optionBtn {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  width: 100%;
+  text-align: left;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  cursor: pointer;
+  font: inherit;
+}
+
+.optionTitle {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.optionDesc {
+  font-size: 0.84rem;
+  color: var(--muted);
+}
+
+button.optionBtn[aria-pressed="true"],
+button.optionBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+button.optionBtn[aria-pressed="true"] .optionDesc {
+  color: var(--on-accent);
+  opacity: 0.92;
+}
+
+.feedbackBox {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.feedbackCorrect {
+  border-left: 4px solid var(--green);
+}
+
+.feedbackRetry {
+  border-left: 4px solid var(--orange);
+}
+
+.disclosure {
+  margin-top: 14px;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.qaList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.qaItem {
+  padding: 14px 16px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.qaItem h3 {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+}
+
+.qaItem p {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.5;
+}
+
+.takeawayCard {
+  padding: 18px 20px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+}
+
+.takeawayCard ul {
+  margin: 10px 0 0;
+  padding-left: 20px;
+}
+
+.takeawayCard li + li {
+  margin-top: 8px;
+}
