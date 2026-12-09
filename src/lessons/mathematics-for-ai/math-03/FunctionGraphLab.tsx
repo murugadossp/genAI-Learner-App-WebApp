@@ -214,7 +214,7 @@ export function FunctionGraphLab() {
               </clipPath>
             </defs>
 
-            {/* Grid lines */}
+            {/* Grid lines and high-contrast zero axes */}
             {xTicks.map((tx) => (
               <line
                 key={`gx-${tx}`}
@@ -222,7 +222,7 @@ export function FunctionGraphLab() {
                 y1={PAD_T}
                 x2={toSvgX(tx)}
                 y2={PAD_T + PLOT_H}
-                stroke="var(--line)"
+                stroke={tx === 0 ? "var(--muted)" : "var(--line)"}
                 strokeWidth={tx === 0 ? 1.8 : 0.8}
               />
             ))}
@@ -233,7 +233,7 @@ export function FunctionGraphLab() {
                 y1={toSvgY(ty)}
                 x2={PAD_L + PLOT_W}
                 y2={toSvgY(ty)}
-                stroke="var(--line)"
+                stroke={ty === 0 ? "var(--muted)" : "var(--line)"}
                 strokeWidth={ty === 0 ? 1.8 : 0.8}
               />
             ))}
@@ -375,7 +375,9 @@ export function FunctionGraphLab() {
             <p className={styles.readoutFormula}>{formula}</p>
             <p className={styles.readoutCalc}>{calculation}</p>
             <p className={styles.readoutMeta}>
-              Point: ({x}, {y}) · y-intercept: (0, {yIntercept})
+              Point: ({x}, {y}){!probeInBounds ? " (off grid)" : ""} ·
+              y-intercept: (0, {yIntercept})
+              {!interceptInBounds ? " (off grid)" : ""}
             </p>
             <p className={styles.readoutMeta}>{shapeSummary}</p>
           </div>

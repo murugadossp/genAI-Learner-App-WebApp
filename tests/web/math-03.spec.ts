@@ -24,11 +24,22 @@ for (const width of [390, 768, 1440]) {
         "Functions and graphs / Lesson M3.1",
       );
 
-      // No horizontal overflow at this viewport
+      // No horizontal overflow at this viewport (page-level and inside every table container)
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
       expect(overflow).toBeLessThanOrEqual(1);
+      const maxTableOverflow = await page.evaluate(() => {
+        const tables = Array.from(document.querySelectorAll("article table"));
+        return Math.max(
+          0,
+          ...tables.map((t) => {
+            const wrap = t.parentElement;
+            return wrap ? wrap.scrollWidth - wrap.clientWidth : 0;
+          }),
+        );
+      });
+      expect(maxTableOverflow).toBeLessThanOrEqual(1);
 
       // Each of the four educational diagrams renders with descriptive alt text
       for (const section of [
@@ -134,6 +145,9 @@ for (const width of [390, 768, 1440]) {
       await expect(lab).toContainText("Point: (-2, 4)");
       await lab.getByLabel("Input x").fill("3");
       await expect(lab).toContainText("Point (3, 9) (off grid)");
+      await expect(lab.getByRole("status")).toContainText(
+        "Point: (3, 9) (off grid)",
+      );
       await lab.getByLabel("Input x").fill("-2");
 
       // Final check: wrong feedback + retry + correct

@@ -56,7 +56,6 @@
   vertical-align: top;
 }
 
-.dataTable th:not(:last-child),
 .dataTable td:not(:last-child) {
   white-space: nowrap;
 }
