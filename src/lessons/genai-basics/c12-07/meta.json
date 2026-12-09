@@ -1,0 +1,32 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-07",
+  "title": "Misuse and red-team testing",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "misuse-vs-normal",
+      "title": "Why normal tests miss misuse."
+    },
+    {
+      "id": "build-a-test",
+      "title": "Turning a misuse case into an adversarial test."
+    },
+    {
+      "id": "lab",
+      "title": "Design and run red-team tests."
+    },
+    {
+      "id": "read-results",
+      "title": "Why passed tests do not mean safe."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
