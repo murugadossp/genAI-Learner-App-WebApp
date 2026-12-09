@@ -1,0 +1,36 @@
+{
+  "module": "genai-basics",
+  "lessonId": "c12-08",
+  "title": "Human oversight, accountability and governance",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "shared-responsibility",
+      "title": "Why the vendor is not the only one responsible."
+    },
+    {
+      "id": "human-oversight",
+      "title": "How human oversight reduces rubber-stamping."
+    },
+    {
+      "id": "incidents-and-recourse",
+      "title": "Assigning incident owners and user recourse before launch."
+    },
+    {
+      "id": "lab",
+      "title": "Assign incident owners on ClaimFlow."
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
