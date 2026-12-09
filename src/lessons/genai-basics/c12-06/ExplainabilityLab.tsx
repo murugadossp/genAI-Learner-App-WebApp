@@ -507,17 +507,20 @@ export function ExplainabilityLab() {
                   <div className={styles.outputMeta}>
                     <strong>End-to-end RentCheck output:</strong>
                     <span
+                      data-testid="decision-badge"
                       className={`${styles.statusPill} ${statusClass(activeProbe.decision)}`}
                     >
                       {activeProbe.decision}
                     </span>
-                    {activeProbe.id !== "baseline" && (
-                      <span>
-                        {labelChanged
-                          ? `(Changed from baseline ${baselineProbe.decision})`
-                          : `(Unchanged from baseline ${baselineProbe.decision})`}
-                      </span>
-                    )}
+                    <span>
+                      {activeProbe.id === "baseline"
+                        ? "(Baseline)"
+                        : `${activeProbe.label}: ${
+                            labelChanged
+                              ? `Changed from baseline ${baselineProbe.decision}`
+                              : `Unchanged from baseline ${baselineProbe.decision}`
+                          }`}
+                    </span>
                   </div>
                   <p className={styles.rationaleText}>
                     &ldquo;{activeProbe.rationale}&rdquo;

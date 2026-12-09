@@ -198,21 +198,23 @@ button.tabBtn[aria-pressed="true"]:not(:disabled):hover {
 }
 
 .statusApprove {
-  background: var(--green);
-  color: var(--highlight-ink);
-  border-color: var(--line);
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
 }
 
 .statusReview {
-  background: var(--orange);
-  color: var(--highlight-ink);
-  border-color: var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--orange);
+  border-width: 2px;
 }
 
 .statusDecline {
   background: var(--panel);
   color: var(--ink);
   border-color: var(--ink);
+  border-width: 2px;
 }
 
 .fieldGrid {

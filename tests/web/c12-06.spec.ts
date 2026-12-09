@@ -50,15 +50,37 @@ for (const width of [390, 768, 1440])
 
       await expect(lab).toContainText("Cases solved: 0 of 4");
 
-      // Case 1 (Maya): probe job edit -> Still Decline, probe pet edit -> Flips to Approve.
-      await lab.getByRole("button", { name: "Edit job -> 5 years" }).click();
+      // Case 1 (Maya): keyboard focus + Enter on probe button -> Still Decline, then pet edit -> Approve.
+      const jobBtn = lab.getByRole("button", { name: "Edit job -> 5 years" });
+      await jobBtn.focus();
+      await expect(jobBtn).toBeFocused();
+      await page.keyboard.press("Enter");
       await expect(lab).toContainText("Unchanged from baseline Decline");
       await expect(lab).toContainText("6-month gap");
+
+      // Decline badge maintains WCAG AA contrast (>= 4.5).
+      const badge = lab.getByTestId("decision-badge");
+      const declineStyle = await badge.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bg: s.backgroundColor, color: s.color };
+      });
+      expect(
+        contrastRatio(declineStyle.color, declineStyle.bg),
+      ).toBeGreaterThanOrEqual(4.5);
 
       const petBtn = lab.getByRole("button", { name: "Edit pet -> No pets" });
       await petBtn.click();
       await expect(petBtn).toHaveAttribute("aria-pressed", "true");
       await expect(lab).toContainText("Changed from baseline Decline");
+
+      // Approve badge maintains WCAG AA contrast (>= 4.5).
+      const approveStyle = await badge.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bg: s.backgroundColor, color: s.color };
+      });
+      expect(
+        contrastRatio(approveStyle.color, approveStyle.bg),
+      ).toBeGreaterThanOrEqual(4.5);
 
       // Wrong choice then correct choice on Case 1.
       await lab
@@ -105,8 +127,15 @@ for (const width of [390, 768, 1440])
         contrastRatio(choiceStyle.color, choiceStyle.bg),
       ).toBeGreaterThanOrEqual(4.5);
 
-      // Case 2 (Jordan): probe pay stub -> Approve, select consistent conclusion.
+      // Case 2 (Jordan): verify Review badge contrast, probe pay stub -> Approve, select consistent conclusion.
       await lab.getByRole("button", { name: /2\. Jordan/ }).click();
+      const reviewStyle = await badge.evaluate((el) => {
+        const s = getComputedStyle(el);
+        return { bg: s.backgroundColor, color: s.color };
+      });
+      expect(
+        contrastRatio(reviewStyle.color, reviewStyle.bg),
+      ).toBeGreaterThanOrEqual(4.5);
       await lab
         .getByRole("button", { name: "Edit pay stub -> Attached" })
         .click();
