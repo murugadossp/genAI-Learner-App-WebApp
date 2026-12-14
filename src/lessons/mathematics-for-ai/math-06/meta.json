@@ -1,0 +1,36 @@
+{
+  "module": "mathematics-for-ai",
+  "lessonId": "math-06",
+  "title": "Statistics and sampling",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Why statistics and sampling matter"
+    },
+    {
+      "id": "population-sample",
+      "title": "Population vs. sample"
+    },
+    {
+      "id": "sampling-error",
+      "title": "Sampling error and sample size"
+    },
+    {
+      "id": "sampling-bias",
+      "title": "Sampling bias"
+    },
+    {
+      "id": "lab",
+      "title": "Sampling Lab"
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding"
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you"
+    }
+  ]
+}

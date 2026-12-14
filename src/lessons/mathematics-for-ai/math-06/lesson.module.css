@@ -1,0 +1,304 @@
+.figure {
+  margin: 24px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+}
+
+.roadmapGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 12px;
+  margin: 18px 0 24px;
+}
+
+.roadmapCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.roadmapCard strong {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--ink);
+}
+
+.roadmapCard p {
+  margin: 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+
+.exampleBox {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+
+.exampleBox p {
+  margin: 0;
+}
+
+.exampleBox p + p {
+  margin-top: 8px;
+}
+
+.everydayBox {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin: 16px 0;
+}
+
+.everydayBox p {
+  margin: 0;
+}
+
+.stepsList {
+  margin: 12px 0 20px;
+  padding-left: 20px;
+}
+
+.stepsList li {
+  margin-bottom: 6px;
+}
+
+.labCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.controlRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.controlGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.controlLabel {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  color: var(--muted);
+}
+
+.buttonGroup {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.toggleBtn {
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 500;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button.toggleBtn[aria-pressed="true"],
+button.toggleBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+  font-weight: 600;
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 16px 0 20px;
+}
+
+.plotCard {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 16px;
+  margin-bottom: 16px;
+}
+
+.plotHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.plotTrack {
+  position: relative;
+  height: 108px;
+  border-bottom: 2px solid var(--line);
+  margin: 24px 8px 10px;
+}
+
+.markerLine {
+  position: absolute;
+  top: -6px;
+  bottom: -2px;
+  width: 0;
+  border-left: 2px dashed var(--accent);
+  pointer-events: none;
+}
+
+.markerLabel {
+  position: absolute;
+  top: -22px;
+  left: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--accent);
+}
+
+.biasedMarkerLine {
+  position: absolute;
+  top: -6px;
+  bottom: -2px;
+  width: 0;
+  border-left: 2px dashed var(--muted);
+  pointer-events: none;
+}
+
+.biasedMarkerLabel {
+  position: absolute;
+  top: -22px;
+  left: -4px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--muted);
+}
+
+.statSub {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.barLayer {
+  position: absolute;
+  inset: 8px 0 0;
+}
+
+.freqBar {
+  position: absolute;
+  bottom: 0;
+  border-radius: 3px 3px 0 0;
+  background: var(--accent);
+}
+
+.freqBarLatest {
+  box-shadow: 0 0 0 2px var(--ink);
+  z-index: 2;
+}
+
+.axisLabels {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin: 0 4px;
+}
+
+.statsGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.statTile {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+}
+
+.statName {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.statValue {
+  display: block;
+  font-size: 18px;
+  font-weight: 650;
+  color: var(--ink);
+}
+
+.liveNote {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.disclosure {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.takeawayCard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin: 16px 0;
+}
+
+.takeawayCard ul {
+  margin: 10px 0 14px;
+  padding-left: 20px;
+}
+
+.takeawayCard li {
+  margin-bottom: 6px;
+}
+
+.pairLink {
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
