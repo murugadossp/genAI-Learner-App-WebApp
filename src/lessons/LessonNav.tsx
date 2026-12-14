@@ -2,6 +2,11 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import lessonNav from "../data/lesson-nav.json";
+import {
+  normalizeHref,
+  toggleLessonCompleted,
+  useLearningProgress,
+} from "../studio/progress";
 
 type NavLink = {
   href: string;
@@ -18,14 +23,41 @@ const navByPath: Record<string, LessonNavEntry> = lessonNav;
 export function LessonNav({
   chapterHref,
   chapterLabel,
+  lessonTitle,
+  lessonNumber,
+  lessonChapterLabel,
 }: {
   chapterHref: string;
   chapterLabel: string;
+  lessonTitle?: string;
+  lessonNumber?: string;
+  lessonChapterLabel?: string;
 }) {
-  const pathname = (usePathname() ?? "").replace(/\/+$/, "");
+  const pathname = normalizeHref(usePathname() ?? "");
+  const progress = useLearningProgress();
   const entry = navByPath[pathname];
   const prev = entry?.prev ?? null;
   const next = entry?.next ?? null;
+  const isLessonRoute = pathname.startsWith("/learn/");
+  const isCompleted = isLessonRoute && Boolean(progress.completed[pathname]);
+
+  const handleToggleComplete = () => {
+    if (!isLessonRoute) {
+      return;
+    }
+    toggleLessonCompleted(
+      pathname,
+      lessonTitle && lessonNumber
+        ? {
+            href: pathname,
+            title: lessonTitle,
+            number: lessonNumber,
+            chapterLabel: lessonChapterLabel ?? chapterLabel,
+            chapterHref,
+          }
+        : undefined,
+    );
+  };
 
   return (
     <nav
@@ -52,6 +84,20 @@ export function LessonNav({
         <Link className="text-link" href={chapterHref}>
           ← Back to {chapterLabel}
         </Link>
+        {isLessonRoute && (
+          <button
+            type="button"
+            className={
+              isCompleted
+                ? "lesson-complete-toggle is-completed"
+                : "lesson-complete-toggle"
+            }
+            aria-pressed={isCompleted}
+            onClick={handleToggleComplete}
+          >
+            {isCompleted ? "✓ Completed" : "Mark complete"}
+          </button>
+        )}
       </div>
     </nav>
   );

@@ -1,6 +1,7 @@
 "use client";
 import { useId, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { CHECK_CORRECT_EVENT } from "../studio/progress";
 export function Check({
   question,
   options,
@@ -51,7 +52,16 @@ export function Check({
         <button
           className="button"
           disabled={choice === null}
-          onClick={() => setChecked(true)}
+          onClick={() => {
+            setChecked(true);
+            if (choice === correct && typeof window !== "undefined") {
+              window.dispatchEvent(
+                new CustomEvent(CHECK_CORRECT_EVENT, {
+                  detail: { id, title },
+                }),
+              );
+            }
+          }}
         >
           Check answer →
         </button>

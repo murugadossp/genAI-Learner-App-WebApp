@@ -4,6 +4,7 @@ import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
 import { ResumeCard, WorkspaceNote } from "./ResumeCard";
+import { normalizeChapterHref, useLearningProgress } from "./progress";
 import {
   chapterPathCards,
   filterOptions,
@@ -15,15 +16,34 @@ import { publishedChapters } from "./publishedChapters";
 
 const paths = [...chapterPathCards(publishedChapters), ...topicPaths];
 const groups = filterOptions(paths);
+const IN_PROGRESS_FILTER = "In progress";
 
 export default function Studio() {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
-  const filtered = paths.filter(
-    (c) =>
-      matchesFilter(c, filter) &&
-      Object.values(c).join(" ").toLowerCase().includes(query.toLowerCase()),
+  const progress = useLearningProgress();
+  const exploredChapters = new Set(
+    Object.values(progress.visited).map((item) =>
+      normalizeChapterHref(item.chapterHref),
+    ),
   );
+  const hasExplored = exploredChapters.size > 0;
+  const activeFilter =
+    filter === IN_PROGRESS_FILTER && !hasExplored ? "All" : filter;
+  const visibleFilters = hasExplored
+    ? ["All", IN_PROGRESS_FILTER, ...groups]
+    : ["All", ...groups];
+
+  const filtered = paths.filter((c) => {
+    const matchesSelectedFilter =
+      activeFilter === IN_PROGRESS_FILTER
+        ? Boolean(c.href && exploredChapters.has(normalizeChapterHref(c.href)))
+        : matchesFilter(c, activeFilter);
+    return (
+      matchesSelectedFilter &&
+      Object.values(c).join(" ").toLowerCase().includes(query.toLowerCase())
+    );
+  });
   return (
     <Shell>
       <div className="container">
@@ -64,11 +84,11 @@ export default function Studio() {
               onChange={(e) => setQuery(e.target.value)}
             />
             <div className="filters" aria-label="Filter paths">
-              {["All", ...groups].map((x) => (
+              {visibleFilters.map((x) => (
                 <button
                   key={x}
-                  className={x === filter ? "active" : ""}
-                  aria-pressed={x === filter}
+                  className={x === activeFilter ? "active" : ""}
+                  aria-pressed={x === activeFilter}
                   onClick={() => setFilter(x)}
                 >
                   {x}
