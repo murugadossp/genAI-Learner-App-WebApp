@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { PathCard } from "./data";
+import { ChapterProgressBadge } from "./ResumeCard";
 export function Card({ course }: { course: PathCard }) {
   const href = course.href;
   const content = (
@@ -12,6 +13,7 @@ export function Card({ course }: { course: PathCard }) {
       </div>
       <h3>{course.title}</h3>
       <p>{course.body}</p>
+      {href && <ChapterProgressBadge href={href} />}
     </>
   );
   return href ? (

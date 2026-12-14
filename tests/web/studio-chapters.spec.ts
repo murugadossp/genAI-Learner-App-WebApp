@@ -30,15 +30,18 @@ test("the Studio has one chapter list, not a second Published chapters section",
   await expect(page.locator(".published-chapter-card")).toHaveCount(0);
 });
 
-test("all three topic placeholders show as Coming soon", async ({ page }) => {
+test("no Coming soon topic placeholders are shown on /studio", async ({
+  page,
+}) => {
   await page.goto("/studio");
-  expect(topicPaths).toHaveLength(3);
-  for (const topic of topicPaths) {
-    await expect(
-      page.locator("article.card.coming-soon", {
-        has: page.getByRole("heading", { name: topic.title }),
-      }),
-    ).toHaveCount(1);
+  expect(topicPaths).toHaveLength(0);
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
+  for (const title of [
+    "Retrieval & RAG",
+    "Agents & LangGraph",
+    "Designing AI systems",
+  ]) {
+    await expect(page.getByRole("heading", { name: title })).toHaveCount(0);
   }
 });
 
@@ -78,7 +81,28 @@ test("the Agents filter shows the published Tools and Agents chapter", async ({
   await page.goto("/studio");
   await page.getByRole("button", { name: "Agents", exact: true }).click();
   await expect(page.locator('a.card[href="/course/chapter-9"]')).toHaveCount(1);
-  await expect(page.locator("article.card.coming-soon")).toHaveCount(1);
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
+});
+
+test("the RAG and Systems filters show their published chapters", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await page.getByRole("button", { name: "RAG", exact: true }).click();
+  await expect(page.locator("a.card")).toHaveCount(1);
+  await expect(page.locator('a.card[href="/course/chapter-8"]')).toHaveCount(1);
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
+
+  await page.getByRole("button", { name: "Systems", exact: true }).click();
+  await expect(page.locator("a.card")).toHaveCount(3);
+  for (const href of [
+    "/course/chapter-10",
+    "/course/chapter-11",
+    "/course/chapter-12",
+  ]) {
+    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
+  }
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
 });
 
 test("the landing page features the Foundations, LLM and Python chapters", async ({
@@ -217,7 +241,12 @@ test("each chapter card shows its idea as a chip", async ({ page }) => {
     "/course/chapter-4": "How machines learn",
     "/course/chapter-5": "Data and evaluation",
     "/course/chapter-6": "Neural networks",
+    "/course/chapter-7": "Multimodal & alignment",
+    "/course/chapter-8": "Retrieval & grounding",
     "/course/chapter-9": "Agents and tools",
+    "/course/chapter-10": "Product & design",
+    "/course/chapter-11": "AI operations",
+    "/course/chapter-12": "Safety & governance",
     "/course/chapter-p1": "Python basics",
     "/course/mathematics-for-ai": "Applied maths",
   };
@@ -245,7 +274,7 @@ test("search still finds paths by their former meta words", async ({
   ).toBeVisible();
   await page.locator("#search").fill("tradeoffs");
   await expect(
-    page.getByRole("heading", { name: "Retrieval & RAG" }),
+    page.getByRole("heading", { name: "Retrieval and RAG Fundamentals" }),
   ).toBeVisible();
   // The keyword stays out of the visible card text.
   await expect(page.locator("a.card, article.card")).not.toContainText(

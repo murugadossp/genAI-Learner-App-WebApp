@@ -3,6 +3,7 @@ import Link from "next/link";
 import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
+import { ResumeCard, WorkspaceNote } from "./ResumeCard";
 import {
   chapterPathCards,
   filterOptions,
@@ -33,11 +34,7 @@ export default function Studio() {
             </Link>
             <Link href="#catalog">▦ &nbsp; Explore paths</Link>
             <Link href={lessonUrl}>⌁ &nbsp; Try a lab</Link>
-            <div className="sidebar-note">
-              <strong>Your next “aha” awaits.</strong>
-              <p>Small steps add up to a clearer picture.</p>
-              <span className="pill">Demo workspace</span>
-            </div>
+            <WorkspaceNote />
           </aside>
           <div>
             <div className="page-heading">
@@ -47,24 +44,7 @@ export default function Studio() {
                 Pick up an idea, or find a new one to explore.
               </p>
             </div>
-            <div className="resume">
-              <div>
-                <div className="eyebrow">Continue learning · demo progress</div>
-                <h2>
-                  One token.
-                  <br />A world of possibilities.
-                </h2>
-                <p className="muted">How a model predicts the next token</p>
-                <Link className="button" href={lessonUrl}>
-                  Continue lesson <span>→</span>
-                </Link>
-              </div>
-              <div className="resume-art" aria-hidden="true">
-                <span>The</span>
-                <span>sky</span>
-                <span className="resume-token">?</span>
-              </div>
-            </div>
+            <ResumeCard defaultHref={lessonUrl} />
             <div className="section-head" id="catalog">
               <div>
                 <div className="eyebrow">Choose your next direction</div>
@@ -96,8 +76,7 @@ export default function Studio() {
               ))}
             </div>
             <p className="micro">
-              Explore the available chapters; more learning paths are coming
-              soon.
+              Explore interactive chapters and visual labs.
             </p>
             <p className="micro" role="status">
               {filtered.length} {filtered.length === 1 ? "path" : "paths"} match

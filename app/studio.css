@@ -1394,6 +1394,17 @@ button:disabled {
 .pipeline-track{display:flex;flex-direction:column;overflow:visible;padding:.5rem 0}.pipeline-unit{display:flex;flex-direction:column;align-items:stretch}.pipeline-stage{width:100%;min-height:0;gap:.3rem}.pipeline-example{font-size:.9rem;overflow-wrap:anywhere}.pipeline-arrow{text-align:center;padding:.15rem;color:var(--muted)}.pipeline-detail{min-height:0;margin-top:.4rem}.pipeline-detail p{margin:0}
 .card.coming-soon{cursor:default}.card.coming-soon:hover{transform:none;box-shadow:none}
 .coming-soon .pill{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
+.pill.explored {
+  background: var(--green);
+  color: var(--highlight-ink);
+  border-color: transparent;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.card-progress {
+  margin-top: auto;
+  padding-top: 12px;
+}
 
 /* Lesson footer previous / next navigation */
 .lesson-footer-nav {
