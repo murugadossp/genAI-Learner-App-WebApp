@@ -1,0 +1,362 @@
+.roadmap {
+  margin: 0 0 22px;
+  padding-left: 22px;
+  display: grid;
+  gap: 8px;
+}
+
+.roadmap li {
+  line-height: 1.55;
+}
+
+.example {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.example strong {
+  display: block;
+  margin-bottom: 6px;
+}
+
+.example p:last-child {
+  margin-bottom: 0;
+}
+
+.figure {
+  margin: 22px 0;
+}
+
+.figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+}
+
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  margin: 18px 0;
+}
+
+.compareCard {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px;
+}
+
+.compareCard h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.compareCard p {
+  margin: 0 0 8px;
+}
+
+.compareCard p:last-child {
+  margin-bottom: 0;
+}
+
+.deskTable {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0;
+  font-size: 14px;
+}
+
+.deskTable th,
+.deskTable td {
+  text-align: left;
+  padding: 9px 10px;
+  border-bottom: 1px solid var(--line);
+}
+
+.deskTable th {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--muted);
+}
+
+.deskTable tfoot td {
+  font-weight: 700;
+  border-top: 2px solid var(--line);
+  border-bottom: none;
+}
+
+.quickQuestions {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  margin: 20px 0;
+}
+
+.quickQuestions h3 {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.qaList {
+  margin: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.qaList dt {
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.qaList dd {
+  margin: 0;
+  color: var(--muted);
+}
+
+.tryList {
+  margin: 14px 0 18px;
+  padding-left: 22px;
+  display: grid;
+  gap: 6px;
+}
+
+.disclosure {
+  font-size: 13px;
+  color: var(--muted);
+  border-left: 3px solid var(--line);
+  padding-left: 12px;
+  margin: 14px 0 18px;
+}
+
+/* Interactive lab */
+.lab {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.labHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.modeTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tabBtn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 8px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+}
+
+button.tabBtn[aria-pressed="true"],
+button.tabBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.resetBtn {
+  font-size: 13px;
+  font-weight: 600;
+  padding: 7px 12px;
+}
+
+.controlGroup {
+  margin-bottom: 16px;
+}
+
+.controlLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presetBtn {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+button.presetBtn[aria-pressed="true"],
+button.presetBtn[aria-pressed="true"]:not(:disabled):hover {
+  background: var(--accent) !important;
+  color: var(--on-accent) !important;
+  border-color: var(--accent) !important;
+}
+
+.barsPanel {
+  display: grid;
+  gap: 12px;
+  margin: 16px 0;
+}
+
+.barRow {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr) 52px auto;
+  align-items: center;
+  gap: 10px;
+}
+
+.barName {
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.barTrack {
+  height: 18px;
+  border-radius: 999px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.barFill {
+  height: 100%;
+  background: var(--accent);
+  border-radius: 999px;
+  transition: width 160ms ease;
+}
+
+.barValue {
+  font:
+    600 13px ui-monospace,
+    monospace;
+  text-align: right;
+}
+
+.boostBtn {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 5px 10px;
+  white-space: nowrap;
+}
+
+.boostBtn:disabled {
+  background: var(--disabled-bg);
+  color: var(--disabled-ink);
+  cursor: not-allowed;
+  opacity: 0.85;
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.metricCard {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px;
+}
+
+.metricLabel {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.metricValue {
+  font:
+    700 16px/1.3 ui-monospace,
+    monospace;
+  color: var(--ink);
+}
+
+.labNote {
+  margin: 12px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.curveWrap {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 12px;
+  margin: 14px 0;
+}
+
+.curveSvg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.takeawayBox {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+  margin-top: 16px;
+}
+
+.takeawayBox ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+  display: grid;
+  gap: 8px;
+}
+
+.takeawayBox p:last-child {
+  margin-bottom: 0;
+}
+
+@media (max-width: 640px) {
+  .compareGrid,
+  .metricsGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .barRow {
+    grid-template-columns: 74px minmax(0, 1fr) 46px auto;
+    gap: 8px;
+  }
+
+  .lab {
+    padding: 15px;
+  }
+}

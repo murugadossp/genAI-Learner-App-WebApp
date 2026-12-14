@@ -1,0 +1,32 @@
+{
+  "module": "mathematics-for-ai",
+  "lessonId": "math-05",
+  "title": "Probability distributions",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "what-is-a-distribution",
+      "title": "What a probability distribution is"
+    },
+    {
+      "id": "discrete-vs-continuous",
+      "title": "Discrete bars vs. continuous curves"
+    },
+    {
+      "id": "center-and-spread",
+      "title": "Center and spread: why the average is not enough"
+    },
+    {
+      "id": "explore-distributions",
+      "title": "Explore probability distributions"
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding"
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you"
+    }
+  ]
+}
