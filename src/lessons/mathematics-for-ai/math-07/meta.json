@@ -1,0 +1,44 @@
+{
+  "module": "mathematics-for-ai",
+  "lessonId": "math-07",
+  "title": "Information, entropy and cross-entropy",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Information, entropy and cross-entropy: Measuring surprise in AI."
+    },
+    {
+      "id": "surprise-bits",
+      "title": "Rare events carry more surprise, measured in bits."
+    },
+    {
+      "id": "entropy-average",
+      "title": "Entropy is the average surprise of a true distribution."
+    },
+    {
+      "id": "cross-entropy-mismatch",
+      "title": "Cross-entropy is the average surprise when a model predicts real outcomes."
+    },
+    {
+      "id": "next-token-loss",
+      "title": "In next-token training, cross-entropy collapses to the true token's surprise."
+    },
+    {
+      "id": "practice",
+      "title": "Practice: Compare surprise, entropy, and cross-entropy."
+    },
+    {
+      "id": "lab",
+      "title": "Explore the Surprise & Cross-Entropy Lab."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
