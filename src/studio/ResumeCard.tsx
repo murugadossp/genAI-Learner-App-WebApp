@@ -59,7 +59,7 @@ export function WorkspaceNote() {
     <div className="sidebar-note">
       <strong>Your next “aha” awaits.</strong>
       <p>Small steps add up to a clearer picture.</p>
-      <span className="pill">
+      <span className={visitedCount > 0 ? "pill explored" : "pill"}>
         {visitedCount > 0
           ? `${visitedCount} ${visitedCount === 1 ? "lesson" : "lessons"} explored`
           : "Saved on this device"}
@@ -76,5 +76,28 @@ export function ExploredBadge({ href }: { href: string }) {
     return null;
   }
 
-  return <span className="pill">Explored</span>;
+  return <span className="pill explored">Explored</span>;
+}
+
+function normalizeChapterHref(href: string): string {
+  const trimmed = href.replace(/\/+$/, "");
+  return trimmed === "/course" ? "/course/chapter-2" : trimmed;
+}
+
+export function ChapterProgressBadge({ href }: { href: string }) {
+  const progress = useLearningProgress();
+  const target = normalizeChapterHref(href);
+  const count = Object.values(progress.visited).filter(
+    (item) => normalizeChapterHref(item.chapterHref) === target,
+  ).length;
+
+  if (count === 0) {
+    return null;
+  }
+
+  return (
+    <div className="card-progress">
+      <span className="pill explored">● {count} explored</span>
+    </div>
+  );
 }

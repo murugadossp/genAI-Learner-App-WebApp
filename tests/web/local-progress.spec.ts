@@ -30,6 +30,9 @@ test("visiting a lesson updates the studio resume card and sidebar count across 
   await expect(page.locator(".sidebar-note .pill")).toHaveText(
     "1 lesson explored",
   );
+  await expect(
+    page.locator('a.card[href="/course/mathematics-for-ai"] .card-progress'),
+  ).toContainText("1 explored");
 
   await page.reload();
   await expect(
@@ -41,6 +44,9 @@ test("visiting a lesson updates the studio resume card and sidebar count across 
   await expect(page.locator(".sidebar-note .pill")).toHaveText(
     "1 lesson explored",
   );
+  await expect(
+    page.locator('a.card[href="/course/mathematics-for-ai"] .card-progress'),
+  ).toContainText("1 explored");
 });
 
 test("chapter course page marks visited lessons as Explored", async ({
