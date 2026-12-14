@@ -1,0 +1,355 @@
+.figure {
+  margin: 22px 0;
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+
+.figure figcaption {
+  margin-top: 8px;
+}
+
+.exampleBox {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 18px 0;
+}
+
+.exampleBox h3 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.exampleBox p:last-child,
+.exampleBox ul:last-child {
+  margin-bottom: 0;
+}
+
+.formulaBox {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 12px;
+  padding: 14px 18px;
+  margin: 16px 0;
+  font:
+    600 15px/1.6 ui-monospace,
+    monospace;
+  overflow-x: auto;
+}
+
+.tableWrap {
+  overflow-x: auto;
+  margin: 18px 0;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--paper);
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 10px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.dataTable th {
+  background: var(--panel);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.dataTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.numCell {
+  font-family: ui-monospace, monospace;
+  white-space: nowrap;
+}
+
+.quickQuestions {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+
+.qaCard {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 12px;
+  padding: 14px 16px;
+}
+
+.qaCard p {
+  margin: 0;
+}
+
+.qaQuestion {
+  font-weight: 600;
+  margin-bottom: 6px !important;
+}
+
+/* Interactive Lab */
+.labCard {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  overflow: hidden;
+  margin: 20px 0;
+}
+
+.labHeader {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  background: var(--panel);
+  border-bottom: 1px solid var(--line);
+}
+
+.labTitle {
+  font-weight: 600;
+  font-size: 15px;
+}
+
+.labBody {
+  padding: 18px;
+  display: grid;
+  gap: 18px;
+}
+
+.presetRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.presetBtn {
+  font-size: 13px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+button.presetBtn[aria-pressed="true"],
+button.presetBtn.presetBtnActive,
+button.presetBtn[aria-pressed="true"]:not(:disabled):hover,
+button.presetBtn.presetBtnActive:not(:disabled):hover {
+  background: var(--accent) !important;
+  border-color: var(--accent) !important;
+  color: var(--on-accent) !important;
+}
+
+.slidersGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.sliderField {
+  display: grid;
+  gap: 6px;
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+
+.sliderHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.sliderHeader label {
+  font-weight: 600;
+}
+
+.sliderValue {
+  font-family: ui-monospace, monospace;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.sliderField input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+}
+
+.boundNote {
+  font-size: 13px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+}
+
+.boundWarn {
+  border-color: var(--orange);
+  background: var(--bg);
+}
+
+.actionRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+
+.chartWrap {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg);
+  padding: 12px;
+}
+
+.chartSvg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.chartLegend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.legendItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legendLineData {
+  width: 18px;
+  height: 0;
+  border-top: 2px dashed var(--muted);
+}
+
+.legendLineTotal {
+  width: 18px;
+  height: 0;
+  border-top: 3px solid var(--accent);
+}
+
+.legendDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.metricsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.metricCard {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+}
+
+.metricLabel {
+  font-size: 12px;
+  color: var(--muted);
+  display: block;
+}
+
+.metricValue {
+  font-family: ui-monospace, monospace;
+  font-size: 16px;
+  font-weight: 600;
+  margin-top: 2px;
+  display: block;
+}
+
+.statusBox {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: 10px;
+  padding: 12px 14px;
+  background: var(--accent-soft);
+  font-size: 14px;
+}
+
+.disclosure {
+  font-size: 13px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+
+.takeawayCard {
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+
+.takeawayCard ul {
+  margin: 0 0 14px;
+  padding-left: 20px;
+}
+
+.takeawayCard li {
+  margin-bottom: 8px;
+}
+
+.takeawayLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+}
+
+.takeawayLinks a {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (max-width: 640px) {
+  .slidersGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .metricsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dataTable th,
+  .dataTable td {
+    padding: 8px 9px;
+    font-size: 13px;
+  }
+}
