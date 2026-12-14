@@ -43,4 +43,18 @@ export const chapterCopy: Record<string, ChapterOverride> = {
       "Catch parsing errors when handling structured outputs.",
     ],
   },
+  "mathematics-for-ai": {
+    icon: "∑",
+    subtitle:
+      "Make vectors, matrices, probability, and gradients tangible through visual experiments.",
+    callout:
+      "Build visual intuition for the maths behind modern AI. Each lesson pairs interactive labs with the core concepts behind embeddings, neural networks, and training.",
+    asideTitle: "Visual maths for AI",
+    outcomes: [
+      "Reason about vectors, similarity, and matrix transformations.",
+      "Read functions, derivatives, and gradients as learning updates.",
+      "Use probability distributions, sampling, and entropy to measure uncertainty.",
+      "Connect optimisation and regularisation to generalisation.",
+    ],
+  },
 };

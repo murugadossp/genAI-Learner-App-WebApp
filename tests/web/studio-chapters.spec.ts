@@ -1,24 +1,15 @@
 import { test, expect } from "@playwright/test";
-import curriculum from "../../src/data/curriculum/curriculum.json";
-import webLessons from "../../src/data/web-lessons.json";
 import {
   filterOptions,
   matchesFilter,
   topicPaths,
   type PathCard,
 } from "../../src/studio/data";
+import { publishedChapters } from "../../src/studio/publishedChapters";
 
-// Every chapter with a published lesson, computed from the same data the
-// Studio uses, so the expected list follows the curriculum.
-const publishedHrefs = curriculum.chapters
-  .filter((chapter) =>
-    chapter.lessons.some((lesson) =>
-      webLessons.some(
-        (web) => web.lessonId === lesson.slug && web.webStatus === "published",
-      ),
-    ),
-  )
-  .map((chapter) => `/course/chapter-${String(chapter.id).toLowerCase()}`);
+// Every published chapter or grouped companion module, computed from the same
+// data the Studio uses, so the expected list follows the curriculum.
+const publishedHrefs = publishedChapters.map((chapter) => chapter.href);
 
 test("every published chapter has a card in the Explore grid", async ({
   page,
@@ -39,8 +30,9 @@ test("the Studio has one chapter list, not a second Published chapters section",
   await expect(page.locator(".published-chapter-card")).toHaveCount(0);
 });
 
-test("all four topic placeholders show as Coming soon", async ({ page }) => {
+test("all three topic placeholders show as Coming soon", async ({ page }) => {
   await page.goto("/studio");
+  expect(topicPaths).toHaveLength(3);
   for (const topic of topicPaths) {
     await expect(
       page.locator("article.card.coming-soon", {
@@ -227,6 +219,7 @@ test("each chapter card shows its idea as a chip", async ({ page }) => {
     "/course/chapter-6": "Neural networks",
     "/course/chapter-9": "Agents and tools",
     "/course/chapter-p1": "Python basics",
+    "/course/mathematics-for-ai": "Applied maths",
   };
   for (const [href, chip] of Object.entries(chips)) {
     await expect(page.locator(`a.card[href="${href}"] .pill`)).toHaveText(chip);
@@ -248,7 +241,7 @@ test("search still finds paths by their former meta words", async ({
   await page.goto("/studio");
   await page.locator("#search").fill("maths");
   await expect(
-    page.getByRole("heading", { name: "Mathematics you can see" }),
+    page.getByRole("heading", { name: "Mathematics for AI" }),
   ).toBeVisible();
   await page.locator("#search").fill("tradeoffs");
   await expect(
@@ -258,4 +251,50 @@ test("search still finds paths by their former meta words", async ({
   await expect(page.locator("a.card, article.card")).not.toContainText(
     "Tradeoffs",
   );
+});
+
+test("Mathematics for AI appears as a single card and filter on /studio", async ({
+  page,
+}) => {
+  await page.goto("/studio");
+  await expect(
+    page.locator('a.card[href="/course/mathematics-for-ai"]'),
+  ).toHaveCount(1);
+  await expect(page.locator('a.card[href^="/course/chapter-m"]')).toHaveCount(
+    0,
+  );
+  await expect(
+    page.getByRole("button", { name: "mathematics-for-ai", exact: true }),
+  ).toHaveCount(0);
+  await page.getByRole("button", { name: "Mathematics", exact: true }).click();
+  await expect(page.locator("a.card")).toHaveCount(1);
+  await expect(
+    page.locator('a.card[href="/course/mathematics-for-ai"]'),
+  ).toHaveCount(1);
+  await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
+});
+
+test("/course/mathematics-for-ai lists all 8 math lessons in order", async ({
+  page,
+}) => {
+  await page.goto("/course/mathematics-for-ai");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Mathematics for AI",
+  );
+  const hrefs = await page
+    .locator("details.chapter a.lesson-row")
+    .evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  expect(hrefs).toEqual([
+    "/learn/mathematics-for-ai/math-01",
+    "/learn/mathematics-for-ai/math-02",
+    "/learn/mathematics-for-ai/math-03",
+    "/learn/mathematics-for-ai/math-04",
+    "/learn/mathematics-for-ai/math-05",
+    "/learn/mathematics-for-ai/math-06",
+    "/learn/mathematics-for-ai/math-07",
+    "/learn/mathematics-for-ai/math-08",
+  ]);
+  await expect(
+    page.getByRole("link", { name: "Start lesson →" }),
+  ).toHaveAttribute("href", "/learn/mathematics-for-ai/math-01");
 });

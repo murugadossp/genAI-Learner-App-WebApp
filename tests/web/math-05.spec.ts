@@ -15,11 +15,11 @@ for (const width of [390, 768, 1440])
       await page.goto("/learn/mathematics-for-ai/math-05");
 
       await expect(page.locator(".eyebrow").first()).toContainText(
-        "Probability distributions / Lesson 01",
+        "Mathematics for AI / Lesson 01",
       );
       await expect(
         page.getByRole("link", { name: "← Learning path" }),
-      ).toHaveAttribute("href", "/course/chapter-m5");
+      ).toHaveAttribute("href", "/course/mathematics-for-ai");
 
       // Section order matches meta.json
       const ids = await page

@@ -13,8 +13,8 @@ export default function Lesson() {
   return (
     <LessonFrame
       chapter={{
-        label: "Information, entropy and cross-entropy",
-        href: "/course/chapter-m7",
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
       }}
       number="M7.1"
       title="Information, entropy and cross-entropy"
@@ -627,10 +627,7 @@ export default function Lesson() {
           </Link>{" "}
           to see how these probability distributions drive text generation, or
           return to{" "}
-          <Link href="/course/chapter-m7">
-            Chapter M7: Information, entropy and cross-entropy
-          </Link>
-          .
+          <Link href="/course/mathematics-for-ai">Mathematics for AI</Link>.
         </p>
       </section>
     </LessonFrame>

@@ -11,7 +11,10 @@ import styles from "./lesson.module.css";
 export default function Lesson() {
   return (
     <LessonFrame
-      chapter={{ label: "Statistics and sampling", href: "/course/chapter-m6" }}
+      chapter={{
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
+      }}
       number="M6.1"
       title="Statistics and sampling"
       lead="See how numbers from a small sample estimate a whole group, why more random draws narrow chance spread, and why more data cannot fix a skewed selection method."

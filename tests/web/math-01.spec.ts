@@ -62,11 +62,11 @@ for (const width of [390, 768, 1440])
         await page.goto("/learn/mathematics-for-ai/math-01");
 
         await expect(page.locator(".eyebrow").first()).toContainText(
-          "Vectors and similarity / Lesson 01",
+          "Mathematics for AI / Lesson 01",
         );
         await expect(
           page.getByRole("link", { name: "← Learning path" }),
-        ).toHaveAttribute("href", "/course/chapter-m1");
+        ).toHaveAttribute("href", "/course/mathematics-for-ai");
 
         const ids = await page
           .locator("article section[id]")

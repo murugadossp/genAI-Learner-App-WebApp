@@ -4,8 +4,12 @@ import Shell from "./Shell";
 import curriculum from "../data/curriculum/curriculum.json";
 const availableLessons: { module: string; lessonId: string }[] = webLessons;
 export type ChapterCopy = {
-  chapterId: number | string;
+  chapterId?: number | string;
   module?: string;
+  title?: string;
+  lessons?: { slug: string; title: string }[];
+  sectionLabel?: string;
+  summaryTitle?: string;
   icon?: string;
   eyebrow: string;
   subtitle: string;
@@ -15,16 +19,24 @@ export type ChapterCopy = {
   startHref: string;
 };
 export default function ChapterCourse({ copy }: { copy: ChapterCopy }) {
-  const chapter = curriculum.chapters.find(
-    (chapter) => chapter.id === copy.chapterId,
-  )!;
+  const chapter =
+    copy.chapterId !== undefined
+      ? curriculum.chapters.find((item) => item.id === copy.chapterId)
+      : undefined;
+  const title = copy.title ?? chapter?.title ?? "";
+  const lessons = copy.lessons ?? chapter?.lessons ?? [];
+  const summaryTitle =
+    copy.summaryTitle ??
+    (copy.chapterId !== undefined
+      ? `${String(copy.chapterId).padStart(2, "0")} \u00a0 ${title}`
+      : title);
   const moduleKey = copy.module ?? "genai-basics";
   return (
     <Shell>
       <div className="container">
         <div className="page-heading">
           <div className="eyebrow">{copy.eyebrow}</div>
-          <h1>{chapter.title}</h1>
+          <h1>{title}</h1>
           <p className="muted">{copy.subtitle}</p>
         </div>
         <div className="course-layout">
@@ -32,11 +44,13 @@ export default function ChapterCourse({ copy }: { copy: ChapterCopy }) {
             <div className="callout">{copy.callout}</div>
             <div className="section-head course-section-head">
               <h2 className="course-section-title">Your learning path</h2>
-              <span className="micro">Chapter preview</span>
+              <span className="micro">
+                {copy.sectionLabel ?? "Chapter preview"}
+              </span>
             </div>
             <details className="chapter" open>
-              <summary>{`${String(copy.chapterId).padStart(2, "0")} \u00a0 ${chapter.title}`}</summary>
-              {chapter.lessons.map((lesson) =>
+              <summary>{summaryTitle}</summary>
+              {lessons.map((lesson) =>
                 availableLessons.some(
                   (item) =>
                     item.module === moduleKey && item.lessonId === lesson.slug,

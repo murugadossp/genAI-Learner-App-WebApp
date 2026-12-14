@@ -13,8 +13,8 @@ export default function Lesson() {
   return (
     <LessonFrame
       chapter={{
-        label: "Optimisation and regularisation",
-        href: "/course/chapter-m8",
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
       }}
       number="M8.1"
       title="Optimisation and regularisation"
@@ -544,7 +544,9 @@ export default function Lesson() {
             <Link href="/learn/genai-basics/c5-07">
               Paired lesson: 5.7 Overfitting and underfitting →
             </Link>
-            <Link href="/course/chapter-m8">Back to Chapter M8 contents</Link>
+            <Link href="/course/mathematics-for-ai">
+              Back to Mathematics for AI
+            </Link>
           </div>
         </div>
       </section>

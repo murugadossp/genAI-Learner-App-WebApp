@@ -15,8 +15,8 @@ export default function Math04Lesson() {
       title="Derivatives and gradients"
       lead="An error score tells a model how wrong it is, not which way to move. Derivatives and gradients measure the slope so learning updates know which way lowers error."
       chapter={{
-        label: "Derivatives and gradients",
-        href: "/course/chapter-m4",
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
       }}
     >
       <section id="roadmap">
@@ -492,7 +492,9 @@ export default function Math04Lesson() {
             <Link href="/learn/genai-basics/c6-03">
               Paired AI lesson: 6.3 Gradient descent →
             </Link>
-            <Link href="/course/chapter-m4">Back to Chapter M4</Link>
+            <Link href="/course/mathematics-for-ai">
+              Back to Mathematics for AI
+            </Link>
           </div>
         </div>
       </section>
