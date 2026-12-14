@@ -44,7 +44,7 @@ for (const width of [390, 768, 1440]) {
       ).toEqual(meta.sections.map((s) => s.id));
 
       await expect(page.locator(".eyebrow").first()).toContainText(
-        "Derivatives and gradients / Lesson M4.1",
+        "Mathematics for AI / Lesson M4.1",
       );
 
       // No horizontal overflow at this viewport
@@ -252,7 +252,7 @@ for (const width of [390, 768, 1440]) {
         page.locator('#takeaway a[href="/learn/genai-basics/c6-03"]'),
       ).toBeVisible();
       await expect(
-        page.locator('#takeaway a[href="/course/chapter-m4"]'),
+        page.locator('#takeaway a[href="/course/mathematics-for-ai"]'),
       ).toBeVisible();
     });
   }

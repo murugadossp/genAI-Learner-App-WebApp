@@ -13,8 +13,8 @@ export default function Lesson() {
     <LessonFrame
       number="01"
       chapter={{
-        label: "Probability distributions",
-        href: "/course/chapter-m5",
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
       }}
       title="Probability distributions"
       lead="A single guess or average hides how uncertain a situation is. A probability distribution maps out every possible outcome and shows how probability is shared across all of them."

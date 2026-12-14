@@ -1,11 +1,13 @@
 import ChapterCourse, { type ChapterCopy } from "./ChapterCourse";
 import curriculum from "../data/curriculum/curriculum.json";
+import moduleRegistry from "../data/curriculum/module_registry.json";
 import webLessons from "../data/web-lessons.json";
 import { chapterCopy } from "./chapterCopy";
 
 const moduleLabels: Record<string, string> = {
   "genai-basics": "GenAI Basics",
   "python-for-ai": "Python for AI",
+  "mathematics-for-ai": "Mathematics for AI",
 };
 const moduleLabel = (key: string) =>
   moduleLabels[key] ??
@@ -14,20 +16,77 @@ const moduleLabel = (key: string) =>
     .map((word) => word[0].toUpperCase() + word.slice(1))
     .join(" ");
 
-// One course page for any chapter. Copy comes from chapterCopy.ts when a
-// chapter has hand-written text, otherwise from the curriculum itself.
+type CurriculumLesson = {
+  slug: string;
+  title: string;
+  learner_summary?: string;
+};
+
+// One course page for any chapter or multi-chapter companion module. Copy comes
+// from chapterCopy.ts when an entry has hand-written text, otherwise from the
+// curriculum itself.
 export function buildChapterCopy({
   chapterId,
   module,
 }: {
-  chapterId: number | string;
+  chapterId?: number | string;
   module: string;
 }): ChapterCopy {
+  if (chapterId === undefined) {
+    const mod = moduleRegistry.modules.find((item) => item.key === module);
+    const pattern = mod ? new RegExp(mod.slugPattern) : null;
+    const moduleLessons: CurriculumLesson[] = curriculum.chapters.flatMap(
+      (chapter) =>
+        chapter.lessons.filter((lesson) =>
+          pattern
+            ? pattern.test(lesson.slug)
+            : webLessons.some(
+                (item) =>
+                  item.module === module && item.lessonId === lesson.slug,
+              ),
+        ),
+    );
+    const available = moduleLessons.filter((lesson) =>
+      webLessons.some(
+        (item) => item.module === module && item.lessonId === lesson.slug,
+      ),
+    );
+    const firstPublished = available.find((lesson) =>
+      webLessons.some(
+        (item) =>
+          item.module === module &&
+          item.lessonId === lesson.slug &&
+          item.webStatus === "published",
+      ),
+    );
+    const title = moduleLabel(module);
+    const override = chapterCopy[module] ?? {};
+    return {
+      module,
+      title,
+      lessons: moduleLessons,
+      sectionLabel: "Course preview",
+      summaryTitle: title,
+      icon: override.icon,
+      eyebrow: `${title} / Companion module`,
+      subtitle: override.subtitle ?? title,
+      callout: override.callout ?? title,
+      asideTitle: override.asideTitle ?? title,
+      outcomes:
+        override.outcomes ??
+        available
+          .slice(0, 4)
+          .map((lesson) => lesson.learner_summary ?? lesson.title),
+      startHref: firstPublished
+        ? `/learn/${module}/${firstPublished.slug}`
+        : "/",
+    };
+  }
   const chapter: {
     id: number | string;
     title: string;
     purpose?: string;
-    lessons: { slug: string; title: string; learner_summary?: string }[];
+    lessons: CurriculumLesson[];
   } = curriculum.chapters.find(
     (item) => String(item.id) === String(chapterId),
   )!;
@@ -68,7 +127,7 @@ export default function ChapterPage({
   chapterId,
   module,
 }: {
-  chapterId: number | string;
+  chapterId?: number | string;
   module: string;
 }) {
   return <ChapterCourse copy={buildChapterCopy({ chapterId, module })} />;

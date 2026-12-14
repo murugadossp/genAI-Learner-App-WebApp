@@ -59,6 +59,14 @@ const pathCopy: Record<string, Partial<PathCard>> = {
     level: "Python basics",
     body: "Work with data, write useful functions, and build your programming foundations.",
   },
+  "mathematics-for-ai": {
+    title: "Mathematics for AI",
+    keywords: "Visual intuition · Applied maths",
+    group: "Mathematics",
+    icon: "∑",
+    level: "Applied maths",
+    body: "Make vectors, matrices, probability, and gradients tangible through visual experiments.",
+  },
 };
 
 // Display label for a curriculum module. Modules without an entry show their
@@ -70,6 +78,7 @@ export function moduleLabel(module: string): string {
 export const moduleLabels: Record<string, string> = {
   "genai-basics": "GenAI basics",
   "python-for-ai": "Python",
+  "mathematics-for-ai": "Mathematics",
 };
 
 // One Explore card per published chapter, linked to its course page.
@@ -109,14 +118,6 @@ export function filterOptions(cards: PathCard[]): string[] {
 // Topic collections without a published chapter yet. They stay unlinked
 // with their "Coming soon" label.
 export const topicPaths: PathCard[] = [
-  {
-    title: "Mathematics you can see",
-    keywords: "Visual intuition · Applied maths",
-    group: "Mathematics",
-    icon: "∑",
-    level: "Foundations",
-    body: "Make vectors, probability, and gradients tangible through visual experiments.",
-  },
   {
     title: "Retrieval & RAG",
     keywords: "System diagrams · Tradeoffs",

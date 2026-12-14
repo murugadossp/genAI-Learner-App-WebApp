@@ -21,7 +21,7 @@ for (const width of [390, 768, 1440]) {
           .evaluateAll((els) => els.map((el) => el.id)),
       ).toEqual(meta.sections.map((s) => s.id));
       await expect(page.locator(".eyebrow").first()).toContainText(
-        "Information, entropy and cross-entropy / Lesson M7.1",
+        "Mathematics for AI / Lesson M7.1",
       );
 
       // No horizontal overflow at page level or inside any table wrapper

@@ -11,8 +11,8 @@ export default function Lesson() {
   return (
     <LessonFrame
       chapter={{
-        label: "Matrices and transformations",
-        href: "/course/chapter-m2",
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
       }}
       number="M2.1"
       title="Matrices and transformations"

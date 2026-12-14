@@ -14,7 +14,10 @@ export default function Lesson() {
       number="01"
       title="Vectors and similarity"
       lead="AI models compare items by turning them into lists of numbers called vectors. Here is how length, dot product, cosine similarity, and Euclidean distance work—and why they can rank the same candidates differently."
-      chapter={{ label: "Vectors and similarity", href: "/course/chapter-m1" }}
+      chapter={{
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
+      }}
     >
       <section id="vectors">
         <div className="eyebrow">01 · Vector basics</div>

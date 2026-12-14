@@ -58,4 +58,12 @@ test("buildChapterCopy builds curriculum-driven copy for default and other modul
   expect(pythonChapter.eyebrow).toBe("Python for AI / Chapter P1");
   expect(pythonChapter.icon).toBe("{ }");
   expect(pythonChapter.startHref).toBe("/learn/python-for-ai/p1-01");
+
+  const mathCourse = buildChapterCopy({
+    module: "mathematics-for-ai",
+  });
+  expect(mathCourse.title).toBe("Mathematics for AI");
+  expect(mathCourse.icon).toBe("∑");
+  expect(mathCourse.lessons).toHaveLength(8);
+  expect(mathCourse.startHref).toBe("/learn/mathematics-for-ai/math-01");
 });

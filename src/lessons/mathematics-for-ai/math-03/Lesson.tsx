@@ -12,7 +12,10 @@ import styles from "./lesson.module.css";
 export default function Lesson() {
   return (
     <LessonFrame
-      chapter={{ label: "Functions and graphs", href: "/course/chapter-m3" }}
+      chapter={{
+        label: "Mathematics for AI",
+        href: "/course/mathematics-for-ai",
+      }}
       number="M3.1"
       title="Functions and graphs"
       lead="Learn how a mathematical rule turns an input into an output, how a graph displays those pairs as points, how two numbers tilt and shift a straight line, and why AI models also use bent curves."
@@ -553,8 +556,11 @@ export default function Lesson() {
             <Link className="button small" href="/learn/genai-basics/c6-01">
               Pair with Lesson 6.1: Neurons, weights and biases →
             </Link>
-            <Link className="button small secondary" href="/course/chapter-m3">
-              Back to Chapter M3
+            <Link
+              className="button small secondary"
+              href="/course/mathematics-for-ai"
+            >
+              Back to Mathematics for AI
             </Link>
           </div>
         </div>

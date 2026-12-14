@@ -24,7 +24,7 @@ if (existsSync(root))
 const courseRoot = "app/course";
 if (existsSync(courseRoot))
   for (const dir of readdirSync(courseRoot, { withFileTypes: true }).filter(
-    (x) => x.isDirectory() && x.name.startsWith("chapter-"),
+    (x) => x.isDirectory(),
   )) {
     const path = `${courseRoot}/${dir.name}/page.tsx`;
     if (existsSync(path) && readFileSync(path, "utf8").startsWith(marker))
@@ -44,13 +44,16 @@ const routes = [
     true,
     'import Course from "../../src/studio/Course";\nexport default function Page(){return <Course />}\n',
   ],
-  // One course page per chapter that has web lessons. Public once the chapter
-  // has a published lesson; the page itself is built from the curriculum.
+  // One course page per chapter (or multi-chapter companion module) that has
+  // web lessons. Public once it has a published lesson; the page itself is
+  // built from the curriculum.
   ...chapterRoutes().map((chapter) => [
     chapter.path,
     "../../../src/studio/ChapterPage",
     chapter.published,
-    `import ChapterPage from "../../../src/studio/ChapterPage";\nexport default function Page(){return <ChapterPage chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} />}\n`,
+    chapter.id === chapter.module
+      ? `import ChapterPage from "../../../src/studio/ChapterPage";\nexport default function Page(){return <ChapterPage module=${JSON.stringify(chapter.module)} />}\n`
+      : `import ChapterPage from "../../../src/studio/ChapterPage";\nexport default function Page(){return <ChapterPage chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} />}\n`,
   ]),
   ...lessons().map((meta) => [
     `app/learn/${meta.module}/${meta.lessonId}/page.tsx`,
