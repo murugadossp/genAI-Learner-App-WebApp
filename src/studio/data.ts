@@ -20,20 +20,64 @@ export type PathCard = {
 // chapter gets its card from the curriculum (title, purpose, lesson count).
 const pathCopy: Record<string, Partial<PathCard>> = {
   "3": {
+    group: "LLMs",
+    icon: "⌘",
     level: "Prompting with AI",
+    keywords: "Prompt engineering · Structured outputs · Iteration",
   },
   "4": {
+    group: "Foundations",
+    icon: "⟐",
     level: "How machines learn",
+    keywords: "Supervised · Unsupervised · Reinforcement learning",
   },
   "5": {
+    group: "Foundations",
+    icon: "⊞",
     level: "Data and evaluation",
+    keywords: "Metrics · Overfitting · Precision and recall",
   },
   "6": {
+    group: "LLMs",
+    icon: "◈",
     level: "Neural networks",
+    keywords: "Transformers · Attention · Backpropagation · Embeddings",
+  },
+  "7": {
+    group: "LLMs",
+    icon: "◩",
+    level: "Multimodal & alignment",
+    keywords: "Diffusion · Fine-tuning · Alignment · Interpretability",
+  },
+  "8": {
+    group: "RAG",
+    icon: "⌕",
+    level: "Retrieval & grounding",
+    keywords: "Vector search · Chunking · Reranking · Tradeoffs",
   },
   "9": {
     group: "Agents",
+    icon: "⋈",
     level: "Agents and tools",
+    keywords: "Tool calling · Agent loops · Workflows · Guardrails",
+  },
+  "10": {
+    group: "Systems",
+    icon: "▧",
+    level: "Product & design",
+    keywords: "Architecture · Baselines · Success criteria",
+  },
+  "11": {
+    group: "Systems",
+    icon: "⛭",
+    level: "AI operations",
+    keywords: "Latency · Cost · Routing · Monitoring · Rollback",
+  },
+  "12": {
+    group: "Systems",
+    icon: "⛨",
+    level: "Safety & governance",
+    keywords: "Prompt injection · Privacy · Fairness · Governance",
   },
   "1": {
     title: "AI foundations",
@@ -115,34 +159,10 @@ export function filterOptions(cards: PathCard[]): string[] {
   return [...new Set(labels)];
 }
 
-// Topic collections without a published chapter yet. They stay unlinked
-// with their "Coming soon" label.
-export const topicPaths: PathCard[] = [
-  {
-    title: "Retrieval & RAG",
-    keywords: "System diagrams · Tradeoffs",
-    group: "RAG",
-    icon: "⌕",
-    level: "Build on basics",
-    body: "Connect models to useful information. Explore retrieval, grounding, and evaluation.",
-  },
-  {
-    title: "Agents & LangGraph",
-    keywords: "Workflow labs · Case studies",
-    group: "Agents",
-    icon: "⋈",
-    level: "Intermediate",
-    body: "Explore tools, state, orchestration, and resilient multi-agent workflows.",
-  },
-  {
-    title: "Designing AI systems",
-    keywords: "Architecture · Real-world reasoning",
-    group: "Systems",
-    icon: "▧",
-    level: "Engineering",
-    body: "Connect architecture, evaluation, operations, and responsible AI decisions.",
-  },
-];
+// Topic collections without a published chapter yet. Currently empty because
+// RAG, Agents, and Systems all have published chapters; keep this export so
+// future "Coming soon" paths can be re-enabled cleanly.
+export const topicPaths: PathCard[] = [];
 
 // The three cards the landing page features, when they are published.
 export const featuredChapterHrefs = [

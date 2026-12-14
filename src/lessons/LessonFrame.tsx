@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Shell from "../studio/Shell";
 import { LessonNav } from "./LessonNav";
+import { LessonVisitTracker } from "./LessonVisitTracker";
 export function LessonFrame({
   number,
   title,
@@ -66,5 +67,17 @@ export function LessonFrame({
       </article>
     </div>
   );
-  return embedded ? body : <Shell>{body}</Shell>;
+  return embedded ? (
+    body
+  ) : (
+    <Shell>
+      <LessonVisitTracker
+        title={title}
+        number={number}
+        chapterLabel={activeChapter.label}
+        chapterHref={activeChapter.href}
+      />
+      {body}
+    </Shell>
+  );
 }

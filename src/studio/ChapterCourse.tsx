@@ -1,6 +1,7 @@
 import Link from "next/link";
 import webLessons from "../data/web-lessons.json";
 import Shell from "./Shell";
+import { ExploredBadge } from "./ResumeCard";
 import curriculum from "../data/curriculum/curriculum.json";
 const availableLessons: { module: string; lessonId: string }[] = webLessons;
 export type ChapterCopy = {
@@ -62,6 +63,9 @@ export default function ChapterCourse({ copy }: { copy: ChapterCopy }) {
                   >
                     <span>◉</span>
                     <span>{lesson.title}</span>
+                    <ExploredBadge
+                      href={`/learn/${moduleKey}/${lesson.slug}`}
+                    />
                     <span className="duration">Open lesson →</span>
                   </Link>
                 ) : (
