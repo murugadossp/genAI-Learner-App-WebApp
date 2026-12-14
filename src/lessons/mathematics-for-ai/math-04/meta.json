@@ -1,0 +1,40 @@
+{
+  "module": "mathematics-for-ai",
+  "lessonId": "math-04",
+  "title": "Derivatives and gradients",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Derivatives and gradients: Measuring slope to steer learning."
+    },
+    {
+      "id": "derivative",
+      "title": "A derivative measures the local slope of a curve."
+    },
+    {
+      "id": "partial",
+      "title": "A partial derivative changes one input at a time."
+    },
+    {
+      "id": "gradient",
+      "title": "Where the gradient is nonzero, it points steepest uphill — so updates go the opposite way."
+    },
+    {
+      "id": "practice",
+      "title": "Practice: Read a gradient and pick the downhill update."
+    },
+    {
+      "id": "lab",
+      "title": "Try the Slope & Gradient Lab."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
