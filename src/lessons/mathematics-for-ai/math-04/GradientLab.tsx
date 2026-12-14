@@ -230,7 +230,7 @@ export function GradientLab() {
                 markerHeight="6"
                 orient="auto-start-reverse"
               >
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--orange)" />
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--uphill-arrow)" />
               </marker>
             </defs>
 
@@ -330,8 +330,8 @@ export function GradientLab() {
                   rx={r * scaleX}
                   ry={r * scaleY}
                   fill="none"
-                  stroke="var(--line)"
-                  strokeWidth="1.2"
+                  stroke="var(--contour-ring)"
+                  strokeWidth="1.4"
                 />
               ))}
 
@@ -376,7 +376,7 @@ export function GradientLab() {
                   y1={py}
                   x2={toSvgX(upTargetW)}
                   y2={toSvgY(upTargetB)}
-                  stroke="var(--orange)"
+                  stroke="var(--uphill-arrow)"
                   strokeWidth="2.6"
                   markerEnd="url(#math04-arrow-up)"
                 />
@@ -414,7 +414,7 @@ export function GradientLab() {
             <span className={styles.legendItem}>
               <span
                 className={styles.legendSwatch}
-                style={{ background: "var(--orange)" }}
+                style={{ background: "var(--uphill-arrow)" }}
               />
               Uphill step (+0.1 · ∇E)
             </span>
@@ -513,8 +513,9 @@ export function GradientLab() {
         <span className={styles.mathExpr}>(3, 2)</span>, a fixed step multiplier
         of <span className={styles.mathExpr}>0.1</span>, sliders stepped at{" "}
         <span className={styles.mathExpr}>0.01</span>, and full internal
-        coordinate precision (readouts are rounded to two decimal places). Large
-        AI models can have millions or billions of parameters, non-convex error
+        coordinate precision (readouts are rounded to two decimal places, with
+        tiny nonzero partial derivatives shown to four decimal places). Large AI
+        models can have millions or billions of parameters, non-convex error
         surfaces with saddle points and local valleys, and adaptive step sizes.
       </p>
     </div>

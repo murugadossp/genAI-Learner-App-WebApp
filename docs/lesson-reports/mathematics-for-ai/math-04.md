@@ -34,7 +34,7 @@
   1. `#derivative` quick check (correct index `1`): value vs slope at `w = 3` (`E(3) = 1`, `E'(3) = 0`). Option 0 explains confusing slope with error value; option 2 explains that moving away from the flat bottom raises error.
   2. `#practice` (correct index `0`): picking `-∇E(4, 1) = [-2, +2]` given `∂E/∂w = +2`, `∂E/∂b = -2`. Option 1 explains `[+2, -2]` is `+∇E` (uphill); option 2 explains flipping `-2` gives `+2`; option 3 explains the two partial derivatives act on separate settings and do not cancel to `[0, 0]`.
   3. `#check` final check (correct index `2`): on a separate hypothetical smooth error surface with `E = 4.5` and `∇E = [0, 0]`, the slope is zero at that point so a plain gradient-descent step makes no change even though `E = 4.5`. Option 0 explains height vs slope; option 1 explains zero gradient can be a local min, local max, or saddle point; option 3 explains `4.5` is a scalar height, not a direction or step size.
-- **Shared code touched:** none. `LessonFrame`, `Check`, and `src/studio/*` were not modified; existing lessons render and pass unchanged (`758 passed`).
+- **Shared code touched:** none. `LessonFrame`, `Check`, and `src/studio/*` were not modified; existing lessons render and pass unchanged (`777 passed` in CI on updated `main`).
 
 ## 4. Truth and fidelity log
 
@@ -58,7 +58,7 @@ No unverified claims remain.
   - *Khan Academy* (Multivariable Calculus — Partial Derivatives & Gradient Vector): took axis-aligned slicing for partial derivatives and packaging them into the gradient vector; deliberately omitted the formal directional-derivative `∇f · u = ||∇f|| cos(θ)` proof to keep beginner cognitive load manageable.
 - **Nonzero minimum (`+ 1`):** Added `+ 1` to `E(w)` and `E(w, b)` so the minimum sits at `E = 1` instead of `0`, directly reinforcing that zero slope (`E'(3) = 0`, `∇E(3, 2) = [0, 0]`) does not mean zero error.
 - **Slider increment (`0.01`) vs plan (`0.2`):** Switched lab sliders from `0.2` to `0.01` and preserved full floating-point coordinate precision in state so repeated downhill steps (e.g., `(1.72, 2.64)` or near-minimum `(3.01, 2)`) never snap off-grid or stall prematurely. Disclosed in `#lab`.
-- **Non-blocking P3 note kept:** In Gate 2 Round 3, Codex noted that the `#lab` disclosure mentions readouts rounded to two decimal places while tiny nonzero partial derivatives (`0 < |n| < 0.005`) format to four decimal places so they remain distinguishable from `0.00`. Left as a minor non-blocking detail.
+- **Precision disclosure:** Updated `#lab` disclosure to state that readouts round to two decimal places while tiny nonzero partial derivatives (`0 < |n| < 0.005`) show four decimal places so they remain distinguishable from `0.00`.
 
 ## 6. Verification evidence
 
@@ -68,7 +68,7 @@ No unverified claims remain.
 | --- | --- | --- |
 | `npm run format:check` | pass | All matched files pass Prettier check |
 | `npm run typecheck` | pass | `check-curriculum.mjs` + `tsc --noEmit` clean |
-| `TEST_PORT=3102 npm test` | pass | `test:mockup`: 9/9 passed; `build`: 131/131 routes; `test:web`: 758 passed (including 6 new tests in `tests/web/math-04.spec.ts`); `test:production`: passed |
+| `TEST_PORT=3102 npm test` | pass | `test:mockup`: 9/9 passed; `build`: 137/137 routes on updated `main`; `test:web`: 777 passed in CI (including 6 new tests in `tests/web/math-04.spec.ts`, re-verified locally after Gate 3 fixes); `test:production`: passed |
 | `npm run test:production` | pass | Included in `npm test`: `/learn/mathematics-for-ai/math-04` returns 404 and `/course/chapter-m4` returns 404 (draft); all published lessons return 200 |
 | CI run | see PR description | Recorded in the PR description after push |
 

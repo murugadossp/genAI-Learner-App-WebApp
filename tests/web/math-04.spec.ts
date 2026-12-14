@@ -183,17 +183,44 @@ for (const width of [390, 768, 1440]) {
         .click();
       await expect(lab.getByRole("status")).toContainText("stayed at");
 
-      // Switch to Practice point (4, 1) and verify theme toggle keeps lab state
+      // Verify contour ring and uphill arrow graphical contrast >= 3:1 against plot paper
+      const graphColors = await lab.evaluate((el) => {
+        const ring = el.querySelector("svg ellipse");
+        const paper = el.querySelector("svg rect");
+        const uphill = el.querySelector(
+          'svg line[marker-end="url(#math04-arrow-up)"]',
+        );
+        return {
+          paperBg: paper ? getComputedStyle(paper).fill : "",
+          ringStroke: ring ? getComputedStyle(ring).stroke : "",
+          uphillStroke: uphill ? getComputedStyle(uphill).stroke : "",
+        };
+      });
+      expect(
+        contrastRatio(graphColors.ringStroke, graphColors.paperBg),
+      ).toBeGreaterThanOrEqual(3.0);
+      expect(
+        contrastRatio(graphColors.uphillStroke, graphColors.paperBg),
+      ).toBeGreaterThanOrEqual(3.0);
+
+      // Switch to Practice point (4, 1) and verify theme toggle keeps lab & quiz state
       await lab.getByRole("button", { name: "(4, 1) Practice point" }).click();
       await expect(lab).toContainText("[+2.00, -2.00]");
-      const themeToggle = page
-        .locator("header button")
-        .filter({ hasText: /theme|dark|light/i })
-        .first();
-      if ((await themeToggle.count()) > 0) {
-        await themeToggle.click();
-        await expect(lab).toContainText("[+2.00, -2.00]");
-      }
+      const themeToggle = page.getByRole("button", {
+        name: "Switch color theme",
+      });
+      await expect(themeToggle).toBeVisible();
+      const beforeTheme = await page.evaluate(
+        () => document.documentElement.dataset.theme,
+      );
+      await themeToggle.click();
+      const afterTheme = await page.evaluate(
+        () => document.documentElement.dataset.theme,
+      );
+      expect(afterTheme).not.toBe(beforeTheme);
+      await expect(lab).toContainText("[+2.00, -2.00]");
+      await expect(practice.getByRole("status")).toContainText("Correct");
+      await expect(q1.getByRole("status")).toContainText("Correct");
 
       // Final knowledge check in #check
       const finalCheck = page.locator("#check");

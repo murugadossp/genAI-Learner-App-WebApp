@@ -141,11 +141,25 @@
 
 /* Interactive Lab */
 .labCard {
+  --contour-ring: #788276;
+  --uphill-arrow: #c2410c;
   background: var(--paper);
   border: 1px solid var(--line);
   border-radius: var(--radius);
   padding: 20px;
   margin: 18px 0;
+}
+
+:global(html[data-theme="dark"]) .labCard {
+  --contour-ring: #8d9b8c;
+  --uphill-arrow: #fb923c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .labCard {
+    --contour-ring: #8d9b8c;
+    --uphill-arrow: #fb923c;
+  }
 }
 
 .labHeader {
