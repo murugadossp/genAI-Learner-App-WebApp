@@ -2,9 +2,12 @@
   "module": "mathematics-for-ai",
   "lessonId": "math-01",
   "title": "Vectors and similarity",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
-    { "id": "vectors", "title": "Vectors have direction and length." },
+    {
+      "id": "vectors",
+      "title": "Vectors have direction and length."
+    },
     {
       "id": "dot-cosine",
       "title": "Dot product mixes alignment and length; cosine isolates direction."
@@ -13,8 +16,17 @@
       "id": "distance-norm",
       "title": "Euclidean distance and unit-length normalization."
     },
-    { "id": "lab", "title": "Explore vectors and similarity." },
-    { "id": "check", "title": "Check your understanding." },
-    { "id": "takeaway", "title": "Take this with you." }
+    {
+      "id": "lab",
+      "title": "Explore vectors and similarity."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
   ]
 }

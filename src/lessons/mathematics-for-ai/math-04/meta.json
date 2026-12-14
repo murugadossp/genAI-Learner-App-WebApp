@@ -2,7 +2,7 @@
   "module": "mathematics-for-ai",
   "lessonId": "math-04",
   "title": "Derivatives and gradients",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
     {
       "id": "roadmap",
