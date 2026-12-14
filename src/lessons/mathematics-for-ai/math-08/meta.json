@@ -1,0 +1,44 @@
+{
+  "module": "mathematics-for-ai",
+  "lessonId": "math-08",
+  "title": "Optimisation and regularisation",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "Optimisation and regularisation: Two dials that guide training."
+    },
+    {
+      "id": "optimisation-step",
+      "title": "Optimisation steps downhill; learning rate sets the stride."
+    },
+    {
+      "id": "regularisation-penalty",
+      "title": "Regularisation adds a cost for large weights."
+    },
+    {
+      "id": "l2-and-weight-decay",
+      "title": "L2 regularisation shrinks big weights smoothly toward zero."
+    },
+    {
+      "id": "tuning-generalisation",
+      "title": "Validation error guides both dials — and when to stop."
+    },
+    {
+      "id": "practice",
+      "title": "Practice: Diagnose the training update."
+    },
+    {
+      "id": "lab",
+      "title": "Explore the Optimisation and Regularisation Lab."
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding."
+    },
+    {
+      "id": "takeaway",
+      "title": "Take this with you."
+    }
+  ]
+}
