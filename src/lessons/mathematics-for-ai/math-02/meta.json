@@ -2,14 +2,35 @@
   "module": "mathematics-for-ai",
   "lessonId": "math-02",
   "title": "Matrices and transformations",
-  "webStatus": "draft",
+  "webStatus": "published",
   "sections": [
-    { "id": "overview", "title": "What a matrix is" },
-    { "id": "multiply", "title": "How a matrix multiplies a vector" },
-    { "id": "transform", "title": "Matrices as geometric transformations" },
-    { "id": "lab", "title": "Matrix Transformation Studio" },
-    { "id": "ai-layers", "title": "How dense AI layers use matrices" },
-    { "id": "check", "title": "Check your understanding" },
-    { "id": "takeaway", "title": "Key takeaway" }
+    {
+      "id": "overview",
+      "title": "What a matrix is"
+    },
+    {
+      "id": "multiply",
+      "title": "How a matrix multiplies a vector"
+    },
+    {
+      "id": "transform",
+      "title": "Matrices as geometric transformations"
+    },
+    {
+      "id": "lab",
+      "title": "Matrix Transformation Studio"
+    },
+    {
+      "id": "ai-layers",
+      "title": "How dense AI layers use matrices"
+    },
+    {
+      "id": "check",
+      "title": "Check your understanding"
+    },
+    {
+      "id": "takeaway",
+      "title": "Key takeaway"
+    }
   ]
 }
