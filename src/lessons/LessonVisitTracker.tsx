@@ -1,7 +1,11 @@
 "use client";
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { recordLessonVisit } from "../studio/progress";
+import {
+  CHECK_CORRECT_EVENT,
+  markLessonCompleted,
+  recordLessonVisit,
+} from "../studio/progress";
 
 export function LessonVisitTracker({
   title,
@@ -20,13 +24,22 @@ export function LessonVisitTracker({
     if (!pathname?.startsWith("/learn/")) {
       return;
     }
-    recordLessonVisit({
+    const lesson = {
       href: pathname,
       title,
       number,
       chapterLabel,
       chapterHref,
-    });
+    };
+    recordLessonVisit(lesson);
+
+    const onCheckCorrect = () => {
+      markLessonCompleted(pathname, lesson);
+    };
+    window.addEventListener(CHECK_CORRECT_EVENT, onCheckCorrect);
+    return () => {
+      window.removeEventListener(CHECK_CORRECT_EVENT, onCheckCorrect);
+    };
   }, [pathname, title, number, chapterLabel, chapterHref]);
 
   return null;

@@ -4,7 +4,61 @@ import { useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
 import { firstLessonUrl, type PathCard } from "./data";
-export default function Landing({ featured }: { featured: PathCard[] }) {
+
+export type CurriculumTrack = {
+  id: string;
+  label: string;
+  title: string;
+  description: string;
+  pathCount: number;
+  lessonCount: number;
+  href: string;
+};
+
+export type LandingStats = {
+  totalPaths: number;
+  totalLessons: number;
+  tracks: CurriculumTrack[];
+};
+
+const featuredLabs = [
+  {
+    href: "/learn/genai-basics/c2-02",
+    topic: "How GenAI Works",
+    title: "One token at a time",
+    description:
+      "Step through the generation loop and watch next-token probabilities shift as context grows.",
+  },
+  {
+    href: "/learn/genai-basics/c8-01",
+    topic: "Retrieval & RAG",
+    title: "Why models need external knowledge",
+    description:
+      "Compare unaided answers with grounded retrieval to see how context eliminates guesswork.",
+  },
+  {
+    href: "/learn/genai-basics/c9-01",
+    topic: "Tools & Agents",
+    title: "Tool calling and structured actions",
+    description:
+      "Trace how a model selects a tool, passes structured inputs, and uses the result to continue.",
+  },
+  {
+    href: "/learn/mathematics-for-ai/math-01",
+    topic: "Mathematics for AI",
+    title: "Vectors and similarity",
+    description:
+      "Move vectors in 2D space to build geometric intuition for cosine similarity and embeddings.",
+  },
+];
+
+export default function Landing({
+  featured,
+  stats,
+}: {
+  featured: PathCard[];
+  stats: LandingStats;
+}) {
   const [word, setWord] = useState(0);
   const words = ["blue", "clear", "dark", "overcast"];
   return (
@@ -35,13 +89,14 @@ export default function Landing({ featured }: { featured: PathCard[] }) {
               </Link>
             </div>
             <div className="micro">
-              For curious minds and builders. No AI background needed.
+              {stats.totalPaths} learning paths · {stats.totalLessons}{" "}
+              interactive lessons · No AI background needed.
             </div>
           </div>
           <div className="hero-art">
             <div className="art-top">
               <span>THE IDEA, MADE VISIBLE</span>
-              <span className="live-dot">● INTERACTIVE PREVIEW</span>
+              <span className="live-dot">● LIVE EXPERIMENT</span>
             </div>
             <div className="diagram">
               <div className="diagram-box">
@@ -72,7 +127,10 @@ export default function Landing({ featured }: { featured: PathCard[] }) {
             </div>
             <div className="art-bottom">
               <span>Change the prediction. Notice the idea.</span>
-              <button onClick={() => setWord((word + 1) % words.length)}>
+              <button
+                type="button"
+                onClick={() => setWord((word + 1) % words.length)}
+              >
                 Try another ↻
               </button>
             </div>
@@ -90,11 +148,46 @@ export default function Landing({ featured }: { featured: PathCard[] }) {
             <strong>03 /</strong> Put it into practice
           </span>
         </div>
-        <section className="section">
+        <section className="section" aria-labelledby="curriculum-overview">
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Complete curriculum</div>
+              <h2 id="curriculum-overview">
+                {stats.totalPaths} paths. {stats.totalLessons} interactive
+                lessons.
+              </h2>
+            </div>
+            <Link className="text-link" href="/studio">
+              Browse all {stats.totalPaths} paths ↗
+            </Link>
+          </div>
+          <div className="curriculum-grid">
+            {stats.tracks.map((track) => (
+              <Link className="track-card" href={track.href} key={track.id}>
+                <div className="track-card-meta">
+                  <span className="eyebrow">{track.label}</span>
+                  <span className="pill">{track.lessonCount} lessons</span>
+                </div>
+                <h3>{track.title}</h3>
+                <p>{track.description}</p>
+                <div className="track-card-foot">
+                  <span>
+                    {track.pathCount} {track.pathCount === 1 ? "path" : "paths"}
+                  </span>
+                  <span className="track-card-cta">Explore →</span>
+                </div>
+              </Link>
+            ))}
+          </div>
+        </section>
+        <section
+          className="section section-flush"
+          aria-labelledby="starting-points"
+        >
           <div className="section-head">
             <div>
               <div className="eyebrow">A connected curriculum</div>
-              <h2>Big ideas. Clear starting points.</h2>
+              <h2 id="starting-points">Big ideas. Clear starting points.</h2>
             </div>
             <Link className="text-link" href="/studio">
               Explore all paths ↗
@@ -103,6 +196,33 @@ export default function Landing({ featured }: { featured: PathCard[] }) {
           <div className="grid">
             {featured.map((c) => (
               <Card key={c.title} course={c} />
+            ))}
+          </div>
+        </section>
+        <section
+          className="section section-flush"
+          aria-labelledby="featured-labs"
+        >
+          <div className="section-head">
+            <div>
+              <div className="eyebrow">Hands-on experiments</div>
+              <h2 id="featured-labs">Jump straight into an interactive lab.</h2>
+            </div>
+            <Link className="text-link" href="/studio#catalog">
+              Open full catalog ↗
+            </Link>
+          </div>
+          <div className="labs-grid">
+            {featuredLabs.map((lab) => (
+              <Link className="lab-preview-card" href={lab.href} key={lab.href}>
+                <div className="lab-preview-head">
+                  <span className="pill">{lab.topic}</span>
+                  <span className="lab-preview-tag">Interactive lab</span>
+                </div>
+                <h3>{lab.title}</h3>
+                <p>{lab.description}</p>
+                <span className="lab-preview-cta">Open lab →</span>
+              </Link>
             ))}
           </div>
         </section>
@@ -121,12 +241,20 @@ export default function Landing({ featured }: { featured: PathCard[] }) {
                 Go deeper than a definition. Every learning experience connects
                 an explanation to something you can inspect and try.
               </p>
-              <Link
-                className="button secondary inverse-button"
-                href={firstLessonUrl}
-              >
-                Step inside a lesson ↗
-              </Link>
+              <div className="dark-panel-actions">
+                <Link
+                  className="button secondary inverse-button"
+                  href={firstLessonUrl}
+                >
+                  Step inside a lesson ↗
+                </Link>
+                <Link
+                  className="button secondary inverse-button"
+                  href="/studio"
+                >
+                  Open the studio →
+                </Link>
+              </div>
             </div>
             <div className="steps">
               {[

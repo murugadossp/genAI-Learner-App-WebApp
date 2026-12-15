@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 
 const STORAGE_KEY = "genai-learner-progress-v1";
 const PROGRESS_EVENT = "genai-learner-progress-change";
+export const CHECK_CORRECT_EVENT = "genai-learner-check-correct";
 
 export type VisitedLesson = {
   href: string;
@@ -16,15 +17,22 @@ export type VisitedLesson = {
 export type LearningProgress = {
   lastLesson: VisitedLesson | null;
   visited: Record<string, VisitedLesson>;
+  completed: Record<string, number>;
 };
 
 const EMPTY_PROGRESS: LearningProgress = {
   lastLesson: null,
   visited: {},
+  completed: {},
 };
 
-function normalizeHref(href: string): string {
+export function normalizeHref(href: string): string {
   return href.replace(/\/+$/, "");
+}
+
+export function normalizeChapterHref(href: string): string {
+  const trimmed = normalizeHref(href);
+  return trimmed === "/course" ? "/course/chapter-2" : trimmed;
 }
 
 function isVisitedLesson(value: unknown): value is VisitedLesson {
@@ -69,15 +77,36 @@ export function readProgress(): LearningProgress {
         }
       }
     }
+    const completed: Record<string, number> = {};
+    if (data.completed && typeof data.completed === "object") {
+      for (const [key, value] of Object.entries(
+        data.completed as Record<string, unknown>,
+      )) {
+        if (typeof value === "number" && Number.isFinite(value)) {
+          completed[normalizeHref(key)] = value;
+        }
+      }
+    }
     const lastLesson = isVisitedLesson(data.lastLesson)
       ? {
           ...data.lastLesson,
           href: normalizeHref(data.lastLesson.href),
         }
       : null;
-    return { lastLesson, visited };
+    return { lastLesson, visited, completed };
   } catch {
     return EMPTY_PROGRESS;
+  }
+}
+
+function writeProgress(next: LearningProgress): void {
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.dispatchEvent(new Event(PROGRESS_EVENT));
+    } catch {
+      // Ignore storage quota or private browsing restrictions.
+    }
   }
 }
 
@@ -97,16 +126,82 @@ export function recordLessonVisit(
       ...current.visited,
       [normalizedHref]: entry,
     },
+    completed: current.completed,
   };
+  writeProgress(next);
+  return next;
+}
+
+export function markLessonCompleted(
+  href: string,
+  lesson?: Omit<VisitedLesson, "visitedAt">,
+): LearningProgress {
+  const normalizedHref = normalizeHref(href);
+  const now = Date.now();
+  const current = readProgress();
+  const visited = { ...current.visited };
+  let lastLesson = current.lastLesson;
+
+  if (!visited[normalizedHref] && lesson) {
+    const entry: VisitedLesson = {
+      ...lesson,
+      href: normalizedHref,
+      visitedAt: now,
+    };
+    visited[normalizedHref] = entry;
+    lastLesson = lastLesson ?? entry;
+  }
+
+  const next: LearningProgress = {
+    lastLesson,
+    visited,
+    completed: {
+      ...current.completed,
+      [normalizedHref]: current.completed[normalizedHref] ?? now,
+    },
+  };
+  writeProgress(next);
+  return next;
+}
+
+export function unmarkLessonCompleted(href: string): LearningProgress {
+  const normalizedHref = normalizeHref(href);
+  const current = readProgress();
+  if (!(normalizedHref in current.completed)) {
+    return current;
+  }
+  const completed = { ...current.completed };
+  delete completed[normalizedHref];
+  const next: LearningProgress = {
+    ...current,
+    completed,
+  };
+  writeProgress(next);
+  return next;
+}
+
+export function toggleLessonCompleted(
+  href: string,
+  lesson?: Omit<VisitedLesson, "visitedAt">,
+): LearningProgress {
+  const normalizedHref = normalizeHref(href);
+  const current = readProgress();
+  if (normalizedHref in current.completed) {
+    return unmarkLessonCompleted(normalizedHref);
+  }
+  return markLessonCompleted(normalizedHref, lesson);
+}
+
+export function resetProgress(): LearningProgress {
   if (typeof window !== "undefined") {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+      window.localStorage.removeItem(STORAGE_KEY);
       window.dispatchEvent(new Event(PROGRESS_EVENT));
     } catch {
       // Ignore storage quota or private browsing restrictions.
     }
   }
-  return next;
+  return EMPTY_PROGRESS;
 }
 
 export function useLearningProgress(): LearningProgress {

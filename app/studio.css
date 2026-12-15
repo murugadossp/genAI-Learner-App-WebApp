@@ -186,25 +186,26 @@ h3 {
 }
 .hero-art {
   position: relative;
-  background: #e9eddf;
-  border: 1px solid #d5dccb;
+  background: var(--panel);
+  border: 1px solid var(--line);
   border-radius: 22px;
   padding: 26px;
   transform: rotate(1deg);
-  box-shadow: 0 20px 55px #2027200c;
-  color: #202720;
+  box-shadow: 0 20px 55px rgba(0, 0, 0, 0.08);
+  color: var(--ink);
 }
 .art-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 12px;
   font:
     11px ui-monospace,
     monospace;
   letter-spacing: 1px;
 }
 .live-dot {
-  color: #426342;
+  color: var(--accent);
 }
 .diagram {
   padding: 30px 0 20px;
@@ -214,49 +215,52 @@ h3 {
   gap: 8px;
 }
 .diagram-box {
-  background: #fbfcf6;
-  border: 1px solid #cbd2c1;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 10px;
   padding: 15px;
   font:
     12px ui-monospace,
     monospace;
+  color: var(--ink);
 }
 .diagram-box.model {
-  background: #283a30;
-  color: #e6f0db;
+  background: var(--dark);
+  border-color: var(--inverse-border);
+  color: var(--inverse-ink);
   text-align: center;
   padding: 25px 10px;
 }
 .nodes {
   font-size: 27px;
   letter-spacing: 6px;
-  color: #c4dd92;
+  color: var(--inverse-muted);
 }
 .token-output {
-  background: #fff;
-  border: 1px solid #d5dccb;
+  background: var(--paper);
+  border: 1px solid var(--line);
   border-radius: 12px;
   padding: 20px;
 }
 .token-output p {
-  color: #202720;
+  color: var(--ink);
   font-size: 22px;
   font-weight: 500;
   line-height: 1.5;
   margin-bottom: 15px;
 }
 .token {
-  background: #e9edff;
-  border-bottom: 2px solid #7186f2;
+  background: var(--accent-soft);
+  border-bottom: 2px solid var(--accent);
   padding: 4px 7px;
   border-radius: 4px;
-  color: #304fe8;
+  color: var(--accent);
 }
 .art-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   margin-top: 20px;
   font-size: 12px;
 }
@@ -274,8 +278,9 @@ h3 {
   position: absolute;
   right: -15px;
   bottom: -17px;
-  background: #f7d394;
-  border: 1px solid #e6bd77;
+  background: var(--orange);
+  border: 1px solid var(--line);
+  color: var(--highlight-ink);
   padding: 10px 20px;
   border-radius: 7px;
   font-size: 12px;
@@ -1395,6 +1400,13 @@ button:disabled {
 .card.coming-soon{cursor:default}.card.coming-soon:hover{transform:none;box-shadow:none}
 .coming-soon .pill{background:var(--panel);color:var(--muted);border:1px solid var(--line)}
 .pill.explored {
+  background: var(--panel);
+  color: var(--ink);
+  border-color: var(--line);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.pill.completed {
   background: var(--green);
   color: var(--highlight-ink);
   border-color: transparent;
@@ -1402,8 +1414,82 @@ button:disabled {
   white-space: nowrap;
 }
 .card-progress {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
   margin-top: auto;
   padding-top: 12px;
+}
+.sidebar-progress-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.sidebar-reset {
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.reset-progress-trigger {
+  font-size: 11px;
+  padding: 5px 9px;
+  color: var(--muted);
+  border-color: var(--line);
+  background: transparent;
+}
+.reset-progress-trigger:hover {
+  color: var(--ink);
+}
+.reset-confirm-label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.reset-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.reset-confirm-btn,
+.reset-cancel-btn {
+  font-size: 11px;
+  padding: 5px 9px;
+}
+.reset-confirm-btn {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+  font-weight: 600;
+}
+.reset-confirm-btn:not(:disabled):hover {
+  background: var(--ink);
+  filter: opacity(0.88);
+}
+.lesson-complete-toggle {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 7px 13px;
+  border-radius: 30px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  transition:
+    border-color 0.15s,
+    background-color 0.15s,
+    color 0.15s;
+}
+.lesson-complete-toggle:hover {
+  border-color: var(--accent);
+}
+.lesson-complete-toggle.is-completed {
+  background: var(--green);
+  color: var(--highlight-ink);
+  border-color: transparent;
+}
+.lesson-complete-toggle.is-completed:not(:disabled):hover {
+  background: var(--green);
+  filter: brightness(0.95);
 }
 
 /* Lesson footer previous / next navigation */
@@ -1482,5 +1568,98 @@ button:disabled {
     grid-column: auto;
     text-align: left;
     align-items: flex-start;
+  }
+}
+
+/* Landing page curriculum overview and featured interactive labs */
+.curriculum-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.track-card,
+.lab-preview-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: var(--radius);
+  padding: 22px;
+  transition:
+    transform 0.15s,
+    border-color 0.15s;
+}
+.track-card:hover,
+.lab-preview-card:hover {
+  border-color: var(--accent);
+  transform: translateY(-3px);
+}
+.track-card h3,
+.lab-preview-card h3 {
+  margin: 4px 0 0;
+}
+.track-card p,
+.lab-preview-card p {
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+.track-card-meta,
+.lab-preview-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.track-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.track-card-cta,
+.lab-preview-cta {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 600;
+}
+.labs-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+}
+.lab-preview-tag {
+  font:
+    600 11px/1.4 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--accent);
+}
+.lab-preview-cta {
+  margin-top: auto;
+  padding-top: 8px;
+}
+.dark-panel-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (max-width: 1000px) {
+  .curriculum-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 760px) {
+  .curriculum-grid,
+  .labs-grid {
+    grid-template-columns: 1fr;
   }
 }

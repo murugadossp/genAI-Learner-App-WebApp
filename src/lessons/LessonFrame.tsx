@@ -62,6 +62,9 @@ export function LessonFrame({
           <LessonNav
             chapterHref={activeChapter.href}
             chapterLabel={backLabel}
+            lessonTitle={title}
+            lessonNumber={number}
+            lessonChapterLabel={activeChapter.label}
           />
         )}
       </article>
