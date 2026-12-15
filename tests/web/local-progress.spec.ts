@@ -1,4 +1,14 @@
-import { test, expect } from "@playwright/test";
+import { test, expect, type Page } from "@playwright/test";
+
+async function waitForLessonVisitRecorded(page: Page, href: string) {
+  await expect
+    .poll(() =>
+      page.evaluate(
+        () => localStorage.getItem("genai-learner-progress-v1") ?? "",
+      ),
+    )
+    .toContain(href);
+}
 
 test("first-time visitor on /studio sees recommended starting point without demo copy", async ({
   page,
@@ -23,6 +33,7 @@ test("visiting a lesson updates the studio resume card and sidebar count across 
   await expect(
     page.getByRole("heading", { level: 1, name: "Vectors and similarity" }),
   ).toBeVisible();
+  await waitForLessonVisitRecorded(page, "/learn/mathematics-for-ai/math-01");
 
   await page.goto("/studio");
   const resume = page.locator(".resume");
@@ -62,6 +73,7 @@ test("chapter course page marks visited lessons as Explored", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "Vectors and similarity" }),
   ).toBeVisible();
+  await waitForLessonVisitRecorded(page, "/learn/mathematics-for-ai/math-01");
 
   await page.goto("/course/mathematics-for-ai");
   const math01Row = page.locator(
@@ -89,6 +101,7 @@ test("answering a knowledge check correctly marks the lesson completed and disti
   // Visit a second lesson without completing it.
   await page.goto("/learn/mathematics-for-ai/math-02");
   await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
+  await waitForLessonVisitRecorded(page, "/learn/mathematics-for-ai/math-02");
 
   await page.goto("/course/mathematics-for-ai");
   const math01Row = page.locator(
@@ -150,6 +163,7 @@ test("Studio In progress filter narrows to explored paths and reset progress sup
   await expect(
     page.getByRole("heading", { level: 1, name: "Vectors and similarity" }),
   ).toBeVisible();
+  await waitForLessonVisitRecorded(page, "/learn/mathematics-for-ai/math-01");
 
   await page.goto("/studio");
   const inProgressBtn = page.getByRole("button", {
