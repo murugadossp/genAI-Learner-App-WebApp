@@ -1,0 +1,44 @@
+{
+  "module": "rag-advanced",
+  "lessonId": "ra-14",
+  "title": "Metadata filtering",
+  "webStatus": "draft",
+  "sections": [
+    {
+      "id": "roadmap",
+      "title": "What you will learn"
+    },
+    {
+      "id": "structured-predicates",
+      "title": "Structured metadata predicates"
+    },
+    {
+      "id": "pre-vs-post",
+      "title": "Pre-filtering vs post-filtering"
+    },
+    {
+      "id": "selectivity-and-hybrid",
+      "title": "Selectivity and hybrid retrieval"
+    },
+    {
+      "id": "explore",
+      "title": "Try it: Metadata filter & execution planner"
+    },
+    {
+      "id": "quick-questions",
+      "title": "Quick questions"
+    },
+    {
+      "id": "check-execution",
+      "title": "Check: Pre-filtering vs post-filtering"
+    },
+    {
+      "id": "check-selectivity",
+      "title": "Check: Selectivity and access control"
+    },
+    {
+      "id": "takeaway",
+      "title": "Key takeaway"
+    }
+  ]
+}
