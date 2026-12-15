@@ -1,0 +1,323 @@
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 7px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 13px;
+  line-height: 1;
+  white-space: nowrap;
+  transition:
+    border-color 0.15s,
+    background-color 0.15s;
+}
+
+.trigger:hover {
+  border-color: var(--accent);
+  background: var(--panel);
+}
+
+.triggerIcon {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.triggerLabel {
+  color: var(--muted);
+}
+
+.triggerKbd {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: var(--bg);
+  color: var(--muted);
+  font:
+    600 11px/1.2 ui-monospace,
+    monospace;
+}
+
+.dialog {
+  width: min(640px, calc(100vw - 24px));
+  max-width: none;
+  max-height: min(76vh, 560px);
+  margin: clamp(16px, 8vh, 88px) auto auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 64px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(3px);
+}
+
+.surface {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: min(76vh, 560px);
+}
+
+.inputRow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.searchIcon {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+
+.input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.4;
+  padding: 2px 0;
+}
+
+.input::placeholder {
+  color: var(--muted);
+}
+
+.input:focus {
+  outline: none;
+}
+
+.input:focus-visible {
+  outline: none;
+}
+
+.inputRow:focus-within {
+  box-shadow: inset 0 -2px 0 var(--accent);
+}
+
+.clearBtn {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.2;
+}
+
+.clearBtn:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.closeBtn {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  color: var(--muted);
+  font:
+    600 11px/1.2 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+}
+
+.closeBtn:hover {
+  color: var(--ink);
+  background: var(--panel);
+}
+
+.results {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 8px;
+  margin: 0;
+  list-style: none;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition:
+    background-color 0.1s,
+    border-color 0.1s;
+}
+
+.option:hover {
+  background: var(--panel);
+}
+
+.optionActive,
+.optionActive:hover {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+
+.optionMain {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.optionEyebrow {
+  font:
+    600 11px/1.35 ui-monospace,
+    monospace;
+  text-transform: uppercase;
+  letter-spacing: 0.9px;
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.optionActive .optionEyebrow {
+  color: var(--ink);
+}
+
+.optionTitle {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.optionMeta {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.badge {
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--muted);
+  font:
+    600 11px/1.2 ui-monospace,
+    monospace;
+}
+
+.optionActive .badge {
+  border-color: var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.enterHint {
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.empty {
+  padding: 32px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px;
+  border-top: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.hints {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.hint kbd {
+  padding: 1px 5px;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--paper);
+  color: var(--ink);
+  font:
+    600 11px/1.2 ui-monospace,
+    monospace;
+}
+
+@media (max-width: 760px) {
+  .trigger {
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 10px;
+    background: transparent;
+  }
+
+  .triggerIcon {
+    color: var(--ink);
+  }
+
+  .triggerLabel,
+  .triggerKbd {
+    display: none;
+  }
+
+  .hints {
+    display: none;
+  }
+}

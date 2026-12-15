@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { ThemeToggle } from "../components/ThemeToggle";
 import { MobileNav, type NavLink } from "./MobileNav";
+import { QuickJump } from "./QuickJump";
+import { quickJumpItems } from "./searchIndex";
 // /studio is a design preview and is not served in production.
 const production =
   process.env.VERCEL_ENV === "production" ||
@@ -32,6 +34,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           ))}
         </nav>
         <div className="header-actions">
+          <QuickJump items={quickJumpItems} />
           <ThemeToggle />
           {!production && (
             <Link className="button small" href="/studio">
