@@ -16,7 +16,14 @@ function Figure({
   return (
     <figure className={styles.figure}>
       {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img src={src} alt={alt} width={1200} height={800} loading="lazy" />
+      <img
+        src={src}
+        alt={alt}
+        width={1200}
+        height={800}
+        loading="lazy"
+        decoding="async"
+      />
       <figcaption>{caption}</figcaption>
     </figure>
   );
