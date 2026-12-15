@@ -262,9 +262,9 @@ export function TypeLab() {
       </div>
 
       <div className={styles.presetGroup}>
-        <label className={styles.tagLabel} id="preset-label">
+        <span className={styles.tagLabel} id="preset-label">
           Choose a parameter to inspect:
-        </label>
+        </span>
         <div
           className={styles.presetButtons}
           role="group"
@@ -374,6 +374,7 @@ export function TypeLab() {
               className={`${styles.resultBox} ${opResult.isError ? styles.resultBoxError : styles.resultBoxSuccess}`}
               role="status"
               aria-live="polite"
+              aria-atomic="true"
             >
               <code className={styles.resultCode}>{opResult.code}</code>
               <p className={styles.resultDesc}>{opResult.desc}</p>
@@ -384,7 +385,7 @@ export function TypeLab() {
 
       <div className={styles.resetRow}>
         <button type="button" className={styles.resetBtn} onClick={handleReset}>
-          ↺ Reset Sandbox
+          <span aria-hidden="true">↺</span> Reset Sandbox
         </button>
       </div>
     </div>

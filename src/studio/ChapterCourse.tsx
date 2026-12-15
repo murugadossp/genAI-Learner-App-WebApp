@@ -61,7 +61,7 @@ export default function ChapterCourse({ copy }: { copy: ChapterCopy }) {
                     href={`/learn/${moduleKey}/${lesson.slug}`}
                     key={lesson.slug}
                   >
-                    <span>◉</span>
+                    <span aria-hidden="true">◉</span>
                     <span>{lesson.title}</span>
                     <ExploredBadge
                       href={`/learn/${moduleKey}/${lesson.slug}`}
@@ -70,7 +70,7 @@ export default function ChapterCourse({ copy }: { copy: ChapterCopy }) {
                   </Link>
                 ) : (
                   <div className="lesson-row" key={lesson.slug}>
-                    <span>○</span>
+                    <span aria-hidden="true">○</span>
                     <span>{lesson.title}</span>
                     <span className="duration">Not yet available on web</span>
                   </div>
@@ -82,11 +82,11 @@ export default function ChapterCourse({ copy }: { copy: ChapterCopy }) {
               lessons are authored independently of mobile.
             </p>
           </div>
-          <aside className="card aside-card">
+          <aside className="card aside-card" aria-label="Chapter outcomes">
             <span className="course-icon" aria-hidden="true">
               {copy.icon ?? "▥"}
             </span>
-            <h3 className="aside-title">{copy.asideTitle}</h3>
+            <h2 className="aside-title">{copy.asideTitle}</h2>
             <p>By the end, you should be able to:</p>
             <ul>
               {copy.outcomes.map((outcome) => (

@@ -56,10 +56,14 @@ export default function Studio() {
         <div className="workspace">
           <aside className="sidebar" aria-label="Studio navigation">
             <Link className="active" href="/studio">
-              ◫ &nbsp; My learning
+              <span aria-hidden="true">◫</span> &nbsp; My learning
             </Link>
-            <Link href="#catalog">▦ &nbsp; Explore paths</Link>
-            <Link href={lessonUrl}>⌁ &nbsp; Try a lab</Link>
+            <Link href="#catalog">
+              <span aria-hidden="true">▦</span> &nbsp; Explore paths
+            </Link>
+            <Link href={lessonUrl}>
+              <span aria-hidden="true">⌁</span> &nbsp; Try a lab
+            </Link>
             <WorkspaceNote />
           </aside>
           <div>
@@ -89,7 +93,7 @@ export default function Studio() {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
             />
-            <div className="filters" aria-label="Filter paths">
+            <div className="filters" role="group" aria-label="Filter paths">
               {visibleFilters.map((x) => (
                 <button
                   key={x}

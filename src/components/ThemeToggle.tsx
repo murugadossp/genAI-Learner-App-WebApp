@@ -1,5 +1,5 @@
 "use client";
-export function ThemeToggle({ label = "◐" }: { label?: string }) {
+export function ThemeToggle({ label }: { label?: string }) {
   function toggle() {
     const root = document.documentElement;
     const current =
@@ -11,9 +11,11 @@ export function ThemeToggle({ label = "◐" }: { label?: string }) {
       localStorage.setItem("genai-theme", next);
     } catch {}
   }
+  const text = label?.replace(/^◐\s*/, "").trim();
   return (
-    <button onClick={toggle} aria-label="Switch color theme">
-      {label}
+    <button type="button" onClick={toggle} aria-label="Switch color theme">
+      <span aria-hidden="true">◐</span>
+      {text ? ` ${text}` : null}
     </button>
   );
 }

@@ -305,13 +305,18 @@ export default function Lesson() {
         </p>
         <div className={styles.tableWrap}>
           <table className={styles.table}>
+            <caption className="visually-hidden">
+              Comparison of candidate vectors against reference vector q = (3,
+              4) across dot product, cosine similarity, Euclidean distance, and
+              unit-normalized distance
+            </caption>
             <thead>
               <tr>
-                <th>Vector</th>
-                <th>Dot</th>
-                <th>Cosine</th>
-                <th>Dist</th>
-                <th>Unit d</th>
+                <th scope="col">Vector</th>
+                <th scope="col">Dot</th>
+                <th scope="col">Cosine</th>
+                <th scope="col">Dist</th>
+                <th scope="col">Unit d</th>
               </tr>
             </thead>
             <tbody>
