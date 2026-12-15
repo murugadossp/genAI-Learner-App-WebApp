@@ -3,7 +3,12 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
-import { ResumeCard, WorkspaceNote } from "./ResumeCard";
+import {
+  OverallProgressBar,
+  ResumeCard,
+  SavedLessonsSection,
+  WorkspaceNote,
+} from "./ResumeCard";
 import { normalizeChapterHref, useLearningProgress } from "./progress";
 import {
   chapterPathCards,
@@ -75,6 +80,8 @@ export default function Studio() {
               </p>
             </div>
             <ResumeCard defaultHref={lessonUrl} />
+            <OverallProgressBar />
+            <SavedLessonsSection />
             <div className="section-head" id="catalog">
               <div>
                 <div className="eyebrow">Choose your next direction</div>

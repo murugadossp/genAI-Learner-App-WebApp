@@ -14,16 +14,25 @@ export type VisitedLesson = {
   visitedAt: number;
 };
 
+export type BookmarkedLesson = {
+  title: string;
+  chapterLabel: string;
+  chapterHref: string;
+  savedAt: number;
+};
+
 export type LearningProgress = {
   lastLesson: VisitedLesson | null;
   visited: Record<string, VisitedLesson>;
   completed: Record<string, number>;
+  bookmarks: Record<string, BookmarkedLesson>;
 };
 
 const EMPTY_PROGRESS: LearningProgress = {
   lastLesson: null,
   visited: {},
   completed: {},
+  bookmarks: {},
 };
 
 export function normalizeHref(href: string): string {
@@ -47,6 +56,20 @@ function isVisitedLesson(value: unknown): value is VisitedLesson {
     typeof candidate.chapterLabel === "string" &&
     typeof candidate.chapterHref === "string" &&
     typeof candidate.visitedAt === "number"
+  );
+}
+
+function isBookmarkedLesson(value: unknown): value is BookmarkedLesson {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+  const candidate = value as Record<string, unknown>;
+  return (
+    typeof candidate.title === "string" &&
+    typeof candidate.chapterLabel === "string" &&
+    typeof candidate.chapterHref === "string" &&
+    typeof candidate.savedAt === "number" &&
+    Number.isFinite(candidate.savedAt)
   );
 }
 
@@ -87,13 +110,23 @@ export function readProgress(): LearningProgress {
         }
       }
     }
+    const bookmarks: Record<string, BookmarkedLesson> = {};
+    if (data.bookmarks && typeof data.bookmarks === "object") {
+      for (const [key, value] of Object.entries(
+        data.bookmarks as Record<string, unknown>,
+      )) {
+        if (isBookmarkedLesson(value)) {
+          bookmarks[normalizeHref(key)] = { ...value };
+        }
+      }
+    }
     const lastLesson = isVisitedLesson(data.lastLesson)
       ? {
           ...data.lastLesson,
           href: normalizeHref(data.lastLesson.href),
         }
       : null;
-    return { lastLesson, visited, completed };
+    return { lastLesson, visited, completed, bookmarks };
   } catch {
     return EMPTY_PROGRESS;
   }
@@ -127,6 +160,7 @@ export function recordLessonVisit(
       [normalizedHref]: entry,
     },
     completed: current.completed,
+    bookmarks: current.bookmarks,
   };
   writeProgress(next);
   return next;
@@ -159,6 +193,7 @@ export function markLessonCompleted(
       ...current.completed,
       [normalizedHref]: current.completed[normalizedHref] ?? now,
     },
+    bookmarks: current.bookmarks,
   };
   writeProgress(next);
   return next;
@@ -190,6 +225,36 @@ export function toggleLessonCompleted(
     return unmarkLessonCompleted(normalizedHref);
   }
   return markLessonCompleted(normalizedHref, lesson);
+}
+
+export function toggleBookmark(
+  href: string,
+  lesson: Omit<BookmarkedLesson, "savedAt">,
+): LearningProgress {
+  const normalizedHref = normalizeHref(href);
+  const current = readProgress();
+  const bookmarks = { ...current.bookmarks };
+  if (normalizedHref in bookmarks) {
+    delete bookmarks[normalizedHref];
+  } else {
+    bookmarks[normalizedHref] = {
+      ...lesson,
+      savedAt: Date.now(),
+    };
+  }
+  const next: LearningProgress = {
+    ...current,
+    bookmarks,
+  };
+  writeProgress(next);
+  return next;
+}
+
+export function isLessonBookmarked(
+  progress: LearningProgress,
+  href: string,
+): boolean {
+  return Boolean(progress.bookmarks[normalizeHref(href)]);
 }
 
 export function resetProgress(): LearningProgress {

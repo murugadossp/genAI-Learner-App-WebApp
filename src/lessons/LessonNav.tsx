@@ -3,10 +3,13 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import lessonNav from "../data/lesson-nav.json";
 import {
+  isLessonBookmarked,
   normalizeHref,
+  toggleBookmark,
   toggleLessonCompleted,
   useLearningProgress,
 } from "../studio/progress";
+import styles from "../studio/Dashboard.module.css";
 
 type NavLink = {
   href: string;
@@ -40,6 +43,18 @@ export function LessonNav({
   const next = entry?.next ?? null;
   const isLessonRoute = pathname.startsWith("/learn/");
   const isCompleted = isLessonRoute && Boolean(progress.completed[pathname]);
+  const isBookmarked = isLessonRoute && isLessonBookmarked(progress, pathname);
+
+  const handleToggleBookmark = () => {
+    if (!isLessonRoute) {
+      return;
+    }
+    toggleBookmark(pathname, {
+      title: lessonTitle ?? pathname,
+      chapterLabel: lessonChapterLabel ?? chapterLabel,
+      chapterHref,
+    });
+  };
 
   const handleToggleComplete = () => {
     if (!isLessonRoute) {
@@ -85,18 +100,32 @@ export function LessonNav({
           ← Back to {chapterLabel}
         </Link>
         {isLessonRoute && (
-          <button
-            type="button"
-            className={
-              isCompleted
-                ? "lesson-complete-toggle is-completed"
-                : "lesson-complete-toggle"
-            }
-            aria-pressed={isCompleted}
-            onClick={handleToggleComplete}
-          >
-            {isCompleted ? "✓ Completed" : "Mark complete"}
-          </button>
+          <div className={styles.lessonFooterActions}>
+            <button
+              type="button"
+              className={
+                isBookmarked
+                  ? `${styles.bookmarkToggle} ${styles.bookmarkSaved}`
+                  : styles.bookmarkToggle
+              }
+              aria-pressed={isBookmarked}
+              onClick={handleToggleBookmark}
+            >
+              {isBookmarked ? "★ Saved" : "Save"}
+            </button>
+            <button
+              type="button"
+              className={
+                isCompleted
+                  ? "lesson-complete-toggle is-completed"
+                  : "lesson-complete-toggle"
+              }
+              aria-pressed={isCompleted}
+              onClick={handleToggleComplete}
+            >
+              {isCompleted ? "✓ Completed" : "Mark complete"}
+            </button>
+          </div>
         )}
       </div>
     </nav>
