@@ -37,12 +37,23 @@ const routes = [
     true,
     'import LandingPage from "../src/studio/LandingPage";\nexport default function Page(){return <LandingPage />}\n',
   ],
-  ["app/studio/page.tsx", "../../src/studio/Studio", true],
+  [
+    "app/studio/page.tsx",
+    "../../src/studio/Studio",
+    true,
+    'import Studio from "../../src/studio/Studio";\n' +
+      'import { studioMetadata } from "../../src/studio/metadata";\n' +
+      "export const metadata = studioMetadata();\n" +
+      "export default function Page(){return <Studio />}\n",
+  ],
   [
     "app/course/page.tsx",
     "../../src/studio/Course",
     true,
-    'import Course from "../../src/studio/Course";\nexport default function Page(){return <Course />}\n',
+    'import Course from "../../src/studio/Course";\n' +
+      'import { chapterMetadata } from "../../src/studio/metadata";\n' +
+      'export const metadata = chapterMetadata({ chapterId: 2, module: "genai-basics" });\n' +
+      "export default function Page(){return <Course />}\n",
   ],
   // One course page per chapter (or multi-chapter companion module) that has
   // web lessons. Public once it has a published lesson; the page itself is
@@ -52,13 +63,23 @@ const routes = [
     "../../../src/studio/ChapterPage",
     chapter.published,
     chapter.id === chapter.module
-      ? `import ChapterPage from "../../../src/studio/ChapterPage";\nexport default function Page(){return <ChapterPage module=${JSON.stringify(chapter.module)} />}\n`
-      : `import ChapterPage from "../../../src/studio/ChapterPage";\nexport default function Page(){return <ChapterPage chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} />}\n`,
+      ? `import ChapterPage from "../../../src/studio/ChapterPage";\n` +
+        `import { chapterMetadata } from "../../../src/studio/metadata";\n` +
+        `export const metadata = chapterMetadata({ module: ${JSON.stringify(chapter.module)} });\n` +
+        `export default function Page(){return <ChapterPage module=${JSON.stringify(chapter.module)} />}\n`
+      : `import ChapterPage from "../../../src/studio/ChapterPage";\n` +
+        `import { chapterMetadata } from "../../../src/studio/metadata";\n` +
+        `export const metadata = chapterMetadata({ chapterId: ${JSON.stringify(chapter.id)}, module: ${JSON.stringify(chapter.module)} });\n` +
+        `export default function Page(){return <ChapterPage chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} />}\n`,
   ]),
   ...lessons().map((meta) => [
     `app/learn/${meta.module}/${meta.lessonId}/page.tsx`,
     `../../../../src/lessons/${meta.module}/${meta.lessonId}/Lesson`,
     meta.webStatus === "published",
+    `import Lesson from "../../../../src/lessons/${meta.module}/${meta.lessonId}/Lesson";\n` +
+      `import { lessonMetadata } from "../../../../src/studio/metadata";\n` +
+      `export const metadata = lessonMetadata({ module: ${JSON.stringify(meta.module)}, lessonId: ${JSON.stringify(meta.lessonId)}, title: ${JSON.stringify(meta.title)} });\n` +
+      `export default function Page(){return <Lesson />}\n`,
   ]),
 ];
 for (const [path, target, published, source] of routes) {
