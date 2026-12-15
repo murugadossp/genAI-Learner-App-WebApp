@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Shell from "./Shell";
 import { Card } from "./Cards";
 import { ResumeCard, WorkspaceNote } from "./ResumeCard";
@@ -19,6 +19,12 @@ const groups = filterOptions(paths);
 export default function Studio() {
   const [filter, setFilter] = useState("All");
   const [query, setQuery] = useState("");
+  useEffect(() => {
+    const group = new URLSearchParams(window.location.search).get("group");
+    if (group && (group === "All" || groups.includes(group))) {
+      setFilter(group);
+    }
+  }, []);
   const filtered = paths.filter(
     (c) =>
       matchesFilter(c, filter) &&

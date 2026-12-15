@@ -39,8 +39,8 @@ test("landing page aligns hero, curriculum overview, featured labs, and CTAs wit
   ).toBeVisible();
 
   for (const track of [
-    { name: /Foundations of AI/, href: "/course/chapter-1" },
-    { name: /GenAI basics/, href: "/course/chapter-2" },
+    { name: /Foundations of AI/, href: "/studio?group=Foundations#catalog" },
+    { name: /GenAI basics/, href: "/studio?group=GenAI+basics#catalog" },
     { name: /Python for AI/, href: "/course/chapter-p1" },
     { name: /Mathematics for AI/, href: "/course/mathematics-for-ai" },
   ]) {
@@ -48,6 +48,17 @@ test("landing page aligns hero, curriculum overview, featured labs, and CTAs wit
     await expect(tile).toHaveCount(1);
     await expect(tile).toContainText(track.name);
   }
+
+  // Clicking a multi-path track opens Studio pre-filtered to that group.
+  await page
+    .locator('.track-card[href="/studio?group=Foundations#catalog"]')
+    .click();
+  await expect(page).toHaveURL(/\/studio\?group=Foundations/);
+  await expect(
+    page.locator(".filters button", { hasText: /^Foundations$/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[role="status"]')).toContainText("3 paths match");
+  await page.goto("/");
 
   // Featured interactive labs link directly to published lessons.
   for (const href of [

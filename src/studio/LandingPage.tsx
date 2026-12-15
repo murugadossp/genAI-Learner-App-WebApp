@@ -46,7 +46,7 @@ export default function LandingPage() {
           "How AI systems learn from data, make predictions, and get evaluated reliably.",
         pathCount: foundationsChapters.length,
         lessonCount: sumLessons(foundationsChapters),
-        href: "/course/chapter-1",
+        href: "/studio?group=Foundations#catalog",
       },
       {
         id: "genai-basics",
@@ -56,7 +56,7 @@ export default function LandingPage() {
           "Tokens, prompting, neural networks, RAG, tool-calling agents, operations, and safety.",
         pathCount: genaiChapters.length,
         lessonCount: sumLessons(genaiChapters),
-        href: "/course/chapter-2",
+        href: "/studio?group=GenAI+basics#catalog",
       },
       {
         id: "python-for-ai",
