@@ -89,8 +89,11 @@ test("the RAG and Systems filters show their published chapters", async ({
 }) => {
   await page.goto("/studio");
   await page.getByRole("button", { name: "RAG", exact: true }).click();
-  await expect(page.locator("a.card")).toHaveCount(1);
+  await expect(page.locator("a.card")).toHaveCount(2);
   await expect(page.locator('a.card[href="/course/chapter-8"]')).toHaveCount(1);
+  await expect(page.locator('a.card[href="/course/chapter-r1"]')).toHaveCount(
+    1,
+  );
   await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
 
   await page.getByRole("button", { name: "Systems", exact: true }).click();
