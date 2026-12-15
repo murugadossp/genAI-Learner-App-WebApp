@@ -196,4 +196,18 @@ export const chapterCopy: Record<string, ChapterOverride> = {
       "Connect optimisation and regularisation to generalisation.",
     ],
   },
+  R1: {
+    icon: "⛁",
+    subtitle:
+      "Go beyond basic vector search with structured filters, selectivity trade-offs, and hybrid retrieval.",
+    callout:
+      "Production retrieval combines semantic similarity with hard business rules. Explore how metadata filtering, execution strategies, and access constraints work together.",
+    asideTitle: "Production retrieval patterns",
+    outcomes: [
+      "Design flat, typed metadata schemas for fast retrieval-time filtering.",
+      "Compare post-filtering, pre-filtering, and filter-aware vector traversal.",
+      "Reason about filter selectivity and avoid empty-set top-k traps.",
+      "Enforce access control and hybrid dense-plus-sparse constraints before generation.",
+    ],
+  },
 };

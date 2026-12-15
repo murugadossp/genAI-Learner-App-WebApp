@@ -111,6 +111,15 @@ const pathCopy: Record<string, Partial<PathCard>> = {
     level: "Applied maths",
     body: "Make vectors, matrices, probability, and gradients tangible through visual experiments.",
   },
+  R1: {
+    title: "RAG Advanced",
+    keywords:
+      "Metadata filtering · Pre-filtering · Post-filtering · Hybrid RAG",
+    group: "RAG",
+    icon: "⛁",
+    level: "Advanced retrieval",
+    body: "Combine vector similarity with structured metadata filters, selectivity trade-offs, and hybrid retrieval.",
+  },
 };
 
 // Display label for a curriculum module. Modules without an entry show their
@@ -123,6 +132,7 @@ export const moduleLabels: Record<string, string> = {
   "genai-basics": "GenAI basics",
   "python-for-ai": "Python",
   "mathematics-for-ai": "Mathematics",
+  "rag-advanced": "RAG",
 };
 
 // One Explore card per published chapter, linked to its course page.
