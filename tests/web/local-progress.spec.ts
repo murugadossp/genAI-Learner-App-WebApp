@@ -1,4 +1,10 @@
 import { test, expect, type Page } from "@playwright/test";
+import { publishedChapters } from "../../src/studio/publishedChapters";
+
+const TOTAL_PUBLISHED_LESSONS = publishedChapters.reduce(
+  (sum, chapter) => sum + chapter.lessonCount,
+  0,
+);
 
 async function waitForLessonVisitRecorded(page: Page, href: string) {
   await expect
@@ -23,6 +29,12 @@ test("first-time visitor on /studio sees recommended starting point without demo
   ).toHaveCount(0);
   await expect(
     page.getByRole("button", { name: "Reset progress", exact: true }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("region", { name: "Overall progress" }),
+  ).toHaveCount(0);
+  await expect(
+    page.getByRole("heading", { name: "Saved lessons" }),
   ).toHaveCount(0);
 });
 
@@ -253,4 +265,113 @@ test("legacy v1 progress payload without completed field loads cleanly", async (
   await expect(page.locator(".sidebar-note .pill")).toHaveText(
     "1 lesson explored",
   );
+  await expect(
+    page.getByRole("region", { name: "Overall progress" }),
+  ).toContainText(`0 of ${TOTAL_PUBLISHED_LESSONS} lessons completed`);
+  await expect(
+    page.getByRole("heading", { name: "Saved lessons" }),
+  ).toHaveCount(0);
+});
+
+test("bookmarking a lesson persists across reloads, appears in Studio Saved lessons, can be removed, and resets cleanly", async ({
+  page,
+}) => {
+  await page.goto("/learn/mathematics-for-ai/math-01");
+  const saveBtn = page.getByRole("button", { name: "Save", exact: true });
+  await expect(saveBtn).toBeVisible();
+  await expect(saveBtn).toHaveAttribute("aria-pressed", "false");
+
+  await saveBtn.click();
+  const savedBtn = page.getByRole("button", { name: "★ Saved", exact: true });
+  await expect(savedBtn).toBeVisible();
+  await expect(savedBtn).toHaveAttribute("aria-pressed", "true");
+
+  await page.reload();
+  await expect(savedBtn).toBeVisible();
+  await expect(savedBtn).toHaveAttribute("aria-pressed", "true");
+
+  await page.goto("/studio");
+  const savedSection = page.getByRole("region", { name: "Saved lessons" });
+  await expect(savedSection).toBeVisible();
+  const savedLink = savedSection.locator(
+    'a[href="/learn/mathematics-for-ai/math-01"]',
+  );
+  await expect(savedLink).toContainText("Vectors and similarity");
+  await expect(savedLink).toContainText("Mathematics for AI");
+
+  // Removing bookmark from Studio hides the Saved lessons section.
+  await savedSection
+    .getByRole("button", {
+      name: "Remove Vectors and similarity from saved lessons",
+    })
+    .click();
+  await expect(savedSection).toHaveCount(0);
+
+  // Re-bookmark from the lesson footer and verify Reset progress clears bookmarks too.
+  await page.goto("/learn/mathematics-for-ai/math-01");
+  await expect(
+    page.getByRole("button", { name: "Save", exact: true }),
+  ).toHaveAttribute("aria-pressed", "false");
+  await page.getByRole("button", { name: "Save", exact: true }).click();
+  await expect(
+    page.getByRole("button", { name: "★ Saved", exact: true }),
+  ).toBeVisible();
+
+  await page.goto("/studio");
+  await expect(savedSection).toBeVisible();
+  await page
+    .getByRole("button", { name: "Reset progress", exact: true })
+    .click();
+  await page
+    .getByRole("button", { name: "Confirm reset", exact: true })
+    .click();
+  await expect(savedSection).toHaveCount(0);
+
+  await page.goto("/learn/mathematics-for-ai/math-01");
+  await expect(
+    page.getByRole("button", { name: "Save", exact: true }),
+  ).toHaveAttribute("aria-pressed", "false");
+});
+
+test("overall progress bar and chapter card progress bar update when lessons are explored and completed", async ({
+  page,
+}) => {
+  await page.goto("/learn/mathematics-for-ai/math-01");
+  await waitForLessonVisitRecorded(page, "/learn/mathematics-for-ai/math-01");
+
+  await page.goto("/studio");
+  const overall = page.getByRole("region", { name: "Overall progress" });
+  await expect(overall).toBeVisible();
+  await expect(overall).toContainText(
+    `0 of ${TOTAL_PUBLISHED_LESSONS} lessons completed`,
+  );
+  await expect(overall).toContainText("1 lesson explored");
+  const overallBar = overall.getByRole("progressbar", {
+    name: "Overall lesson completion",
+  });
+  await expect(overallBar).toHaveAttribute("aria-valuenow", "0");
+  await expect(overallBar).toHaveAttribute(
+    "aria-valuemax",
+    String(TOTAL_PUBLISHED_LESSONS),
+  );
+
+  const mathCardBar = page
+    .locator('a.card[href="/course/mathematics-for-ai"] .card-progress')
+    .getByRole("progressbar");
+  await expect(mathCardBar).toHaveAttribute("aria-valuenow", "0");
+  await expect(mathCardBar).toHaveAttribute("aria-valuemax", "8");
+
+  // Complete the lesson and verify both progress bars update.
+  await page.goto("/learn/mathematics-for-ai/math-01");
+  await page.locator(".lesson-complete-toggle").click();
+  await expect(page.locator(".lesson-complete-toggle")).toHaveText(
+    "✓ Completed",
+  );
+
+  await page.goto("/studio");
+  await expect(overall).toContainText(
+    `1 of ${TOTAL_PUBLISHED_LESSONS} lessons completed`,
+  );
+  await expect(overallBar).toHaveAttribute("aria-valuenow", "1");
+  await expect(mathCardBar).toHaveAttribute("aria-valuenow", "1");
 });
