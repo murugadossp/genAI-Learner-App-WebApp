@@ -232,6 +232,12 @@
   --vec-v: #2dd4bf;
 }
 
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .plotCard {
+    --vec-v: #2dd4bf;
+  }
+}
+
 .swatchDist {
   width: 14px;
   height: 0;

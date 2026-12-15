@@ -420,10 +420,17 @@ export function VectorSimilarityLab() {
 
           <div className={styles.controlsCol}>
             <div>
-              <span className={styles.controlGroupLabel}>
+              <span
+                id="math01-preset-label"
+                className={styles.controlGroupLabel}
+              >
                 1. Choose a preset for v
               </span>
-              <div className={styles.presetRow}>
+              <div
+                className={styles.presetRow}
+                role="group"
+                aria-labelledby="math01-preset-label"
+              >
                 {PRESETS.map((preset) => {
                   const isActive = preset.x === vx && preset.y === vy;
                   return (

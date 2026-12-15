@@ -60,7 +60,7 @@ function Menu({
           onClick={() => ref.current?.close()}
           aria-label="Close navigation"
         >
-          ✕
+          <span aria-hidden="true">✕</span>
         </button>
       </div>
       <div className="app-menu-links">
@@ -74,12 +74,23 @@ function Menu({
     </dialog>
   );
 }
+const FOCUSABLE_SELECTOR =
+  'a[href],button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),summary,[tabindex]:not([tabindex="-1"])';
 export function LessonInteractive() {
   const [step, setStep] = useState(0),
     [expanded, setExpanded] = useState(false),
     [menu, setMenu] = useState(false);
   const expand = useRef<HTMLButtonElement>(null),
-    workspace = useRef<HTMLDivElement>(null);
+    workspace = useRef<HTMLDivElement>(null),
+    menuTrigger = useRef<HTMLElement | null>(null);
+  function openMenu(e: React.MouseEvent<HTMLButtonElement>) {
+    menuTrigger.current = e.currentTarget;
+    setMenu(true);
+  }
+  function closeMenu() {
+    setMenu(false);
+    requestAnimationFrame(() => menuTrigger.current?.focus());
+  }
   useEffect(() => {
     if (!expanded) return;
     const old = document.body.style.overflow;
@@ -92,21 +103,28 @@ export function LessonInteractive() {
       }
       if (e.key === "Tab" && workspace.current) {
         const items = Array.from(
-          workspace.current.querySelectorAll<HTMLElement>(
-            "button:not(:disabled),a[href],input:not(:disabled)",
-          ),
-        );
-        if (!items.length) return;
+          workspace.current.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((el) => el.offsetParent !== null);
+        if (!items.length) {
+          e.preventDefault();
+          workspace.current.focus();
+          return;
+        }
         const first = items[0],
           last = items[items.length - 1];
         if (
           e.shiftKey &&
           (document.activeElement === first ||
-            document.activeElement === workspace.current)
+            document.activeElement === workspace.current ||
+            !workspace.current.contains(document.activeElement))
         ) {
           e.preventDefault();
           last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
+        } else if (
+          !e.shiftKey &&
+          (document.activeElement === last ||
+            !workspace.current.contains(document.activeElement))
+        ) {
           e.preventDefault();
           first.focus();
         }
@@ -128,7 +146,7 @@ export function LessonInteractive() {
   }
   const s = stages[step];
   return (
-    <>
+    <div className="reading-lesson">
       <LessonFrame
         embedded
         number="02"
@@ -136,8 +154,8 @@ export function LessonInteractive() {
         lead="A language model doesn’t write an answer all at once. It repeatedly predicts what could come next."
         toolbar={
           <div>
-            <button onClick={() => setMenu(true)}>Course contents</button>
-            <button onClick={() => setMenu(true)}>In this lesson ↓</button>
+            <button onClick={openMenu}>Course contents</button>
+            <button onClick={openMenu}>In this lesson ↓</button>
           </div>
         }
       >
@@ -281,7 +299,9 @@ export function LessonInteractive() {
                         ? "Sequence complete ✓"
                         : "Choose next token →"}
                     </button>
-                    <button onClick={() => setStep(0)}>↻ Reset</button>
+                    <button onClick={() => setStep(0)}>
+                      <span aria-hidden="true">↻</span> Reset
+                    </button>
                     <span className="micro">{step} of 3 steps</span>
                   </div>
                   <p className="micro lab-disclosure">
@@ -353,8 +373,12 @@ for _ in range(max_new_tokens):
         </section>
       </LessonFrame>
       <nav className="mobile-lesson-bar" aria-label="Lesson sections">
-        <button onClick={() => setMenu(true)}>☷ Contents</button>
-        <button onClick={() => setMenu(true)}>≡ Sections</button>
+        <button onClick={openMenu}>
+          <span aria-hidden="true">☷</span> Contents
+        </button>
+        <button onClick={openMenu}>
+          <span aria-hidden="true">≡</span> Sections
+        </button>
         <button
           onClick={() => {
             const next = sections.find(([id]) => {
@@ -369,7 +393,7 @@ for _ in range(max_new_tokens):
           Next section ↓
         </button>
       </nav>
-      {menu && <Menu close={() => setMenu(false)} select={focusSection} />}
-    </>
+      {menu && <Menu close={closeMenu} select={focusSection} />}
+    </div>
   );
 }

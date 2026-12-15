@@ -107,7 +107,7 @@ for (const width of [390, 768, 1440])
       await expect(lab).toContainText("<class 'bool'>");
 
       // Reset lab
-      await lab.getByRole("button", { name: "↺ Reset Sandbox" }).click();
+      await lab.getByRole("button", { name: "Reset Sandbox" }).click();
       await expect(lab).toContainText("max_tokens = 500");
       await expect(lab).toContainText("<class 'int'>");
 

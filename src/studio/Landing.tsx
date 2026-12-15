@@ -96,7 +96,9 @@ export default function Landing({
           <div className="hero-art">
             <div className="art-top">
               <span>THE IDEA, MADE VISIBLE</span>
-              <span className="live-dot">● LIVE EXPERIMENT</span>
+              <span className="live-dot">
+                <span aria-hidden="true">●</span> LIVE EXPERIMENT
+              </span>
             </div>
             <div className="diagram">
               <div className="diagram-box">

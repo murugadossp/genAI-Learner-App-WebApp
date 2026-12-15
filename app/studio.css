@@ -47,6 +47,7 @@ button:not(.button):not(:disabled):hover {
   outline-offset: 4px;
 }
 header {
+  position: relative;
   height: 88px;
   max-width: 1440px;
   margin: auto;
@@ -56,6 +57,10 @@ header {
   gap: 24px;
   padding: 0 5%;
   border-bottom: 1px solid var(--line);
+}
+.mobile-nav-toggle,
+.mobile-nav {
+  display: none;
 }
 .brand {
   display: inline-flex;
@@ -624,6 +629,7 @@ a.card:hover {
 }
 .lesson-meta {
   display: flex;
+  flex-wrap: wrap;
   gap: 20px;
   font-size: 12px;
   color: var(--muted);
@@ -843,6 +849,7 @@ footer button {
 }
 .lesson-toolbar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
@@ -1098,7 +1105,7 @@ button:disabled {
   padding: 15px;
   background: var(--bg);
 }
-.quiz-option:focus-within {
+.quiz-option:has(:focus-visible) {
   outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
@@ -1123,8 +1130,41 @@ button:disabled {
     height: 75px;
     padding: 0 20px;
   }
-  header nav {
+  header > nav {
     display: none;
+  }
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    padding: 8px 10px;
+  }
+  .mobile-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 40;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
+    padding: 12px 20px 16px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
+  }
+  .mobile-nav a {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 8px;
+    font-size: 15px;
+    color: var(--ink);
+  }
+  .mobile-nav a:hover,
+  .mobile-nav a:focus-visible {
+    background: var(--panel);
   }
   .brand {
     font-size: 1.5rem;
@@ -1149,6 +1189,10 @@ button:disabled {
   .hero-art {
     margin: 0 10px 10px 0;
     transform: none;
+  }
+  .hero-art .art-bottom {
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .trust-strip {
     flex-direction: column;
@@ -1180,7 +1224,8 @@ button:disabled {
     border: 0;
     padding: 0;
     display: flex;
-    gap: 8px;
+    flex-wrap: wrap;
+    gap: 10px;
   }
   .sidebar .eyebrow,
   .sidebar-note {
@@ -1246,7 +1291,7 @@ button:disabled {
     white-space: nowrap;
   }
   .note-chip {
-    right: -7px;
+    right: 8px;
   }
   footer {
     padding: 25px 20px;
