@@ -80,32 +80,62 @@ export default function Math04Lesson() {
           <div className={styles.calloutTitle}>
             In the running example (toy 1D error bowl)
           </div>
-          <p>
+          <p className={styles.exampleSetup}>
             Suppose an invented toy model has error{" "}
-            <span className={styles.mathExpr}>E(w) = (w - 3)² + 1</span>. To
-            measure the slope at <span className={styles.mathExpr}>w</span>, we
-            add a tiny nudge <span className={styles.mathExpr}>h</span> and
-            divide the change in error by{" "}
-            <span className={styles.mathExpr}>h</span>:
+            <span className={styles.mathExpr}>E(w) = (w - 3)² + 1</span> — find
+            its local slope at any weight{" "}
+            <span className={styles.mathExpr}>w</span> and verify it at{" "}
+            <span className={styles.mathExpr}>w = 1</span>.
           </p>
-          <p>
-            <span className={styles.mathExpr}>
-              (E(w + h) - E(w)) / h = 2(w - 3) + h
-            </span>
-            . As <span className={styles.mathExpr}>h</span> shrinks toward{" "}
-            <span className={styles.mathExpr}>0</span>, the extra{" "}
-            <span className={styles.mathExpr}>+ h</span> disappears, leaving the
-            exact derivative{" "}
-            <span className={styles.mathExpr}>E&apos;(w) = 2(w - 3)</span>.
-          </p>
-          <p>
-            Quick check at <span className={styles.mathExpr}>w = 1</span> with{" "}
-            <span className={styles.mathExpr}>h = 0.01</span>:{" "}
-            <span className={styles.mathExpr}>
-              (E(1.01) - E(1)) / 0.01 = (4.9601 - 5) / 0.01 = -3.99
-            </span>
-            , right next to the exact slope{" "}
-            <span className={styles.mathExpr}>E&apos;(1) = -4</span>.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Add a tiny nudge h and divide the change in error by h
+                </div>
+                <div className={styles.stepEq}>
+                  (E(w + h) - E(w)) / h = 2(w - 3) + h
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Shrink h toward 0 to get the exact derivative
+                </div>
+                <div className={styles.stepEq}>E&apos;(w) = 2(w - 3)</div>
+                <p className={styles.stepNote}>
+                  As h approaches 0, the extra + h term disappears.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Quick numerical check at w = 1 with h = 0.01
+                </div>
+                <div className={styles.stepEq}>
+                  (E(1.01) - E(1)) / 0.01 = (4.9601 - 5) / 0.01 = -3.99
+                </div>
+                <p className={styles.stepNote}>
+                  Right next to the exact slope E&apos;(1) = 2(1 - 3) = -4.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            At <span className={styles.mathExpr}>w = 1</span>, a tiny positive
+            nudge in <span className={styles.mathExpr}>w</span> lowers error at
+            a rate of <span className={styles.mathExpr}>-4</span> per unit.
           </p>
         </div>
 
@@ -217,43 +247,72 @@ export default function Math04Lesson() {
           <div className={styles.calloutTitle}>
             In the running example (two settings: weight w and bias b)
           </div>
-          <p>
-            Extend our toy bowl to two settings:{" "}
+          <p className={styles.exampleSetup}>
+            Extend our toy bowl to{" "}
             <span className={styles.mathExpr}>
               E(w, b) = (w - 3)² + (b - 2)² + 1
-            </span>
-            . Its unique lowest point is at{" "}
-            <span className={styles.mathExpr}>(w, b) = (3, 2)</span> where{" "}
-            <span className={styles.mathExpr}>E(3, 2) = 1</span>.
+            </span>{" "}
+            (unique minimum at <span className={styles.mathExpr}>(3, 2)</span>{" "}
+            with <span className={styles.mathExpr}>E = 1</span>) and measure
+            both partial derivatives at{" "}
+            <span className={styles.mathExpr}>(w, b) = (1, 3)</span>.
           </p>
-          <p>
-            Start at <span className={styles.mathExpr}>(w, b) = (1, 3)</span>,
-            where{" "}
-            <span className={styles.mathExpr}>
-              E(1, 3) = (-2)² + (1)² + 1 = 6
-            </span>
-            :
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute the starting error at (w, b) = (1, 3)
+                </div>
+                <div className={styles.stepEq}>
+                  E(1, 3) = (1 - 3)² + (3 - 2)² + 1 = (-2)² + (1)² + 1 = 6
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Hold b = 3 fixed and measure the slope along w
+                </div>
+                <div className={styles.stepEq}>
+                  ∂E/∂w = 2(w - 3) = 2(1 - 3) = -4
+                </div>
+                <p className={styles.stepNote}>
+                  With b frozen, (b - 2)² acts like a constant and contributes 0
+                  to the slope.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Hold w = 1 fixed and measure the slope along b
+                </div>
+                <div className={styles.stepEq}>
+                  ∂E/∂b = 2(b - 2) = 2(3 - 2) = +2
+                </div>
+                <p className={styles.stepNote}>
+                  With w frozen, (w - 3)² acts like a constant and contributes 0
+                  to the slope.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            Freezing one setting at a time isolates each axis&apos;s slope:{" "}
+            <span className={styles.mathExpr}>-4</span> along{" "}
+            <span className={styles.mathExpr}>w</span> and{" "}
+            <span className={styles.mathExpr}>+2</span> along{" "}
+            <span className={styles.mathExpr}>b</span>.
           </p>
-          <ul>
-            <li>
-              <strong>Hold b = 3 fixed, change w:</strong>{" "}
-              <span className={styles.mathExpr}>(b - 2)²</span> acts like a
-              constant, so{" "}
-              <span className={styles.mathExpr}>
-                ∂E/∂w = 2(w - 3) = 2(1 - 3) = -4
-              </span>
-              .
-            </li>
-            <li>
-              <strong>Hold w = 1 fixed, change b:</strong>{" "}
-              <span className={styles.mathExpr}>(w - 3)²</span> acts like a
-              constant, so{" "}
-              <span className={styles.mathExpr}>
-                ∂E/∂b = 2(b - 2) = 2(3 - 2) = +2
-              </span>
-              .
-            </li>
-          </ul>
         </div>
 
         <p>
@@ -318,41 +377,74 @@ export default function Math04Lesson() {
           <div className={styles.calloutTitle}>
             In the running example: Compare +0.1 · ∇E vs −0.1 · ∇E at (1, 3)
           </div>
-          <p>
-            At <span className={styles.mathExpr}>(1, 3)</span>,{" "}
-            <span className={styles.mathExpr}>E(1, 3) = 6</span> and{" "}
-            <span className={styles.mathExpr}>∇E(1, 3) = [-4, +2]</span>{" "}
-            (steepness{" "}
-            <span className={styles.mathExpr}>
-              ||∇E|| = √((-4)² + 2²) ≈ 4.47
-            </span>
-            ). Test a step multiplier of{" "}
-            <span className={styles.mathExpr}>0.1</span> in both directions:
+          <p className={styles.exampleSetup}>
+            Start at <span className={styles.mathExpr}>(1, 3)</span> where{" "}
+            <span className={styles.mathExpr}>E(1, 3) = 6</span>, and test a
+            step multiplier of <span className={styles.mathExpr}>0.1</span> in
+            both directions.
           </p>
-          <ul>
-            <li>
-              <strong>Follow +0.1 · ∇E (uphill):</strong>{" "}
-              <span className={styles.mathExpr}>
-                (1, 3) + 0.1 · [-4, +2] = (0.6, 3.2)
-              </span>{" "}
-              →{" "}
-              <span className={styles.mathExpr}>
-                E(0.6, 3.2) = (-2.4)² + (1.2)² + 1 = 8.20
-              </span>{" "}
-              (error rose from 6 to 8.20).
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Pack the partial derivatives into ∇E and measure steepness
+                </div>
+                <div className={styles.stepEq}>
+                  ∇E(1, 3) = [-4, +2] | ||∇E|| = √((-4)² + 2²) ≈ 4.47
+                </div>
+              </div>
             </li>
-            <li>
-              <strong>Follow −0.1 · ∇E (downhill):</strong>{" "}
-              <span className={styles.mathExpr}>
-                (1, 3) - 0.1 · [-4, +2] = (1.4, 2.8)
-              </span>{" "}
-              →{" "}
-              <span className={styles.mathExpr}>
-                E(1.4, 2.8) = (-1.6)² + (0.8)² + 1 = 4.20
-              </span>{" "}
-              (error dropped from 6 to 4.20).
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Follow +0.1 · ∇E (uphill) and check the new error
+                </div>
+                <div className={styles.stepEq}>
+                  (1, 3) + 0.1 · [-4, +2] = (0.6, 3.2)
+                </div>
+                <div className={styles.stepEq}>
+                  E(0.6, 3.2) = (-2.4)² + (1.2)² + 1 = 8.20
+                </div>
+                <p className={styles.stepNote}>
+                  Error rose from 6 to 8.20 — stepping along +∇E climbs uphill.
+                </p>
+              </div>
             </li>
-          </ul>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Follow −0.1 · ∇E (downhill) and check the new error
+                </div>
+                <div className={styles.stepEq}>
+                  (1, 3) - 0.1 · [-4, +2] = (1.4, 2.8)
+                </div>
+                <div className={styles.stepEq}>
+                  E(1.4, 2.8) = (-1.6)² + (0.8)² + 1 = 4.20
+                </div>
+                <p className={styles.stepNote}>
+                  Error dropped from 6 to 4.20 — moving toward the minimum at
+                  (3, 2).
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            Stepping opposite the gradient (
+            <span className={styles.mathExpr}>−0.1 · ∇E</span>) drops error from{" "}
+            <span className={styles.mathExpr}>6</span> to{" "}
+            <span className={styles.mathExpr}>4.20</span>, while following{" "}
+            <span className={styles.mathExpr}>+0.1 · ∇E</span> climbs to{" "}
+            <span className={styles.mathExpr}>8.20</span>.
+          </p>
         </div>
 
         <p>
