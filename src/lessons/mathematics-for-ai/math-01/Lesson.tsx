@@ -933,13 +933,31 @@ export default function Lesson() {
         <p>
           Here <span className={styles.mono}>θ</span> is the angle between the
           two arrows, and <span className={styles.mono}>cos(θ)</span> is simply
-          a <strong>direction-match score</strong> based on that angle:{" "}
-          <span className={styles.mono}>+1</span> when both arrows point the
-          exact same way (0°), <span className={styles.mono}>0</span> when they
-          are perpendicular (90°), and <span className={styles.mono}>−1</span>{" "}
-          when they point in opposite directions (180°). Because lengths are
-          always positive, the sign of the dot product gives a quick directional
-          check:
+          a <strong>direction-match score</strong> based on that angle:
+        </p>
+        <ul className={styles.bulletList}>
+          <li>
+            <strong>
+              <span className={styles.mono}>+1</span> (0°):
+            </strong>{" "}
+            both arrows point the exact same way.
+          </li>
+          <li>
+            <strong>
+              <span className={styles.mono}>0</span> (90°):
+            </strong>{" "}
+            the arrows are perpendicular (no shared direction).
+          </li>
+          <li>
+            <strong>
+              <span className={styles.mono}>−1</span> (180°):
+            </strong>{" "}
+            the arrows point in exact opposite directions.
+          </li>
+        </ul>
+        <p>
+          Because lengths are always positive, the sign of the dot product gives
+          a quick directional check:
         </p>
         <ul className={styles.bulletList}>
           <li>
