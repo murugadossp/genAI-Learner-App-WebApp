@@ -53,19 +53,46 @@ export default function Lesson() {
         </div>
 
         <div className={styles.exampleBox}>
-          <p>
-            <strong>Running example (illustrative dataset):</strong> Suppose an
-            AI support assistant handles <strong>1,000 weekly tickets</strong>:
-            600 quick tickets (60%) taking <strong>2 min</strong> each, and 400
-            complex tickets (40%) taking <strong>7 min</strong> each.
+          <strong>Running example: Calculating the true population mean</strong>
+          <p className={styles.exampleSetup}>
+            Suppose an AI support assistant handles{" "}
+            <strong>1,000 weekly tickets</strong>: 600 quick tickets (60%)
+            taking <strong>2 min</strong> each, and 400 complex tickets (40%)
+            taking <strong>7 min</strong> each.
           </p>
-          <p>
-            Across all 1,000 tickets, the true average (mean) resolution time is{" "}
-            <strong>4.0 min</strong> (<code>(600 × 2 + 400 × 7) / 1,000</code>).
-            Throughout this lesson, we draw tickets{" "}
-            <strong>independently with replacement</strong> (each draw picks a
-            ticket and puts it back, so every draw uses the same selection
-            probabilities and earlier draws do not affect later ones).
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Add total resolution time across all 1,000 tickets
+                </div>
+                <div className={styles.stepEq}>
+                  600 × 2 min + 400 × 7 min = 1,200 + 2,800 = 4,000 min
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Divide by 1,000 tickets to get the true average (mean)
+                </div>
+                <div className={styles.stepEq}>
+                  4,000 min / 1,000 tickets = 4.0 min
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Sampling rule:</strong> Throughout this lesson, we draw
+            tickets <strong>independently with replacement</strong> (each draw
+            picks a ticket and puts it back, so every draw uses the same
+            selection probabilities and earlier draws do not affect later ones).
           </p>
         </div>
       </section>
@@ -82,17 +109,58 @@ export default function Lesson() {
         </p>
 
         <div className={styles.exampleBox}>
-          <p>
-            <strong>In our 1,000-ticket example:</strong> The 1,000 weekly
-            tickets are the population, and <strong>4.0 min</strong> is the true
-            population parameter (mean).
+          <strong>
+            Worked example: Population parameter vs. one 10-draw sample
+          </strong>
+          <p className={styles.exampleSetup}>
+            Take one fair random sample of <strong>10 draws</strong> (with
+            replacement) from our 1,000-ticket population and get 7 quick
+            tickets and 3 complex tickets.
           </p>
-          <p>
-            Suppose we take one fair random sample of <strong>10 draws</strong>{" "}
-            (with replacement) and get 7 quick tickets and 3 complex tickets.
-            Its sample statistic is <code>(7 × 2 + 3 × 7) / 10 = 3.5 min</code>{" "}
-            — a single estimate of the true 4.0 min parameter.
-          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Identify the fixed population parameter across all 1,000
+                  tickets
+                </div>
+                <div className={styles.stepEq}>Population mean = 4.0 min</div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Sum the resolution times in the 10-draw sample
+                </div>
+                <div className={styles.stepEq}>
+                  7 × 2 min + 3 × 7 min = 14 + 21 = 35 min
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Divide by 10 draws to get the sample statistic
+                </div>
+                <div className={styles.stepEq}>
+                  Sample mean = 35 min / 10 = 3.5 min
+                </div>
+                <p className={styles.stepNote}>
+                  3.5 min is a single sample estimate of the true 4.0 min
+                  parameter.
+                </p>
+              </div>
+            </li>
+          </ol>
         </div>
 
         <div className={styles.everydayBox}>
@@ -150,19 +218,59 @@ export default function Lesson() {
         </p>
 
         <div className={styles.exampleBox}>
-          <p>
-            <strong>In our 1,000-ticket example:</strong> With 10 fair random
-            draws, one sample gets 7 quick and 3 complex (
-            <strong>3.5 min</strong>
-            ), another gets 5 quick and 5 complex (<strong>4.5 min</strong>),
-            and another gets 6 quick and 4 complex (<strong>4.0 min</strong>{" "}
-            exactly).
+          <strong>
+            Worked example: Comparing 10-draw and 100-draw sample means
+          </strong>
+          <p className={styles.exampleSetup}>
+            Using fair random draws from our 1,000-ticket population (true mean{" "}
+            <strong>4.0 min</strong>), compare how sample means vary at two
+            sample sizes.
           </p>
-          <p>
-            With 100 fair random draws, one sample might get 59 quick and 41
-            complex (<code>(118 + 287) / 100 = 4.05 min</code>). Across repeated
-            samples, 100-draw means cluster much more tightly around 4.0 min
-            than 10-draw means.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Calculate three separate 10-draw samples
+                </div>
+                <div className={styles.stepEq}>
+                  7 quick, 3 complex → (14 + 21) / 10 = 3.5 min
+                </div>
+                <div className={styles.stepEq}>
+                  5 quick, 5 complex → (10 + 35) / 10 = 4.5 min
+                </div>
+                <div className={styles.stepEq}>
+                  6 quick, 4 complex → (12 + 28) / 10 = 4.0 min
+                </div>
+                <p className={styles.stepNote}>
+                  With only 10 draws, swapping a single ticket shifts the mean
+                  by 0.50 min.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Calculate a 100-draw sample (59 quick, 41 complex)
+                </div>
+                <div className={styles.stepEq}>
+                  (59 × 2 + 41 × 7) / 100 = (118 + 287) / 100 = 4.05 min
+                </div>
+                <p className={styles.stepNote}>
+                  With 100 draws, one extra complex ticket shifts the mean by
+                  only 0.05 min.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Across repeated fair samples, 100-draw
+            means cluster much more tightly around 4.0 min than 10-draw means.
           </p>
         </div>
 
@@ -220,18 +328,60 @@ export default function Lesson() {
         </p>
 
         <div className={styles.exampleBox}>
-          <p>
-            <strong>In our 1,000-ticket example:</strong> Suppose your
-            evaluation script only logs tickets from the{" "}
+          <strong>
+            Worked example: Computing the bias gap from a skewed widget
+          </strong>
+          <p className={styles.exampleSetup}>
+            Suppose your evaluation script only logs tickets from the{" "}
             <strong>quick-help chat widget</strong>, where 90% of tickets are
             quick (2 min) and 10% are complex (7 min).
           </p>
-          <p>
-            One 200-draw sample from that widget might have 180 quick and 20
-            complex tickets (<strong>2.50 min</strong>). Across repeated
-            200-draw samples, estimates cluster tightly around{" "}
-            <strong>2.5 min</strong> (<code>0.9 × 2 + 0.1 × 7</code>) — a
-            persistent <strong>-1.5 min</strong> bias gap below the true 4.0 min
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute one 200-draw sample from the widget (180 quick, 20
+                  complex)
+                </div>
+                <div className={styles.stepEq}>
+                  (180 × 2 + 20 × 7) / 200 = (360 + 140) / 200 = 2.50 min
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Find the long-run center of repeated widget samples
+                </div>
+                <div className={styles.stepEq}>
+                  0.9 × 2 min + 0.1 × 7 min = 1.8 + 0.7 = 2.5 min
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Subtract the true 4.0 min population mean to get the bias gap
+                </div>
+                <div className={styles.stepEq}>
+                  2.5 min − 4.0 min = −1.5 min
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Across repeated 200-draw samples,
+            estimates cluster tightly around <strong>2.5 min</strong>—a
+            persistent <strong>−1.5 min</strong> bias gap below the true 4.0 min
             mean.
           </p>
         </div>

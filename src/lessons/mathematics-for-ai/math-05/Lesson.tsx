@@ -237,22 +237,73 @@ export default function Lesson() {
 
         <div className={styles.example}>
           <strong>Worked example: Two couriers, same 30-minute mean</strong>
-          <p>
-            Suppose our parcel assistant models two couriers with simplified
-            Normal (bell-shaped) curves, both averaging{" "}
-            <strong>30 minutes</strong>:
+          <p className={styles.exampleSetup}>
+            Our parcel assistant models two couriers with simplified Normal
+            (bell-shaped) curves, both averaging <strong>30 minutes</strong>, so
+            standard deviation (SD) decides how predictable each one is.
           </p>
-          <p>
-            <strong>Express courier (mean 30 min, SD 3 min):</strong> For a
-            Normal curve, about <strong>68%</strong> of area sits within ±1 SD
-            (27–33 min) and about <strong>95%</strong> sits within ±2 SD (24–36
-            min).
-          </p>
-          <p>
-            <strong>Standard courier (mean 30 min, SD 10 min):</strong> Same
-            30-minute mean, yet ±1 SD spans 20–40 min and ±2 SD spans 10–50 min.
-            Inside 25–35 min, Express holds about <strong>90.4%</strong> of its
-            area, while Standard holds only <strong>38.3%</strong>.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Find Express courier’s ±1 SD and ±2 SD ranges (mean 30 min, SD
+                  3 min)
+                </div>
+                <div className={styles.stepEq}>
+                  ±1 SD (≈ 68%): 30 ± 3 = 27–33 min
+                </div>
+                <div className={styles.stepEq}>
+                  ±2 SD (≈ 95%): 30 ± 6 = 24–36 min
+                </div>
+                <p className={styles.stepNote}>
+                  A small standard deviation packs almost all delivery times
+                  close to 30 minutes.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Find Standard courier’s ±1 SD and ±2 SD ranges (mean 30 min,
+                  SD 10 min)
+                </div>
+                <div className={styles.stepEq}>
+                  ±1 SD (≈ 68%): 30 ± 10 = 20–40 min
+                </div>
+                <div className={styles.stepEq}>
+                  ±2 SD (≈ 95%): 30 ± 20 = 10–50 min
+                </div>
+                <p className={styles.stepNote}>
+                  Same 30-minute mean, yet typical deliveries swing much wider
+                  around the center.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compare both couriers inside the same 25–35 min window
+                </div>
+                <div className={styles.stepEq}>
+                  Express: 90.4% of area (±1.67 SD) vs. Standard: 38.3% of area
+                  (±0.50 SD)
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Matching means does not mean matching
+            predictability—a smaller SD keeps far more probability near the
+            center.
           </p>
         </div>
 
@@ -332,15 +383,63 @@ export default function Lesson() {
 
       <section id="explore-distributions">
         <h2 tabIndex={-1}>Explore probability distributions.</h2>
-        <p>
-          Before you click, trace one change by hand. Starting from{" "}
-          <strong>Clear message</strong> (Delivery 0.70, Returns 0.15, Billing
-          0.10, Account 0.05), clicking <strong>+0.10</strong> on Delivery moves
-          10 percentage points proportionally from the other three desks—raising
-          Delivery to <strong>0.80</strong> and trimming Returns to 0.10,
-          Billing to 0.07, and Account to 0.03 so the sum stays{" "}
-          <strong>1.00</strong>.
-        </p>
+        <div className={styles.example}>
+          <strong>Worked example: Tracing one +0.10 boost by hand</strong>
+          <p className={styles.exampleSetup}>
+            Before you click in the lab, trace what happens when you boost{" "}
+            <strong>Delivery</strong> by <strong>+0.10</strong> from{" "}
+            <strong>Clear message</strong> (Delivery 0.70, Returns 0.15, Billing
+            0.10, Account 0.05).
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Add +0.10 to Delivery and find the remaining share for the
+                  other three desks
+                </div>
+                <div className={styles.stepEq}>
+                  Delivery: 0.70 + 0.10 = 0.80 | Remaining: 1.00 − 0.80 = 0.20
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Scale the other three desks proportionally from 0.30 down to
+                  0.20 (factor 2/3)
+                </div>
+                <div className={styles.stepEq}>
+                  Returns: 0.15 × 2/3 = 0.10 | Billing: 0.10 × 2/3 ≈ 0.07 |
+                  Account: 0.05 × 2/3 ≈ 0.03
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Check that all four shares still total 1.00
+                </div>
+                <div className={styles.stepEq}>
+                  0.80 + 0.10 + 0.07 + 0.03 = 1.00
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Boosting one outcome always draws
+            probability from the others so the total stays locked at 1.00.
+          </p>
+        </div>
         <p>Try the lab in this order:</p>
         <ol className={styles.tryList}>
           <li>
