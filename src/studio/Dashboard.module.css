@@ -1,5 +1,13 @@
 /* Dashboard & bookmarks styles using semantic tokens from app/tokens.css */
 
+.resumeActions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
 .overallProgress {
   background: var(--paper);
   border: 1px solid var(--line);
