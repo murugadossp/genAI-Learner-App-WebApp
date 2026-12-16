@@ -35,7 +35,7 @@ for (const width of [390, 768, 1440])
         page.getByRole("heading", { name: "Python for AI" }),
       ).toBeVisible();
       await expect(
-        page.getByRole("link", { name: /Python for AI/ }),
+        page.locator(".grid").getByRole("link", { name: /Python for AI/ }),
       ).toHaveAttribute("href", "/course/chapter-p1");
       await expect(
         page
