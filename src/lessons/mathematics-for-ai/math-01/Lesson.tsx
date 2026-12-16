@@ -70,14 +70,276 @@ export default function Lesson() {
         <div className={styles.formulaBlock}>‖v‖ = √(x² + y²)</div>
 
         <div className={styles.exampleBox}>
-          <div className={styles.exampleLabel}>Running example</div>
+          <div className={styles.exampleLabel}>
+            Running example · Reader-taste map
+          </div>
           <p className={styles.exampleSetup}>
-            Illustrative 2D reader-taste vectors{" "}
-            <span className={styles.mono}>(Sci-Fi, Comedy)</span> run from{" "}
-            <span className={styles.mono}>−10</span> (dislikes) through{" "}
+            Imagine a movie app that scores every reader on two genres:{" "}
+            <strong>first number = Sci-Fi</strong>,{" "}
+            <strong>second number = Comedy</strong>, each from{" "}
+            <span className={styles.mono}>−10</span> (strongly dislikes) through{" "}
             <span className={styles.mono}>0</span> (neutral) to{" "}
-            <span className={styles.mono}>+10</span> (likes).
+            <span className={styles.mono}>+10</span> (loves). On this map,{" "}
+            <strong>direction = taste mix</strong> and{" "}
+            <strong>length = how strong your opinions are</strong>.
           </p>
+
+          <figure className={styles.tasteMapWrap}>
+            <svg
+              className={styles.tasteMapSvg}
+              viewBox="0 0 420 270"
+              role="img"
+              aria-label="2D reader-taste map with Sci-Fi from minus 10 to plus 10 on the horizontal axis and Comedy from minus 10 to plus 10 on the vertical axis. Origin (0, 0) is Neutral. Arrow q at (+3, +4) is a mild fan with length 5; arrow a at (+6, +8) points along the exact same line as a superfan with length 10; dashed arrow minus q at (-3, -4) points in the exact opposite direction for opposite taste."
+            >
+              <defs>
+                <marker
+                  id="taste-arrow-accent"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+                </marker>
+                <marker
+                  id="taste-arrow-v"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M 0 1.5 L 8.5 5 L 0 8.5 z"
+                    fill="var(--vec-v, #0f766e)"
+                  />
+                </marker>
+                <marker
+                  id="taste-arrow-neg"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--muted)" />
+                </marker>
+              </defs>
+
+              {/* Plot frame: center (210, 140), scale 14px/unit x, 10px/unit y */}
+              <rect
+                x="56"
+                y="28"
+                width="308"
+                height="220"
+                rx="10"
+                fill="var(--bg)"
+                stroke="var(--line)"
+              />
+
+              {/* Subtle quadrant labels */}
+              <text
+                x="70"
+                y="46"
+                fontSize="10"
+                fill="var(--muted)"
+                opacity="0.85"
+              >
+                Likes Comedy, dislikes Sci-Fi
+              </text>
+              <text
+                x="352"
+                y="46"
+                fontSize="10"
+                fill="var(--muted)"
+                textAnchor="end"
+                opacity="0.85"
+              >
+                Likes both (+, +)
+              </text>
+              <text
+                x="70"
+                y="238"
+                fontSize="10"
+                fill="var(--muted)"
+                opacity="0.85"
+              >
+                Dislikes both (−, −)
+              </text>
+              <text
+                x="352"
+                y="238"
+                fontSize="10"
+                fill="var(--muted)"
+                textAnchor="end"
+                opacity="0.85"
+              >
+                Likes Sci-Fi, dislikes Comedy
+              </text>
+
+              {/* Axes */}
+              <line
+                x1="70"
+                y1="140"
+                x2="350"
+                y2="140"
+                stroke="var(--line)"
+                strokeWidth="1.5"
+              />
+              <line
+                x1="210"
+                y1="40"
+                x2="210"
+                y2="240"
+                stroke="var(--line)"
+                strokeWidth="1.5"
+              />
+
+              {/* Axis endpoints */}
+              <text
+                x="62"
+                y="134"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+              >
+                −10
+              </text>
+              <text
+                x="358"
+                y="134"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                +10 Sci-Fi →
+              </text>
+              <text
+                x="216"
+                y="48"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+              >
+                +10 Comedy ↑
+              </text>
+              <text
+                x="216"
+                y="237"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+              >
+                −10
+              </text>
+
+              {/* Opposite vector -q = (-3, -4) -> (168, 180) */}
+              <line
+                x1="210"
+                y1="140"
+                x2="168"
+                y2="180"
+                stroke="var(--muted)"
+                strokeWidth="2"
+                strokeDasharray="4 3"
+                markerEnd="url(#taste-arrow-neg)"
+              />
+              <text
+                x="160"
+                y="196"
+                fontSize="11"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="middle"
+              >
+                −q = (−3, −4)
+              </text>
+              <text
+                x="160"
+                y="210"
+                fontSize="10"
+                fill="var(--muted)"
+                textAnchor="middle"
+              >
+                Opposite taste
+              </text>
+
+              {/* Longer vector a = (6, 8) -> (294, 60) */}
+              <line
+                x1="210"
+                y1="140"
+                x2="294"
+                y2="60"
+                stroke="var(--vec-v, #0f766e)"
+                strokeWidth="2.5"
+                markerEnd="url(#taste-arrow-v)"
+              />
+              <text
+                x="298"
+                y="70"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--vec-v, #0f766e)"
+              >
+                a = (+6, +8)
+              </text>
+              <text x="298" y="84" fontSize="10" fill="var(--muted)">
+                Superfan · len 10
+              </text>
+
+              {/* Reference vector q = (3, 4) -> (252, 100) */}
+              <line
+                x1="210"
+                y1="140"
+                x2="252"
+                y2="100"
+                stroke="var(--accent)"
+                strokeWidth="3.5"
+                markerEnd="url(#taste-arrow-accent)"
+              />
+              <text
+                x="260"
+                y="112"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+              >
+                q = (+3, +4)
+              </text>
+              <text x="260" y="125" fontSize="10" fill="var(--muted)">
+                Mild fan · len 5
+              </text>
+
+              {/* Neutral origin (0, 0) */}
+              <circle cx="210" cy="140" r="4" fill="var(--ink)" />
+              <text
+                x="202"
+                y="156"
+                fontSize="10"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                Neutral (0, 0)
+              </text>
+            </svg>
+            <figcaption className="micro">
+              <strong>Same line = same taste mix:</strong> both{" "}
+              <span className={styles.mono}>q</span> and{" "}
+              <span className={styles.mono}>a</span> prefer Comedy slightly over
+              Sci-Fi in the exact same 4:3 ratio;{" "}
+              <span className={styles.mono}>a</span> is simply twice as
+              enthusiastic.
+            </figcaption>
+          </figure>
+
           <ol className={styles.stepList}>
             <li className={styles.stepItem}>
               <span className={styles.stepNum} aria-hidden="true">
@@ -85,10 +347,15 @@ export default function Lesson() {
               </span>
               <div className={styles.stepBody}>
                 <div className={styles.stepTitle}>
-                  Find the length of reference reader{" "}
-                  <span className={styles.mono}>q = (3, 4)</span>
+                  Reader <span className={styles.mono}>q = (+3, +4)</span>{" "}
+                  mildly likes Sci-Fi (<span className={styles.mono}>+3</span>)
+                  and Comedy (<span className={styles.mono}>+4</span>)
                 </div>
                 <div className={styles.stepEq}>‖q‖ = √(3² + 4²) = √25 = 5</div>
+                <p className={styles.stepNote}>
+                  Length <span className={styles.mono}>5</span> summarizes their
+                  overall intensity (a casual fan).
+                </p>
               </div>
             </li>
             <li className={styles.stepItem}>
@@ -97,32 +364,35 @@ export default function Lesson() {
               </span>
               <div className={styles.stepBody}>
                 <div className={styles.stepTitle}>
-                  Scale by <span className={styles.mono}>2</span> to get reader{" "}
-                  <span className={styles.mono}>a = 2 × q = (6, 8)</span>
+                  Double both scores to get superfan{" "}
+                  <span className={styles.mono}>a = 2 × q = (+6, +8)</span>
                 </div>
                 <div className={styles.stepEq}>
                   ‖a‖ = √(6² + 8²) = √100 = 10
                 </div>
                 <p className={styles.stepNote}>
-                  Length doubles from 5 to 10 while the direction stays
-                  identical.
+                  Enthusiasm doubles (length{" "}
+                  <span className={styles.mono}>5</span> →{" "}
+                  <span className={styles.mono}>10</span>), while the taste
+                  direction stays identical.
                 </p>
               </div>
             </li>
           </ol>
           <div className={styles.ruleGrid}>
             <div className={styles.ruleChip}>
-              <strong>Positive scaling</strong>
-              Changes length without changing direction.
+              <strong>Positive scaling (2 × q)</strong>
+              Stronger or weaker enthusiasm, same taste mix.
             </div>
             <div className={styles.ruleChip}>
-              <strong>Negative scaling</strong>
-              Flips direction to the exact opposite.
+              <strong>Negative scaling (−1 × q)</strong>
+              Flips to <span className={styles.mono}>(−3, −4)</span>: dislikes
+              the exact genres <span className={styles.mono}>q</span> likes.
             </div>
             <div className={styles.ruleChip}>
               <strong>Scaling by 0</strong>
-              Gives <span className={styles.mono}>(0, 0)</span>, which has no
-              direction.
+              Gives <span className={styles.mono}>(0, 0)</span>: neutral on both
+              genres, so no direction.
             </div>
           </div>
         </div>

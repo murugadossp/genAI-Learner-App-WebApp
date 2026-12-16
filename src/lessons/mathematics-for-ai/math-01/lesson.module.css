@@ -496,6 +496,28 @@ button.toggleBtn[aria-pressed="true"]:not(:disabled):hover {
   color: var(--muted);
 }
 
+.tasteMapWrap {
+  margin: 14px 0 16px;
+}
+
+.tasteMapSvg {
+  display: block;
+  width: 100%;
+  max-width: 480px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+:global(html[data-theme="dark"]) .tasteMapWrap {
+  --vec-v: #2dd4bf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .tasteMapWrap {
+    --vec-v: #2dd4bf;
+  }
+}
+
 @media (max-width: 720px) {
   .labGrid {
     grid-template-columns: 1fr;
