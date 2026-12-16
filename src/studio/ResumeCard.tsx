@@ -9,6 +9,7 @@ import {
   useLearningProgress,
 } from "./progress";
 import { publishedChapters } from "./publishedChapters";
+import ShareProgress from "./ShareProgress";
 import styles from "./Dashboard.module.css";
 
 const chapterLessonCounts = new Map(
@@ -42,9 +43,12 @@ export function ResumeCard({ defaultHref }: { defaultHref: string }) {
               ? "Completed · Review anytime"
               : "Pick up where you left off"}
           </p>
-          <Link className="button" href={lastLesson.href}>
-            Continue lesson <span>→</span>
-          </Link>
+          <div className={styles.resumeActions}>
+            <Link className="button" href={lastLesson.href}>
+              Continue lesson <span>→</span>
+            </Link>
+            <ShareProgress />
+          </div>
         </div>
         <div className="resume-art" aria-hidden="true">
           <span>Lesson</span>
@@ -63,9 +67,12 @@ export function ResumeCard({ defaultHref }: { defaultHref: string }) {
           <br />A world of possibilities.
         </h2>
         <p className="muted">How a model predicts the next token</p>
-        <Link className="button" href={defaultHref}>
-          Start lesson <span>→</span>
-        </Link>
+        <div className={styles.resumeActions}>
+          <Link className="button" href={defaultHref}>
+            Start lesson <span>→</span>
+          </Link>
+          <ShareProgress />
+        </div>
       </div>
       <div className="resume-art" aria-hidden="true">
         <span>The</span>
