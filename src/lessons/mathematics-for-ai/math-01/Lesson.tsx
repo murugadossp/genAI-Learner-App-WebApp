@@ -1591,10 +1591,10 @@ export default function Lesson() {
 
         <figure className={styles.tasteMapWrap}>
           <svg
-            viewBox="0 0 640 248"
+            viewBox="0 0 680 424"
             className={styles.tasteMapSvg}
             role="img"
-            aria-label="Side-by-side comparison of when to use Euclidean distance versus cosine similarity in AI. Left panel: Use Euclidean distance when size or magnitude matters, illustrated by server load Normal (30, 40) versus Spike (60, 80) on the same ray where cosine similarity is 1.00 and misses the spike, but Euclidean distance d equals 50 catches it. Right panel: Use cosine similarity when direction or topic mix matters, illustrated by a short query and a longer article on the same ray where angle theta is 0 degrees and cosine similarity matches them despite different lengths."
+            aria-label="Two-row visual guide for choosing Euclidean distance versus cosine similarity. Top row: Use Euclidean distance when size or magnitude matters, showing a server load plot of CPU percent versus RAM percent with Normal at (30, 40) and Spike at (60, 80). Both lie on the same ray so cosine similarity is 1.00 and misses the spike, while Euclidean distance d equals 50 catches the overload. Bottom row: Use cosine similarity when direction or topic mix matters, showing a plot of Tech terms versus Sports terms with Short query at (3, 4) and Long article at (6, 8). Euclidean distance is 5.0 and penalizes length, while cosine similarity is 1.00 at angle 0 degrees and matches the same topic."
           >
             <defs>
               <marker
@@ -1602,8 +1602,8 @@ export default function Lesson() {
                 viewBox="0 0 10 10"
                 refX="8"
                 refY="5"
-                markerWidth="5"
-                markerHeight="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
                 orient="auto"
               >
                 <path
@@ -1616,8 +1616,8 @@ export default function Lesson() {
                 viewBox="0 0 10 10"
                 refX="8"
                 refY="5"
-                markerWidth="5"
-                markerHeight="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
                 orient="auto"
               >
                 <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
@@ -1627,16 +1627,16 @@ export default function Lesson() {
             <rect
               x="1"
               y="1"
-              width="638"
-              height="246"
+              width="678"
+              height="422"
               rx="12"
               fill="var(--bg)"
               stroke="var(--line)"
             />
 
             <text
-              x="320"
-              y="24"
+              x="340"
+              y="26"
               fontSize="11"
               fontWeight="700"
               letterSpacing="0.08em"
@@ -1646,277 +1646,351 @@ export default function Lesson() {
               CHOOSING A METRIC · WHEN DOES VECTOR LENGTH MATTER?
             </text>
 
-            {/* Left card: Use Euclidean */}
+            {/* ROW 1: Use Euclidean Distance */}
             <rect
               x="18"
-              y="38"
-              width="292"
-              height="194"
+              y="40"
+              width="644"
+              height="176"
               rx="10"
               fill="var(--panel)"
               stroke="var(--line)"
             />
-            <text
-              x="32"
-              y="58"
-              fontSize="10"
-              fontWeight="700"
-              letterSpacing="0.06em"
-              fill="var(--vec-v, #0f766e)"
-            >
-              USE EUCLIDEAN DISTANCE
-            </text>
-            <text
-              x="32"
-              y="76"
-              fontSize="13"
-              fontWeight="700"
-              fill="var(--ink)"
-            >
-              When size / magnitude matters
-            </text>
 
-            {/* Left mini-plot */}
+            {/* Row 1 Left: Spacious coordinate plot (CPU % vs RAM %) */}
             <rect
               x="32"
-              y="86"
-              width="264"
-              height="96"
+              y="54"
+              width="318"
+              height="148"
               rx="8"
               fill="var(--bg)"
               stroke="var(--line)"
             />
+            <text
+              x="44"
+              y="72"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+            >
+              RAM % ↑
+            </text>
+            <text
+              x="338"
+              y="194"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+              textAnchor="end"
+            >
+              CPU % →
+            </text>
+            {/* Axes */}
             <line
-              x1="50"
-              y1="168"
-              x2="282"
-              y2="168"
+              x1="62"
+              y1="178"
+              x2="328"
+              y2="178"
               stroke="var(--line)"
-              strokeWidth="1.25"
+              strokeWidth="1.5"
             />
             <line
-              x1="50"
-              y1="96"
-              x2="50"
-              y2="168"
+              x1="62"
+              y1="78"
+              x2="62"
+              y2="178"
               stroke="var(--line)"
-              strokeWidth="1.25"
+              strokeWidth="1.5"
             />
-            {/* Ray from origin through Normal to Spike */}
+            {/* Origin to Normal (30, 40) -> (142, 138) */}
             <line
-              x1="50"
-              y1="168"
-              x2="112"
-              y2="140"
+              x1="62"
+              y1="178"
+              x2="142"
+              y2="138"
               stroke="var(--muted)"
-              strokeWidth="1.75"
+              strokeWidth="2"
             />
-            {/* Highlighted Euclidean gap between Normal and Spike */}
+            {/* Euclidean gap from Normal (142, 138) to Spike (222, 98) */}
             <line
-              x1="112"
-              y1="140"
-              x2="174"
-              y2="112"
+              x1="142"
+              y1="138"
+              x2="222"
+              y2="98"
               stroke="var(--vec-v, #0f766e)"
-              strokeWidth="3"
-              strokeDasharray="5 3"
+              strokeWidth="3.5"
+              strokeDasharray="6 4"
             />
-            <circle cx="112" cy="140" r="4.5" fill="var(--ink)" />
-            <circle cx="174" cy="112" r="5" fill="var(--vec-v, #0f766e)" />
+            <circle cx="62" cy="178" r="3" fill="var(--muted)" />
+            <circle cx="142" cy="138" r="5" fill="var(--ink)" />
+            <circle cx="222" cy="98" r="5.5" fill="var(--vec-v, #0f766e)" />
 
             <text
-              x="122"
-              y="147"
-              fontSize="10.5"
+              x="154"
+              y="150"
+              fontSize="11"
               fontWeight="600"
               fill="var(--ink)"
             >
               Normal (30, 40)
             </text>
             <text
-              x="184"
-              y="115"
-              fontSize="10.5"
+              x="234"
+              y="102"
+              fontSize="11"
               fontWeight="700"
               fill="var(--vec-v, #0f766e)"
             >
               Spike (60, 80)
             </text>
             <text
-              x="128"
-              y="113"
-              fontSize="10.5"
+              x="170"
+              y="106"
+              fontSize="11"
               fontWeight="700"
               fontFamily="ui-monospace, monospace"
               fill="var(--vec-v, #0f766e)"
               textAnchor="end"
             >
-              d = 50!
+              gap d = 50
+            </text>
+
+            {/* Row 1 Right: Explanation & Verdict */}
+            <text
+              x="368"
+              y="72"
+              fontSize="10.5"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--vec-v, #0f766e)"
+            >
+              1 · USE EUCLIDEAN DISTANCE
             </text>
             <text
-              x="288"
-              y="176"
-              fontSize="9.5"
-              fontFamily="ui-monospace, monospace"
-              fill="var(--muted)"
-              textAnchor="end"
+              x="368"
+              y="94"
+              fontSize="14"
+              fontWeight="700"
+              fill="var(--ink)"
             >
-              cos = 1.00 (misses spike)
+              When actual size / magnitude matters
+            </text>
+            <text x="368" y="116" fontSize="11.5" fill="var(--muted)">
+              Example: server load, sensor readings, customer spend
             </text>
 
             <rect
-              x="32"
-              y="192"
-              width="264"
-              height="28"
+              x="368"
+              y="128"
+              width="278"
+              height="30"
               rx="6"
               fill="var(--bg)"
               stroke="var(--line)"
             />
             <text
-              x="164"
-              y="210"
-              fontSize="10.5"
-              fontWeight="600"
-              fill="var(--ink)"
-              textAnchor="middle"
+              x="380"
+              y="147"
+              fontSize="11"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--muted)"
             >
-              Same ratio, bigger value → Euclidean catches it
+              Cosine = 1.00 → same ratio (misses spike)
             </text>
 
-            {/* Right card: Use Cosine */}
             <rect
-              x="330"
-              y="38"
-              width="292"
-              height="194"
+              x="368"
+              y="166"
+              width="278"
+              height="32"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="1.5"
+            />
+            <text
+              x="380"
+              y="186"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Euclidean d = 50 → catches overload ✓
+            </text>
+
+            {/* ROW 2: Use Cosine Similarity */}
+            <rect
+              x="18"
+              y="230"
+              width="644"
+              height="176"
               rx="10"
               fill="var(--panel)"
               stroke="var(--line)"
             />
+
+            {/* Row 2 Left: Spacious coordinate plot (Tech vs Sports terms) */}
+            <rect
+              x="32"
+              y="244"
+              width="318"
+              height="148"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
             <text
-              x="344"
-              y="58"
+              x="44"
+              y="262"
               fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+            >
+              Sports terms ↑
+            </text>
+            <text
+              x="338"
+              y="384"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+              textAnchor="end"
+            >
+              Tech terms →
+            </text>
+            {/* Axes */}
+            <line
+              x1="62"
+              y1="368"
+              x2="328"
+              y2="368"
+              stroke="var(--line)"
+              strokeWidth="1.5"
+            />
+            <line
+              x1="62"
+              y1="268"
+              x2="62"
+              y2="368"
+              stroke="var(--line)"
+              strokeWidth="1.5"
+            />
+            {/* Longer article vector (6, 8) -> (222, 288) */}
+            <line
+              x1="62"
+              y1="368"
+              x2="222"
+              y2="288"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="2.75"
+              markerEnd="url(#euc-arrow-v)"
+            />
+            {/* Shorter query vector (3, 4) -> (142, 328) */}
+            <line
+              x1="62"
+              y1="368"
+              x2="142"
+              y2="328"
+              stroke="var(--accent)"
+              strokeWidth="4"
+              markerEnd="url(#euc-arrow-a)"
+            />
+            <circle cx="62" cy="368" r="3" fill="var(--muted)" />
+
+            <text
+              x="154"
+              y="340"
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--accent)"
+            >
+              Query (3, 4)
+            </text>
+            <text
+              x="234"
+              y="292"
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Article (6, 8)
+            </text>
+            <text
+              x="166"
+              y="296"
+              fontSize="11"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--accent)"
+              textAnchor="end"
+            >
+              angle θ = 0°
+            </text>
+
+            {/* Row 2 Right: Explanation & Verdict */}
+            <text
+              x="368"
+              y="262"
+              fontSize="10.5"
               fontWeight="700"
               letterSpacing="0.06em"
               fill="var(--accent)"
             >
-              USE COSINE SIMILARITY
+              2 · USE COSINE SIMILARITY
             </text>
             <text
-              x="344"
-              y="76"
-              fontSize="13"
+              x="368"
+              y="284"
+              fontSize="14"
               fontWeight="700"
               fill="var(--ink)"
             >
               When direction / topic mix matters
             </text>
+            <text x="368" y="306" fontSize="11.5" fill="var(--muted)">
+              Example: text search, RAG chunks, topic embeddings
+            </text>
 
-            {/* Right mini-plot */}
             <rect
-              x="344"
-              y="86"
-              width="264"
-              height="96"
-              rx="8"
+              x="368"
+              y="318"
+              width="278"
+              height="30"
+              rx="6"
               fill="var(--bg)"
               stroke="var(--line)"
             />
-            <line
-              x1="362"
-              y1="168"
-              x2="594"
-              y2="168"
-              stroke="var(--line)"
-              strokeWidth="1.25"
-            />
-            <line
-              x1="362"
-              y1="96"
-              x2="362"
-              y2="168"
-              stroke="var(--line)"
-              strokeWidth="1.25"
-            />
-            {/* Long doc arrow */}
-            <line
-              x1="362"
-              y1="168"
-              x2="486"
-              y2="112"
-              stroke="var(--vec-v, #0f766e)"
-              strokeWidth="2.5"
-              markerEnd="url(#euc-arrow-v)"
-            />
-            {/* Short query arrow */}
-            <line
-              x1="362"
-              y1="168"
-              x2="424"
-              y2="140"
-              stroke="var(--accent)"
-              strokeWidth="3.5"
-              markerEnd="url(#euc-arrow-a)"
-            />
             <text
-              x="434"
-              y="148"
-              fontSize="10.5"
-              fontWeight="700"
-              fill="var(--accent)"
-            >
-              Query (short)
-            </text>
-            <text
-              x="496"
-              y="115"
-              fontSize="10.5"
-              fontWeight="700"
-              fill="var(--vec-v, #0f766e)"
-            >
-              Article (long)
-            </text>
-            <text
-              x="426"
-              y="113"
-              fontSize="10.5"
-              fontWeight="700"
-              fontFamily="ui-monospace, monospace"
-              fill="var(--accent)"
-              textAnchor="end"
-            >
-              θ = 0°
-            </text>
-            <text
-              x="600"
-              y="176"
-              fontSize="9.5"
+              x="380"
+              y="337"
+              fontSize="11"
               fontFamily="ui-monospace, monospace"
               fill="var(--muted)"
-              textAnchor="end"
             >
-              d = 5.0 (penalizes length)
+              Euclidean d = 5.0 → penalizes length
             </text>
 
             <rect
-              x="344"
-              y="192"
-              width="264"
-              height="28"
+              x="368"
+              y="356"
+              width="278"
+              height="32"
               rx="6"
               fill="var(--accent-soft)"
+              stroke="var(--accent)"
+              strokeWidth="1.25"
             />
             <text
-              x="476"
-              y="210"
-              fontSize="10.5"
-              fontWeight="600"
+              x="380"
+              y="376"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
               fill="var(--accent)"
-              textAnchor="middle"
             >
-              Different lengths, same topic → Cosine matches
+              Cosine = 1.00 → matches same topic ✓
             </text>
           </svg>
           <figcaption className="micro">
@@ -1934,11 +2008,16 @@ export default function Lesson() {
           <ul className={styles.roadmapList}>
             <li>
               <strong>
-                k-Nearest Neighbors (k-NN) &amp; k-Means clustering:
+                k-Nearest Neighbors (k-NN) &amp; k-Means clustering (depends on
+                your data):
               </strong>{" "}
-              grouping data points by actual coordinate proximity—such as
-              customer spend and frequency, housing features, or GPS locations—
-              where being twice as large genuinely belongs to a different group.
+              use <strong>Euclidean distance</strong> for tabular or physical
+              measurements—like customer spend and visits, housing features, or
+              GPS coordinates—where being twice as large genuinely belongs to a
+              different group. For <strong>text or document embeddings</strong>,
+              k-NN and k-Means commonly use <strong>cosine similarity</strong>{" "}
+              instead (or normalize vectors to unit length first—called
+              Spherical k-Means—so Euclidean and cosine give the same clusters).
             </li>
             <li>
               <strong>Anomaly &amp; fraud detection:</strong> catching a server
