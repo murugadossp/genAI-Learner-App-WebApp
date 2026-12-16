@@ -63,6 +63,106 @@
   margin-bottom: 0;
 }
 
+.exampleSetup {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.stepList {
+  list-style: none;
+  padding: 0;
+  margin: 12px 0 0;
+  display: grid;
+  gap: 10px;
+}
+
+.stepItem {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.stepNum {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font:
+    700 12px/1 ui-monospace,
+    monospace;
+  display: grid;
+  place-items: center;
+  margin-top: 2px;
+}
+
+.stepBody {
+  min-width: 0;
+}
+
+.stepTitle {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.stepEq {
+  padding: 7px 10px;
+  margin-top: 5px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font:
+    600 13px/1.5 ui-monospace,
+    monospace;
+  color: var(--ink);
+  overflow-x: auto;
+  max-width: 100%;
+}
+
+.stepNote {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
+.ruleGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.ruleChip {
+  padding: 8px 10px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.ruleChip strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+
+.exampleTakeaway {
+  border-top: 1px solid var(--line);
+  padding-top: 10px;
+  margin: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
 .formula {
   display: inline-block;
   font:
@@ -394,6 +494,28 @@ button.toggleBtn[aria-pressed="true"]:not(:disabled):hover {
   margin: 0;
   font-size: 14px;
   color: var(--muted);
+}
+
+.tasteMapWrap {
+  margin: 14px 0 16px;
+}
+
+.tasteMapSvg {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 0 auto 8px;
+}
+
+:global(html[data-theme="dark"]) .tasteMapWrap {
+  --vec-v: #2dd4bf;
+}
+
+@media (prefers-color-scheme: dark) {
+  :global(html:not([data-theme="light"])) .tasteMapWrap {
+    --vec-v: #2dd4bf;
+  }
 }
 
 @media (max-width: 720px) {

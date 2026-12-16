@@ -70,26 +70,495 @@ export default function Lesson() {
         <div className={styles.formulaBlock}>‖v‖ = √(x² + y²)</div>
 
         <div className={styles.exampleBox}>
-          <div className={styles.exampleLabel}>Running example</div>
-          <p>
-            Imagine illustrative 2D reader-taste vectors{" "}
-            <span className={styles.mono}>(Sci-Fi, Comedy)</span> from{" "}
-            <span className={styles.mono}>−10</span> (dislikes) through{" "}
+          <div className={styles.exampleLabel}>
+            Running example · Reader-taste map
+          </div>
+          <p className={styles.exampleSetup}>
+            Imagine a movie app that scores every reader on two genres:{" "}
+            <strong>first number = Sci-Fi</strong>,{" "}
+            <strong>second number = Comedy</strong>, each from{" "}
+            <span className={styles.mono}>−10</span> (strongly dislikes) through{" "}
             <span className={styles.mono}>0</span> (neutral) to{" "}
-            <span className={styles.mono}>+10</span> (likes). Reference reader{" "}
-            <span className={styles.mono}>q = (3, 4)</span> has length{" "}
-            <span className={styles.mono}>‖q‖ = √(3² + 4²) = √25 = 5</span>.
+            <span className={styles.mono}>+10</span> (loves). On this map,{" "}
+            <strong>direction = taste mix</strong> and{" "}
+            <strong>length = how strong your opinions are</strong>.
           </p>
-          <p>
-            Reader <span className={styles.mono}>a = (6, 8)</span> is{" "}
-            <span className={styles.mono}>2 × q</span>, so its length doubles to{" "}
-            <span className={styles.mono}>‖a‖ = √(6² + 8²) = 10</span> while its
-            direction stays identical. Multiplying by a positive number changes
-            length without changing direction; multiplying by a negative number
-            flips direction, and multiplying by{" "}
-            <span className={styles.mono}>0</span> gives{" "}
-            <span className={styles.mono}>(0, 0)</span> with no direction.
-          </p>
+
+          <figure className={styles.tasteMapWrap}>
+            <svg
+              className={styles.tasteMapSvg}
+              viewBox="0 0 640 420"
+              role="img"
+              aria-label="2D reader-taste map with Sci-Fi from minus 10 to plus 10 on the horizontal axis and Comedy from minus 10 to plus 10 on the vertical axis. Origin (0, 0) is Neutral. Arrow q at (+3, +4) is a mild fan with length 5; arrow a at (+6, +8) points along the exact same line as a superfan with length 10; dashed arrow minus q at (-3, -4) points in the exact opposite direction for opposite taste."
+            >
+              <defs>
+                <marker
+                  id="taste-arrow-accent"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--accent)" />
+                </marker>
+                <marker
+                  id="taste-arrow-v"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M 0 1.5 L 8.5 5 L 0 8.5 z"
+                    fill="var(--vec-v, #0f766e)"
+                  />
+                </marker>
+                <marker
+                  id="taste-arrow-neg"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="var(--muted)" />
+                </marker>
+              </defs>
+
+              {/* Outer axis titles (completely outside the plot frame) */}
+              <text
+                x="320"
+                y="20"
+                fontSize="12"
+                fontWeight="600"
+                fill="var(--ink)"
+                textAnchor="middle"
+              >
+                ↑ Comedy (+10 · loves Comedy)
+              </text>
+              <text
+                x="320"
+                y="408"
+                fontSize="12"
+                fontWeight="600"
+                fill="var(--muted)"
+                textAnchor="middle"
+              >
+                ↓ Comedy (−10 · dislikes Comedy)
+              </text>
+              <text
+                x="64"
+                y="205"
+                fontSize="11"
+                fontWeight="600"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                ← −10
+              </text>
+              <text
+                x="64"
+                y="221"
+                fontSize="11"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                Sci-Fi
+              </text>
+              <text
+                x="576"
+                y="205"
+                fontSize="11"
+                fontWeight="600"
+                fill="var(--ink)"
+                textAnchor="start"
+              >
+                +10 →
+              </text>
+              <text
+                x="576"
+                y="221"
+                fontSize="11"
+                fill="var(--ink)"
+                textAnchor="start"
+              >
+                Sci-Fi
+              </text>
+
+              {/* Plot frame: x 76..564, y 36..384, center (320, 210), scale 22px/x, 16px/y */}
+              <rect
+                x="76"
+                y="36"
+                width="488"
+                height="348"
+                rx="12"
+                fill="var(--bg)"
+                stroke="var(--line)"
+              />
+
+              {/* Subtle ±5 reference gridlines */}
+              <line
+                x1="210"
+                y1="50"
+                x2="210"
+                y2="370"
+                stroke="var(--line)"
+                strokeOpacity="0.55"
+                strokeDasharray="3 4"
+              />
+              <line
+                x1="430"
+                y1="50"
+                x2="430"
+                y2="370"
+                stroke="var(--line)"
+                strokeOpacity="0.55"
+                strokeDasharray="3 4"
+              />
+              <line
+                x1="92"
+                y1="130"
+                x2="548"
+                y2="130"
+                stroke="var(--line)"
+                strokeOpacity="0.55"
+                strokeDasharray="3 4"
+              />
+              <line
+                x1="92"
+                y1="290"
+                x2="548"
+                y2="290"
+                stroke="var(--line)"
+                strokeOpacity="0.55"
+                strokeDasharray="3 4"
+              />
+
+              {/* Main Axes */}
+              <line
+                x1="92"
+                y1="210"
+                x2="548"
+                y2="210"
+                stroke="var(--line)"
+                strokeWidth="1.75"
+              />
+              <line
+                x1="320"
+                y1="50"
+                x2="320"
+                y2="370"
+                stroke="var(--line)"
+                strokeWidth="1.75"
+              />
+
+              {/* Tick marks & values for ±5 */}
+              <text
+                x="210"
+                y="226"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="middle"
+              >
+                −5
+              </text>
+              <text
+                x="430"
+                y="226"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="middle"
+              >
+                +5
+              </text>
+              <text
+                x="312"
+                y="134"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                +5
+              </text>
+              <text
+                x="312"
+                y="294"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                −5
+              </text>
+
+              {/* 4 Corner Quadrant Labels (well clear of axes & arrows) */}
+              <text
+                x="92"
+                y="58"
+                fontSize="11"
+                fill="var(--muted)"
+                textAnchor="start"
+              >
+                Likes Comedy (+)
+              </text>
+              <text
+                x="92"
+                y="72"
+                fontSize="11"
+                fill="var(--muted)"
+                textAnchor="start"
+              >
+                Dislikes Sci-Fi (−)
+              </text>
+
+              <text
+                x="548"
+                y="58"
+                fontSize="11"
+                fontWeight="600"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                Likes both (+, +)
+              </text>
+
+              <text
+                x="92"
+                y="366"
+                fontSize="11"
+                fontWeight="600"
+                fill="var(--muted)"
+                textAnchor="start"
+              >
+                Dislikes both (−, −)
+              </text>
+
+              <text
+                x="548"
+                y="352"
+                fontSize="11"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                Likes Sci-Fi (+)
+              </text>
+              <text
+                x="548"
+                y="366"
+                fontSize="11"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                Dislikes Comedy (−)
+              </text>
+
+              {/* Opposite vector -q = (-3, -4) -> tip (254, 274) */}
+              <line
+                x1="320"
+                y1="210"
+                x2="254"
+                y2="274"
+                stroke="var(--muted)"
+                strokeWidth="2.5"
+                strokeDasharray="5 4"
+                markerEnd="url(#taste-arrow-neg)"
+              />
+              <text
+                x="244"
+                y="274"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                −q = (−3, −4)
+              </text>
+              <text
+                x="244"
+                y="290"
+                fontSize="11"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                Opposite taste
+              </text>
+
+              {/* Longer vector a = (+6, +8) -> tip (452, 82) */}
+              <line
+                x1="320"
+                y1="210"
+                x2="452"
+                y2="82"
+                stroke="var(--vec-v, #0f766e)"
+                strokeWidth="3"
+                markerEnd="url(#taste-arrow-v)"
+              />
+              <text
+                x="460"
+                y="94"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--vec-v, #0f766e)"
+              >
+                a = (+6, +8)
+              </text>
+              <text x="460" y="110" fontSize="11" fill="var(--muted)">
+                Superfan · len 10
+              </text>
+
+              {/* Reference vector q = (+3, +4) -> tip (386, 146) */}
+              <line
+                x1="320"
+                y1="210"
+                x2="386"
+                y2="146"
+                stroke="var(--accent)"
+                strokeWidth="4"
+                markerEnd="url(#taste-arrow-accent)"
+              />
+              <text
+                x="398"
+                y="156"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+              >
+                q = (+3, +4)
+              </text>
+              <text x="398" y="172" fontSize="11" fill="var(--muted)">
+                Mild fan · len 5
+              </text>
+
+              {/* Neutral origin (0, 0) */}
+              <circle cx="320" cy="210" r="4.5" fill="var(--ink)" />
+              <text
+                x="308"
+                y="198"
+                fontSize="11"
+                fontWeight="600"
+                fill="var(--ink)"
+                textAnchor="end"
+              >
+                Neutral (0, 0)
+              </text>
+            </svg>
+            <figcaption className="micro">
+              <strong>Same line = same taste mix:</strong> both{" "}
+              <span className={styles.mono}>q</span> and{" "}
+              <span className={styles.mono}>a</span> prefer Comedy slightly over
+              Sci-Fi in the exact same 4:3 ratio;{" "}
+              <span className={styles.mono}>a</span> is simply twice as
+              enthusiastic.
+            </figcaption>
+          </figure>
+
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Read the two numbers as genre ratings
+                </div>
+                <div className={styles.stepEq}>
+                  (Sci-Fi, Comedy) → −10 dislikes · 0 neutral · +10 loves
+                </div>
+                <p className={styles.stepNote}>
+                  Moving right means more Sci-Fi love; moving up means more
+                  Comedy love. The center{" "}
+                  <span className={styles.mono}>(0, 0)</span> means neutral on
+                  both.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Plot reader <span className={styles.mono}>q = (+3, +4)</span>{" "}
+                  and measure their overall intensity (length)
+                </div>
+                <div className={styles.stepEq}>‖q‖ = √(3² + 4²) = √25 = 5</div>
+                <p className={styles.stepNote}>
+                  Step <span className={styles.mono}>3</span> right (mildly
+                  likes Sci-Fi) and <span className={styles.mono}>4</span> up
+                  (mildly likes Comedy). Length{" "}
+                  <span className={styles.mono}>5</span> summarizes their
+                  overall enthusiasm.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Double both scores to get superfan{" "}
+                  <span className={styles.mono}>a = 2 × q = (+6, +8)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  ‖a‖ = √(6² + 8²) = √100 = 10
+                </div>
+                <p className={styles.stepNote}>
+                  Enthusiasm doubles (length{" "}
+                  <span className={styles.mono}>5</span> →{" "}
+                  <span className={styles.mono}>10</span>), yet the arrow lies
+                  on the exact same line—meaning the exact same taste mix.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                4
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Flip signs to get opposite taste{" "}
+                  <span className={styles.mono}>−q = (−3, −4)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  −1 × (3, 4) = (−3, −4) · length still 5
+                </div>
+                <p className={styles.stepNote}>
+                  Same intensity, but now dislikes Sci-Fi (
+                  <span className={styles.mono}>−3</span>) and dislikes Comedy (
+                  <span className={styles.mono}>−4</span>)—pointing the exact
+                  opposite way.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div className={styles.ruleGrid}>
+            <div className={styles.ruleChip}>
+              <strong>Positive scaling (2 × q)</strong>
+              Stronger or weaker enthusiasm, same taste mix.
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Negative scaling (−1 × q)</strong>
+              Flips to <span className={styles.mono}>(−3, −4)</span>: dislikes
+              the exact genres <span className={styles.mono}>q</span> likes.
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Scaling by 0</strong>
+              Gives <span className={styles.mono}>(0, 0)</span>: neutral on both
+              genres, so no direction.
+            </div>
+          </div>
         </div>
 
         <p>
@@ -121,18 +590,27 @@ export default function Lesson() {
         <p>
           For two 2D vectors <span className={styles.mono}>a = (a₁, a₂)</span>{" "}
           and <span className={styles.mono}>b = (b₁, b₂)</span>, the{" "}
-          <strong>dot product</strong> multiplies matching coordinates (first
-          with first, second with second) and adds the products into a single
-          number:
+          <strong>dot product</strong> is easy to compute—multiply matching
+          coordinates (first with first, second with second) and add them into a
+          single number:
         </p>
         <div className={styles.formulaBlock}>a · b = a₁b₁ + a₂b₂</div>
         <p>
-          For two non-zero vectors, the dot product also equals{" "}
-          <span className={styles.mono}>‖a‖ × ‖b‖ × cos(θ)</span>, where{" "}
-          <span className={styles.mono}>θ</span> is the angle between the two
-          arrows and <span className={styles.mono}>cos(θ)</span> measures how
-          closely their directions align. The sign of the dot product gives a
-          quick directional check:
+          What does that number actually capture? Geometrically, for any two
+          non-zero vectors, that exact same sum always equals{" "}
+          <strong>(length of a) × (length of b) × (direction match)</strong>:
+        </p>
+        <div className={styles.formulaBlock}>a · b = ‖a‖ × ‖b‖ × cos(θ)</div>
+        <p>
+          Here <span className={styles.mono}>θ</span> is the angle between the
+          two arrows, and <span className={styles.mono}>cos(θ)</span> is simply
+          a <strong>direction-match score</strong> based on that angle:{" "}
+          <span className={styles.mono}>+1</span> when both arrows point the
+          exact same way (0°), <span className={styles.mono}>0</span> when they
+          are perpendicular (90°), and <span className={styles.mono}>−1</span>{" "}
+          when they point in opposite directions (180°). Because lengths are
+          always positive, the sign of the dot product gives a quick directional
+          check:
         </p>
         <ul className={styles.bulletList}>
           <li>
@@ -155,27 +633,62 @@ export default function Lesson() {
 
         <div className={styles.exampleBox}>
           <div className={styles.exampleLabel}>Step 1 · Raw dot product</div>
-          <p>
+          <p className={styles.exampleSetup}>
             Compare reference <span className={styles.mono}>q = (3, 4)</span>{" "}
-            (length <span className={styles.mono}>5</span>) against two
-            candidates: <span className={styles.mono}>b = (4, 3)</span> (length{" "}
+            (length <span className={styles.mono}>5</span>) against candidates{" "}
+            <span className={styles.mono}>b = (4, 3)</span> (length{" "}
             <span className={styles.mono}>5</span>) and{" "}
             <span className={styles.mono}>e = (10, 0)</span> (length{" "}
             <span className={styles.mono}>10</span>).
           </p>
-          <p>
-            <span className={styles.mono}>q · b = 3×4 + 4×3 = 24</span>, while{" "}
-            <span className={styles.mono}>q · e = 3×10 + 4×0 = 30</span>. On raw
-            dot product, <span className={styles.mono}>e</span> outscores{" "}
-            <span className={styles.mono}>b</span>.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply matching coordinates and sum for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>b</span>
+                </div>
+                <div className={styles.stepEq}>
+                  q · b = (3 × 4) + (4 × 3) = 12 + 12 = 24
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply matching coordinates and sum for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>e</span>
+                </div>
+                <div className={styles.stepEq}>
+                  q · e = (3 × 10) + (4 × 0) = 30 + 0 = 30
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            On raw dot product, <span className={styles.mono}>e</span> (
+            <span className={styles.mono}>30</span>) outscores{" "}
+            <span className={styles.mono}>b</span> (
+            <span className={styles.mono}>24</span>).
           </p>
         </div>
 
         <p>
           Does <span className={styles.mono}>e</span> really point closer to{" "}
           <span className={styles.mono}>q</span> than{" "}
-          <span className={styles.mono}>b</span> does? To check direction alone,
-          divide the dot product by both lengths to isolate{" "}
+          <span className={styles.mono}>b</span> does? Because{" "}
+          <span className={styles.mono}>a · b</span> already equals{" "}
+          <span className={styles.mono}>‖a‖ × ‖b‖ × cos(θ)</span>, dividing both
+          sides by <span className={styles.mono}>‖a‖ × ‖b‖</span> cancels out
+          the lengths and leaves only the direction-match score—called{" "}
           <strong>cosine similarity</strong>, written{" "}
           <span className={styles.mono}>cos(θ)</span> or{" "}
           <span className={styles.mono}>cos(a, b)</span>:
@@ -196,17 +709,55 @@ export default function Lesson() {
           <div className={styles.exampleLabel}>
             Step 2 · Cosine similarity flips the ranking
           </div>
-          <p>
-            <span className={styles.mono}>cos(q, b) = 24 / (5 × 5) = 0.96</span>{" "}
-            (angle ≈ 16.3°), whereas{" "}
-            <span className={styles.mono}>
-              cos(q, e) = 30 / (5 × 10) = 0.60
-            </span>{" "}
-            (angle ≈ 53.1°).
+          <p className={styles.exampleSetup}>
+            Divide each raw dot product by the product of both vector lengths to
+            compare direction alone.
           </p>
-          <p>
-            <span className={styles.mono}>b</span> points much closer to{" "}
-            <span className={styles.mono}>q</span>&apos;s direction. Candidate{" "}
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute cosine similarity for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>b</span>
+                </div>
+                <div className={styles.stepEq}>
+                  cos(q, b) = 24 / (5 × 5) = 24 / 25 = 0.96
+                </div>
+                <p className={styles.stepNote}>
+                  Angle ≈ 16.3° — points very close to{" "}
+                  <span className={styles.mono}>q</span>&apos;s direction.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute cosine similarity for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>e</span>
+                </div>
+                <div className={styles.stepEq}>
+                  cos(q, e) = 30 / (5 × 10) = 30 / 50 = 0.60
+                </div>
+                <p className={styles.stepNote}>
+                  Angle ≈ 53.1° — points much farther away from{" "}
+                  <span className={styles.mono}>q</span>.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <span className={styles.mono}>b</span> (
+            <span className={styles.mono}>0.96</span>) beats{" "}
+            <span className={styles.mono}>e</span> (
+            <span className={styles.mono}>0.60</span>) on direction. Candidate{" "}
             <span className={styles.mono}>e</span> won on raw dot product only
             because its length (<span className={styles.mono}>10</span>) is
             twice <span className={styles.mono}>b</span>&apos;s length (
@@ -215,12 +766,36 @@ export default function Lesson() {
         </div>
 
         <p>
-          A plain everyday case is comparing document keyword counts: a short
-          note with 3 tech and 4 sports terms and a longer article with 6 tech
-          and 8 sports terms have the exact same topic proportions (
+          Think of comparing two articles—or two playlists—of different lengths.
+          A short note with 3 tech and 4 sports terms and a longer article with
+          6 tech and 8 sports terms have the exact same topic mix (
           <span className={styles.mono}>cos = 1.00</span>), even though the
-          longer article has twice the counts.
+          longer article is twice as long. Cosine similarity ignores total
+          volume and asks only whether the proportions match.
         </p>
+
+        <div className={styles.roadmap}>
+          <div className={styles.roadmapTitle}>
+            Where cosine similarity is used in AI
+          </div>
+          <ul className={styles.roadmapList}>
+            <li>
+              <strong>Semantic search &amp; RAG:</strong> matching a short
+              6-word question to a long document paragraph that answers it,
+              without penalizing the paragraph for being longer.
+            </li>
+            <li>
+              <strong>Recommendations:</strong> matching a casual reader&apos;s
+              taste profile to a heavy reader&apos;s profile when both share the
+              same mix of interests at different volumes.
+            </li>
+            <li>
+              <strong>Duplicate &amp; topic clustering:</strong> grouping a
+              brief headline and a full-length article covering the same story
+              into one topic cluster.
+            </li>
+          </ul>
+        </div>
 
         <figure className={styles.figure}>
           <Image
@@ -251,21 +826,59 @@ export default function Lesson() {
           <div className={styles.exampleLabel}>
             Distance vs. direction in our running example
           </div>
-          <p>
-            From <span className={styles.mono}>q = (3, 4)</span> to{" "}
-            <span className={styles.mono}>a = (6, 8)</span>, the gap is{" "}
-            <span className={styles.mono}>√((6 − 3)² + (8 − 4)²) = 5.00</span>.
-            From <span className={styles.mono}>q</span> to{" "}
-            <span className={styles.mono}>b = (4, 3)</span>, the gap is{" "}
-            <span className={styles.mono}>
-              √((4 − 3)² + (3 − 4)²) = √2 ≈ 1.41
-            </span>
-            .
+          <p className={styles.exampleSetup}>
+            Measure the straight-line tip-to-tip gap from reference{" "}
+            <span className={styles.mono}>q = (3, 4)</span> to{" "}
+            <span className={styles.mono}>a = (6, 8)</span> and{" "}
+            <span className={styles.mono}>b = (4, 3)</span>.
           </p>
-          <p>
-            By Euclidean distance, <span className={styles.mono}>b</span> is
-            much closer to <span className={styles.mono}>q</span> than{" "}
-            <span className={styles.mono}>a</span> is, even though{" "}
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Distance from <span className={styles.mono}>q = (3, 4)</span>{" "}
+                  to <span className={styles.mono}>a = (6, 8)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  d(q, a) = √((6 − 3)² + (8 − 4)²) = √(9 + 16) = 5.00
+                </div>
+                <p className={styles.stepNote}>
+                  Large gap despite matching{" "}
+                  <span className={styles.mono}>q</span>
+                  &apos;s exact direction (
+                  <span className={styles.mono}>cos = 1.00</span>).
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Distance from <span className={styles.mono}>q = (3, 4)</span>{" "}
+                  to <span className={styles.mono}>b = (4, 3)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  d(q, b) = √((4 − 3)² + (3 − 4)²) = √(1 + 1) = √2 ≈ 1.41
+                </div>
+                <p className={styles.stepNote}>
+                  Much smaller gap because{" "}
+                  <span className={styles.mono}>b</span> shares{" "}
+                  <span className={styles.mono}>q</span>&apos;s length.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            By Euclidean distance, <span className={styles.mono}>b</span> (
+            <span className={styles.mono}>1.41</span>) is much closer to{" "}
+            <span className={styles.mono}>q</span> than{" "}
+            <span className={styles.mono}>a</span> (
+            <span className={styles.mono}>5.00</span>) is, even though{" "}
             <span className={styles.mono}>a</span> points in the exact same
             direction (<span className={styles.mono}>cos = 1.00</span>).
           </p>

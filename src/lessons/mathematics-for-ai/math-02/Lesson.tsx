@@ -58,11 +58,11 @@ export default function Lesson() {
           output vector.
         </p>
 
-        <div className={styles.callout}>
-          <div className={styles.calloutTitle}>
-            Everyday example: a cafe ingredient table (illustrative)
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleLabel}>
+            Everyday example · Cafe ingredient table (illustrative)
           </div>
-          <p>
+          <p className={styles.exampleSetup}>
             Imagine a small coffee counter that makes lattes and cortados. Each
             row of this <code>2 × 2</code> matrix records how much of one
             ingredient goes into each drink:
@@ -90,11 +90,39 @@ export default function Lesson() {
               </tbody>
             </table>
           </div>
-          <p>
-            Give that table an order vector—say <code>[3, 1]</code> for 3 lattes
-            and 1 cortado—and it transforms the drink order into total
-            ingredients: <code>8</code> shots of espresso and <code>26</code> oz
-            of milk.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply Row 1 (espresso) by order vector <code>[3, 1]</code>{" "}
+                  (3 lattes, 1 cortado)
+                </div>
+                <div className={styles.stepEq}>
+                  (2 × 3) + (2 × 1) = 6 + 2 = 8 shots
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply Row 2 (milk) by order vector <code>[3, 1]</code>
+                </div>
+                <div className={styles.stepEq}>
+                  (8 × 3) + (2 × 1) = 24 + 2 = 26 oz
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            Giving the table an order vector <code>[3, 1]</code> transforms the
+            drink order into total ingredients: <code>8</code> shots of espresso
+            and <code>26</code> oz of milk.
           </p>
         </div>
       </section>
@@ -112,27 +140,60 @@ export default function Lesson() {
           channels. Each row sets the dial weights for one output channel.
         </p>
 
-        <div className={styles.callout}>
-          <div className={styles.calloutTitle}>
-            Worked example: 2 × 2 matrix times input vector [2, 1]
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleLabel}>
+            Worked example · 2 × 2 matrix times input vector [2, 1]
           </div>
-          <p>
-            Take the illustrative matrix <code>W</code> with Row 1{" "}
-            <code>[2, 3]</code> and Row 2 <code>[1, -1]</code>, and multiply it
-            by the input vector <code>x = [2, 1]</code>:
+          <p className={styles.exampleSetup}>
+            Multiply matrix <code>W</code> (Row 1 <code>[2, 3]</code>, Row 2{" "}
+            <code>[1, -1]</code>) by input vector <code>x = [2, 1]</code>.
           </p>
-          <div className={styles.mathBlock}>
-            {`Row 1: (2 × 2) + (3 × 1)  =  4 + 3  =  7
-Row 2: (1 × 2) + (-1 × 1) =  2 - 1  =  1
-
-Result: W × [2, 1] = [7, 1]`}
-          </div>
-          <p>
-            Notice that order and direction matter. Reading columns as rows
-            (transposing <code>W</code>) would give <code>[5, 5]</code>,
-            swapping the two columns would give <code>[8, -1]</code>, and
-            summing each row without using <code>x</code> would give{" "}
-            <code>[5, 0]</code>—all different from <code>[7, 1]</code>.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Combine Row 1 <code>[2, 3]</code> with <code>x = [2, 1]</code>
+                </div>
+                <div className={styles.stepEq}>
+                  (2 × 2) + (3 × 1) = 4 + 3 = 7
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Combine Row 2 <code>[1, -1]</code> with{" "}
+                  <code>x = [2, 1]</code>
+                </div>
+                <div className={styles.stepEq}>
+                  (1 × 2) + (-1 × 1) = 2 − 1 = 1
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Collect the two row results into the output vector
+                </div>
+                <div className={styles.stepEq}>W × [2, 1] = [7, 1]</div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            Order and direction matter: transposing <code>W</code> gives{" "}
+            <code>[5, 5]</code>, swapping the two columns gives{" "}
+            <code>[8, -1]</code>, and summing each row without using{" "}
+            <code>x</code> gives <code>[5, 0]</code>—all different from{" "}
+            <code>[7, 1]</code>.
           </p>
         </div>
 
@@ -158,16 +219,34 @@ Result: W × [2, 1] = [7, 1]`}
         <div className={styles.exampleGrid}>
           <div className={styles.card}>
             <h3>Valid: (2 × 3) × length 3 → length 2</h3>
-            <p>
+            <p className={styles.exampleSetup}>
               Matrix <code>M</code> has Row 1 <code>[1, 0, 2]</code> and Row 2{" "}
               <code>[0, 1, -1]</code>. Multiplying by <code>[2, 1, 3]</code>{" "}
               pairs 3 weights with 3 inputs:
             </p>
-            <div className={styles.mathBlock}>
-              {`Row 1: 1×2 + 0×1 + 2×3  =  8
-Row 2: 0×2 + 1×1 + (-1)×3 = -2
-Output: [8, -2] (length 2)`}
-            </div>
+            <ol className={styles.stepList}>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  1
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>Row 1 with input</div>
+                  <div className={styles.stepEq}>1×2 + 0×1 + 2×3 = 8</div>
+                </div>
+              </li>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  2
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>Row 2 with input</div>
+                  <div className={styles.stepEq}>0×2 + 1×1 + (-1)×3 = -2</div>
+                </div>
+              </li>
+            </ol>
+            <p className={styles.exampleTakeaway}>
+              Output: <code>[8, -2]</code> (length 2).
+            </p>
           </div>
           <div className={styles.card}>
             <h3>Invalid: (2 × 3) × length 2</h3>
@@ -223,40 +302,95 @@ Output: [8, -2] (length 2)`}
         <div className={styles.exampleGrid}>
           <div className={styles.card}>
             <h3>Scale (stretch x by 2)</h3>
-            <div className={styles.mathBlock}>
-              {`[[2, 0], [0, 1]] × [2, 1]
-= [2×2 + 0×1, 0×2 + 1×1]
-= [4, 1]`}
-            </div>
-            <p>
-              Doubles horizontal distance while keeping vertical height
-              unchanged.
+            <p className={styles.exampleSetup}>
+              Matrix <code>[[2, 0], [0, 1]]</code> times <code>[2, 1]</code>.
+            </p>
+            <ol className={styles.stepList}>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  1
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>New x (Row 1)</div>
+                  <div className={styles.stepEq}>2×2 + 0×1 = 4</div>
+                </div>
+              </li>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  2
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>New y (Row 2)</div>
+                  <div className={styles.stepEq}>0×2 + 1×1 = 1</div>
+                </div>
+              </li>
+            </ol>
+            <p className={styles.exampleTakeaway}>
+              Output <code>[4, 1]</code>: doubles horizontal distance while
+              keeping vertical height unchanged.
             </p>
           </div>
           <div className={styles.card}>
             <h3>Rotate 90° counterclockwise</h3>
-            <div className={styles.mathBlock}>
-              {`[[0, -1], [1, 0]] × [2, 1]
-= [0×2 + (-1)×1, 1×2 + 0×1]
-= [-1, 2]`}
-            </div>
-            <p>
-              Turns the entire grid a quarter-turn counterclockwise around{" "}
-              <code>(0, 0)</code>.
+            <p className={styles.exampleSetup}>
+              Matrix <code>[[0, -1], [1, 0]]</code> times <code>[2, 1]</code>.
+            </p>
+            <ol className={styles.stepList}>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  1
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>New x (Row 1)</div>
+                  <div className={styles.stepEq}>0×2 + (-1)×1 = -1</div>
+                </div>
+              </li>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  2
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>New y (Row 2)</div>
+                  <div className={styles.stepEq}>1×2 + 0×1 = 2</div>
+                </div>
+              </li>
+            </ol>
+            <p className={styles.exampleTakeaway}>
+              Output <code>[-1, 2]</code>: turns the entire grid a quarter-turn
+              counterclockwise around <code>(0, 0)</code>.
             </p>
           </div>
           <div className={styles.card}>
             <h3>Shear (tilt sideways)</h3>
-            <div className={styles.mathBlock}>
-              {`[[1, 1], [0, 1]] × [2, 1]
-= [1×2 + 1×1, 0×2 + 1×1]
-= [3, 1]`}
-            </div>
-            <p>
-              Slides points sideways in proportion to their vertical coordinate{" "}
-              <code>y</code> (right when <code>y &gt; 0</code>, left when{" "}
-              <code>y &lt; 0</code>, and unchanged on the x-axis), turning
-              squares into slanted parallelograms.
+            <p className={styles.exampleSetup}>
+              Matrix <code>[[1, 1], [0, 1]]</code> times <code>[2, 1]</code>.
+            </p>
+            <ol className={styles.stepList}>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  1
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>New x (Row 1)</div>
+                  <div className={styles.stepEq}>1×2 + 1×1 = 3</div>
+                </div>
+              </li>
+              <li className={styles.stepItem}>
+                <span className={styles.stepNum} aria-hidden="true">
+                  2
+                </span>
+                <div className={styles.stepBody}>
+                  <div className={styles.stepTitle}>New y (Row 2)</div>
+                  <div className={styles.stepEq}>0×2 + 1×1 = 1</div>
+                </div>
+              </li>
+            </ol>
+            <p className={styles.exampleTakeaway}>
+              Output <code>[3, 1]</code>: slides points sideways in proportion
+              to their vertical coordinate <code>y</code> (right when{" "}
+              <code>y &gt; 0</code>, left when <code>y &lt; 0</code>, and
+              unchanged on the x-axis), turning squares into slanted
+              parallelograms.
             </p>
           </div>
         </div>
@@ -366,22 +500,59 @@ Output: [8, -2] (length 2)`}
           </figcaption>
         </figure>
 
-        <div className={styles.callout}>
-          <div className={styles.calloutTitle}>
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleLabel}>
             Worked dense-layer example (illustrative)
           </div>
-          <p>
+          <p className={styles.exampleSetup}>
             Reuse the <code>2 × 3</code> matrix from earlier as a layer&apos;s
-            weight matrix <code>W</code>: Neuron 1 has weights{" "}
-            <code>[1, 0, 2]</code> and Neuron 2 has weights{" "}
-            <code>[0, 1, -1]</code>. Given an input feature vector{" "}
-            <code>x = [2, 1, 3]</code>:
+            weight matrix <code>W</code> (Neuron 1: <code>[1, 0, 2]</code>,
+            Neuron 2: <code>[0, 1, -1]</code>) with input feature vector{" "}
+            <code>x = [2, 1, 3]</code>.
           </p>
-          <div className={styles.mathBlock}>
-            {`Neuron 1 (Row 1): 1×2 + 0×1 + 2×3  =  8
-Neuron 2 (Row 2): 0×2 + 1×1 + (-1)×3 = -2
-Layer weighted sums: W × x = [8, -2]`}
-          </div>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute Neuron 1&apos;s weighted sum (Row 1)
+                </div>
+                <div className={styles.stepEq}>
+                  (1 × 2) + (0 × 1) + (2 × 3) = 2 + 0 + 6 = 8
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute Neuron 2&apos;s weighted sum (Row 2)
+                </div>
+                <div className={styles.stepEq}>
+                  (0 × 2) + (1 × 1) + (-1 × 3) = 0 + 1 − 3 = -2
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Collect both neuron scores into the layer output vector
+                </div>
+                <div className={styles.stepEq}>W × x = [8, -2]</div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            One matrix–vector product compresses 3 input features into 2 neuron
+            weighted sums in a single step.
+          </p>
         </div>
 
         <div className={styles.callout}>

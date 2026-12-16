@@ -63,13 +63,28 @@ export default function Lesson() {
           </li>
         </ol>
         <div className={styles.exampleBox}>
-          <p>
-            <strong>Running example (illustrative):</strong> Suppose a simple
-            audio-transcription tool takes <code>1</code> second to start up
-            plus <code>2</code> seconds for every minute of audio. For{" "}
-            <code>x</code> minutes of audio, our invented rule is{" "}
-            <span className={styles.formula}>f(x) = 2x + 1</span> seconds.
+          <div className={styles.exampleTitle}>
+            Running example (illustrative)
+          </div>
+          <p className={styles.exampleSetup}>
+            Suppose a simple audio-transcription tool takes <code>1</code>{" "}
+            second to start up plus <code>2</code> seconds for every minute of
+            audio.
           </p>
+          <div className={styles.ruleGrid}>
+            <div className={styles.ruleChip}>
+              <strong>Input</strong>
+              <code>x</code> minutes of audio
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Rule</strong>
+              <code>f(x) = 2x + 1</code>
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Output</strong>
+              Total time in seconds
+            </div>
+          </div>
         </div>
       </section>
 
@@ -89,12 +104,59 @@ export default function Lesson() {
           is the output for input <code>x</code>.
         </p>
         <p>
-          To evaluate the rule, replace <code>x</code> with a number and
+          To evaluate a rule, replace <code>x</code> with a number and
           calculate. In algebra, writing <code>2x</code> or <code>2(0)</code>{" "}
           means <code>2</code> multiplied by that number (and a middle dot like{" "}
-          <code>w·x</code> also means multiplication). In our illustrative
-          transcription rule <code>f(x) = 2x + 1</code>:
+          <code>w·x</code> also means multiplication).
         </p>
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleTitle}>
+            Worked example: Evaluate f(2)
+          </div>
+          <p className={styles.exampleSetup}>
+            Using our transcription rule <code>f(x) = 2x + 1</code>, find the
+            output for a <code>2</code>-minute audio clip.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Substitute x = 2 into the rule
+                </div>
+                <div className={styles.stepEq}>f(2) = 2(2) + 1</div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Multiply first</div>
+                <div className={styles.stepEq}>2 × 2 = 4</div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Add the 1-second startup time
+                </div>
+                <div className={styles.stepEq}>
+                  4 + 1 = 5 → f(2) = 5 seconds
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            Repeating those same steps for <code>x = 0, 1, 2, 3</code> builds
+            the input-output table below.
+          </p>
+        </div>
         <div className={styles.tableWrap}>
           <table
             className={styles.dataTable}
@@ -179,12 +241,62 @@ export default function Lesson() {
         <p>
           Plotting our transcription table places dots at <code>(0, 1)</code>,{" "}
           <code>(1, 3)</code>, <code>(2, 5)</code>, and <code>(3, 7)</code>.
-          Because audio length can also be fractional—for example{" "}
-          <code>1.5</code> minutes gives <code>f(1.5) = 2(1.5) + 1 = 4</code>{" "}
-          seconds at <code>(1.5, 4)</code>—connecting the dots forms a straight
-          line where <strong>every point on the line</strong> is a valid{" "}
-          <code>(x, y)</code> pair.
+          Because audio length can also be fractional, connecting the dots forms
+          a straight line where <strong>every point on the line</strong> is a
+          valid <code>(x, y)</code> pair.
         </p>
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleTitle}>
+            Worked example: Plot a fractional input at x = 1.5
+          </div>
+          <p className={styles.exampleSetup}>
+            Find where a <code>1.5</code>-minute audio clip lands on the graph
+            of <code>f(x) = 2x + 1</code>.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute the output for x = 1.5
+                </div>
+                <div className={styles.stepEq}>
+                  f(1.5) = 2(1.5) + 1 = 3 + 1 = 4
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Pair input and output as coordinates
+                </div>
+                <div className={styles.stepEq}>(x, y) = (1.5, 4)</div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Locate the point on the grid
+                </div>
+                <div className={styles.stepEq}>
+                  1.5 units right on x-axis, then 4 units up on y-axis
+                </div>
+                <p className={styles.stepNote}>
+                  It sits right on the straight line halfway between (1, 3) and
+                  (2, 5).
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
         <p>
           <strong>Vertical line test:</strong> How can you tell whether any
           drawn curve represents a function? Imagine sliding a vertical line
@@ -255,11 +367,61 @@ export default function Lesson() {
             <code>+1</code> step right moves <code>+2</code> steps up.
           </li>
         </ul>
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleTitle}>
+            Worked example: Read slope and intercept from f(x) = 2x + 1
+          </div>
+          <p className={styles.exampleSetup}>
+            Match <code>f(x) = 2x + 1</code> to <code>f(x) = w·x + b</code> to
+            sketch the line without computing every point.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Read the intercept b to pin the start at x = 0
+                </div>
+                <div className={styles.stepEq}>
+                  b = 1 → y-intercept at (0, 1)
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Read the slope w to get the rise per +1 step right
+                </div>
+                <div className={styles.stepEq}>
+                  w = 2 → +1 right in x, +2 up in y
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Take one step from the intercept to check the next point
+                </div>
+                <div className={styles.stepEq}>(0 + 1, 1 + 2) = (1, 3)</div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            If <code>w</code> is positive the line climbs; if <code>w = 0</code>{" "}
+            it is flat; if <code>w</code> is negative it slopes downward.
+          </p>
+        </div>
         <p>
-          If <code>w</code> is positive the line climbs; if <code>w = 0</code>{" "}
-          the line is flat; if <code>w</code> is negative the line slopes
-          downward. Notice what changes when we tweak one number at a time in
-          our running example:
+          Notice what changes when we tweak one number at a time in our running
+          example:
         </p>
         <div className={styles.tableWrap}>
           <table
@@ -363,9 +525,55 @@ export default function Lesson() {
           <strong>ReLU</strong> (Rectified Linear Unit), written{" "}
           <span className={styles.formula}>ReLU(x) = max(0, x)</span>. Here{" "}
           <code>max(a, b)</code> picks the larger of the two numbers (or that
-          same number when they are equal)—so <code>max(0, −2) = 0</code>,{" "}
-          <code>max(0, 0) = 0</code>, and <code>max(0, 2) = 2</code>:
+          same number when they are equal).
         </p>
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleTitle}>
+            Worked example: Evaluate ReLU(x) = max(0, x)
+          </div>
+          <p className={styles.exampleSetup}>
+            Compare each input <code>x</code> against <code>0</code> and keep
+            whichever value is larger.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Negative input (x = −2)</div>
+                <div className={styles.stepEq}>ReLU(−2) = max(0, −2) = 0</div>
+                <p className={styles.stepNote}>
+                  0 is larger than −2, so negative inputs are clipped flat to 0.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Zero input (x = 0)</div>
+                <div className={styles.stepEq}>ReLU(0) = max(0, 0) = 0</div>
+                <p className={styles.stepNote}>
+                  Both values tie at 0 — this is where the graph bends.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Positive input (x = 2)</div>
+                <div className={styles.stepEq}>ReLU(2) = max(0, 2) = 2</div>
+                <p className={styles.stepNote}>
+                  Positive inputs pass through unchanged with slope 1.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
         <div className={styles.tableWrap}>
           <table
             className={styles.dataTable}
@@ -417,11 +625,59 @@ export default function Lesson() {
         <p>
           Another nonlinear example you will try in the lab is{" "}
           <strong>squaring</strong>, written <code>x²</code>, which multiplies a
-          number by itself (<code>x × x</code>). Because multiplying two
-          negative numbers gives a positive number,{" "}
-          <code>(−2)² = (−2) × (−2) = 4</code> and <code>2² = 4</code>, forming
-          a smooth U-shaped curve.
+          number by itself (<code>x × x</code>).
         </p>
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleTitle}>
+            Worked example: Why f(x) = x² curves into a U
+          </div>
+          <p className={styles.exampleSetup}>
+            Evaluate <code>f(x) = x²</code> at negative, zero, and positive
+            inputs.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Negative input (x = −2)</div>
+                <div className={styles.stepEq}>
+                  (−2)² = (−2) × (−2) = 4 → point (−2, 4)
+                </div>
+                <p className={styles.stepNote}>
+                  Multiplying two negative numbers gives a positive number.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Zero input (x = 0)</div>
+                <div className={styles.stepEq}>
+                  0² = 0 × 0 = 0 → point (0, 0)
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Positive input (x = 2)</div>
+                <div className={styles.stepEq}>
+                  2² = 2 × 2 = 4 → point (2, 4)
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            Both <code>x = −2</code> and <code>x = 2</code> produce output{" "}
+            <code>4</code>, bending the graph into a smooth U-shaped curve.
+          </p>
+        </div>
         <p>
           <strong>Outside the running example:</strong> A noise gate on a
           microphone acts like ReLU—quiet background hiss below a threshold is
