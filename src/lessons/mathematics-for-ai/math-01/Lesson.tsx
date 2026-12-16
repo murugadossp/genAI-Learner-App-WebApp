@@ -71,25 +71,60 @@ export default function Lesson() {
 
         <div className={styles.exampleBox}>
           <div className={styles.exampleLabel}>Running example</div>
-          <p>
-            Imagine illustrative 2D reader-taste vectors{" "}
-            <span className={styles.mono}>(Sci-Fi, Comedy)</span> from{" "}
+          <p className={styles.exampleSetup}>
+            Illustrative 2D reader-taste vectors{" "}
+            <span className={styles.mono}>(Sci-Fi, Comedy)</span> run from{" "}
             <span className={styles.mono}>−10</span> (dislikes) through{" "}
             <span className={styles.mono}>0</span> (neutral) to{" "}
-            <span className={styles.mono}>+10</span> (likes). Reference reader{" "}
-            <span className={styles.mono}>q = (3, 4)</span> has length{" "}
-            <span className={styles.mono}>‖q‖ = √(3² + 4²) = √25 = 5</span>.
+            <span className={styles.mono}>+10</span> (likes).
           </p>
-          <p>
-            Reader <span className={styles.mono}>a = (6, 8)</span> is{" "}
-            <span className={styles.mono}>2 × q</span>, so its length doubles to{" "}
-            <span className={styles.mono}>‖a‖ = √(6² + 8²) = 10</span> while its
-            direction stays identical. Multiplying by a positive number changes
-            length without changing direction; multiplying by a negative number
-            flips direction, and multiplying by{" "}
-            <span className={styles.mono}>0</span> gives{" "}
-            <span className={styles.mono}>(0, 0)</span> with no direction.
-          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Find the length of reference reader{" "}
+                  <span className={styles.mono}>q = (3, 4)</span>
+                </div>
+                <div className={styles.stepEq}>‖q‖ = √(3² + 4²) = √25 = 5</div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Scale by <span className={styles.mono}>2</span> to get reader{" "}
+                  <span className={styles.mono}>a = 2 × q = (6, 8)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  ‖a‖ = √(6² + 8²) = √100 = 10
+                </div>
+                <p className={styles.stepNote}>
+                  Length doubles from 5 to 10 while the direction stays
+                  identical.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <div className={styles.ruleGrid}>
+            <div className={styles.ruleChip}>
+              <strong>Positive scaling</strong>
+              Changes length without changing direction.
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Negative scaling</strong>
+              Flips direction to the exact opposite.
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Scaling by 0</strong>
+              Gives <span className={styles.mono}>(0, 0)</span>, which has no
+              direction.
+            </div>
+          </div>
         </div>
 
         <p>
@@ -121,18 +156,27 @@ export default function Lesson() {
         <p>
           For two 2D vectors <span className={styles.mono}>a = (a₁, a₂)</span>{" "}
           and <span className={styles.mono}>b = (b₁, b₂)</span>, the{" "}
-          <strong>dot product</strong> multiplies matching coordinates (first
-          with first, second with second) and adds the products into a single
-          number:
+          <strong>dot product</strong> is easy to compute—multiply matching
+          coordinates (first with first, second with second) and add them into a
+          single number:
         </p>
         <div className={styles.formulaBlock}>a · b = a₁b₁ + a₂b₂</div>
         <p>
-          For two non-zero vectors, the dot product also equals{" "}
-          <span className={styles.mono}>‖a‖ × ‖b‖ × cos(θ)</span>, where{" "}
-          <span className={styles.mono}>θ</span> is the angle between the two
-          arrows and <span className={styles.mono}>cos(θ)</span> measures how
-          closely their directions align. The sign of the dot product gives a
-          quick directional check:
+          What does that number actually capture? Geometrically, for any two
+          non-zero vectors, that exact same sum always equals{" "}
+          <strong>(length of a) × (length of b) × (direction match)</strong>:
+        </p>
+        <div className={styles.formulaBlock}>a · b = ‖a‖ × ‖b‖ × cos(θ)</div>
+        <p>
+          Here <span className={styles.mono}>θ</span> is the angle between the
+          two arrows, and <span className={styles.mono}>cos(θ)</span> is simply
+          a <strong>direction-match score</strong> based on that angle:{" "}
+          <span className={styles.mono}>+1</span> when both arrows point the
+          exact same way (0°), <span className={styles.mono}>0</span> when they
+          are perpendicular (90°), and <span className={styles.mono}>−1</span>{" "}
+          when they point in opposite directions (180°). Because lengths are
+          always positive, the sign of the dot product gives a quick directional
+          check:
         </p>
         <ul className={styles.bulletList}>
           <li>
@@ -155,27 +199,62 @@ export default function Lesson() {
 
         <div className={styles.exampleBox}>
           <div className={styles.exampleLabel}>Step 1 · Raw dot product</div>
-          <p>
+          <p className={styles.exampleSetup}>
             Compare reference <span className={styles.mono}>q = (3, 4)</span>{" "}
-            (length <span className={styles.mono}>5</span>) against two
-            candidates: <span className={styles.mono}>b = (4, 3)</span> (length{" "}
+            (length <span className={styles.mono}>5</span>) against candidates{" "}
+            <span className={styles.mono}>b = (4, 3)</span> (length{" "}
             <span className={styles.mono}>5</span>) and{" "}
             <span className={styles.mono}>e = (10, 0)</span> (length{" "}
             <span className={styles.mono}>10</span>).
           </p>
-          <p>
-            <span className={styles.mono}>q · b = 3×4 + 4×3 = 24</span>, while{" "}
-            <span className={styles.mono}>q · e = 3×10 + 4×0 = 30</span>. On raw
-            dot product, <span className={styles.mono}>e</span> outscores{" "}
-            <span className={styles.mono}>b</span>.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply matching coordinates and sum for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>b</span>
+                </div>
+                <div className={styles.stepEq}>
+                  q · b = (3 × 4) + (4 × 3) = 12 + 12 = 24
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply matching coordinates and sum for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>e</span>
+                </div>
+                <div className={styles.stepEq}>
+                  q · e = (3 × 10) + (4 × 0) = 30 + 0 = 30
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            On raw dot product, <span className={styles.mono}>e</span> (
+            <span className={styles.mono}>30</span>) outscores{" "}
+            <span className={styles.mono}>b</span> (
+            <span className={styles.mono}>24</span>).
           </p>
         </div>
 
         <p>
           Does <span className={styles.mono}>e</span> really point closer to{" "}
           <span className={styles.mono}>q</span> than{" "}
-          <span className={styles.mono}>b</span> does? To check direction alone,
-          divide the dot product by both lengths to isolate{" "}
+          <span className={styles.mono}>b</span> does? Because{" "}
+          <span className={styles.mono}>a · b</span> already equals{" "}
+          <span className={styles.mono}>‖a‖ × ‖b‖ × cos(θ)</span>, dividing both
+          sides by <span className={styles.mono}>‖a‖ × ‖b‖</span> cancels out
+          the lengths and leaves only the direction-match score—called{" "}
           <strong>cosine similarity</strong>, written{" "}
           <span className={styles.mono}>cos(θ)</span> or{" "}
           <span className={styles.mono}>cos(a, b)</span>:
@@ -196,17 +275,55 @@ export default function Lesson() {
           <div className={styles.exampleLabel}>
             Step 2 · Cosine similarity flips the ranking
           </div>
-          <p>
-            <span className={styles.mono}>cos(q, b) = 24 / (5 × 5) = 0.96</span>{" "}
-            (angle ≈ 16.3°), whereas{" "}
-            <span className={styles.mono}>
-              cos(q, e) = 30 / (5 × 10) = 0.60
-            </span>{" "}
-            (angle ≈ 53.1°).
+          <p className={styles.exampleSetup}>
+            Divide each raw dot product by the product of both vector lengths to
+            compare direction alone.
           </p>
-          <p>
-            <span className={styles.mono}>b</span> points much closer to{" "}
-            <span className={styles.mono}>q</span>&apos;s direction. Candidate{" "}
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute cosine similarity for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>b</span>
+                </div>
+                <div className={styles.stepEq}>
+                  cos(q, b) = 24 / (5 × 5) = 24 / 25 = 0.96
+                </div>
+                <p className={styles.stepNote}>
+                  Angle ≈ 16.3° — points very close to{" "}
+                  <span className={styles.mono}>q</span>&apos;s direction.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute cosine similarity for{" "}
+                  <span className={styles.mono}>q</span> and{" "}
+                  <span className={styles.mono}>e</span>
+                </div>
+                <div className={styles.stepEq}>
+                  cos(q, e) = 30 / (5 × 10) = 30 / 50 = 0.60
+                </div>
+                <p className={styles.stepNote}>
+                  Angle ≈ 53.1° — points much farther away from{" "}
+                  <span className={styles.mono}>q</span>.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <span className={styles.mono}>b</span> (
+            <span className={styles.mono}>0.96</span>) beats{" "}
+            <span className={styles.mono}>e</span> (
+            <span className={styles.mono}>0.60</span>) on direction. Candidate{" "}
             <span className={styles.mono}>e</span> won on raw dot product only
             because its length (<span className={styles.mono}>10</span>) is
             twice <span className={styles.mono}>b</span>&apos;s length (
@@ -215,12 +332,36 @@ export default function Lesson() {
         </div>
 
         <p>
-          A plain everyday case is comparing document keyword counts: a short
-          note with 3 tech and 4 sports terms and a longer article with 6 tech
-          and 8 sports terms have the exact same topic proportions (
+          Think of comparing two articles—or two playlists—of different lengths.
+          A short note with 3 tech and 4 sports terms and a longer article with
+          6 tech and 8 sports terms have the exact same topic mix (
           <span className={styles.mono}>cos = 1.00</span>), even though the
-          longer article has twice the counts.
+          longer article is twice as long. Cosine similarity ignores total
+          volume and asks only whether the proportions match.
         </p>
+
+        <div className={styles.roadmap}>
+          <div className={styles.roadmapTitle}>
+            Where cosine similarity is used in AI
+          </div>
+          <ul className={styles.roadmapList}>
+            <li>
+              <strong>Semantic search &amp; RAG:</strong> matching a short
+              6-word question to a long document paragraph that answers it,
+              without penalizing the paragraph for being longer.
+            </li>
+            <li>
+              <strong>Recommendations:</strong> matching a casual reader&apos;s
+              taste profile to a heavy reader&apos;s profile when both share the
+              same mix of interests at different volumes.
+            </li>
+            <li>
+              <strong>Duplicate &amp; topic clustering:</strong> grouping a
+              brief headline and a full-length article covering the same story
+              into one topic cluster.
+            </li>
+          </ul>
+        </div>
 
         <figure className={styles.figure}>
           <Image
@@ -251,21 +392,59 @@ export default function Lesson() {
           <div className={styles.exampleLabel}>
             Distance vs. direction in our running example
           </div>
-          <p>
-            From <span className={styles.mono}>q = (3, 4)</span> to{" "}
-            <span className={styles.mono}>a = (6, 8)</span>, the gap is{" "}
-            <span className={styles.mono}>√((6 − 3)² + (8 − 4)²) = 5.00</span>.
-            From <span className={styles.mono}>q</span> to{" "}
-            <span className={styles.mono}>b = (4, 3)</span>, the gap is{" "}
-            <span className={styles.mono}>
-              √((4 − 3)² + (3 − 4)²) = √2 ≈ 1.41
-            </span>
-            .
+          <p className={styles.exampleSetup}>
+            Measure the straight-line tip-to-tip gap from reference{" "}
+            <span className={styles.mono}>q = (3, 4)</span> to{" "}
+            <span className={styles.mono}>a = (6, 8)</span> and{" "}
+            <span className={styles.mono}>b = (4, 3)</span>.
           </p>
-          <p>
-            By Euclidean distance, <span className={styles.mono}>b</span> is
-            much closer to <span className={styles.mono}>q</span> than{" "}
-            <span className={styles.mono}>a</span> is, even though{" "}
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Distance from <span className={styles.mono}>q = (3, 4)</span>{" "}
+                  to <span className={styles.mono}>a = (6, 8)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  d(q, a) = √((6 − 3)² + (8 − 4)²) = √(9 + 16) = 5.00
+                </div>
+                <p className={styles.stepNote}>
+                  Large gap despite matching{" "}
+                  <span className={styles.mono}>q</span>
+                  &apos;s exact direction (
+                  <span className={styles.mono}>cos = 1.00</span>).
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Distance from <span className={styles.mono}>q = (3, 4)</span>{" "}
+                  to <span className={styles.mono}>b = (4, 3)</span>
+                </div>
+                <div className={styles.stepEq}>
+                  d(q, b) = √((4 − 3)² + (3 − 4)²) = √(1 + 1) = √2 ≈ 1.41
+                </div>
+                <p className={styles.stepNote}>
+                  Much smaller gap because{" "}
+                  <span className={styles.mono}>b</span> shares{" "}
+                  <span className={styles.mono}>q</span>&apos;s length.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            By Euclidean distance, <span className={styles.mono}>b</span> (
+            <span className={styles.mono}>1.41</span>) is much closer to{" "}
+            <span className={styles.mono}>q</span> than{" "}
+            <span className={styles.mono}>a</span> (
+            <span className={styles.mono}>5.00</span>) is, even though{" "}
             <span className={styles.mono}>a</span> points in the exact same
             direction (<span className={styles.mono}>cos = 1.00</span>).
           </p>
