@@ -138,6 +138,33 @@
   margin-top: 12px;
 }
 
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.compareCard {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.compareCard strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .compareGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ruleChip {
   padding: 8px 10px;
   background: var(--panel);

@@ -601,6 +601,335 @@ export default function Lesson() {
           <strong>(length of a) × (length of b) × (direction match)</strong>:
         </p>
         <div className={styles.formulaBlock}>a · b = ‖a‖ × ‖b‖ × cos(θ)</div>
+
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleLabel}>
+            Why both formulas give the exact same number
+          </div>
+          <p className={styles.exampleSetup}>
+            Test both formulas on{" "}
+            <span className={styles.mono}>a = (4, 0)</span> (length{" "}
+            <span className={styles.mono}>4</span>, pointing straight right) and{" "}
+            <span className={styles.mono}>b = (3, 4)</span> (length{" "}
+            <span className={styles.mono}>5</span>, rising at angle{" "}
+            <span className={styles.mono}>θ</span>):
+          </p>
+
+          <figure className={styles.tasteMapWrap}>
+            <svg
+              viewBox="0 0 640 284"
+              className={styles.tasteMapSvg}
+              role="img"
+              aria-label="Right triangle showing vector a equals (4, 0) of length 4 along the horizontal axis and vector b equals (3, 4) of length 5 at angle theta. A vertical dashed line drops from (3, 4) to (3, 0), creating a horizontal shadow of length 3 equal to length of b times cos(theta). Multiplying length of a (4) by the shadow (3) equals 12, matching the coordinate dot product (4 times 3) plus (0 times 4) equals 12."
+            >
+              <defs>
+                <marker
+                  id="proj-arrow-a"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M 0 1.5 L 9 5 L 0 8.5 z"
+                    fill="var(--vec-v, #0f766e)"
+                  />
+                </marker>
+                <marker
+                  id="proj-arrow-b"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <rect
+                x="1"
+                y="1"
+                width="638"
+                height="282"
+                rx="12"
+                fill="var(--bg)"
+                stroke="var(--line)"
+              />
+
+              {/* Subtle axes */}
+              <line
+                x1="46"
+                y1="216"
+                x2="348"
+                y2="216"
+                stroke="var(--line)"
+                strokeWidth="1.5"
+              />
+              <line
+                x1="78"
+                y1="30"
+                x2="78"
+                y2="240"
+                stroke="var(--line)"
+                strokeWidth="1.5"
+              />
+
+              {/* Right-triangle fill */}
+              <polygon
+                points="78,216 210,216 210,40"
+                fill="var(--accent-soft)"
+                fillOpacity="0.45"
+              />
+
+              {/* Right-angle marker at (3, 0) -> (210, 216) */}
+              <polyline
+                points="198,216 198,204 210,204"
+                fill="none"
+                stroke="var(--muted)"
+                strokeWidth="1.25"
+              />
+
+              {/* Dashed drop line from b = (3, 4) to (3, 0) */}
+              <line
+                x1="210"
+                y1="40"
+                x2="210"
+                y2="216"
+                stroke="var(--muted)"
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+              />
+              <text
+                x="218"
+                y="132"
+                fontSize="11"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+              >
+                height = 4
+              </text>
+
+              {/* Angle arc theta */}
+              <path
+                d="M 112 216 A 34 34 0 0 0 98 189"
+                fill="none"
+                stroke="var(--ink)"
+                strokeWidth="1.5"
+              />
+              <text
+                x="118"
+                y="204"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--ink)"
+              >
+                θ
+              </text>
+
+              {/* Vector a = (4, 0) -> (78 + 176, 216) = (254, 216) */}
+              <line
+                x1="78"
+                y1="216"
+                x2="254"
+                y2="216"
+                stroke="var(--vec-v, #0f766e)"
+                strokeWidth="3.5"
+                markerEnd="url(#proj-arrow-a)"
+              />
+              <text
+                x="264"
+                y="214"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--vec-v, #0f766e)"
+              >
+                a = (4, 0)
+              </text>
+              <text x="264" y="230" fontSize="11" fill="var(--muted)">
+                ‖a‖ = 4
+              </text>
+
+              {/* Highlighted shadow bracket along x-axis from 0 to 3 */}
+              <line
+                x1="78"
+                y1="242"
+                x2="210"
+                y2="242"
+                stroke="var(--accent)"
+                strokeWidth="2.25"
+              />
+              <line
+                x1="78"
+                y1="236"
+                x2="78"
+                y2="248"
+                stroke="var(--accent)"
+                strokeWidth="1.75"
+              />
+              <line
+                x1="210"
+                y1="236"
+                x2="210"
+                y2="248"
+                stroke="var(--accent)"
+                strokeWidth="1.75"
+              />
+              <text
+                x="144"
+                y="264"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+                textAnchor="middle"
+              >
+                shadow = ‖b‖ cos(θ) = 3
+              </text>
+
+              {/* Vector b = (3, 4) -> (210, 40) */}
+              <line
+                x1="78"
+                y1="216"
+                x2="210"
+                y2="40"
+                stroke="var(--accent)"
+                strokeWidth="3.5"
+                markerEnd="url(#proj-arrow-b)"
+              />
+              <text
+                x="220"
+                y="44"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+              >
+                b = (3, 4)
+              </text>
+              <text x="220" y="60" fontSize="11" fill="var(--muted)">
+                ‖b‖ = 5
+              </text>
+
+              {/* Origin dot */}
+              <circle cx="78" cy="216" r="4" fill="var(--ink)" />
+              <text
+                x="68"
+                y="232"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                (0, 0)
+              </text>
+
+              {/* Right-side intuition callout panel */}
+              <rect
+                x="372"
+                y="28"
+                width="244"
+                height="226"
+                rx="10"
+                fill="var(--panel)"
+                stroke="var(--line)"
+              />
+              <text
+                x="390"
+                y="54"
+                fontSize="11"
+                fontWeight="700"
+                letterSpacing="0.06em"
+                fill="var(--accent)"
+              >
+                THE SHADOW INTUITION
+              </text>
+              <text x="390" y="78" fontSize="12" fill="var(--ink)">
+                In this 3-4-5 right triangle:
+              </text>
+              <text
+                x="390"
+                y="102"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--ink)"
+              >
+                cos(θ) = adjacent / hyp
+              </text>
+              <text
+                x="390"
+                y="122"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+              >
+                cos(θ) = 3 / 5 = 0.6
+              </text>
+
+              <line x1="390" y1="140" x2="598" y2="140" stroke="var(--line)" />
+
+              <text x="390" y="162" fontSize="12" fill="var(--muted)">
+                Shadow of b along a:
+              </text>
+              <text
+                x="390"
+                y="182"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--ink)"
+              >
+                ‖b‖ × cos(θ) = 5 × 0.6 = 3
+              </text>
+
+              <text x="390" y="210" fontSize="12" fill="var(--muted)">
+                Multiply by length of a:
+              </text>
+              <text
+                x="390"
+                y="230"
+                fontSize="13"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--vec-v, #0f766e)"
+              >
+                4 × 3 = 12
+              </text>
+            </svg>
+          </figure>
+
+          <div className={styles.compareGrid}>
+            <div className={styles.compareCard}>
+              <strong>Method 1 · Coordinates</strong>
+              <div className={styles.stepEq}>
+                a · b = (4 × 3) + (0 × 4) = 12
+              </div>
+            </div>
+            <div className={styles.compareCard}>
+              <strong>Method 2 · Lengths × cos(θ)</strong>
+              <div className={styles.stepEq}>
+                ‖a‖ × ‖b‖ × cos(θ) = 4 × 5 × (3/5) = 12
+              </div>
+            </div>
+          </div>
+
+          <p className={styles.exampleTakeaway}>
+            Both formulas land on <span className={styles.mono}>12</span>.{" "}
+            <span className={styles.mono}>‖b‖ × cos(θ)</span> is the shadow{" "}
+            <span className={styles.mono}>b</span> casts along{" "}
+            <span className={styles.mono}>a</span>&apos;s direction (
+            <span className={styles.mono}>3</span>), and rotating both arrows
+            together never changes their lengths or angle—so both formulas
+            always agree for any pair of vectors.
+          </p>
+        </div>
         <p>
           Here <span className={styles.mono}>θ</span> is the angle between the
           two arrows, and <span className={styles.mono}>cos(θ)</span> is simply
@@ -773,6 +1102,364 @@ export default function Lesson() {
           longer article is twice as long. Cosine similarity ignores total
           volume and asks only whether the proportions match.
         </p>
+
+        <figure className={styles.tasteMapWrap}>
+          <svg
+            viewBox="0 0 640 232"
+            className={styles.tasteMapSvg}
+            role="img"
+            aria-label="Three-step diagram of the AI similarity trick. Step 1: Raw coordinates — the computer stores embedding lists for a query like space comedy and a document like sci-fi sitcom across 1,536 numbers with no angles. Step 2: Fast arithmetic — compute the dot product a1 b1 plus a2 b2 and divide by both lengths using fast multiplication and addition without trigonometry. Step 3: Direction match — recover cos(theta) equals 0.98, showing two nearly parallel arrows and identifying a top semantic match."
+          >
+            <defs>
+              <marker
+                id="trick-flow-arrow"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="6"
+                markerHeight="6"
+                orient="auto"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--muted)" />
+              </marker>
+              <marker
+                id="trick-vec-a"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+              <marker
+                id="trick-vec-b"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path
+                  d="M 0 1.5 L 9 5 L 0 8.5 z"
+                  fill="var(--vec-v, #0f766e)"
+                />
+              </marker>
+            </defs>
+
+            <rect
+              x="1"
+              y="1"
+              width="638"
+              height="230"
+              rx="12"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+
+            <text
+              x="320"
+              y="26"
+              fontSize="11"
+              fontWeight="700"
+              letterSpacing="0.08em"
+              fill="var(--muted)"
+              textAnchor="middle"
+            >
+              THE AI SIMILARITY TRICK · FROM NUMBERS TO ANGLES WITHOUT A
+              PROTRACTOR
+            </text>
+
+            {/* Card 1: Raw coordinates */}
+            <rect
+              x="18"
+              y="40"
+              width="186"
+              height="172"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+            <text
+              x="32"
+              y="62"
+              fontSize="10"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--accent)"
+            >
+              1 · EMBEDDINGS
+            </text>
+            <text
+              x="32"
+              y="80"
+              fontSize="13"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              What AI actually has
+            </text>
+
+            <rect
+              x="30"
+              y="92"
+              width="162"
+              height="38"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="38"
+              y="107"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--accent)"
+            >
+              Query: &quot;space comedy&quot;
+            </text>
+            <text
+              x="38"
+              y="122"
+              fontSize="10"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--ink)"
+            >
+              [0.42, 0.71, -0.18, …]
+            </text>
+
+            <rect
+              x="30"
+              y="138"
+              width="162"
+              height="38"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="38"
+              y="153"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Doc: &quot;sci-fi sitcom&quot;
+            </text>
+            <text
+              x="38"
+              y="168"
+              fontSize="10"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--ink)"
+            >
+              [0.39, 0.68, -0.15, …]
+            </text>
+
+            <text x="32" y="198" fontSize="10.5" fill="var(--muted)">
+              1,536 coordinates · no angles
+            </text>
+
+            {/* Connector 1 -> 2 */}
+            <line
+              x1="208"
+              y1="126"
+              x2="224"
+              y2="126"
+              stroke="var(--muted)"
+              strokeWidth="2"
+              markerEnd="url(#trick-flow-arrow)"
+            />
+
+            {/* Card 2: Fast arithmetic */}
+            <rect
+              x="228"
+              y="40"
+              width="184"
+              height="172"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+            <text
+              x="242"
+              y="62"
+              fontSize="10"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--accent)"
+            >
+              2 · FAST ARITHMETIC
+            </text>
+            <text
+              x="242"
+              y="80"
+              fontSize="13"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              Multiply, sum, divide
+            </text>
+
+            <rect
+              x="240"
+              y="96"
+              width="160"
+              height="74"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="320"
+              y="120"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--ink)"
+              textAnchor="middle"
+            >
+              a₁b₁ + a₂b₂ + …
+            </text>
+            <line
+              x1="258"
+              y1="132"
+              x2="382"
+              y2="132"
+              stroke="var(--ink)"
+              strokeWidth="1.25"
+            />
+            <text
+              x="320"
+              y="152"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--ink)"
+              textAnchor="middle"
+            >
+              ‖a‖ × ‖b‖
+            </text>
+
+            <text x="242" y="198" fontSize="10.5" fill="var(--muted)">
+              Millions/sec on GPU · no trig
+            </text>
+
+            {/* Connector 2 -> 3 */}
+            <line
+              x1="416"
+              y1="126"
+              x2="432"
+              y2="126"
+              stroke="var(--muted)"
+              strokeWidth="2"
+              markerEnd="url(#trick-flow-arrow)"
+            />
+
+            {/* Card 3: Direction match */}
+            <rect
+              x="436"
+              y="40"
+              width="186"
+              height="172"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+            <text
+              x="450"
+              y="62"
+              fontSize="10"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--accent)"
+            >
+              3 · DIRECTION MATCH
+            </text>
+            <text
+              x="450"
+              y="80"
+              fontSize="13"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              Angle score recovered
+            </text>
+
+            {/* Mini angle diagram inside Card 3 */}
+            <rect
+              x="448"
+              y="92"
+              width="162"
+              height="60"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <line
+              x1="464"
+              y1="140"
+              x2="554"
+              y2="104"
+              stroke="var(--accent)"
+              strokeWidth="2.5"
+              markerEnd="url(#trick-vec-a)"
+            />
+            <line
+              x1="464"
+              y1="140"
+              x2="564"
+              y2="118"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="2.5"
+              markerEnd="url(#trick-vec-b)"
+            />
+            <circle cx="464" cy="140" r="3" fill="var(--ink)" />
+            <text
+              x="570"
+              y="114"
+              fontSize="10"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--muted)"
+            >
+              tiny θ
+            </text>
+
+            <rect
+              x="448"
+              y="160"
+              width="162"
+              height="24"
+              rx="6"
+              fill="var(--accent-soft)"
+            />
+            <text
+              x="529"
+              y="176"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--accent)"
+              textAnchor="middle"
+            >
+              cos(θ) = 0.98
+            </text>
+
+            <text x="450" y="202" fontSize="10.5" fill="var(--muted)">
+              Nearly same direction → top hit
+            </text>
+          </svg>
+          <figcaption className="micro">
+            <strong>The AI similarity trick:</strong> a computer only stores
+            coordinates, not angles. Because{" "}
+            <span className={styles.mono}>a₁b₁ + a₂b₂ + …</span> always equals{" "}
+            <span className={styles.mono}>‖a‖ × ‖b‖ × cos(θ)</span>, dividing by
+            both lengths turns fast arithmetic directly into the angle score{" "}
+            <span className={styles.mono}>cos(θ)</span>.
+          </figcaption>
+        </figure>
 
         <div className={styles.roadmap}>
           <div className={styles.roadmapTitle}>
