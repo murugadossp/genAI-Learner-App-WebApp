@@ -43,6 +43,7 @@ Run `format:check` and `typecheck` before opening a PR. New code must be Prettie
 - Do not merge, mark a PR ready, publish or deploy without the user's instruction. Pushing is allowed only where a workflow says so: the lesson commands push their own `lessons/<lessonId>` branch and open a draft PR, and `/vercel-deploy` pushes its own `publish/*` branch, merges it after green CI and deploys to production. Otherwise do not push without being asked.
 - Do not copy content between lessons or from mobile lesson files.
 - Do not commit generated route files, `node_modules` or secrets.
+- New curriculum content authoring and syncing are deferred until other components in the main app are completed.
 
 ## Skills and commands
 
