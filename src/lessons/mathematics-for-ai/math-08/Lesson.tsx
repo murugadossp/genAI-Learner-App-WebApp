@@ -73,22 +73,28 @@ export default function Lesson() {
 
         <div className={styles.exampleBox}>
           <h3>Running example: Delivery scooter battery drain</h3>
-          <p>
-            Imagine predicting a scooter’s battery drain <code>ŷ</code> (in
-            percentage points) from trip distance <code>x</code> (in km) with a
-            single weight <code>w</code> (predicted percentage points per km):{" "}
-            <code>ŷ = w · x</code>.
+          <p className={styles.exampleSetup}>
+            Predict a scooter&apos;s battery drain <code>ŷ</code> (percentage
+            points) from trip distance <code>x</code> (km) using one weight{" "}
+            <code>w</code> across four 1 km trips on the same city route.
           </p>
-          <p>
-            All four 1 km trips come from the <strong>same</strong> standard
-            city route. By random trip-to-trip and sensor noise, our two{" "}
-            <strong>training trips</strong> measured unusually high drain (
-            <code>3</code> and <code>5</code> percentage points), while our two{" "}
-            <strong>validation trips</strong> (<code>1.5</code> and{" "}
-            <code>2.5</code> percentage points) sit closer to the route’s
-            typical <code>2</code> percentage points per km.
-          </p>
-          <p className="micro">
+          <div className={styles.ruleGrid}>
+            <div className={styles.ruleChip}>
+              <strong>Model</strong>
+              <code>ŷ = w · x</code> (predicted percentage points per km)
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Training trips (1 km)</strong>
+              <code>3</code> and <code>5</code> pp (unusually high from random
+              trip &amp; sensor noise)
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Validation trips (1 km)</strong>
+              <code>1.5</code> and <code>2.5</code> pp (near the route&apos;s
+              typical <code>2</code> pp/km)
+            </div>
+          </div>
+          <p className={styles.exampleTakeaway}>
             This is a constructed teaching example where shrinking{" "}
             <code>w</code> happens to reduce validation error; mean squared
             error (MSE) is measured in squared percentage points.
@@ -122,32 +128,89 @@ export default function Lesson() {
         <div className={styles.formulaBox}>w_new = w − η · g(w)</div>
 
         <div className={styles.exampleBox}>
-          <h3>In the scooter example (λ = 0, starting at w₀ = 0)</h3>
-          <p>
-            At <code>w₀ = 0</code>, the gradient is{" "}
-            <code>g_data(0) = 2(0 − 4) = −8</code>. Watch how three choices of{" "}
-            <code>η</code> behave from the exact same start:
+          <h3>
+            Worked example: Stepping from w₀ = 0 with three learning rates (λ =
+            0)
+          </h3>
+          <p className={styles.exampleSetup}>
+            Starting at <code>w₀ = 0</code> on{" "}
+            <code>L_data(w) = (w − 4)² + 1</code>, apply{" "}
+            <code>w_new = w − η · g_data(w)</code> where{" "}
+            <code>g_data(w) = 2(w − 4)</code>.
           </p>
-          <ul>
-            <li>
-              <strong>Slow over five steps (η = 0.05):</strong>{" "}
-              <code>w₁ = 0.40</code>, <code>w₂ = 0.76</code>,{" "}
-              <code>w₅ = 1.64</code> — moves safely downhill, but barely covers
-              half the distance to <code>4</code>.
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute the starting gradient at w₀ = 0
+                </div>
+                <div className={styles.stepEq}>g_data(0) = 2(0 − 4) = −8</div>
+                <p className={styles.stepNote}>
+                  A negative gradient means downhill is to the right (increasing{" "}
+                  <code>w</code> toward <code>w* = 4</code>).
+                </p>
+              </div>
             </li>
-            <li>
-              <strong>Smooth convergence (η = 0.25):</strong>{" "}
-              <code>w₁ = 2.00</code>, <code>w₂ = 3.00</code>,{" "}
-              <code>w₃ = 3.50</code>, <code>w₅ = 3.88</code> — halves the
-              remaining gap every step.
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Too small — slow over five steps (η = 0.05)
+                </div>
+                <div className={styles.stepEq}>
+                  w₁ = 0 − 0.05(−8) = 0.40 → w₂ = 0.76 → … → w₅ = 1.64
+                </div>
+                <p className={styles.stepNote}>
+                  Moves safely downhill, but barely covers half the distance to{" "}
+                  <code>4</code> in five steps.
+                </p>
+              </div>
             </li>
-            <li>
-              <strong>Overshoots and diverges (η = 1.10):</strong>{" "}
-              <code>w₁ = 8.80</code>, <code>w₂ = −1.76</code>,{" "}
-              <code>w₃ = 10.91</code> — jumps past <code>w = 4</code> and grows
-              farther away on every step.
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Well-tuned — smooth convergence (η = 0.25)
+                </div>
+                <div className={styles.stepEq}>
+                  w₁ = 0 − 0.25(−8) = 2.00 → w₂ = 3.00 → w₃ = 3.50 → w₅ = 3.88
+                </div>
+                <p className={styles.stepNote}>
+                  Halves the remaining distance to <code>w* = 4</code> on every
+                  step.
+                </p>
+              </div>
             </li>
-          </ul>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                4
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Too large — overshoots and diverges (η = 1.10)
+                </div>
+                <div className={styles.stepEq}>
+                  w₁ = 0 − 1.10(−8) = 8.80 → w₂ = −1.76 → w₃ = 10.91
+                </div>
+                <p className={styles.stepNote}>
+                  Jumps past <code>w = 4</code> and swings farther away on every
+                  step.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Same starting point and gradient — only{" "}
+            <code>η</code> decides whether training creeps, settles smoothly, or
+            blows up.
+          </p>
         </div>
 
         <p>
@@ -195,12 +258,65 @@ export default function Lesson() {
         <div className={styles.formulaBox}>
           L_total(w) = L_data(w) + λ · w² = (w − 4)² + 1 + λ · w²
         </div>
-        <p>
-          Setting the total gradient <code>2(w − 4) + 2λw = 0</code> gives the
-          unique converged weight <code>w* = 4 / (1 + λ)</code>. Comparing three
-          values of <code>λ</code> after convergence shows the trade-off in this
-          example:
-        </p>
+        <div className={styles.exampleBox}>
+          <h3>Worked example: Finding the regularised optimum w* (λ = 1)</h3>
+          <p className={styles.exampleSetup}>
+            Minimise <code>L_total(w) = (w − 4)² + 1 + λw²</code> and compare
+            training MSE against validation MSE{" "}
+            <code>L_val(w) = (w − 2)² + 0.25</code>.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Set the total gradient to zero
+                </div>
+                <div className={styles.stepEq}>
+                  g_total(w) = 2(w − 4) + 2λw = 0
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Solve for the unique converged weight w*
+                </div>
+                <div className={styles.stepEq}>
+                  2(1 + λ)w = 8 ⇒ w* = 4 / (1 + λ)
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Plug in λ = 1 and check both losses
+                </div>
+                <div className={styles.stepEq}>
+                  w* = 4 / (1 + 1) = 2.00 | Train MSE = (2 − 4)² + 1 = 5.00 |
+                  Val MSE = (2 − 2)² + 0.25 = 0.25
+                </div>
+                <p className={styles.stepNote}>
+                  Accepting a higher training MSE (5.00 vs 1.00) cuts validation
+                  MSE from 4.25 down to 0.25.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Compare all three regimes below:</strong> <code>λ = 0</code>{" "}
+            overfits training noise, <code>λ = 1</code> hits the validation
+            sweet spot, and <code>λ = 7</code> shrinks too far and underfits.
+          </p>
+        </div>
 
         <div className={styles.tableWrap}>
           <table className={styles.dataTable}>
@@ -277,20 +393,63 @@ export default function Lesson() {
         </p>
 
         <div className={styles.exampleBox}>
-          <h3>In the scooter example (λ = 1)</h3>
-          <ul>
-            <li>
-              At <code>w = 4</code>, the L2 penalty is <code>1 · 4² = 16</code>;
-              at <code>w = 2</code>, it drops fourfold to{" "}
-              <code>1 · 2² = 4</code>.
+          <h3>Worked example: Quadratic penalty and force balance (λ = 1)</h3>
+          <p className={styles.exampleSetup}>
+            See how squaring <code>w</code> penalises large weights heavily and
+            why gradient descent settles at <code>w = 2</code>.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compare the squared penalty at w = 4 vs w = 2
+                </div>
+                <div className={styles.stepEq}>
+                  At w = 4: 1 · 4² = 16 | At w = 2: 1 · 2² = 4
+                </div>
+                <p className={styles.stepNote}>
+                  Halving the weight cuts the L2 penalty fourfold.
+                </p>
+              </div>
             </li>
-            <li>
-              At <code>w = 2</code>, the data gradient pulls upward toward{" "}
-              <code>4</code> (<code>g_data = 2(2 − 4) = −4</code>) while the L2
-              penalty gradient pulls equally toward <code>0</code> (
-              <code>2λw = +4</code>), giving a net gradient of <code>0</code>.
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Compute the two opposing gradients at w = 2
+                </div>
+                <div className={styles.stepEq}>
+                  Data pull: g_data(2) = 2(2 − 4) = −4 | Penalty pull: 2λw =
+                  2(1)(2) = +4
+                </div>
+                <p className={styles.stepNote}>
+                  Data loss pulls <code>w</code> upward toward <code>4</code>,
+                  while the L2 penalty pulls equally toward <code>0</code>.
+                </p>
+              </div>
             </li>
-          </ul>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Add both pulls to verify equilibrium
+                </div>
+                <div className={styles.stepEq}>g_total(2) = −4 + 4 = 0</div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Training stops where the data gradient
+            and the penalty gradient cancel out — shrinking <code>w</code>{" "}
+            smoothly toward zero without zeroing it out.
+          </p>
         </div>
 
         <p>
@@ -347,12 +506,71 @@ export default function Lesson() {
         </p>
         <p>
           Validation error also drives <strong>early stopping</strong>, a form
-          of implicit regularisation. In our scooter example with{" "}
-          <code>λ = 0</code> and <code>η = 0.25</code>, Step 1 lands right on{" "}
-          <code>w₁ = 2.00</code> (validation MSE = <code>0.25</code>); steps 2
-          to 5 push <code>w</code> toward <code>3.88</code> and raise validation
-          MSE to <code>3.77</code>.
+          of implicit regularisation:
         </p>
+
+        <div className={styles.exampleBox}>
+          <h3>
+            Worked example: Early stopping as implicit regularisation (λ = 0, η
+            = 0.25)
+          </h3>
+          <p className={styles.exampleSetup}>
+            Even with no L2 penalty (<code>λ = 0</code>), stopping when
+            validation MSE bottoms out prevents overfitting.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>Start at w₀ = 0</div>
+                <div className={styles.stepEq}>
+                  w₀ = 0.00 | Train MSE = 17.00 | Val MSE = 4.25
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Take Step 1 — validation MSE hits its minimum
+                </div>
+                <div className={styles.stepEq}>
+                  w₁ = 2.00 | Train MSE = 5.00 | Val MSE = 0.25
+                </div>
+                <p className={styles.stepNote}>
+                  The weight lands right on the route&apos;s typical drain (2
+                  pp/km).
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Keep training through Step 5 — validation MSE climbs
+                </div>
+                <div className={styles.stepEq}>
+                  w₅ = 3.88 | Train MSE = 1.02 | Val MSE = 3.77
+                </div>
+                <p className={styles.stepNote}>
+                  Training MSE keeps dropping toward 1.00, but the model is now
+                  fitting noise in the two training trips.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Saving the Step 1 checkpoint reaches the
+            same <code>0.25</code> validation MSE as L2 regularisation with{" "}
+            <code>λ = 1</code>.
+          </p>
+        </div>
 
         <div className={styles.tableWrap}>
           <table className={styles.dataTable}>

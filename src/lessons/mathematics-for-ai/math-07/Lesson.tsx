@@ -61,16 +61,25 @@ export default function Lesson() {
           </li>
         </ol>
         <div className={styles.exampleBox}>
-          <p>
-            <strong>Quick refresher:</strong> A{" "}
-            <strong>probability distribution</strong> assigns every possible
-            outcome a number between <code>0</code> and <code>1</code> so all
-            probabilities sum to <code>1.00</code> (100%). The base-2 logarithm{" "}
-            <code>log₂(n)</code> asks &ldquo;what power of 2 gives{" "}
-            <code>n</code>?&rdquo;, so <code>−log₂(p) = log₂(1 / p)</code>{" "}
-            counts how many times you halve <code>1</code> to reach{" "}
-            <code>p</code>.
+          <h3>Quick refresher</h3>
+          <p className={styles.exampleSetup}>
+            Two building blocks we use in every calculation below:
           </p>
+          <div className={styles.ruleGrid}>
+            <div className={styles.ruleChip}>
+              <strong>Probability distribution</strong>
+              Assigns every possible outcome a number between <code>
+                0
+              </code> and <code>1</code> so all probabilities sum to{" "}
+              <code>1.00</code> (100%).
+            </div>
+            <div className={styles.ruleChip}>
+              <strong>Base-2 logarithm</strong>
+              <code>log₂(n)</code> asks &ldquo;what power of 2 gives{" "}
+              <code>n</code>?&rdquo;, so <code>−log₂(p) = log₂(1 / p)</code>{" "}
+              counts how many halvings from <code>1</code> reach <code>p</code>.
+            </div>
+          </div>
         </div>
         <p>
           Throughout this lesson, we distinguish the three core quantities by
@@ -136,14 +145,69 @@ export default function Lesson() {
           (<code>−log₂(p / 2) = −log₂(p) + 1</code>).
         </p>
         <div className={styles.exampleBox}>
-          <p>
-            <strong>Running example (toy 4-word vocabulary):</strong> Consider
-            the prompt <em>&ldquo;The cat sat on the ___&rdquo;</em> with four
-            illustrative candidate words: <code>mat</code>, <code>bed</code>,{" "}
-            <code>roof</code>, and <code>moon</code>. Suppose in a small
-            storybook corpus their true probabilities are{" "}
-            <code>0.50, 0.25, 0.125, 0.125</code> (summing to <code>1.00</code>
-            ).
+          <h3>
+            Worked example: Surprise for &ldquo;The cat sat on the ___&rdquo;
+          </h3>
+          <p className={styles.exampleSetup}>
+            In a toy 4-word storybook corpus, the true next-word probabilities
+            for <code>mat</code>, <code>bed</code>, <code>roof</code>, and{" "}
+            <code>moon</code> are <code>0.50, 0.25, 0.125, 0.125</code> (summing
+            to <code>1.00</code>).
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Score the most likely word (<code>mat</code>, p = 0.50)
+                </div>
+                <div className={styles.stepEq}>
+                  I(mat) = −log₂(0.50) = log₂(2) = 1.00 bit
+                </div>
+                <p className={styles.stepNote}>
+                  One halving from 1 to 1/2 carries exactly 1 bit of surprise.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Halve the probability to <code>bed</code> (p = 0.25)
+                </div>
+                <div className={styles.stepEq}>
+                  I(bed) = −log₂(0.25) = log₂(4) = 2.00 bits
+                </div>
+                <p className={styles.stepNote}>
+                  Cutting probability from 0.50 to 0.25 adds +1 bit.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Halve again for <code>roof</code> and <code>moon</code> (p =
+                  0.125 each)
+                </div>
+                <div className={styles.stepEq}>
+                  I(roof) = I(moon) = −log₂(0.125) = log₂(8) = 3.00 bits
+                </div>
+                <p className={styles.stepNote}>
+                  Three halvings from 1 to 1/8 give 3 bits of surprise.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Probability and surprise move in opposite
+            directions — every halving of probability adds 1 bit.
           </p>
         </div>
         <div className={styles.tableWrap}>
@@ -248,12 +312,58 @@ export default function Lesson() {
           nothing to the average.
         </p>
         <div className={styles.exampleBox}>
-          <p>
-            <strong>In our running example:</strong> For the skewed storybook
-            distribution <code>P = (0.50, 0.25, 0.125, 0.125)</code>, entropy is{" "}
-            <code>0.50(1) + 0.25(2) + 0.125(3) + 0.125(3) = 1.75 bits</code>.
-            Compare that with two extreme distributions over the same four
-            words:
+          <h3>Worked example: Entropy of the skewed distribution P</h3>
+          <p className={styles.exampleSetup}>
+            Compute <code>H(P) = Σ P(x) · (−log₂ P(x))</code> for{" "}
+            <code>P = (0.50, 0.25, 0.125, 0.125)</code> over{" "}
+            <code>mat, bed, roof, moon</code>.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  List each word&apos;s surprise −log₂ P(x)
+                </div>
+                <div className={styles.stepEq}>
+                  I(mat) = 1, I(bed) = 2, I(roof) = 3, I(moon) = 3 bits
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Multiply each surprise by its true probability P(x)
+                </div>
+                <div className={styles.stepEq}>
+                  0.50 × 1 = 0.50 | 0.25 × 2 = 0.50 | 0.125 × 3 = 0.375 | 0.125
+                  × 3 = 0.375
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Add the weighted terms to get average surprise
+                </div>
+                <div className={styles.stepEq}>
+                  H(P) = 0.50 + 0.50 + 0.375 + 0.375 = 1.75 bits
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Compare extremes below:</strong> Concentrating all
+            probability on one word drops entropy to <code>0.00 bits</code>,
+            while spreading it evenly raises entropy to <code>2.00 bits</code>.
           </p>
         </div>
         <div className={styles.tableWrap}>
@@ -360,6 +470,69 @@ export default function Lesson() {
           real outcome impossible and cross-entropy becomes infinite (
           <code>+∞</code>).
         </p>
+        <div className={styles.exampleBox}>
+          <h3>Worked example: Scoring a mismatched model (Favors moon)</h3>
+          <p className={styles.exampleSetup}>
+            Reality is skewed <code>P = (0.50, 0.25, 0.125, 0.125)</code> with{" "}
+            <code>H(P) = 1.75 bits</code>, while the model predicts{" "}
+            <code>Q = (0.125, 0.125, 0.25, 0.50)</code>.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Find the model&apos;s surprise −log₂ Q(x) for each word
+                </div>
+                <div className={styles.stepEq}>
+                  mat: 3 bits | bed: 3 bits | roof: 2 bits | moon: 1 bit
+                </div>
+                <p className={styles.stepNote}>
+                  The model expects <code>moon</code> (1 bit) and is heavily
+                  surprised by <code>mat</code> (3 bits).
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Weight the model&apos;s surprises by reality P(x)
+                </div>
+                <div className={styles.stepEq}>
+                  H(P, Q) = 0.50(3) + 0.25(3) + 0.125(2) + 0.125(1) = 1.50 +
+                  0.75 + 0.25 + 0.125 = 2.625 bits
+                </div>
+                <p className={styles.stepNote}>
+                  Because <code>mat</code> occurs half the time in reality,
+                  paying 3 bits on it dominates the average.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Subtract true entropy H(P) to isolate the mismatch penalty
+                </div>
+                <div className={styles.stepEq}>
+                  Extra mismatch = H(P, Q) − H(P) = 2.625 − 1.75 = +0.875 bits
+                </div>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Cross-entropy equals irreducible true
+            entropy (<code>1.75 bits</code>) plus extra mismatch bits (
+            <code>+0.875 bits</code>). Compare all three models below.
+          </p>
+        </div>
         <div className={styles.tableWrap}>
           <table
             className={styles.dataTable}
@@ -464,6 +637,72 @@ export default function Lesson() {
           <code>P</code>, this single-example loss averages (in expectation) to
           the population cross-entropy <code>H(P, Q)</code>.
         </p>
+        <div className={styles.exampleBox}>
+          <h3>
+            Worked example: One-hot cross-entropy on &ldquo;The cat sat on the
+            mat&rdquo;
+          </h3>
+          <p className={styles.exampleSetup}>
+            The observed next word is <code>mat</code>, giving one-hot target{" "}
+            <code>y = (1, 0, 0, 0)</code>, and a model predicts{" "}
+            <code>Q = (0.125, 0.125, 0.25, 0.50)</code>.
+          </p>
+          <ol className={styles.stepList}>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                1
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Write the cross-entropy sum using y as reality
+                </div>
+                <div className={styles.stepEq}>
+                  H(y, Q) = 1·(−log₂ Q(mat)) + 0·(−log₂ Q(bed)) + 0·(−log₂
+                  Q(roof)) + 0·(−log₂ Q(moon))
+                </div>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                2
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Drop every term multiplied by 0
+                </div>
+                <div className={styles.stepEq}>
+                  H(y, Q) = −log₂ Q(&ldquo;mat&rdquo;)
+                </div>
+                <p className={styles.stepNote}>
+                  Only the model&apos;s probability on the observed token
+                  survives.
+                </p>
+              </div>
+            </li>
+            <li className={styles.stepItem}>
+              <span className={styles.stepNum} aria-hidden="true">
+                3
+              </span>
+              <div className={styles.stepBody}>
+                <div className={styles.stepTitle}>
+                  Evaluate at Q(&ldquo;mat&rdquo;) = 0.125
+                </div>
+                <div className={styles.stepEq}>
+                  H(y, Q) = −log₂(0.125) = 3.00 bits
+                </div>
+                <p className={styles.stepNote}>
+                  A model giving Q(&ldquo;mat&rdquo;) = 0.50 pays only
+                  −log₂(0.50) = 1.00 bit.
+                </p>
+              </div>
+            </li>
+          </ol>
+          <p className={styles.exampleTakeaway}>
+            <strong>Takeaway:</strong> Averaged across many training sentences
+            drawn from <code>P</code>, this single-token loss converges in
+            expectation to the full cross-entropy <code>H(P, Q)</code>.
+          </p>
+        </div>
         <div className={styles.tableWrap}>
           <table
             className={styles.dataTable}
