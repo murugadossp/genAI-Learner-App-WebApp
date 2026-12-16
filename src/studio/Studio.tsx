@@ -9,6 +9,7 @@ import {
   SavedLessonsSection,
   WorkspaceNote,
 } from "./ResumeCard";
+import GuidedTracks from "./GuidedTracks";
 import { normalizeChapterHref, useLearningProgress } from "./progress";
 import {
   chapterPathCards,
@@ -82,6 +83,7 @@ export default function Studio() {
             <ResumeCard defaultHref={lessonUrl} />
             <OverallProgressBar />
             <SavedLessonsSection />
+            <GuidedTracks />
             <div className="section-head" id="catalog">
               <div>
                 <div className="eyebrow">Choose your next direction</div>

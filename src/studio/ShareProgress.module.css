@@ -1,0 +1,333 @@
+/* Shareable progress card modal & trigger using semantic tokens from app/tokens.css */
+
+.trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 500;
+  padding: 9px 14px;
+  border-radius: 9px;
+  border: 1px solid var(--inverse-border);
+  background: transparent;
+  color: var(--inverse-ink);
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.trigger:hover {
+  border-color: var(--inverse-ink);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.trigger:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.dialog {
+  width: min(620px, calc(100vw - 24px));
+  max-height: calc(100dvh - 32px);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  overflow: auto;
+}
+
+.dialog::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(2px);
+}
+
+.dialogInner {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.dialogHeader {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dialogTitle {
+  font-size: 20px;
+  line-height: 1.25;
+  letter-spacing: -0.4px;
+  margin: 4px 0 0;
+  color: var(--ink);
+}
+
+.closeBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 18px;
+  line-height: 1;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.closeBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.closeBtn:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Branded GenPrimer Academy milestone card preview */
+.milestoneCard {
+  background: #202d29;
+  color: #f1f4e9;
+  border: 1px solid #3c4d44;
+  border-radius: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cardBrandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.brandName {
+  font:
+    700 11px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  color: #bdcba9;
+}
+
+.milestonePill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: #dce9a7;
+  color: #202720;
+  font:
+    700 10px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.cardHeadline {
+  font-size: 24px;
+  line-height: 1.2;
+  letter-spacing: -0.6px;
+  font-weight: 650;
+  margin: 0;
+  color: #f1f4e9;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.statTile {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(189, 203, 169, 0.22);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.statLabel {
+  font:
+    600 10px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  color: #bdcba9;
+}
+
+.statValue {
+  font-size: 18px;
+  font-weight: 700;
+  color: #f1f4e9;
+  font-variant-numeric: tabular-nums;
+}
+
+.tracksBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding-top: 4px;
+}
+
+.trackRow {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.trackRowHeader {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.trackRowTitle {
+  font-weight: 600;
+  color: #f1f4e9;
+}
+
+.trackRowCount {
+  color: #bdcba9;
+  font-variant-numeric: tabular-nums;
+}
+
+.trackBar {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+}
+
+.trackBarFill {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: #dce9a7;
+}
+
+.cardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-top: 12px;
+  border-top: 1px solid rgba(189, 203, 169, 0.22);
+  font-size: 12px;
+  color: #bdcba9;
+}
+
+.cardDomain {
+  font:
+    600 12px/1.3 ui-monospace,
+    monospace;
+  color: #dce9a7;
+}
+
+.actionsRow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.primaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.primaryAction:hover {
+  filter: brightness(0.92);
+}
+
+.primaryAction:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.secondaryAction {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 16px;
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.secondaryAction:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.secondaryAction:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.copyFeedback {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-left: auto;
+}
+
+@media (max-width: 600px) {
+  .dialogInner {
+    padding: 18px 16px 20px;
+  }
+
+  .milestoneCard {
+    padding: 16px;
+  }
+
+  .cardHeadline {
+    font-size: 20px;
+  }
+
+  .statGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .actionsRow {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .copyFeedback {
+    margin-left: 0;
+    text-align: center;
+  }
+}
