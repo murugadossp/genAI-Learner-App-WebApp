@@ -1589,6 +1589,380 @@ export default function Lesson() {
           </p>
         </div>
 
+        <figure className={styles.tasteMapWrap}>
+          <svg
+            viewBox="0 0 640 248"
+            className={styles.tasteMapSvg}
+            role="img"
+            aria-label="Side-by-side comparison of when to use Euclidean distance versus cosine similarity in AI. Left panel: Use Euclidean distance when size or magnitude matters, illustrated by server load Normal (30, 40) versus Spike (60, 80) on the same ray where cosine similarity is 1.00 and misses the spike, but Euclidean distance d equals 50 catches it. Right panel: Use cosine similarity when direction or topic mix matters, illustrated by a short query and a longer article on the same ray where angle theta is 0 degrees and cosine similarity matches them despite different lengths."
+          >
+            <defs>
+              <marker
+                id="euc-arrow-v"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path
+                  d="M 0 1.5 L 9 5 L 0 8.5 z"
+                  fill="var(--vec-v, #0f766e)"
+                />
+              </marker>
+              <marker
+                id="euc-arrow-a"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5"
+                markerHeight="5"
+                orient="auto"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+            </defs>
+
+            <rect
+              x="1"
+              y="1"
+              width="638"
+              height="246"
+              rx="12"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+
+            <text
+              x="320"
+              y="24"
+              fontSize="11"
+              fontWeight="700"
+              letterSpacing="0.08em"
+              fill="var(--muted)"
+              textAnchor="middle"
+            >
+              CHOOSING A METRIC · WHEN DOES VECTOR LENGTH MATTER?
+            </text>
+
+            {/* Left card: Use Euclidean */}
+            <rect
+              x="18"
+              y="38"
+              width="292"
+              height="194"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+            <text
+              x="32"
+              y="58"
+              fontSize="10"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--vec-v, #0f766e)"
+            >
+              USE EUCLIDEAN DISTANCE
+            </text>
+            <text
+              x="32"
+              y="76"
+              fontSize="13"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              When size / magnitude matters
+            </text>
+
+            {/* Left mini-plot */}
+            <rect
+              x="32"
+              y="86"
+              width="264"
+              height="96"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <line
+              x1="50"
+              y1="168"
+              x2="282"
+              y2="168"
+              stroke="var(--line)"
+              strokeWidth="1.25"
+            />
+            <line
+              x1="50"
+              y1="96"
+              x2="50"
+              y2="168"
+              stroke="var(--line)"
+              strokeWidth="1.25"
+            />
+            {/* Ray from origin through Normal to Spike */}
+            <line
+              x1="50"
+              y1="168"
+              x2="112"
+              y2="140"
+              stroke="var(--muted)"
+              strokeWidth="1.75"
+            />
+            {/* Highlighted Euclidean gap between Normal and Spike */}
+            <line
+              x1="112"
+              y1="140"
+              x2="174"
+              y2="112"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="3"
+              strokeDasharray="5 3"
+            />
+            <circle cx="112" cy="140" r="4.5" fill="var(--ink)" />
+            <circle cx="174" cy="112" r="5" fill="var(--vec-v, #0f766e)" />
+
+            <text
+              x="122"
+              y="147"
+              fontSize="10.5"
+              fontWeight="600"
+              fill="var(--ink)"
+            >
+              Normal (30, 40)
+            </text>
+            <text
+              x="184"
+              y="115"
+              fontSize="10.5"
+              fontWeight="700"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Spike (60, 80)
+            </text>
+            <text
+              x="128"
+              y="113"
+              fontSize="10.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--vec-v, #0f766e)"
+              textAnchor="end"
+            >
+              d = 50!
+            </text>
+            <text
+              x="288"
+              y="176"
+              fontSize="9.5"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--muted)"
+              textAnchor="end"
+            >
+              cos = 1.00 (misses spike)
+            </text>
+
+            <rect
+              x="32"
+              y="192"
+              width="264"
+              height="28"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="164"
+              y="210"
+              fontSize="10.5"
+              fontWeight="600"
+              fill="var(--ink)"
+              textAnchor="middle"
+            >
+              Same ratio, bigger value → Euclidean catches it
+            </text>
+
+            {/* Right card: Use Cosine */}
+            <rect
+              x="330"
+              y="38"
+              width="292"
+              height="194"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+            <text
+              x="344"
+              y="58"
+              fontSize="10"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--accent)"
+            >
+              USE COSINE SIMILARITY
+            </text>
+            <text
+              x="344"
+              y="76"
+              fontSize="13"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              When direction / topic mix matters
+            </text>
+
+            {/* Right mini-plot */}
+            <rect
+              x="344"
+              y="86"
+              width="264"
+              height="96"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <line
+              x1="362"
+              y1="168"
+              x2="594"
+              y2="168"
+              stroke="var(--line)"
+              strokeWidth="1.25"
+            />
+            <line
+              x1="362"
+              y1="96"
+              x2="362"
+              y2="168"
+              stroke="var(--line)"
+              strokeWidth="1.25"
+            />
+            {/* Long doc arrow */}
+            <line
+              x1="362"
+              y1="168"
+              x2="486"
+              y2="112"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="2.5"
+              markerEnd="url(#euc-arrow-v)"
+            />
+            {/* Short query arrow */}
+            <line
+              x1="362"
+              y1="168"
+              x2="424"
+              y2="140"
+              stroke="var(--accent)"
+              strokeWidth="3.5"
+              markerEnd="url(#euc-arrow-a)"
+            />
+            <text
+              x="434"
+              y="148"
+              fontSize="10.5"
+              fontWeight="700"
+              fill="var(--accent)"
+            >
+              Query (short)
+            </text>
+            <text
+              x="496"
+              y="115"
+              fontSize="10.5"
+              fontWeight="700"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Article (long)
+            </text>
+            <text
+              x="426"
+              y="113"
+              fontSize="10.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--accent)"
+              textAnchor="end"
+            >
+              θ = 0°
+            </text>
+            <text
+              x="600"
+              y="176"
+              fontSize="9.5"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--muted)"
+              textAnchor="end"
+            >
+              d = 5.0 (penalizes length)
+            </text>
+
+            <rect
+              x="344"
+              y="192"
+              width="264"
+              height="28"
+              rx="6"
+              fill="var(--accent-soft)"
+            />
+            <text
+              x="476"
+              y="210"
+              fontSize="10.5"
+              fontWeight="600"
+              fill="var(--accent)"
+              textAnchor="middle"
+            >
+              Different lengths, same topic → Cosine matches
+            </text>
+          </svg>
+          <figcaption className="micro">
+            <strong>Rule of thumb:</strong> use{" "}
+            <strong>Euclidean distance</strong> when actual size or intensity
+            carries meaning; use <strong>cosine similarity</strong> when only
+            proportions or topic direction matter.
+          </figcaption>
+        </figure>
+
+        <div className={styles.roadmap}>
+          <div className={styles.roadmapTitle}>
+            Where Euclidean distance is used in AI (and when to choose it)
+          </div>
+          <ul className={styles.roadmapList}>
+            <li>
+              <strong>
+                k-Nearest Neighbors (k-NN) &amp; k-Means clustering:
+              </strong>{" "}
+              grouping data points by actual coordinate proximity—such as
+              customer spend and frequency, housing features, or GPS locations—
+              where being twice as large genuinely belongs to a different group.
+            </li>
+            <li>
+              <strong>Anomaly &amp; fraud detection:</strong> catching a server
+              load spike <span className={styles.mono}>(60% CPU, 80% RAM)</span>{" "}
+              far from normal{" "}
+              <span className={styles.mono}>(30% CPU, 40% RAM)</span>. Cosine
+              similarity sees <span className={styles.mono}>1.00</span> (same
+              ratio), while Euclidean distance immediately flags the jump.
+            </li>
+            <li>
+              <strong>Face recognition &amp; vision embeddings:</strong> models
+              trained with triplet or contrastive loss (like FaceNet) place
+              photos of the same person into tight Euclidean neighborhoods and
+              push different people far apart.
+            </li>
+            <li>
+              <strong>When unit-normalized, both agree:</strong> as shown below,
+              if an embedding model outputs unit-length vectors (length{" "}
+              <span className={styles.mono}>1</span>), Euclidean distance and
+              cosine similarity always produce the exact same ranking.
+            </li>
+          </ul>
+        </div>
+
         <p>
           <strong>Normalization</strong> removes length differences by dividing
           each non-zero vector by its own length:{" "}
