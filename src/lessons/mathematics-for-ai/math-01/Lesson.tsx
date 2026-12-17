@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Check } from "../../Check";
 import { LessonFrame } from "../../LessonFrame";
 import { VectorSimilarityLab } from "./VectorSimilarityLab";
+import { MetricUseCasesCarousel } from "./MetricUseCasesCarousel";
 import vectorLengthImg from "./images/vector-length-direction.webp";
 import dotVsCosineImg from "./images/dot-vs-cosine.webp";
 import distanceNormImg from "./images/distance-and-normalization.webp";
@@ -2001,46 +2002,7 @@ export default function Lesson() {
           </figcaption>
         </figure>
 
-        <div className={styles.roadmap}>
-          <div className={styles.roadmapTitle}>
-            Where Euclidean distance is used in AI (and when to choose it)
-          </div>
-          <ul className={styles.roadmapList}>
-            <li>
-              <strong>
-                k-Nearest Neighbors (k-NN) &amp; k-Means clustering (depends on
-                your data):
-              </strong>{" "}
-              use <strong>Euclidean distance</strong> for tabular or physical
-              measurements—like customer spend and visits, housing features, or
-              GPS coordinates—where being twice as large genuinely belongs to a
-              different group. For <strong>text or document embeddings</strong>,
-              k-NN and k-Means commonly use <strong>cosine similarity</strong>{" "}
-              instead (or normalize vectors to unit length first—called
-              Spherical k-Means—so Euclidean and cosine give the same clusters).
-            </li>
-            <li>
-              <strong>Anomaly &amp; fraud detection:</strong> catching a server
-              load spike <span className={styles.mono}>(60% CPU, 80% RAM)</span>{" "}
-              far from normal{" "}
-              <span className={styles.mono}>(30% CPU, 40% RAM)</span>. Cosine
-              similarity sees <span className={styles.mono}>1.00</span> (same
-              ratio), while Euclidean distance immediately flags the jump.
-            </li>
-            <li>
-              <strong>Face recognition &amp; vision embeddings:</strong> models
-              trained with triplet or contrastive loss (like FaceNet) place
-              photos of the same person into tight Euclidean neighborhoods and
-              push different people far apart.
-            </li>
-            <li>
-              <strong>When unit-normalized, both agree:</strong> as shown below,
-              if an embedding model outputs unit-length vectors (length{" "}
-              <span className={styles.mono}>1</span>), Euclidean distance and
-              cosine similarity always produce the exact same ranking.
-            </li>
-          </ul>
-        </div>
+        <MetricUseCasesCarousel />
 
         <p>
           <strong>Normalization</strong> removes length differences by dividing
