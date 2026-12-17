@@ -32,7 +32,7 @@ const SLIDES: Slide[] = [
     metricRule:
       "Euclidean distance spots the large straight-line jump (d = 50) immediately whenever absolute intensity or spend matters.",
     image: euclidAnomalyImg,
-    alt: "Photorealistic operations monitor showing a calm blue baseline curve spiking sharply into an amber-red overload peak in a modern data center.",
+    alt: "Photorealistic cloud-monitoring display showing a 2D scatter plot with CPU percent on the X-axis and RAM percent on the Y-axis, plotting Normal (30%, 40%) and Spike (60%, 80%) connected by a dashed gap labeled d equals 50.",
   },
   {
     id: "clustering",
@@ -41,11 +41,11 @@ const SLIDES: Slide[] = [
     badgeTone: "euclidean",
     title: "Tabular & spatial clustering (k-NN & k-Means)",
     intuition:
-      "For physical or tabular measurements—like housing size and price, GPS locations, or customer spend and visits—being twice as large genuinely belongs in a different group.",
+      "A cluster is a tight group of nearby data points. For physical or tabular measurements—like home size and price, GPS locations, or customer spend—being twice as large puts a point in a genuinely different group.",
     metricRule:
-      "Use Euclidean distance for tabular measurements. (For text embeddings, k-NN and k-Means switch to cosine similarity or unit-normalized Spherical k-Means.)",
+      "Use Euclidean distance whenever actual coordinate size or physical proximity defines the cluster.",
     image: euclidClusteringImg,
-    alt: "Aerial architectural photograph showing two clearly distinct residential clusters separated by a green park: compact cottages on one side and large estates on the other.",
+    alt: "Aerial architectural photograph with glowing cluster rings: Cluster A encloses small cottages on the left, Cluster B encloses large modern estates on the right, connected by a dashed arrow labeled Euclidean Distance.",
   },
   {
     id: "text-rag",
@@ -54,11 +54,11 @@ const SLIDES: Slide[] = [
     badgeTone: "cosine",
     title: "Text search, RAG & document clustering",
     intuition:
-      "A short 6-word query and a long reference article can point in the exact same topic direction (θ = 0°), even though the longer text produces a much longer raw vector.",
+      'Suppose you search "How do rockets land?" (4 words) against a 120-word textbook paragraph explaining reusable boosters and vertical touchdown. Even though the paragraph is 30× longer, both point along the same topic ray (cos ≈ 0.96), while an unrelated cooking paragraph points sideways (cos ≈ 0).',
     metricRule:
-      "Use cosine similarity so document length never penalizes a strong topical match.",
+      "Use cosine similarity for text search, RAG, and document clustering (including Spherical k-Means) so text length never penalizes a topical match.",
     image: cosineTextSearchImg,
-    alt: "Warm wooden study desk with a small blank index card beside a thick open hardcover book, illuminated by parallel beams of morning sunlight streaming in the same direction.",
+    alt: 'Minimalist wooden desk with an index card reading Query: "How do rockets land?" connected by a glowing golden arrow labeled Same topic cos equals 0.96 to an open space-engineering textbook labeled 120-word paragraph on reusable boosters, while a closed cookbook sits at 90 degrees along a faint gray arrow labeled Sourdough recipe cos equals 0.04.',
   },
   {
     id: "vision",
