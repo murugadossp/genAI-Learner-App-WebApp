@@ -132,10 +132,10 @@ const SLIDES: Slide[] = [
   },
   {
     id: "text-cosine",
-    tabLabel: "Text search",
-    badge: "Use Cosine · Direction over length",
+    tabLabel: "Text search (RAG)",
+    badge: "Use Cosine · RAG & direction over length",
     badgeTone: "cosine",
-    title: "How cosine matches a short query to a long paragraph",
+    title: "Text search (RAG): matching a short query to a long paragraph",
     intuition:
       'Start with one comparison: you search "How do rockets land?" (4 words) against a 120-word paragraph explaining reusable boosters. Even though the paragraph is 30× longer, both point in nearly the same topic direction (cos = 0.96), while an unrelated sourdough recipe points sideways (cos = 0.04).',
     metricRule:
