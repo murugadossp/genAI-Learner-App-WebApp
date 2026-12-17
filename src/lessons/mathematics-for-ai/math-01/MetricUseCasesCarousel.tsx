@@ -90,9 +90,9 @@ const SLIDES: Slide[] = [
     badgeTone: "euclidean",
     title: "k-NN classification (tabular data)",
     intuition:
-      "Unlike k-Means, k-NN already has labeled examples. When a new unlabeled house arrives at (1,050 sq ft, $210k), k-NN measures straight-line Euclidean distance to every known house and takes a majority vote of the k = 3 closest neighbors.",
+      "Unlike k-Means, k-NN starts with labeled examples. When a new house arrives at (1,050 sq ft, $210k), k-NN measures Euclidean distance to every known house, picks the k = 3 closest neighbors, and lets them vote—whichever label appears most often wins (e.g., 2 Starter Homes vs. 1 Mid-size predicts Starter Home; here all 3 of 3 are Starter Homes).",
     metricRule:
-      "Use Euclidean k-NN when classifying or pricing tabular records where physical scale matters.",
+      "Use Euclidean k-NN when classifying tabular records where physical scale matters—an odd k (like 3 or 5) helps avoid tie votes.",
     image: knnEuclidImg,
     alt: "Real-estate desk with an architectural map showing a glowing amber pin for a new house at 1,050 sq ft and $210k connected by three straight glowing teal lines to its three closest starter-home neighbors.",
     table: {
