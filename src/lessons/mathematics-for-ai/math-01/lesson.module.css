@@ -536,15 +536,156 @@ button.toggleBtn[aria-pressed="true"]:not(:disabled):hover {
 }
 
 :global(html[data-theme="dark"]) .tasteMapWrap,
-:global(html[data-theme="dark"]) .carousel {
+:global(html[data-theme="dark"]) .carousel,
+:global(html[data-theme="dark"]) .trickOuter {
   --vec-v: #2dd4bf;
 }
 
 @media (prefers-color-scheme: dark) {
   :global(html:not([data-theme="light"])) .tasteMapWrap,
-  :global(html:not([data-theme="light"])) .carousel {
+  :global(html:not([data-theme="light"])) .carousel,
+  :global(html:not([data-theme="light"])) .trickOuter {
     --vec-v: #2dd4bf;
   }
+}
+
+/* AI similarity trick expandable 3-stage flow */
+.trickOuter {
+  margin: 22px 0;
+}
+
+.trickChip {
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.trickChipLabel,
+.trickChipLabelAlt {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.trickChipLabel {
+  color: var(--accent);
+}
+
+.trickChipLabelAlt {
+  color: var(--vec-v, #0f766e);
+}
+
+.trickChipVec {
+  display: block;
+  font:
+    500 12px/1.4 ui-monospace,
+    monospace;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.trickFraction {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  font:
+    700 13px/1.4 ui-monospace,
+    monospace;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.trickFracNum {
+  padding-bottom: 6px;
+}
+
+.trickFracBar {
+  height: 1.5px;
+  background: var(--ink);
+  margin: 0 auto;
+  max-width: 140px;
+}
+
+.trickFracDen {
+  padding-top: 6px;
+}
+
+.trickEval {
+  font:
+    700 13px/1.4 ui-monospace,
+    monospace;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.trickAngleBox {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.trickAngleSvg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+.trickAngleMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.trickScore {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font:
+    700 13px/1.3 ui-monospace,
+    monospace;
+}
+
+.trickScoreMatch {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.trickScoreNeutral {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.trickScoreOpposite {
+  background: color-mix(in srgb, #e11d48 14%, transparent);
+  color: #e11d48;
+}
+
+.trickPresetBtn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trickPresetBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 /* Metric use-cases carousel */
