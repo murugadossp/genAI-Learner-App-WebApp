@@ -41,9 +41,9 @@ const SLIDES: Slide[] = [
     badgeTone: "euclidean",
     title: "Tabular & spatial clustering (k-NN & k-Means)",
     intuition:
-      "A cluster is a tight group of nearby data points. For physical or tabular measurements—like home size and price, GPS locations, or customer spend—being twice as large puts a point in a genuinely different group.",
+      "A cluster is a tight group of nearby points. Plot each house as (floor area, price): a starter cottage at (1,000 sq ft, $200k) lands in Cluster A, while a large estate at (2,000 sq ft, $400k) lands in Cluster B—twice as big genuinely belongs in a different group.",
     metricRule:
-      "Use Euclidean distance whenever actual coordinate size or physical proximity defines the cluster.",
+      "Use Euclidean distance whenever actual size or physical measurements define the cluster.",
     image: euclidClusteringImg,
     alt: "Aerial architectural photograph with glowing cluster rings: Cluster A encloses small cottages on the left, Cluster B encloses large modern estates on the right, connected by a dashed arrow labeled Euclidean Distance.",
   },
