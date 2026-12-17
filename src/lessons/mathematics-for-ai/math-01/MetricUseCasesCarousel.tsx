@@ -2,6 +2,7 @@
 
 import Image, { type StaticImageData } from "next/image";
 import { useState } from "react";
+import cosineTextSearchImg from "./images/cosine-text-search.webp";
 import euclidAnomalyImg from "./images/euclid-anomaly.webp";
 import euclidClusteringImg from "./images/euclid-clustering.webp";
 import euclidVisionImg from "./images/euclid-vision-embeddings.webp";
@@ -130,15 +131,28 @@ const SLIDES: Slide[] = [
     },
   },
   {
+    id: "text-cosine",
+    tabLabel: "Text search",
+    badge: "Use Cosine · Direction over length",
+    badgeTone: "cosine",
+    title: "How cosine matches a short query to a long paragraph",
+    intuition:
+      'Start with one comparison: you search "How do rockets land?" (4 words) against a 120-word paragraph explaining reusable boosters. Even though the paragraph is 30× longer, both point in nearly the same topic direction (cos = 0.96), while an unrelated sourdough recipe points sideways (cos = 0.04).',
+    metricRule:
+      "Use cosine similarity for text so a long answer is never penalized for having more words than your short question.",
+    image: cosineTextSearchImg,
+    alt: 'Minimalist wooden desk with an index card reading Query: "How do rockets land?" connected by a glowing golden arrow labeled Same topic cos equals 0.96 to an open space-engineering textbook labeled 120-word paragraph on reusable boosters, while a closed cookbook sits sideways along a faint gray arrow labeled Sourdough recipe cos equals 0.04.',
+  },
+  {
     id: "knn-cosine",
     tabLabel: "k-NN (Cosine)",
-    badge: "Use Cosine · Top-k text search",
+    badge: "Use Cosine · Pick top-k passages",
     badgeTone: "cosine",
-    title: "k-NN retrieval in RAG & text search",
+    title: "k-NN in RAG: choosing how many passages (k) to retrieve",
     intuition:
-      'k-NN can also use cosine similarity instead of Euclidean distance. When you search "How do rockets land?" (4 words), a vector database finds the k = 3 passages pointing closest to your query direction—even when each matching paragraph is 120 words long.',
+      "Once cosine can score one passage, a RAG system scales that to thousands of stored chunks using k-NN: it scores every chunk by cosine similarity and grabs the k closest-angle matches—for example, setting k = 3 hands the LLM the top 3 most relevant paragraphs as context.",
     metricRule:
-      "Use cosine k-NN for semantic search and RAG so short queries retrieve the top-k matching paragraphs regardless of length.",
+      "Use cosine k-NN in vector databases when you want to choose k—how many top-matching passages to retrieve for an LLM.",
     image: knnCosineImg,
     alt: 'Overhead view of a wooden study desk with an index card reading Query: "How do rockets land?" connected by three golden rays to three space-engineering passages labeled k = 3 closest angles (cos 0.96, 0.92, 0.89), while a cookbook sits sideways labeled Ignored (cos 0.04).',
     table: {
