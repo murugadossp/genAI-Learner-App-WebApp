@@ -1847,6 +1847,44 @@ export default function Lesson() {
         ]}
       />
 
+      <Check
+        title="Apply it: k-Means vs. k-NN on housing data."
+        question="You have a labeled table of houses plotted as (floor area, price). A new house arrives at (1,050 sq ft, $210k), and you want to classify it as 'Starter Home' or 'Large Estate' using its 3 closest known neighbors. Which algorithm and metric fit best?"
+        options={[
+          "k-NN with Euclidean distance — measure straight-line distance to labeled houses and take a majority vote of the 3 nearest neighbors.",
+          "k-Means with cosine similarity — ignore floor area and price scale so cottages and estates group together.",
+          "k-NN with cosine similarity — because (1,000 sq ft, $200k) and (2,000 sq ft, $400k) have cos = 1.00, they belong in the same price tier.",
+          "k-Means with Euclidean distance — k-Means uses existing labels to run a 3-neighbor majority vote.",
+        ]}
+        correct={0}
+        explanation="Because you already have labeled houses and want to classify a new point by its 3 closest neighbors, this is supervised k-NN. Physical size and price matter here, so Euclidean distance separates (1,000 sq ft, $200k) from (2,000 sq ft, $400k), and the majority label among the k = 3 nearest neighbors wins."
+        wrongFeedback={[
+          "",
+          "k-Means is for grouping unlabeled data, and cosine similarity ignores magnitude—which would mistakenly treat a $200k cottage and a $400k estate as identical (cos = 1.00).",
+          "In housing data, being twice as large and twice as expensive is a genuinely different tier. Cosine similarity gives cos = 1.00 for both because it ignores scale—use Euclidean distance instead.",
+          "k-Means groups unlabeled rows into clusters without using existing labels. Classifying a new point by a majority vote of its k closest labeled examples is k-NN.",
+        ]}
+      />
+
+      <Check
+        title="Apply it: RAG retrieval and top-k."
+        question="A user asks a RAG assistant a 4-word question: 'How do rockets land?' Your knowledge base holds thousands of 120-word passages, and you want to pass the 3 most relevant ones to the LLM as context. Which setup works best?"
+        options={[
+          "Raw Euclidean distance with k = 1 — shorter passages always rank closer, and one passage is always enough.",
+          "k-Means clustering — split all stored passages into 3 unlabeled clusters without comparing them to the user's question.",
+          "Raw dot product on unnormalized vectors — longer paragraphs naturally get bigger scores regardless of topic.",
+          "Cosine k-NN with k = 3 — score every passage by direction match so length does not penalize long answers, then retrieve the 3 highest-scoring passages.",
+        ]}
+        correct={3}
+        explanation="Cosine similarity ignores the 30× length gap between a 4-word query and a 120-word answer so topical direction drives the match. Using k-NN with k = 3 selects the 3 closest-angle passages to hand to the LLM as grounded RAG context."
+        wrongFeedback={[
+          "On unnormalized text embeddings, raw Euclidean distance penalizes long passages even when they answer the exact question, and k = 1 only retrieves a single chunk instead of 3.",
+          "k-Means groups unlabeled documents into clusters; it does not rank passages against a specific user query.",
+          "Unnormalized dot product mixes length with direction, so an off-topic but longer vector can outscore a better-aligned match.",
+          "",
+        ]}
+      />
+
       <section id="takeaway">
         <div className="eyebrow">05 · Summary</div>
         <h2>Take this with you.</h2>
