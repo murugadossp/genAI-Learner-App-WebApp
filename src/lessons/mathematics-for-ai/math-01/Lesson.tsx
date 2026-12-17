@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Check } from "../../Check";
 import { LessonFrame } from "../../LessonFrame";
 import { VectorSimilarityLab } from "./VectorSimilarityLab";
+import { MetricUseCasesCarousel } from "./MetricUseCasesCarousel";
+import { SimilarityTrickFlow } from "./SimilarityTrickFlow";
 import vectorLengthImg from "./images/vector-length-direction.webp";
 import dotVsCosineImg from "./images/dot-vs-cosine.webp";
 import distanceNormImg from "./images/distance-and-normalization.webp";
@@ -601,16 +603,363 @@ export default function Lesson() {
           <strong>(length of a) × (length of b) × (direction match)</strong>:
         </p>
         <div className={styles.formulaBlock}>a · b = ‖a‖ × ‖b‖ × cos(θ)</div>
+
+        <div className={styles.exampleBox}>
+          <div className={styles.exampleLabel}>
+            Why both formulas give the exact same number
+          </div>
+          <p className={styles.exampleSetup}>
+            Test both formulas on{" "}
+            <span className={styles.mono}>a = (4, 0)</span> (length{" "}
+            <span className={styles.mono}>4</span>, pointing straight right) and{" "}
+            <span className={styles.mono}>b = (3, 4)</span> (length{" "}
+            <span className={styles.mono}>5</span>, rising at angle{" "}
+            <span className={styles.mono}>θ</span>):
+          </p>
+
+          <figure className={styles.tasteMapWrap}>
+            <svg
+              viewBox="0 0 640 284"
+              className={styles.tasteMapSvg}
+              role="img"
+              aria-label="Right triangle showing vector a equals (4, 0) of length 4 along the horizontal axis and vector b equals (3, 4) of length 5 at angle theta. A vertical dashed line drops from (3, 4) to (3, 0), creating a horizontal shadow of length 3 equal to length of b times cos(theta). Multiplying length of a (4) by the shadow (3) equals 12, matching the coordinate dot product (4 times 3) plus (0 times 4) equals 12."
+            >
+              <defs>
+                <marker
+                  id="proj-arrow-a"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path
+                    d="M 0 1.5 L 9 5 L 0 8.5 z"
+                    fill="var(--vec-v, #0f766e)"
+                  />
+                </marker>
+                <marker
+                  id="proj-arrow-b"
+                  viewBox="0 0 10 10"
+                  refX="8"
+                  refY="5"
+                  markerWidth="6"
+                  markerHeight="6"
+                  orient="auto-start-reverse"
+                >
+                  <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+                </marker>
+              </defs>
+
+              <rect
+                x="1"
+                y="1"
+                width="638"
+                height="282"
+                rx="12"
+                fill="var(--bg)"
+                stroke="var(--line)"
+              />
+
+              {/* Subtle axes */}
+              <line
+                x1="46"
+                y1="216"
+                x2="348"
+                y2="216"
+                stroke="var(--line)"
+                strokeWidth="1.5"
+              />
+              <line
+                x1="78"
+                y1="30"
+                x2="78"
+                y2="240"
+                stroke="var(--line)"
+                strokeWidth="1.5"
+              />
+
+              {/* Right-triangle fill */}
+              <polygon
+                points="78,216 210,216 210,40"
+                fill="var(--accent-soft)"
+                fillOpacity="0.45"
+              />
+
+              {/* Right-angle marker at (3, 0) -> (210, 216) */}
+              <polyline
+                points="198,216 198,204 210,204"
+                fill="none"
+                stroke="var(--muted)"
+                strokeWidth="1.25"
+              />
+
+              {/* Dashed drop line from b = (3, 4) to (3, 0) */}
+              <line
+                x1="210"
+                y1="40"
+                x2="210"
+                y2="216"
+                stroke="var(--muted)"
+                strokeWidth="1.5"
+                strokeDasharray="4 4"
+              />
+              <text
+                x="218"
+                y="132"
+                fontSize="11"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+              >
+                height = 4
+              </text>
+
+              {/* Angle arc theta */}
+              <path
+                d="M 112 216 A 34 34 0 0 0 98 189"
+                fill="none"
+                stroke="var(--ink)"
+                strokeWidth="1.5"
+              />
+              <text
+                x="118"
+                y="204"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--ink)"
+              >
+                θ
+              </text>
+
+              {/* Vector a = (4, 0) -> (78 + 176, 216) = (254, 216) */}
+              <line
+                x1="78"
+                y1="216"
+                x2="254"
+                y2="216"
+                stroke="var(--vec-v, #0f766e)"
+                strokeWidth="3.5"
+                markerEnd="url(#proj-arrow-a)"
+              />
+              <text
+                x="264"
+                y="214"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--vec-v, #0f766e)"
+              >
+                a = (4, 0)
+              </text>
+              <text x="264" y="230" fontSize="11" fill="var(--muted)">
+                ‖a‖ = 4
+              </text>
+
+              {/* Highlighted shadow bracket along x-axis from 0 to 3 */}
+              <line
+                x1="78"
+                y1="242"
+                x2="210"
+                y2="242"
+                stroke="var(--accent)"
+                strokeWidth="2.25"
+              />
+              <line
+                x1="78"
+                y1="236"
+                x2="78"
+                y2="248"
+                stroke="var(--accent)"
+                strokeWidth="1.75"
+              />
+              <line
+                x1="210"
+                y1="236"
+                x2="210"
+                y2="248"
+                stroke="var(--accent)"
+                strokeWidth="1.75"
+              />
+              <text
+                x="144"
+                y="264"
+                fontSize="11"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+                textAnchor="middle"
+              >
+                shadow = ‖b‖ cos(θ) = 3
+              </text>
+
+              {/* Vector b = (3, 4) -> (210, 40) */}
+              <line
+                x1="78"
+                y1="216"
+                x2="210"
+                y2="40"
+                stroke="var(--accent)"
+                strokeWidth="3.5"
+                markerEnd="url(#proj-arrow-b)"
+              />
+              <text
+                x="220"
+                y="44"
+                fontSize="12"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+              >
+                b = (3, 4)
+              </text>
+              <text x="220" y="60" fontSize="11" fill="var(--muted)">
+                ‖b‖ = 5
+              </text>
+
+              {/* Origin dot */}
+              <circle cx="78" cy="216" r="4" fill="var(--ink)" />
+              <text
+                x="68"
+                y="232"
+                fontSize="10"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--muted)"
+                textAnchor="end"
+              >
+                (0, 0)
+              </text>
+
+              {/* Right-side intuition callout panel */}
+              <rect
+                x="372"
+                y="28"
+                width="244"
+                height="226"
+                rx="10"
+                fill="var(--panel)"
+                stroke="var(--line)"
+              />
+              <text
+                x="390"
+                y="54"
+                fontSize="11"
+                fontWeight="700"
+                letterSpacing="0.06em"
+                fill="var(--accent)"
+              >
+                THE SHADOW INTUITION
+              </text>
+              <text x="390" y="78" fontSize="12" fill="var(--ink)">
+                In this 3-4-5 right triangle:
+              </text>
+              <text
+                x="390"
+                y="102"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--ink)"
+              >
+                cos(θ) = adjacent / hyp
+              </text>
+              <text
+                x="390"
+                y="122"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--accent)"
+              >
+                cos(θ) = 3 / 5 = 0.6
+              </text>
+
+              <line x1="390" y1="140" x2="598" y2="140" stroke="var(--line)" />
+
+              <text x="390" y="162" fontSize="12" fill="var(--muted)">
+                Shadow of b along a:
+              </text>
+              <text
+                x="390"
+                y="182"
+                fontSize="12"
+                fontWeight="600"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--ink)"
+              >
+                ‖b‖ × cos(θ) = 5 × 0.6 = 3
+              </text>
+
+              <text x="390" y="210" fontSize="12" fill="var(--muted)">
+                Multiply by length of a:
+              </text>
+              <text
+                x="390"
+                y="230"
+                fontSize="13"
+                fontWeight="700"
+                fontFamily="ui-monospace, monospace"
+                fill="var(--vec-v, #0f766e)"
+              >
+                4 × 3 = 12
+              </text>
+            </svg>
+          </figure>
+
+          <div className={styles.compareGrid}>
+            <div className={styles.compareCard}>
+              <strong>Method 1 · Coordinates</strong>
+              <div className={styles.stepEq}>
+                a · b = (4 × 3) + (0 × 4) = 12
+              </div>
+            </div>
+            <div className={styles.compareCard}>
+              <strong>Method 2 · Lengths × cos(θ)</strong>
+              <div className={styles.stepEq}>
+                ‖a‖ × ‖b‖ × cos(θ) = 4 × 5 × (3/5) = 12
+              </div>
+            </div>
+          </div>
+
+          <p className={styles.exampleTakeaway}>
+            Both formulas land on <span className={styles.mono}>12</span>.{" "}
+            <span className={styles.mono}>‖b‖ × cos(θ)</span> is the shadow{" "}
+            <span className={styles.mono}>b</span> casts along{" "}
+            <span className={styles.mono}>a</span>&apos;s direction (
+            <span className={styles.mono}>3</span>), and rotating both arrows
+            together never changes their lengths or angle—so both formulas
+            always agree for any pair of vectors.
+          </p>
+        </div>
         <p>
           Here <span className={styles.mono}>θ</span> is the angle between the
           two arrows, and <span className={styles.mono}>cos(θ)</span> is simply
-          a <strong>direction-match score</strong> based on that angle:{" "}
-          <span className={styles.mono}>+1</span> when both arrows point the
-          exact same way (0°), <span className={styles.mono}>0</span> when they
-          are perpendicular (90°), and <span className={styles.mono}>−1</span>{" "}
-          when they point in opposite directions (180°). Because lengths are
-          always positive, the sign of the dot product gives a quick directional
-          check:
+          a <strong>direction-match score</strong> based on that angle:
+        </p>
+        <ul className={styles.bulletList}>
+          <li>
+            <strong>
+              <span className={styles.mono}>+1</span> (0°):
+            </strong>{" "}
+            both arrows point the exact same way.
+          </li>
+          <li>
+            <strong>
+              <span className={styles.mono}>0</span> (90°):
+            </strong>{" "}
+            the arrows are perpendicular (no shared direction).
+          </li>
+          <li>
+            <strong>
+              <span className={styles.mono}>−1</span> (180°):
+            </strong>{" "}
+            the arrows point in exact opposite directions.
+          </li>
+        </ul>
+        <p>
+          Because lengths are always positive, the sign of the dot product gives
+          a quick directional check:
         </p>
         <ul className={styles.bulletList}>
           <li>
@@ -774,6 +1123,8 @@ export default function Lesson() {
           volume and asks only whether the proportions match.
         </p>
 
+        <SimilarityTrickFlow />
+
         <div className={styles.roadmap}>
           <div className={styles.roadmapTitle}>
             Where cosine similarity is used in AI
@@ -883,6 +1234,420 @@ export default function Lesson() {
             direction (<span className={styles.mono}>cos = 1.00</span>).
           </p>
         </div>
+
+        <figure className={styles.tasteMapWrap}>
+          <svg
+            viewBox="0 0 680 424"
+            className={styles.tasteMapSvg}
+            role="img"
+            aria-label="Two-row visual guide for choosing Euclidean distance versus cosine similarity. Top row: Use Euclidean distance when size or magnitude matters, showing a server load plot of CPU percent versus RAM percent with Normal at (30, 40) and Spike at (60, 80). Both lie on the same ray so cosine similarity is 1.00 and misses the spike, while Euclidean distance d equals 50 catches the overload. Bottom row: Use cosine similarity when direction or topic mix matters, showing a plot of Tech terms versus Sports terms with Short query at (3, 4) and Long article at (6, 8). Euclidean distance is 5.0 and penalizes length, while cosine similarity is 1.00 at angle 0 degrees and matches the same topic."
+          >
+            <defs>
+              <marker
+                id="euc-arrow-v"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
+                orient="auto"
+              >
+                <path
+                  d="M 0 1.5 L 9 5 L 0 8.5 z"
+                  fill="var(--vec-v, #0f766e)"
+                />
+              </marker>
+              <marker
+                id="euc-arrow-a"
+                viewBox="0 0 10 10"
+                refX="8"
+                refY="5"
+                markerWidth="5.5"
+                markerHeight="5.5"
+                orient="auto"
+              >
+                <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="var(--accent)" />
+              </marker>
+            </defs>
+
+            <rect
+              x="1"
+              y="1"
+              width="678"
+              height="422"
+              rx="12"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+
+            <text
+              x="340"
+              y="26"
+              fontSize="11"
+              fontWeight="700"
+              letterSpacing="0.08em"
+              fill="var(--muted)"
+              textAnchor="middle"
+            >
+              CHOOSING A METRIC · WHEN DOES VECTOR LENGTH MATTER?
+            </text>
+
+            {/* ROW 1: Use Euclidean Distance */}
+            <rect
+              x="18"
+              y="40"
+              width="644"
+              height="176"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+
+            {/* Row 1 Left: Spacious coordinate plot (CPU % vs RAM %) */}
+            <rect
+              x="32"
+              y="54"
+              width="318"
+              height="148"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="44"
+              y="72"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+            >
+              RAM % ↑
+            </text>
+            <text
+              x="338"
+              y="194"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+              textAnchor="end"
+            >
+              CPU % →
+            </text>
+            {/* Axes */}
+            <line
+              x1="62"
+              y1="178"
+              x2="328"
+              y2="178"
+              stroke="var(--line)"
+              strokeWidth="1.5"
+            />
+            <line
+              x1="62"
+              y1="78"
+              x2="62"
+              y2="178"
+              stroke="var(--line)"
+              strokeWidth="1.5"
+            />
+            {/* Origin to Normal (30, 40) -> (142, 138) */}
+            <line
+              x1="62"
+              y1="178"
+              x2="142"
+              y2="138"
+              stroke="var(--muted)"
+              strokeWidth="2"
+            />
+            {/* Euclidean gap from Normal (142, 138) to Spike (222, 98) */}
+            <line
+              x1="142"
+              y1="138"
+              x2="222"
+              y2="98"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="3.5"
+              strokeDasharray="6 4"
+            />
+            <circle cx="62" cy="178" r="3" fill="var(--muted)" />
+            <circle cx="142" cy="138" r="5" fill="var(--ink)" />
+            <circle cx="222" cy="98" r="5.5" fill="var(--vec-v, #0f766e)" />
+
+            <text
+              x="154"
+              y="150"
+              fontSize="11"
+              fontWeight="600"
+              fill="var(--ink)"
+            >
+              Normal (30, 40)
+            </text>
+            <text
+              x="234"
+              y="102"
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Spike (60, 80)
+            </text>
+            <text
+              x="170"
+              y="106"
+              fontSize="11"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--vec-v, #0f766e)"
+              textAnchor="end"
+            >
+              gap d = 50
+            </text>
+
+            {/* Row 1 Right: Explanation & Verdict */}
+            <text
+              x="368"
+              y="72"
+              fontSize="10.5"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--vec-v, #0f766e)"
+            >
+              1 · USE EUCLIDEAN DISTANCE
+            </text>
+            <text
+              x="368"
+              y="94"
+              fontSize="14"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              When actual size / magnitude matters
+            </text>
+            <text x="368" y="116" fontSize="11.5" fill="var(--muted)">
+              Example: server load, sensor readings, customer spend
+            </text>
+
+            <rect
+              x="368"
+              y="128"
+              width="278"
+              height="30"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="380"
+              y="147"
+              fontSize="11"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--muted)"
+            >
+              Cosine = 1.00 → same ratio (misses spike)
+            </text>
+
+            <rect
+              x="368"
+              y="166"
+              width="278"
+              height="32"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="1.5"
+            />
+            <text
+              x="380"
+              y="186"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Euclidean d = 50 → catches overload ✓
+            </text>
+
+            {/* ROW 2: Use Cosine Similarity */}
+            <rect
+              x="18"
+              y="230"
+              width="644"
+              height="176"
+              rx="10"
+              fill="var(--panel)"
+              stroke="var(--line)"
+            />
+
+            {/* Row 2 Left: Spacious coordinate plot (Tech vs Sports terms) */}
+            <rect
+              x="32"
+              y="244"
+              width="318"
+              height="148"
+              rx="8"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="44"
+              y="262"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+            >
+              Sports terms ↑
+            </text>
+            <text
+              x="338"
+              y="384"
+              fontSize="10"
+              fontWeight="600"
+              fill="var(--muted)"
+              textAnchor="end"
+            >
+              Tech terms →
+            </text>
+            {/* Axes */}
+            <line
+              x1="62"
+              y1="368"
+              x2="328"
+              y2="368"
+              stroke="var(--line)"
+              strokeWidth="1.5"
+            />
+            <line
+              x1="62"
+              y1="268"
+              x2="62"
+              y2="368"
+              stroke="var(--line)"
+              strokeWidth="1.5"
+            />
+            {/* Longer article vector (6, 8) -> (222, 288) */}
+            <line
+              x1="62"
+              y1="368"
+              x2="222"
+              y2="288"
+              stroke="var(--vec-v, #0f766e)"
+              strokeWidth="2.75"
+              markerEnd="url(#euc-arrow-v)"
+            />
+            {/* Shorter query vector (3, 4) -> (142, 328) */}
+            <line
+              x1="62"
+              y1="368"
+              x2="142"
+              y2="328"
+              stroke="var(--accent)"
+              strokeWidth="4"
+              markerEnd="url(#euc-arrow-a)"
+            />
+            <circle cx="62" cy="368" r="3" fill="var(--muted)" />
+
+            <text
+              x="154"
+              y="340"
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--accent)"
+            >
+              Query (3, 4)
+            </text>
+            <text
+              x="234"
+              y="292"
+              fontSize="11"
+              fontWeight="700"
+              fill="var(--vec-v, #0f766e)"
+            >
+              Article (6, 8)
+            </text>
+            <text
+              x="166"
+              y="296"
+              fontSize="11"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--accent)"
+              textAnchor="end"
+            >
+              angle θ = 0°
+            </text>
+
+            {/* Row 2 Right: Explanation & Verdict */}
+            <text
+              x="368"
+              y="262"
+              fontSize="10.5"
+              fontWeight="700"
+              letterSpacing="0.06em"
+              fill="var(--accent)"
+            >
+              2 · USE COSINE SIMILARITY
+            </text>
+            <text
+              x="368"
+              y="284"
+              fontSize="14"
+              fontWeight="700"
+              fill="var(--ink)"
+            >
+              When direction / topic mix matters
+            </text>
+            <text x="368" y="306" fontSize="11.5" fill="var(--muted)">
+              Example: text search, RAG chunks, topic embeddings
+            </text>
+
+            <rect
+              x="368"
+              y="318"
+              width="278"
+              height="30"
+              rx="6"
+              fill="var(--bg)"
+              stroke="var(--line)"
+            />
+            <text
+              x="380"
+              y="337"
+              fontSize="11"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--muted)"
+            >
+              Euclidean d = 5.0 → penalizes length
+            </text>
+
+            <rect
+              x="368"
+              y="356"
+              width="278"
+              height="32"
+              rx="6"
+              fill="var(--accent-soft)"
+              stroke="var(--accent)"
+              strokeWidth="1.25"
+            />
+            <text
+              x="380"
+              y="376"
+              fontSize="11.5"
+              fontWeight="700"
+              fontFamily="ui-monospace, monospace"
+              fill="var(--accent)"
+            >
+              Cosine = 1.00 → matches same topic ✓
+            </text>
+          </svg>
+          <figcaption className="micro">
+            <strong>Rule of thumb:</strong> use{" "}
+            <strong>Euclidean distance</strong> when actual size or intensity
+            carries meaning; use <strong>cosine similarity</strong> when only
+            proportions or topic direction matter.
+          </figcaption>
+        </figure>
+
+        <MetricUseCasesCarousel />
 
         <p>
           <strong>Normalization</strong> removes length differences by dividing
@@ -1079,6 +1844,44 @@ export default function Lesson() {
           "Because dot product scales with vector length, halving Y from (10, 0) to (5, 0) cuts q · Y' from 30 down to 15—below q · X = 24. So the dot-product ranking does flip.",
           "",
           "Positive scaling changes vector length, not direction. That changes the dot product (30 down to 15, flipping the dot-product winner to X) while leaving cosine similarity fixed at 0.60.",
+        ]}
+      />
+
+      <Check
+        title="Apply it: k-Means vs. k-NN on housing data."
+        question="You have a labeled table of houses plotted as (floor area, price). A new house arrives at (1,050 sq ft, $210k), and you want to classify it as 'Starter Home' or 'Large Estate' using its 3 closest known neighbors. Which algorithm and metric fit best?"
+        options={[
+          "k-NN with Euclidean distance — measure straight-line distance to labeled houses and take a majority vote of the 3 nearest neighbors.",
+          "k-Means with cosine similarity — ignore floor area and price scale so cottages and estates group together.",
+          "k-NN with cosine similarity — because (1,000 sq ft, $200k) and (2,000 sq ft, $400k) have cos = 1.00, they belong in the same price tier.",
+          "k-Means with Euclidean distance — k-Means uses existing labels to run a 3-neighbor majority vote.",
+        ]}
+        correct={0}
+        explanation="Because you already have labeled houses and want to classify a new point by its 3 closest neighbors, this is supervised k-NN. Physical size and price matter here, so Euclidean distance separates (1,000 sq ft, $200k) from (2,000 sq ft, $400k), and the majority label among the k = 3 nearest neighbors wins."
+        wrongFeedback={[
+          "",
+          "k-Means is for grouping unlabeled data, and cosine similarity ignores magnitude—which would mistakenly treat a $200k cottage and a $400k estate as identical (cos = 1.00).",
+          "In housing data, being twice as large and twice as expensive is a genuinely different tier. Cosine similarity gives cos = 1.00 for both because it ignores scale—use Euclidean distance instead.",
+          "k-Means groups unlabeled rows into clusters without using existing labels. Classifying a new point by a majority vote of its k closest labeled examples is k-NN.",
+        ]}
+      />
+
+      <Check
+        title="Apply it: RAG retrieval and top-k."
+        question="A user asks a RAG assistant a 4-word question: 'How do rockets land?' Your knowledge base holds thousands of 120-word passages, and you want to pass the 3 most relevant ones to the LLM as context. Which setup works best?"
+        options={[
+          "Raw Euclidean distance with k = 1 — shorter passages always rank closer, and one passage is always enough.",
+          "k-Means clustering — split all stored passages into 3 unlabeled clusters without comparing them to the user's question.",
+          "Raw dot product on unnormalized vectors — longer paragraphs naturally get bigger scores regardless of topic.",
+          "Cosine k-NN with k = 3 — score every passage by direction match so length does not penalize long answers, then retrieve the 3 highest-scoring passages.",
+        ]}
+        correct={3}
+        explanation="Cosine similarity ignores the 30× length gap between a 4-word query and a 120-word answer so topical direction drives the match. Using k-NN with k = 3 selects the 3 closest-angle passages to hand to the LLM as grounded RAG context."
+        wrongFeedback={[
+          "On unnormalized text embeddings, raw Euclidean distance penalizes long passages even when they answer the exact question, and k = 1 only retrieves a single chunk instead of 3.",
+          "k-Means groups unlabeled documents into clusters; it does not rank passages against a specific user query.",
+          "Unnormalized dot product mixes length with direction, so an off-topic but longer vector can outscore a better-aligned match.",
+          "",
         ]}
       />
 

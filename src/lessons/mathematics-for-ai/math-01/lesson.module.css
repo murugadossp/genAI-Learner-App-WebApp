@@ -138,6 +138,33 @@
   margin-top: 12px;
 }
 
+.compareGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.compareCard {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.compareCard strong {
+  display: block;
+  color: var(--ink);
+  margin-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .compareGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .ruleChip {
   padding: 8px 10px;
   background: var(--panel);
@@ -508,17 +535,426 @@ button.toggleBtn[aria-pressed="true"]:not(:disabled):hover {
   margin: 0 auto 8px;
 }
 
-:global(html[data-theme="dark"]) .tasteMapWrap {
+:global(html[data-theme="dark"]) .tasteMapWrap,
+:global(html[data-theme="dark"]) .carousel,
+:global(html[data-theme="dark"]) .trickOuter {
   --vec-v: #2dd4bf;
 }
 
 @media (prefers-color-scheme: dark) {
-  :global(html:not([data-theme="light"])) .tasteMapWrap {
+  :global(html:not([data-theme="light"])) .tasteMapWrap,
+  :global(html:not([data-theme="light"])) .carousel,
+  :global(html:not([data-theme="light"])) .trickOuter {
     --vec-v: #2dd4bf;
   }
 }
 
+/* AI similarity trick expandable 3-stage flow */
+.trickOuter {
+  margin: 22px 0;
+}
+
+.trickChip {
+  padding: 8px 10px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  margin-bottom: 8px;
+}
+
+.trickChipLabel,
+.trickChipLabelAlt {
+  display: block;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 2px;
+}
+
+.trickChipLabel {
+  color: var(--accent);
+}
+
+.trickChipLabelAlt {
+  color: var(--vec-v, #0f766e);
+}
+
+.trickChipVec {
+  display: block;
+  font:
+    500 12px/1.4 ui-monospace,
+    monospace;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.trickFraction {
+  padding: 12px 14px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  text-align: center;
+  font:
+    700 13px/1.4 ui-monospace,
+    monospace;
+  color: var(--ink);
+  margin-bottom: 8px;
+}
+
+.trickFracNum {
+  padding-bottom: 6px;
+}
+
+.trickFracBar {
+  height: 1.5px;
+  background: var(--ink);
+  margin: 0 auto;
+  max-width: 140px;
+}
+
+.trickFracDen {
+  padding-top: 6px;
+}
+
+.trickEval {
+  font:
+    700 13px/1.4 ui-monospace,
+    monospace;
+  color: var(--accent);
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.trickAngleBox {
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  margin-bottom: 8px;
+}
+
+.trickAngleSvg {
+  display: block;
+  width: 100%;
+  max-width: 150px;
+  height: auto;
+  margin: 0 auto 6px;
+}
+
+.trickAngleMeta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.trickScore {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font:
+    700 13px/1.3 ui-monospace,
+    monospace;
+}
+
+.trickScoreMatch {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.trickScoreNeutral {
+  background: var(--panel);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+
+.trickScoreOpposite {
+  background: color-mix(in srgb, #e11d48 14%, transparent);
+  color: #e11d48;
+}
+
+.trickPresetBtn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.trickPresetBtn:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* Metric use-cases carousel */
+.carousel {
+  margin: 22px 0;
+  padding: 20px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.carouselTop {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.carouselEyebrow {
+  font:
+    700 11px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.carouselHeading {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.carouselTabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.carouselTab {
+  padding: 6px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.15s ease,
+    color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.carouselTab:hover {
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.carouselTab:focus-visible,
+.carouselNavBtn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.carouselTabActive {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.carouselStage {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.carouselMedia {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.carouselImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.carouselBody {
+  padding: 18px 20px;
+}
+
+.carouselBadge {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font:
+    700 11px/1.3 ui-monospace,
+    monospace;
+  letter-spacing: 0.03em;
+  margin-bottom: 10px;
+}
+
+.carouselBadgeEuclid {
+  background: color-mix(in srgb, var(--vec-v, #0f766e) 14%, transparent);
+  color: var(--vec-v, #0f766e);
+  border: 1px solid color-mix(in srgb, var(--vec-v, #0f766e) 40%, transparent);
+}
+
+.carouselBadgeCosine {
+  background: var(--accent-soft);
+  color: var(--accent);
+  border: 1px solid color-mix(in srgb, var(--accent) 40%, transparent);
+}
+
+.carouselBadgeBoth {
+  background: var(--panel);
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+.carouselTitle {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1.3;
+  color: var(--ink);
+}
+
+.carouselText {
+  margin: 0 0 12px;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.carouselRule {
+  margin: 0;
+  padding: 10px 12px;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.clusterTableWrap {
+  margin: 0 0 12px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--paper);
+}
+
+.clusterTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+}
+
+.clusterTable th,
+.clusterTable td {
+  padding: 7px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+}
+
+.clusterTable th {
+  background: var(--panel);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.clusterTable tr:last-child td {
+  border-bottom: none;
+}
+
+.rowClusterA td {
+  background: color-mix(in srgb, var(--vec-v, #0f766e) 11%, transparent);
+  color: var(--ink);
+}
+
+.rowClusterA td:last-child {
+  font-weight: 600;
+  color: var(--vec-v, #0f766e);
+}
+
+.rowClusterB td {
+  background: color-mix(in srgb, var(--accent) 11%, transparent);
+  color: var(--ink);
+}
+
+.rowClusterB td:last-child {
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.rowMuted td {
+  background: transparent;
+  color: var(--muted);
+}
+
+.carouselControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.carouselNavBtn {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+
+.carouselNavBtn:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.carouselDots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.carouselDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--line);
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
+}
+
+.carouselDotActive {
+  background: var(--accent);
+  transform: scale(1.25);
+}
+
 @media (max-width: 720px) {
+  .carousel {
+    padding: 14px;
+  }
+
+  .carouselBody {
+    padding: 14px;
+  }
+
   .labGrid {
     grid-template-columns: 1fr;
   }
