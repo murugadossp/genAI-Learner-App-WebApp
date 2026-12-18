@@ -61,6 +61,11 @@ header {
 .mobile-nav {
   display: none;
 }
+.brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
 .brand {
   display: inline-flex;
   align-items: center;
@@ -72,6 +77,28 @@ header {
 }
 .brand span {
   color: var(--accent);
+}
+.brand-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-family: var(--font-sans), system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1.2;
+  transition: filter 0.15s;
+}
+.brand-pill:hover {
+  filter: brightness(0.92);
+}
+header nav a.nav-active {
+  color: var(--ink);
+  font-weight: 600;
 }
 nav,
 .header-actions {
