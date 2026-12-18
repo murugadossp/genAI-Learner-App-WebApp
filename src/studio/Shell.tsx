@@ -10,11 +10,13 @@ const production =
   process.env.APP_ENV === "production";
 const navLinks: NavLink[] = production
   ? [
-      { href: "/course/chapter-1", label: "AI foundations" },
-      { href: "/course", label: "How language models work" },
+      { href: "/", label: "Academy", active: true },
+      { href: "https://quiz.genprimer.com", label: "Quizzes", external: true },
+      { href: "/course/chapter-1", label: "Learning paths" },
     ]
   : [
-      { href: "/studio", label: "Explore" },
+      { href: "/", label: "Academy", active: true },
+      { href: "https://quiz.genprimer.com", label: "Quizzes", external: true },
       { href: "/studio#catalog", label: "Learning paths" },
     ];
 export default function Shell({ children }: { children: React.ReactNode }) {
@@ -24,15 +26,35 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         Skip to content
       </Link>
       <header>
-        <Link className="brand" href="/">
-          Gen<span>Primer</span>
-        </Link>
+        <div className="brand-group">
+          <a className="brand" href="https://genprimer.com">
+            Gen<span>Primer</span>
+          </a>
+          <Link
+            className="brand-pill"
+            href="/"
+            aria-label="GenPrimer Academy home"
+          >
+            Academy
+          </Link>
+        </div>
         <nav aria-label="Main">
-          {navLinks.map((link) => (
-            <Link key={link.href} href={link.href}>
-              {link.label}
-            </Link>
-          ))}
+          {navLinks.map((link) =>
+            link.external ? (
+              <a key={link.href} href={link.href}>
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={link.active ? "nav-active" : undefined}
+                aria-current={link.active ? "page" : undefined}
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
         <div className="header-actions">
           <QuickJump items={quickJumpItems} />

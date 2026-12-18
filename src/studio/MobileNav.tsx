@@ -6,6 +6,8 @@ import { useEffect, useRef, useState } from "react";
 export type NavLink = {
   href: string;
   label: string;
+  active?: boolean;
+  external?: boolean;
 };
 
 export function MobileNav({ links }: { links: NavLink[] }) {
@@ -43,15 +45,27 @@ export function MobileNav({ links }: { links: NavLink[] }) {
           className="mobile-nav"
           aria-label="Mobile navigation"
         >
-          {links.map((link) => (
-            <Link
-              key={link.href}
-              href={link.href}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </Link>
-          ))}
+          {links.map((link) =>
+            link.external ? (
+              <a
+                key={link.href}
+                href={link.href}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </a>
+            ) : (
+              <Link
+                key={link.href}
+                href={link.href}
+                className={link.active ? "nav-active" : undefined}
+                aria-current={link.active ? "page" : undefined}
+                onClick={() => setOpen(false)}
+              >
+                {link.label}
+              </Link>
+            ),
+          )}
         </nav>
       )}
     </>
