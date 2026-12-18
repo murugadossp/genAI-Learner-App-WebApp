@@ -1971,7 +1971,7 @@ button:disabled {
   }
 }
 
-/* Optional cross-subdomain SSO button in site header */
+/* Optional cross-subdomain SSO button & account menu in site header */
 .auth-btn {
   display: inline-flex;
   align-items: center;
@@ -1997,19 +1997,45 @@ button:disabled {
   opacity: 0.6;
   cursor: wait;
 }
-.auth-user {
+.auth-menu-wrap {
+  position: relative;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  min-width: 0;
+}
+.auth-avatar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 50%;
+  border: 1.5px solid transparent;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    box-shadow 0.15s;
+}
+.auth-avatar-btn:hover,
+.auth-avatar-btn[aria-expanded="true"] {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.auth-avatar-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 .auth-avatar {
-  width: 26px;
-  height: 26px;
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
   object-fit: cover;
   border: 1px solid var(--line);
   flex-shrink: 0;
+  display: block;
+}
+.auth-avatar-lg {
+  width: 40px;
+  height: 40px;
 }
 .auth-avatar-fallback {
   display: inline-flex;
@@ -2017,31 +2043,85 @@ button:disabled {
   justify-content: center;
   background: var(--accent-soft);
   color: var(--accent);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.3px;
 }
-.auth-user-name {
-  font-size: 13px;
-  font-weight: 500;
+.auth-avatar-lg.auth-avatar-fallback {
+  font-size: 14px;
+}
+.auth-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 240px;
+  max-width: 290px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(15, 23, 42, 0.16);
+  z-index: 60;
+  overflow: hidden;
+}
+.auth-dropdown-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+}
+.auth-dropdown-identity {
+  min-width: 0;
+  flex: 1;
+}
+.auth-dropdown-name {
+  font-size: 14px;
+  font-weight: 600;
   color: var(--ink);
-  max-width: 96px;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.auth-signout {
-  padding: 6px 10px;
+.auth-dropdown-email {
   font-size: 12px;
   color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 2px;
 }
-.auth-signout:not(:disabled):hover {
+.auth-dropdown-divider {
+  height: 1px;
+  background: var(--line);
+}
+.auth-dropdown-items {
+  padding: 6px;
+}
+.auth-dropdown-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
   color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.12s;
+}
+.auth-dropdown-item:hover:not(:disabled),
+.auth-dropdown-item:focus-visible {
+  background: var(--panel);
+  outline: none;
+}
+.auth-dropdown-item:disabled {
+  opacity: 0.6;
+  cursor: wait;
 }
 @media (max-width: 760px) {
-  .auth-user-name {
-    display: none;
-  }
   .auth-btn {
     padding: 6px 9px;
     font-size: 12px;

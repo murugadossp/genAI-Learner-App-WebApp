@@ -10,9 +10,7 @@ import {
 } from "firebase/auth";
 
 const firebaseConfig = {
-  apiKey:
-    process.env.NEXT_PUBLIC_FIREBASE_API_KEY ||
-    "AIzaSyBCtb-PmDBu8NENNLplo7txdVhcVA2R8HE",
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY ?? "",
   authDomain:
     process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN || "genprimer.firebaseapp.com",
   projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID || "genprimer",

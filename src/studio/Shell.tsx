@@ -37,13 +37,13 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <div className="header-actions">
           <QuickJump items={quickJumpItems} />
           <ThemeToggle />
-          <AuthButton />
           {!production && (
             <Link className="button small" href="/studio">
               Enter the studio <span aria-hidden="true">↗</span>
             </Link>
           )}
           <MobileNav links={navLinks} />
+          <AuthButton />
         </div>
       </header>
       <main id="main" tabIndex={-1}>
