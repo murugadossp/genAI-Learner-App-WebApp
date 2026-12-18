@@ -2,6 +2,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata } from "next";
 import { Dancing_Script } from "next/font/google";
+import { AuthProvider } from "../src/studio/AuthProvider";
 import {
   DEFAULT_DESCRIPTION,
   DEFAULT_TITLE,
@@ -63,7 +64,7 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body>
-        {children}
+        <AuthProvider>{children}</AuthProvider>
         {isVercel ? (
           <>
             <Analytics />

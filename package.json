@@ -28,6 +28,8 @@
   "dependencies": {
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.1.1",
+    "firebase": "^13.5.1",
+    "firebase-admin": "^13.10.0",
     "next": "16.4.5",
     "react": "19.2.0",
     "react-dom": "19.2.0"

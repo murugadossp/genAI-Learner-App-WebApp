@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ThemeToggle } from "../components/ThemeToggle";
+import { AuthButton } from "./AuthButton";
 import { MobileNav, type NavLink } from "./MobileNav";
 import { QuickJump } from "./QuickJump";
 import { quickJumpItems } from "./searchIndex";
@@ -42,6 +43,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
             </Link>
           )}
           <MobileNav links={navLinks} />
+          <AuthButton />
         </div>
       </header>
       <main id="main" tabIndex={-1}>
