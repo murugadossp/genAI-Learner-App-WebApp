@@ -1151,10 +1151,9 @@ button:disabled {
   margin-top: 20px;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 960px) {
   header {
-    height: 75px;
-    padding: 0 20px;
+    padding: 0 24px;
   }
   header > nav {
     display: none;
@@ -1191,6 +1190,13 @@ button:disabled {
   .mobile-nav a:hover,
   .mobile-nav a:focus-visible {
     background: var(--panel);
+  }
+}
+
+@media (max-width: 760px) {
+  header {
+    height: 75px;
+    padding: 0 20px;
   }
   .brand {
     font-size: 1.5rem;
