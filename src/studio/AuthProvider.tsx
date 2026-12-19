@@ -10,6 +10,7 @@ import {
   type ReactNode,
 } from "react";
 import type { SessionUser } from "../lib/authConfig";
+import { trackEvent } from "../lib/analytics";
 import {
   signInWithGoogleAndGetIdToken,
   signOutFirebaseClient,
@@ -92,6 +93,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       const data = (await res.json()) as { user?: SessionUser | null };
       setUser(data.user ?? null);
+      if (data.user) {
+        trackEvent("auth_signed_in", { target: "academy" });
+      }
     } catch (err) {
       const code =
         typeof err === "object" && err !== null && "code" in err
