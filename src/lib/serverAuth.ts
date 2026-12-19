@@ -82,6 +82,39 @@ function getAdminApp(): App | null {
   });
 }
 
+export async function resolveIsAdminServer(
+  uid: string,
+  email: string | null,
+  claims: Record<string, unknown>,
+  app: App,
+): Promise<boolean> {
+  if (claims.admin === true || claims.role === "admin") {
+    return true;
+  }
+
+  try {
+    const snap = await getFirestore(app).collection("users").doc(uid).get();
+    if (snap.exists && snap.data()?.role === "admin") {
+      return true;
+    }
+  } catch {
+    // Fall through to env allowlist check if Firestore lookup fails.
+  }
+
+  const normalizedEmail = email?.trim().toLowerCase();
+  if (normalizedEmail) {
+    const allowlist = (process.env.ANALYTICS_ADMIN_EMAILS ?? "")
+      .split(",")
+      .map((entry) => entry.trim().toLowerCase())
+      .filter(Boolean);
+    if (allowlist.includes(normalizedEmail)) {
+      return true;
+    }
+  }
+
+  return false;
+}
+
 export async function createSessionCookieServer(
   idToken: string,
 ): Promise<{ sessionCookie: string; user: SessionUser }> {
@@ -120,6 +153,13 @@ export async function createSessionCookieServer(
     console.warn("Unable to upsert user profile in Firestore:", err);
   }
 
+  user.isAdmin = await resolveIsAdminServer(
+    decoded.uid,
+    user.email,
+    decoded,
+    app,
+  );
+
   return { sessionCookie, user };
 }
 
@@ -132,11 +172,19 @@ export async function verifySessionCookieServer(
 
   try {
     const decoded = await getAuth(app).verifySessionCookie(cookie, true);
+    const email = decoded.email ?? null;
+    const isAdmin = await resolveIsAdminServer(
+      decoded.uid,
+      email,
+      decoded,
+      app,
+    );
     return {
       uid: decoded.uid,
-      email: decoded.email ?? null,
+      email,
       name: typeof decoded.name === "string" ? decoded.name : null,
       picture: typeof decoded.picture === "string" ? decoded.picture : null,
+      isAdmin,
     };
   } catch {
     return null;

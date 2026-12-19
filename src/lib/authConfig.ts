@@ -13,6 +13,7 @@ export type SessionUser = {
   email: string | null;
   name: string | null;
   picture: string | null;
+  isAdmin?: boolean;
 };
 
 export function cookieDomainForHost(host: string | null): string | undefined {
