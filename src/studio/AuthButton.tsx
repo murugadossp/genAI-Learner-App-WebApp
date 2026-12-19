@@ -253,6 +253,17 @@ export function AuthButton() {
           <div className="auth-dropdown-divider" role="separator" />
 
           <div className="auth-dropdown-items">
+            {user.isAdmin && (
+              <a
+                href="https://quiz.genprimer.com/admin/analytics"
+                role="menuitem"
+                className="auth-dropdown-item"
+                style={{ display: "block", textDecoration: "none" }}
+                onClick={() => setMenuOpen(false)}
+              >
+                Admin Analytics ↗
+              </a>
+            )}
             <button
               type="button"
               role="menuitem"
