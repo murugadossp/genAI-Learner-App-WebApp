@@ -8,17 +8,28 @@ import { quickJumpItems } from "./searchIndex";
 const production =
   process.env.VERCEL_ENV === "production" ||
   process.env.APP_ENV === "production";
-const navLinks: NavLink[] = production
-  ? [
-      { href: "/", label: "Academy", active: true },
-      { href: "https://quiz.genprimer.com", label: "Quizzes", external: true },
-      { href: "/course/chapter-1", label: "Learning paths" },
-    ]
-  : [
-      { href: "/", label: "Academy", active: true },
-      { href: "https://quiz.genprimer.com", label: "Quizzes", external: true },
-      { href: "/studio#catalog", label: "Learning paths" },
-    ];
+const navLinks: NavLink[] = [
+  { href: "/", label: "Academy", active: true },
+  { href: "https://quiz.genprimer.com", label: "Quizzes", external: true },
+  {
+    href: "https://www.genprimer.com/prompts",
+    label: "Prompts",
+    external: true,
+  },
+  {
+    href: "https://www.genprimer.com/tools",
+    label: "AI Tools",
+    external: true,
+  },
+  {
+    href: "https://www.genprimer.com/brief",
+    label: "Daily Brief",
+    external: true,
+  },
+  production
+    ? { href: "/course/chapter-1", label: "Learning paths" }
+    : { href: "/studio#catalog", label: "Learning paths" },
+];
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
     <>
@@ -27,7 +38,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
       </Link>
       <header>
         <div className="brand-group">
-          <a className="brand" href="https://genprimer.com">
+          <a className="brand" href="https://www.genprimer.com">
             Gen<span>Primer</span>
           </a>
           <Link
@@ -76,7 +87,6 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           Gen<span>Primer</span>
         </Link>
         <span>Build understanding. Then build something.</span>
-        <span className="demo-label">INTERACTIVE DESIGN PREVIEW</span>
       </footer>
     </>
   );

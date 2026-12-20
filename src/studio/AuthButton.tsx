@@ -254,15 +254,26 @@ export function AuthButton() {
 
           <div className="auth-dropdown-items">
             {user.isAdmin && (
-              <a
-                href="https://quiz.genprimer.com/admin/analytics"
-                role="menuitem"
-                className="auth-dropdown-item"
-                style={{ display: "block", textDecoration: "none" }}
-                onClick={() => setMenuOpen(false)}
-              >
-                Admin Analytics ↗
-              </a>
+              <>
+                <a
+                  href="https://quiz.genprimer.com/admin/analytics"
+                  role="menuitem"
+                  className="auth-dropdown-item"
+                  style={{ display: "block", textDecoration: "none" }}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Admin Analytics ↗
+                </a>
+                <a
+                  href="https://quiz.genprimer.com/admin/costs"
+                  role="menuitem"
+                  className="auth-dropdown-item"
+                  style={{ display: "block", textDecoration: "none" }}
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Admin LLM Costs ↗
+                </a>
+              </>
             )}
             <button
               type="button"
