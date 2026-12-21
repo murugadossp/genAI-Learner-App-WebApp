@@ -3,6 +3,21 @@
 import { useEffect, useRef, useState } from "react";
 import { useAuth } from "./AuthProvider";
 
+const ADMIN_URL = "https://www.genprimer.com/admin";
+const ADMIN_SUBLINKS = [
+  { href: "https://www.genprimer.com/admin", label: "Overview" },
+  {
+    href: "https://www.genprimer.com/admin/analytics",
+    label: "Analytics & Users",
+  },
+  { href: "https://www.genprimer.com/admin/brief", label: "Daily Brief" },
+  { href: "https://www.genprimer.com/admin/costs", label: "LLM Costs" },
+  {
+    href: "https://www.genprimer.com/admin/evaluations",
+    label: "LLM Evaluations",
+  },
+] as const;
+
 function getDisplayName(name: string | null, email: string | null): string {
   const trimmed = name?.trim();
   if (trimmed) return trimmed;
@@ -252,29 +267,40 @@ export function AuthButton() {
 
           <div className="auth-dropdown-divider" role="separator" />
 
+          {user.isAdmin && (
+            <>
+              <div
+                className="auth-dropdown-items auth-dropdown-group"
+                role="group"
+                aria-label="Admin"
+              >
+                <a
+                  href={ADMIN_URL}
+                  role="menuitem"
+                  className="auth-dropdown-item auth-dropdown-group-label"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  Admin
+                </a>
+                <div className="auth-dropdown-subitems">
+                  {ADMIN_SUBLINKS.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      role="menuitem"
+                      className="auth-dropdown-item auth-dropdown-subitem"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      {link.label}
+                    </a>
+                  ))}
+                </div>
+              </div>
+              <div className="auth-dropdown-divider" role="separator" />
+            </>
+          )}
+
           <div className="auth-dropdown-items">
-            {user.isAdmin && (
-              <>
-                <a
-                  href="https://quiz.genprimer.com/admin/analytics"
-                  role="menuitem"
-                  className="auth-dropdown-item"
-                  style={{ display: "block", textDecoration: "none" }}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Admin Analytics ↗
-                </a>
-                <a
-                  href="https://quiz.genprimer.com/admin/costs"
-                  role="menuitem"
-                  className="auth-dropdown-item"
-                  style={{ display: "block", textDecoration: "none" }}
-                  onClick={() => setMenuOpen(false)}
-                >
-                  Admin LLM Costs ↗
-                </a>
-              </>
-            )}
             <button
               type="button"
               role="menuitem"
