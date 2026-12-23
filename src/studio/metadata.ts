@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
 import curriculum from "../data/curriculum/curriculum.json";
 import { chapterCopy } from "./chapterCopy";
+import { SITE_NAME, SITE_URL, shareImagePath } from "./site";
 
-export const SITE_URL = "https://academy.genprimer.com";
-export const SITE_NAME = "GenPrimer";
+export { SITE_NAME, SITE_URL };
 export const DEFAULT_TITLE = "GenPrimer — Interactive AI Learning Studio";
 export const DEFAULT_DESCRIPTION =
   "A hands-on interactive studio for understanding and building AI — from foundations and mathematics to LLMs, RAG, and agents.";
@@ -72,120 +72,99 @@ export function studioMetadata(): Metadata {
   };
 }
 
-export function chapterMetadata({
-  chapterId,
-  module,
-}: {
-  chapterId?: number | string;
-  module: string;
-}): Metadata {
-  if (chapterId === undefined) {
-    const title = moduleLabel(module);
-    const fullTitle = `${title} · ${SITE_NAME}`;
-    const override = chapterCopy[module] ?? {};
-    const description =
-      override.subtitle ??
-      `Interactive lessons and visual labs for ${title} on ${SITE_NAME}.`;
-    const canonical = `/course/${module}`;
-    return {
-      title,
-      description,
-      alternates: { canonical },
-      openGraph: {
-        title: fullTitle,
-        description,
-        url: canonical,
-        type: "website",
-        images: [OG_IMAGE],
-      },
-      twitter: {
-        card: "summary_large_image",
-        title: fullTitle,
-        description,
-        images: [OG_IMAGE.url],
-      },
-    };
-  }
+// What the metadata, structured data and share image of a page all describe.
+export type PageInfo = { title: string; description: string; path: string };
 
-  const chapter = chapters.find(
-    (item) => String(item.id) === String(chapterId),
-  );
-  const title = chapter?.title ?? moduleLabel(module);
+export function pageMetadata(
+  { title, description, path }: PageInfo,
+  type: "website" | "article",
+): Metadata {
   const fullTitle = `${title} · ${SITE_NAME}`;
-  const override = chapterCopy[String(chapterId)] ?? {};
-  const description =
-    override.subtitle ??
-    chapter?.purpose ??
-    `Interactive lessons and visual labs for ${title} on ${SITE_NAME}.`;
-  const canonical = `/course/chapter-${String(chapterId).toLowerCase()}`;
-
+  const image = {
+    url: shareImagePath(path),
+    width: 1200,
+    height: 630,
+    alt: fullTitle,
+  };
   return {
     title,
     description,
-    alternates: { canonical },
+    alternates: { canonical: path },
     openGraph: {
       title: fullTitle,
       description,
-      url: canonical,
-      type: "website",
-      images: [OG_IMAGE],
+      url: path,
+      type,
+      images: [image],
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: [OG_IMAGE.url],
+      images: [image],
     },
   };
 }
 
-export function lessonMetadata({
-  module,
-  lessonId,
-  title,
-}: {
-  module: string;
-  lessonId: string;
-  title: string;
-}): Metadata {
-  let matchedChapter: CurriculumChapter | undefined;
-  let matchedLesson: CurriculumLesson | undefined;
-  for (const chapter of chapters) {
-    const found = chapter.lessons.find((lesson) => lesson.slug === lessonId);
-    if (found) {
-      matchedChapter = chapter;
-      matchedLesson = found;
-      break;
-    }
+export type ChapterRef = { chapterId?: number | string; module: string };
+
+export function chapterInfo({ chapterId, module }: ChapterRef): PageInfo {
+  if (chapterId === undefined) {
+    const title = moduleLabel(module);
+    return {
+      title,
+      description:
+        chapterCopy[module]?.subtitle ??
+        `Interactive lessons and visual labs for ${title} on ${SITE_NAME}.`,
+      path: `/course/${module}`,
+    };
   }
-
-  const trackName =
-    module === "mathematics-for-ai"
-      ? moduleLabel(module)
-      : (matchedChapter?.title ?? moduleLabel(module));
-  const fullTitle = `${title} · ${SITE_NAME}`;
-  const summary = matchedLesson?.learner_summary?.trim();
-  const description = summary
-    ? `${summary} Interactive lesson in ${trackName}.`
-    : `Interactive lesson on ${title} in ${trackName} on ${SITE_NAME}.`;
-  const canonical = `/learn/${module}/${lessonId}`;
-
+  const chapter = chapters.find(
+    (item) => String(item.id) === String(chapterId),
+  );
+  const title = chapter?.title ?? moduleLabel(module);
   return {
     title,
-    description,
-    alternates: { canonical },
-    openGraph: {
-      title: fullTitle,
-      description,
-      url: canonical,
-      type: "article",
-      images: [OG_IMAGE],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: fullTitle,
-      description,
-      images: [OG_IMAGE.url],
-    },
+    description:
+      chapterCopy[String(chapterId)]?.subtitle ??
+      chapter?.purpose ??
+      `Interactive lessons and visual labs for ${title} on ${SITE_NAME}.`,
+    path: `/course/chapter-${String(chapterId).toLowerCase()}`,
   };
+}
+
+export function chapterMetadata(ref: ChapterRef): Metadata {
+  return pageMetadata(chapterInfo(ref), "website");
+}
+
+export type LessonRef = { module: string; lessonId: string; title: string };
+
+export function lessonInfo({ module, lessonId, title }: LessonRef): PageInfo & {
+  summary?: string;
+  chapter: PageInfo;
+} {
+  const chapter = chapters.find((item) =>
+    item.lessons.some((lesson) => lesson.slug === lessonId),
+  );
+  // The mathematics module has one course page for all of its chapters.
+  const parent = chapterInfo({
+    chapterId: module === "mathematics-for-ai" ? undefined : chapter?.id,
+    module,
+  });
+  const summary = chapter?.lessons
+    .find((lesson) => lesson.slug === lessonId)
+    ?.learner_summary?.trim();
+  return {
+    title,
+    description: summary
+      ? `${summary} Interactive lesson in ${parent.title}.`
+      : `Interactive lesson on ${title} in ${parent.title} on ${SITE_NAME}.`,
+    path: `/learn/${module}/${lessonId}`,
+    summary,
+    chapter: parent,
+  };
+}
+
+export function lessonMetadata(ref: LessonRef): Metadata {
+  return pageMetadata(lessonInfo(ref), "article");
 }

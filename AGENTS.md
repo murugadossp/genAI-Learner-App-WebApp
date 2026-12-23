@@ -21,9 +21,11 @@ Run `format:check` and `typecheck` before opening a PR. New code must be Prettie
 
 - `src/lessons/<module>/<lessonId>/`: one lesson (`Lesson.tsx`, `meta.json`, optional client components). Shared `src/lessons/LessonFrame.tsx` and `Check.tsx`.
 - `src/studio/`: landing, studio, course pages and `data.ts`.
+- `src/labs/` and `app/labs/<slug>/page.tsx`: standalone, shareable pages around a lesson's lab component (import it from the lesson; do not copy it). These page files are hand-written and committed.
+- `app/share-image/[...path]/route.tsx`: draws the share image of every lesson, chapter and lab at build time, from `src/studio/shareImages.ts`.
 - `src/data/curriculum/`: read-only snapshot of the content repo (`curriculum.json`, `module_registry.json`, `source.json`). Refresh with `scripts/sync-curriculum.py`; do not edit by hand.
 - `scripts/`: `lesson-registry.mjs` (reads and validates every `meta.json`), `prepare-routes.mjs` (generates `app/**/page.tsx`), `check-curriculum.mjs`, `test-production-gating.mjs`.
-- `app/`: layout and CSS (`tokens.css`, `studio.css`). Route `page.tsx` files are generated and gitignored. Never edit them.
+- `app/`: layout and CSS (`tokens.css`, `studio.css`). Route `page.tsx` files for home, studio, course and learn are generated and gitignored. Never edit them.
 - `tests/web/`: Playwright specs. `tests/*.test.mjs`: mockup tests.
 - `docs/`: `plans/web-implementation-plan.md`, `decisions/001-web-architecture.md`, `design/` (tokens, themes, review checklist).
 - `skills/`: reusable agent skills (see below). `.claude/skills` and `.agents/skills` link to it, and `.claude/commands/` holds slash commands.

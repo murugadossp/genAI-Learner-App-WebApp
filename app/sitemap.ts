@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import webLessons from "../src/data/web-lessons.json";
+import { labPath, labs } from "../src/labs/labs";
 import { SITE_URL } from "../src/studio/metadata";
 import { publishedChapters } from "../src/studio/publishedChapters";
 
@@ -25,6 +26,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }),
   );
 
+  const labEntries: MetadataRoute.Sitemap = labs.map((lab) => ({
+    url: `${SITE_URL}${labPath(lab)}`,
+    changeFrequency: "monthly",
+    priority: 0.8,
+  }));
+
   // Only include published lessons so drafts never appear in sitemap.xml,
   // regardless of build environment.
   const lessonEntries: MetadataRoute.Sitemap = webLessons
@@ -35,5 +42,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     }));
 
-  return [...staticRoutes, ...chapterEntries, ...lessonEntries];
+  return [...staticRoutes, ...chapterEntries, ...labEntries, ...lessonEntries];
 }

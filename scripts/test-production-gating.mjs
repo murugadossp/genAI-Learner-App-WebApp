@@ -6,6 +6,8 @@ import { createServer } from "node:net";
 import { lessons } from "./lesson-registry.mjs";
 import { chapterRoutes } from "./chapters.mjs";
 
+const labPaths = ["/labs/tokens", "/labs/next-word", "/labs/vectors"];
+
 const root = resolve(import.meta.dirname, "..");
 const dir = await mkdtemp(join(tmpdir(), "web-production-check-"));
 const ignored = new Set([
@@ -88,6 +90,19 @@ try {
       `/learn/${lesson.module}/${lesson.lessonId}`,
       lesson.webStatus === "published" ? 200 : 404,
     ]),
+    ...labPaths.map((path) => [path, 200]),
+    // Share images exist for exactly the public pages, so a draft's title
+    // cannot leak through its image URL.
+    ...chapterRoutes().map((chapter) => [
+      `/share-image${chapter.url}.png`,
+      chapter.published ? 200 : 404,
+    ]),
+    ...lessons().map((lesson) => [
+      `/share-image/learn/${lesson.module}/${lesson.lessonId}.png`,
+      lesson.webStatus === "published" ? 200 : 404,
+    ]),
+    ...labPaths.map((path) => [`/share-image${path}.png`, 200]),
+    ["/share-image/learn/genai-basics/not-a-lesson.png", 404],
   ]) {
     const response = await fetch(`http://127.0.0.1:${port}${path}`, {
       redirect: "manual",
@@ -101,6 +116,7 @@ try {
       path === "/" ||
       path === "/studio" ||
       path.startsWith("/course") ||
+      path.startsWith("/labs/") ||
       (path.startsWith("/learn/") && expected === 200)
     ) {
       const published = new Set(
