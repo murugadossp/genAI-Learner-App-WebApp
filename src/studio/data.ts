@@ -174,12 +174,5 @@ export function filterOptions(cards: PathCard[]): string[] {
 // future "Coming soon" paths can be re-enabled cleanly.
 export const topicPaths: PathCard[] = [];
 
-// The three cards the landing page features, when they are published.
-export const featuredChapterHrefs = [
-  "/course/chapter-1",
-  "/course/chapter-2",
-  "/course/chapter-p1",
-];
-
 export const firstLessonUrl = "/learn/genai-basics/c2-01";
 export const lessonUrl = "/learn/genai-basics/c2-02";

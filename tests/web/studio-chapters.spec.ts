@@ -108,17 +108,12 @@ test("the RAG and Systems filters show their published chapters", async ({
   await expect(page.locator("article.card.coming-soon")).toHaveCount(0);
 });
 
-test("the landing page features the Foundations, LLM and Python chapters", async ({
-  page,
-}) => {
-  await page.goto("/");
-  for (const href of [
-    "/course/chapter-1",
-    "/course/chapter-2",
-    "/course/chapter-p1",
-  ]) {
-    await expect(page.locator(`a.card[href="${href}"]`)).toHaveCount(1);
-  }
+test("a group link opens the studio already filtered", async ({ page }) => {
+  await page.goto("/studio?group=Foundations#catalog");
+  await expect(
+    page.locator(".filters button", { hasText: /^Foundations$/ }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('[role="status"]')).toContainText("3 paths match");
 });
 
 test("the GenAI basics module filter shows every genai-basics chapter", async ({

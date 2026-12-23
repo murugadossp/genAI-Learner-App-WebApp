@@ -1,13 +1,14 @@
 import { test, expect } from "@playwright/test";
 import { publishedChapters } from "../../src/studio/publishedChapters";
+import { guidedTracks } from "../../src/studio/tracks";
 
-const totalPaths = publishedChapters.length;
+const totalTopics = publishedChapters.length;
 const totalLessons = publishedChapters.reduce(
   (sum, chapter) => sum + chapter.lessonCount,
   0,
 );
 
-test("landing page aligns hero, curriculum overview, featured labs, and CTAs with the published curriculum", async ({
+test("landing page shows the hero, labs, guided tracks and closing line in that order", async ({
   page,
 }) => {
   await page.goto("/");
@@ -20,7 +21,7 @@ test("landing page aligns hero, curriculum overview, featured labs, and CTAs wit
   ).toBeVisible();
 
   await expect(page.locator(".hero .micro").first()).toContainText(
-    `${totalPaths} learning paths · ${totalLessons} interactive lessons`,
+    `${totalTopics} topics · ${totalLessons} interactive lessons`,
   );
 
   // Interactive next-token preview cycles through predictions.
@@ -31,33 +32,38 @@ test("landing page aligns hero, curriculum overview, featured labs, and CTAs wit
   await page.getByRole("button", { name: "Try another" }).click();
   await expect(token).toHaveText("dark");
 
-  // Curriculum overview reflects live totals and all four tracks.
-  await expect(
-    page.getByRole("heading", {
-      name: `${totalPaths} paths. ${totalLessons} interactive lessons.`,
-    }),
-  ).toBeVisible();
+  // Four blocks only, with the labs before the tracks.
+  await expect(page.locator("main h2")).toHaveText([
+    "Jump straight into an interactive lab.",
+    "Or follow a path from start to finish.",
+    "Read it. Change it. Make it click.",
+  ]);
 
-  for (const track of [
-    { name: /Foundations of AI/, href: "/studio?group=Foundations#catalog" },
-    { name: /GenAI basics/, href: "/studio?group=GenAI+basics#catalog" },
-    { name: /Python for AI/, href: "/course/chapter-p1" },
-    { name: /Mathematics for AI/, href: "/course/mathematics-for-ai" },
-  ]) {
-    const tile = page.locator(`.track-card[href="${track.href}"]`);
-    await expect(tile).toHaveCount(1);
-    await expect(tile).toContainText(track.name);
+  // Each guided track opens its first chapter.
+  await expect(page.locator(".track-card")).toHaveCount(guidedTracks.length);
+  for (const track of guidedTracks) {
+    const card = page.locator(".track-card", {
+      has: page.getByRole("heading", { level: 3, name: track.title }),
+    });
+    await expect(card).toHaveAttribute("href", track.chapters[0].href);
+    await expect(card).toContainText(`${track.totalLessons} lessons`);
+    await expect(card).toContainText(`${track.chapters.length} chapters`);
   }
 
-  // Clicking a multi-path track opens Studio pre-filtered to that group.
-  await page
-    .locator('.track-card[href="/studio?group=Foundations#catalog"]')
-    .click();
-  await expect(page).toHaveURL(/\/studio\?group=Foundations/);
   await expect(
-    page.locator(".filters button", { hasText: /^Foundations$/ }),
-  ).toHaveAttribute("aria-pressed", "true");
-  await expect(page.locator('[role="status"]')).toContainText("3 paths match");
+    page.getByRole("link", { name: "Start the first lesson" }),
+  ).toHaveAttribute("href", "/learn/genai-basics/c2-01");
+
+  // One link leads to every topic.
+  const browse = page.getByRole("link", {
+    name: `Browse all ${totalTopics} topics`,
+  });
+  await expect(browse).toHaveCount(1);
+  await browse.click();
+  await expect(page).toHaveURL(/\/studio#catalog$/);
+  await expect(
+    page.getByRole("heading", { name: "Explore learning paths" }),
+  ).toBeInViewport();
   await page.goto("/");
 
   // Featured interactive labs link directly to published lessons.
@@ -110,7 +116,7 @@ for (const width of [390, 768, 1440]) {
         theme,
       );
       await page.goto("/");
-      await expect(page.locator(".curriculum-grid .track-card")).toHaveCount(4);
+      await expect(page.locator(".curriculum-grid .track-card")).toHaveCount(3);
       await expect(page.locator(".labs-grid .lab-preview-card")).toHaveCount(4);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
