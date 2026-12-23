@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { useState } from "react";
+import { labPath, labs } from "../labs/labs";
 import Shell from "./Shell";
 import { firstLessonUrl } from "./data";
 
@@ -20,14 +21,8 @@ export type LandingStats = {
   tracks: LandingTrack[];
 };
 
-const featuredLabs = [
-  {
-    href: "/learn/genai-basics/c2-02",
-    topic: "How GenAI Works",
-    title: "One token at a time",
-    description:
-      "Step through the generation loop and watch next-token probabilities shift as context grows.",
-  },
+// Lessons with a lab inside that has no standalone page yet.
+const featuredLessons = [
   {
     href: "/learn/genai-basics/c8-01",
     topic: "Retrieval & RAG",
@@ -41,13 +36,6 @@ const featuredLabs = [
     title: "Tool calling and structured actions",
     description:
       "Trace how a model selects a tool, passes structured inputs, and uses the result to continue.",
-  },
-  {
-    href: "/learn/mathematics-for-ai/math-01",
-    topic: "Mathematics for AI",
-    title: "Vectors and similarity",
-    description:
-      "Move vectors in 2D space to build geometric intuition for cosine similarity and embeddings.",
   },
 ];
 
@@ -142,16 +130,34 @@ export default function Landing({ stats }: { stats: LandingStats }) {
               <h2 id="featured-labs">Jump straight into an interactive lab.</h2>
             </div>
           </div>
-          <div className="labs-grid">
-            {featuredLabs.map((lab) => (
-              <Link className="lab-preview-card" href={lab.href} key={lab.href}>
-                <div className="lab-preview-head">
-                  <span className="pill">{lab.topic}</span>
-                  <span className="lab-preview-tag">Interactive lab</span>
-                </div>
+          <div className="curriculum-grid">
+            {labs.map((lab) => (
+              <Link
+                className="lab-preview-card"
+                href={labPath(lab)}
+                key={lab.slug}
+              >
+                <span className="lab-preview-tag">Interactive lab</span>
                 <h3>{lab.title}</h3>
                 <p>{lab.description}</p>
                 <span className="lab-preview-cta">Open lab →</span>
+              </Link>
+            ))}
+          </div>
+          <div className="labs-grid">
+            {featuredLessons.map((lesson) => (
+              <Link
+                className="lab-preview-card"
+                href={lesson.href}
+                key={lesson.href}
+              >
+                <div className="lab-preview-head">
+                  <span className="pill">{lesson.topic}</span>
+                  <span className="lab-preview-tag">Interactive lesson</span>
+                </div>
+                <h3>{lesson.title}</h3>
+                <p>{lesson.description}</p>
+                <span className="lab-preview-cta">Open lesson →</span>
               </Link>
             ))}
           </div>
