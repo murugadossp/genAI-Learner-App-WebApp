@@ -28,7 +28,7 @@ async function expectHeaderFits(page: Page) {
   expect(right).toBeLessThanOrEqual(width);
 }
 
-for (const width of [320, 375, 768])
+for (const width of [320, 375, 768, 1024, 1160, 1161])
   for (const path of ["/", "/learn/genai-basics/c2-01", "/labs/tokens"])
     test(`${width}px ${path}: header fits signed out and signed in`, async ({
       page,
