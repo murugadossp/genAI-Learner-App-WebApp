@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { copyText } from "../lib/copyText";
 import { normalizeChapterHref, useLearningProgress } from "./progress";
 import { publishedChapters } from "./publishedChapters";
 import {
@@ -257,31 +258,7 @@ export default function ShareProgress() {
   };
 
   const handleCopySummary = async () => {
-    const text = buildPlainTextSummary();
-    try {
-      if (
-        navigator.clipboard &&
-        typeof navigator.clipboard.writeText === "function"
-      ) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        throw new Error("Clipboard API unavailable");
-      }
-    } catch {
-      const textarea = document.createElement("textarea");
-      textarea.value = text;
-      textarea.setAttribute("readonly", "");
-      textarea.style.position = "fixed";
-      textarea.style.opacity = "0";
-      document.body.appendChild(textarea);
-      textarea.select();
-      try {
-        document.execCommand("copy");
-      } catch {
-        // Ignore if copy is blocked in headless browsers.
-      }
-      document.body.removeChild(textarea);
-    }
+    await copyText(buildPlainTextSummary());
     setCopied(true);
   };
 
