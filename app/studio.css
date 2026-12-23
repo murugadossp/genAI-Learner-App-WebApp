@@ -1937,14 +1937,12 @@ button:disabled {
   margin: 0;
 }
 @media (max-width: 900px) {
-  .curriculum-grid {
+  .curriculum-grid,
+  .labs-grid {
     grid-template-columns: 1fr;
   }
 }
 @media (max-width: 760px) {
-  .labs-grid {
-    grid-template-columns: 1fr;
-  }
   .section .section-head {
     flex-wrap: wrap;
     gap: 12px;

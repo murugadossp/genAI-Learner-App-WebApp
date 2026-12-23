@@ -123,7 +123,9 @@ for (const width of [390, 768, 1440]) {
       );
       await page.goto("/");
       await expect(page.locator(".curriculum-grid .track-card")).toHaveCount(3);
-      await expect(page.locator(".lab-preview-card")).toHaveCount(5);
+      await expect(page.locator(".lab-preview-card")).toHaveCount(
+        labs.length + 2,
+      );
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
