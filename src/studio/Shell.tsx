@@ -5,10 +5,7 @@ import { MobileNav, type NavLink } from "./MobileNav";
 import { QuickJump } from "./QuickJump";
 import { quickJumpItems } from "./searchIndex";
 import { SignInDialog } from "./SignInDialog";
-// /studio is a design preview and is not served in production.
-const production =
-  process.env.VERCEL_ENV === "production" ||
-  process.env.APP_ENV === "production";
+
 const navLinks: NavLink[] = [
   { href: "/", label: "Academy", active: true },
   { href: "https://quiz.genprimer.com", label: "Quizzes", external: true },
@@ -27,9 +24,7 @@ const navLinks: NavLink[] = [
     label: "Daily Brief",
     external: true,
   },
-  production
-    ? { href: "/course/chapter-1", label: "Learning paths" }
-    : { href: "/studio#catalog", label: "Learning paths" },
+  { href: "/studio#catalog", label: "Learning paths" },
 ];
 export default function Shell({ children }: { children: React.ReactNode }) {
   return (
@@ -71,11 +66,9 @@ export default function Shell({ children }: { children: React.ReactNode }) {
         <div className="header-actions">
           <QuickJump items={quickJumpItems} />
           <ThemeToggle />
-          {!production && (
-            <Link className="button small" href="/studio">
-              Enter the studio <span aria-hidden="true">↗</span>
-            </Link>
-          )}
+          <Link className="button small" href="/studio">
+            Enter the studio <span aria-hidden="true">↗</span>
+          </Link>
           <MobileNav links={navLinks} />
           <AuthButton />
         </div>
