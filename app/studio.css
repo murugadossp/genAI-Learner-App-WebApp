@@ -1151,7 +1151,7 @@ button:disabled {
   margin-top: 20px;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1160px) {
   header {
     padding: 0 24px;
   }
@@ -2188,25 +2188,24 @@ button:disabled {
 .auth-dropdown-subitem:focus-visible {
   color: var(--ink);
 }
-.auth-modal-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 80;
-  background: rgba(15, 23, 42, 0.48);
-  backdrop-filter: blur(4px);
-  display: grid;
-  place-items: center;
-  padding: 20px;
-}
 .auth-modal {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
+  width: min(440px, calc(100vw - 40px));
+  max-width: none;
+  margin: auto;
+  padding: 0;
   background: var(--paper);
+  color: var(--ink);
   border: 1px solid var(--line);
   border-radius: 18px;
-  padding: 28px 26px;
   box-shadow: 0 24px 60px rgba(15, 23, 42, 0.24);
+}
+.auth-modal::backdrop {
+  background: var(--backdrop);
+  backdrop-filter: blur(4px);
+}
+.auth-modal-body {
+  position: relative;
+  padding: 28px 26px;
 }
 .auth-modal h2 {
   margin: 8px 0 6px;
@@ -2280,9 +2279,30 @@ button:disabled {
   color: #b42318;
   font-size: 13px;
 }
+/* Phones have no room for the sign-in button; the menu offers it instead. */
+.mobile-nav-signin {
+  display: none;
+}
 @media (max-width: 760px) {
   .auth-btn {
-    padding: 6px 9px;
-    font-size: 12px;
+    display: none;
+  }
+  .mobile-nav-signin {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding: 10px 12px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+}
+@media (max-width: 360px) {
+  header {
+    gap: 10px;
+    padding: 0 14px;
+  }
+  .header-actions {
+    gap: 6px;
   }
 }

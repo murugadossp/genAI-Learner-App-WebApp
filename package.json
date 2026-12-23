@@ -11,7 +11,7 @@
     "test:web": "playwright test",
     "preview:mockup": "python3 -m http.server 3001 --bind 127.0.0.1 --directory mockups",
     "test:production": "node scripts/test-production-gating.mjs",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,json}\" \"scripts/*.mjs\" \"tests/web/*.ts\" app/layout.tsx playwright.config.ts"
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,json}\" \"scripts/*.mjs\" \"tests/web/*.ts\" app/layout.tsx \"app/labs/**/*.tsx\" \"app/share-image/**/*.tsx\" playwright.config.ts"
   },
   "devDependencies": {
     "@playwright/test": "1.65.0",
@@ -30,6 +30,7 @@
     "@vercel/speed-insights": "^2.1.1",
     "firebase": "^13.5.1",
     "firebase-admin": "^13.10.0",
+    "gpt-tokenizer": "4.1.2",
     "next": "16.4.5",
     "react": "19.2.0",
     "react-dom": "19.2.0"

@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { serializeJsonLd } from "../../src/lib/serializeJsonLd";
 
 const SITE_URL = "https://academy.genprimer.com";
 
@@ -98,7 +99,11 @@ test("studio, course, and lesson routes have distinct titles, descriptions, and 
     const ogImage = await page
       .locator('meta[property="og:image"]')
       .getAttribute("content");
-    expect(ogImage).toContain(`${SITE_URL}/opengraph-image`);
+    expect(ogImage).toBe(
+      route.path === "/studio"
+        ? `${SITE_URL}/opengraph-image`
+        : `${SITE_URL}/share-image${route.path}.png`,
+    );
   }
 
   expect(titles.size).toBe(routes.length);
@@ -130,4 +135,90 @@ test("sitemap.xml lists home, studio, published chapters, and published lessons"
     `<loc>${SITE_URL}/learn/mathematics-for-ai/math-01</loc>`,
   );
   expect(xml).toContain(`<loc>${SITE_URL}/learn/rag-advanced/ra-14</loc>`);
+});
+
+test("lessons publish LearningResource and breadcrumb structured data", async ({
+  page,
+  request,
+}) => {
+  for (const lesson of [
+    {
+      path: "/learn/genai-basics/c2-01",
+      name: "What is a token",
+      chapter: "How GenAI Works",
+      chapterPath: "/course/chapter-2",
+    },
+    {
+      path: "/learn/mathematics-for-ai/math-01",
+      name: "Vectors and similarity",
+      chapter: "Mathematics for AI",
+      chapterPath: "/course/mathematics-for-ai",
+    },
+    {
+      path: "/learn/rag-advanced/ra-14",
+      chapterPath: "/course/chapter-r1",
+    },
+  ]) {
+    await page.goto(lesson.path);
+    const scripts = page.locator('script[type="application/ld+json"]');
+    await expect(scripts).toHaveCount(1);
+    const data = JSON.parse((await scripts.textContent())!);
+    expect(data["@context"]).toBe("https://schema.org");
+    const [resource, breadcrumbs] = data["@graph"];
+
+    expect(resource).toMatchObject({
+      "@type": "LearningResource",
+      url: `${SITE_URL}${lesson.path}`,
+      isAccessibleForFree: true,
+      provider: { "@type": "Organization", name: "GenPrimer" },
+    });
+    if (lesson.name) expect(resource.name).toBe(lesson.name);
+    expect(resource.description).toBe(
+      await page.locator('meta[name="description"]').getAttribute("content"),
+    );
+    for (const invented of ["author", "aggregateRating", "datePublished"])
+      expect(resource).not.toHaveProperty(invented);
+
+    expect(breadcrumbs["@type"]).toBe("BreadcrumbList");
+    expect(
+      breadcrumbs.itemListElement.map(
+        (item: { position: number; item: string }) => [
+          item.position,
+          item.item,
+        ],
+      ),
+    ).toEqual([
+      [1, `${SITE_URL}/`],
+      [2, `${SITE_URL}${lesson.chapterPath}`],
+      [3, `${SITE_URL}${lesson.path}`],
+    ]);
+    if (lesson.chapter)
+      expect(breadcrumbs.itemListElement[1].name).toBe(lesson.chapter);
+    expect((await request.get(lesson.chapterPath)).status()).toBe(200);
+  }
+});
+
+test("chapter pages publish Course structured data", async ({ page }) => {
+  for (const [path, name] of [
+    ["/course/chapter-2", "How GenAI Works"],
+    ["/course/mathematics-for-ai", "Mathematics for AI"],
+  ]) {
+    await page.goto(path);
+    const scripts = page.locator('script[type="application/ld+json"]');
+    await expect(scripts).toHaveCount(1);
+    expect(JSON.parse((await scripts.textContent())!)).toMatchObject({
+      "@type": "Course",
+      name,
+      url: `${SITE_URL}${path}`,
+      isAccessibleForFree: true,
+      provider: { "@type": "Organization", name: "GenPrimer" },
+    });
+  }
+});
+
+test("structured data cannot break out of its script element", () => {
+  const text = "</script><script>alert(1)</script> & more";
+  const json = serializeJsonLd({ text });
+  expect(json).not.toMatch(/[<>&]/);
+  expect(JSON.parse(json)).toEqual({ text });
 });

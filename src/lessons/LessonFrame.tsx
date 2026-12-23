@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Shell from "../studio/Shell";
+import { ShareLink } from "../studio/ShareLink";
 import { LessonNav } from "./LessonNav";
 import { LessonVisitTracker } from "./LessonVisitTracker";
 export function LessonFrame({
@@ -58,6 +59,7 @@ export function LessonFrame({
           <span>Beginner friendly</span>
         </div>
         {children}
+        <ShareLink title={title} label="Share this lesson" />
         {footer && (
           <LessonNav
             chapterHref={activeChapter.href}

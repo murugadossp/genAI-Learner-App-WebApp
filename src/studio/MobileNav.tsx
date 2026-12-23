@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
+import { useAuth } from "./AuthProvider";
+import { GoogleMark } from "./GoogleMark";
 
 export type NavLink = {
   href: string;
@@ -12,6 +14,7 @@ export type NavLink = {
 
 export function MobileNav({ links }: { links: NavLink[] }) {
   const [open, setOpen] = useState(false);
+  const { user, loading, busy, authConfigured, openSignIn } = useAuth();
   const buttonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -65,6 +68,20 @@ export function MobileNav({ links }: { links: NavLink[] }) {
                 {link.label}
               </Link>
             ),
+          )}
+          {!loading && authConfigured && !user && (
+            <button
+              type="button"
+              className="mobile-nav-signin"
+              disabled={busy}
+              onClick={() => {
+                setOpen(false);
+                openSignIn();
+              }}
+            >
+              <GoogleMark size={15} />
+              Sign in
+            </button>
           )}
         </nav>
       )}
