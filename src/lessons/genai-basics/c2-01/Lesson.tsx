@@ -46,9 +46,9 @@ export default function Lesson() {
       <section id="split">
         <h2 tabIndex={-1}>Try splitting text.</h2>
         <p>
-          Change the text and compare the word count with the pieces below. This
-          is a simple demonstration of splitting; it does not reproduce any
-          model’s tokenizer.
+          Change the text and compare the word count with the tokens below. This
+          lab runs a real tokenizer, one used by several OpenAI models. Another
+          model’s tokenizer may split the same text differently.
         </p>
         <TokenLab />
       </section>

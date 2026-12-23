@@ -22,9 +22,7 @@ for (const width of [390, 1440])
       await expect(page.locator(".lab-counts")).toContainText(
         "2 whitespace-separated words",
       );
-      await expect(page.locator(".lab-counts")).toContainText(
-        "4 illustrative pieces",
-      );
+      await expect(page.locator(".lab-counts")).toContainText("3 tokens");
       await page.getByLabel(/A token is a text unit/).check();
       await page.getByRole("button", { name: "Check answer" }).click();
       await expect(

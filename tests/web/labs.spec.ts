@@ -77,13 +77,44 @@ for (const lab of labs) {
 test("tokens lab splits typed text", async ({ page }) => {
   await page.goto("/labs/tokens");
   await page.getByLabel("Your text").fill("Hello world!");
-  await expect(page.locator(".token-piece")).toHaveText([
-    "Hell",
-    "o",
-    "worl",
-    "d",
+  await expect(page.locator(".token-piece > span")).toHaveText([
+    "Hello",
+    "·world",
     "!",
   ]);
+  await expect(page.locator(".token-piece small")).toHaveText([
+    "13225",
+    "2375",
+    "0",
+  ]);
+});
+
+test("tokens lab handles special markers, split characters and empty text", async ({
+  page,
+}) => {
+  await page.goto("/labs/tokens");
+  const input = page.getByLabel("Your text");
+  await input.fill("<|endoftext|>");
+  await expect(page.locator(".token-piece").first()).toBeVisible();
+  await input.fill("👩‍💻");
+  await expect(page.locator(".token-piece").first()).toContainText("byte");
+  await input.fill("");
+  await expect(page.locator(".token-pieces")).toHaveText(
+    "Enter text to see tokens.",
+  );
+});
+
+test("the saved starting tokens match the tokenizer", async ({ page }) => {
+  await page.goto("/labs/tokens");
+  const pieces = page.locator(".token-piece");
+  const saved = await pieces.allInnerTexts();
+  const input = page.getByLabel("Your text");
+  const start = await input.inputValue();
+  // A trailing character forces the real tokenizer to run on the same text.
+  await input.fill(`${start}\n`);
+  await expect(page.locator(".lab-counts")).not.toContainText("…");
+  const live = await pieces.allInnerTexts();
+  expect(live.slice(0, saved.length - 1)).toEqual(saved.slice(0, -1));
 });
 
 test("next-word lab steps, expands and returns to the lab", async ({

@@ -11,7 +11,7 @@ export const tokensLab: Lab = {
   slug: "tokens",
   title: "Split your own text into tokens",
   description:
-    "Type a sentence and watch it break into pieces, in a simplified version of how text is prepared for a language model.",
+    "Type a sentence, a name or some code and see the exact tokens and IDs a real OpenAI tokenizer produces.",
   lesson: {
     module: "genai-basics",
     lessonId: "c2-01",

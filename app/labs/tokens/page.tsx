@@ -13,11 +13,11 @@ export default function Page() {
         a number the model can work with.
       </p>
       <p>
-        Try a long word, a name or some code. The number of pieces climbs faster
-        than the number of words. Limits and prices for AI models are usually
-        quoted in tokens, so a word count can mislead you. This lab cuts text
-        with one simple rule; a real tokenizer learns its chunks from data and
-        will cut differently.
+        Try a long word, a name, some code or another language. The number of
+        tokens often climbs faster than the number of words. Limits and prices
+        for AI models are usually quoted in tokens, so a word count can mislead
+        you. This tokenizer learned its chunks from data; other models use
+        different ones.
       </p>
     </LabPage>
   );
