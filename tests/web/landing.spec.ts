@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 import { publishedChapters } from "../../src/studio/publishedChapters";
 import { guidedTracks } from "../../src/studio/tracks";
+import { labPath, labs } from "../../src/labs/labs";
 
 const totalTopics = publishedChapters.length;
 const totalLessons = publishedChapters.reduce(
@@ -66,16 +67,21 @@ test("landing page shows the hero, labs, guided tracks and closing line in that 
   ).toBeInViewport();
   await page.goto("/");
 
-  // Featured interactive labs link directly to published lessons.
+  // Standalone labs come first, then lessons that are labelled as lessons.
+  const cards = page.locator(".lab-preview-card");
+  await expect(cards).toHaveCount(labs.length + 2);
+  for (const [index, lab] of labs.entries()) {
+    await expect(cards.nth(index)).toHaveAttribute("href", labPath(lab));
+    await expect(cards.nth(index)).toContainText(lab.title);
+    await expect(cards.nth(index)).toContainText("Open lab");
+  }
   for (const href of [
-    "/learn/genai-basics/c2-02",
     "/learn/genai-basics/c8-01",
     "/learn/genai-basics/c9-01",
-    "/learn/mathematics-for-ai/math-01",
   ]) {
-    await expect(page.locator(`.lab-preview-card[href="${href}"]`)).toHaveCount(
-      1,
-    );
+    await expect(
+      page.locator(`.lab-preview-card[href="${href}"]`),
+    ).toContainText("Open lesson");
   }
 
   // No placeholder "coming soon" or "demo" copy inside main content.
@@ -117,7 +123,9 @@ for (const width of [390, 768, 1440]) {
       );
       await page.goto("/");
       await expect(page.locator(".curriculum-grid .track-card")).toHaveCount(3);
-      await expect(page.locator(".labs-grid .lab-preview-card")).toHaveCount(4);
+      await expect(page.locator(".lab-preview-card")).toHaveCount(
+        labs.length + 2,
+      );
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - window.innerWidth,
       );
