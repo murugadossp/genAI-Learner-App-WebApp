@@ -89,6 +89,14 @@ test("tokens lab splits typed text", async ({ page }) => {
   ]);
 });
 
+test("tokens lab tells spaces, new lines and tabs apart", async ({ page }) => {
+  await page.goto("/labs/tokens");
+  await page.getByLabel("Your text").fill("a\nb c\td");
+  const pieces = page.locator(".token-piece > span");
+  await expect(pieces.first()).toHaveText("a");
+  expect((await pieces.allTextContents()).join("")).toBe("a↵b·c→d");
+});
+
 test("tokens lab handles special markers, split characters and empty text", async ({
   page,
 }) => {

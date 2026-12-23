@@ -10,7 +10,7 @@ The GenAI Learner web app: a Next.js 16 (App Router) + strict TypeScript learnin
 
 - `npm ci`: install.
 - `npm run dev`: dev server at http://localhost:3000 (runs `check-curriculum` and `prepare-routes` first). Use the npm scripts, not `next` directly.
-- `npm run format:check`: Prettier check (`src`, `scripts/*.mjs`, `tests/web/*.ts`, `app/layout.tsx`, `playwright.config.ts`). Fix with `npx prettier --write <file>`.
+- `npm run format:check`: Prettier check (`src`, `scripts/*.mjs`, `tests/web/*.ts`, `app/layout.tsx`, `app/labs`, `app/share-image`, `playwright.config.ts`). Fix with `npx prettier --write <file>`.
 - `npm run typecheck`: curriculum check plus `tsc --noEmit` (strict).
 - `npm test`: mockup tests, production build, Playwright (`tests/web/*.spec.ts`) and `test:production`. This is what CI runs after `format:check`.
 - `npm run test:production`: builds in a temp copy with `APP_ENV=production` and checks that draft lessons return 404 and published ones 200.

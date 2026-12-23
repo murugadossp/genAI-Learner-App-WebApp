@@ -14,16 +14,20 @@ const START_TOKENS: Token[] = [
   { id: 13, text: "." },
 ];
 
-// Shows the leading spaces a token carries, and tokens that hold only part of
-// a character.
+const MARKS: Record<string, string> = { " ": "·", "\n": "↵", "\t": "→" };
+
+// Makes the spaces, new lines and tabs in a token visible, and labels tokens
+// that hold only part of a character.
 function TokenText({ text }: { text: string }) {
   if (text.includes("\uFFFD")) return <span className={styles.mark}>byte</span>;
-  const spaces = text.length - text.trimStart().length;
-  return (
-    <>
-      {spaces > 0 && <span className={styles.mark}>{"·".repeat(spaces)}</span>}
-      {text.slice(spaces)}
-    </>
+  return text.split(/([ \n\t])/).map((part, i) =>
+    MARKS[part] ? (
+      <span className={styles.mark} key={i}>
+        {MARKS[part]}
+      </span>
+    ) : (
+      part
+    ),
   );
 }
 
@@ -103,8 +107,9 @@ export function TokenLab() {
         <p className="micro lab-disclosure">
           Real output from o200k_base, the tokenizer behind OpenAI models such
           as GPT-4o. The number under each token is its ID, “·” marks a space,
-          and “byte” marks a token that holds only part of a character. Other
-          models use other tokenizers and split differently.
+          “↵” a new line and “→” a tab, and “byte” marks a token that holds only
+          part of a character. Other models use other tokenizers and split
+          differently.
         </p>
       </div>
     </div>
