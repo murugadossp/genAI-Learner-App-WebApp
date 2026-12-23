@@ -25,6 +25,9 @@ type AuthContextValue = {
   signInWithGoogle: () => Promise<void>;
   signOut: () => Promise<void>;
   refresh: () => Promise<void>;
+  signInOpen: boolean;
+  openSignIn: () => void;
+  closeSignIn: () => void;
 };
 
 const AuthContext = createContext<AuthContextValue | null>(null);
@@ -35,6 +38,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [signInOpen, setSignInOpen] = useState(false);
+  const openSignIn = useCallback(() => setSignInOpen(true), []);
+  const closeSignIn = useCallback(() => setSignInOpen(false), []);
 
   const refresh = useCallback(async () => {
     try {
@@ -139,6 +145,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signInWithGoogle,
       signOut,
       refresh,
+      signInOpen,
+      openSignIn,
+      closeSignIn,
     }),
     [
       user,
@@ -149,6 +158,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       signInWithGoogle,
       signOut,
       refresh,
+      signInOpen,
+      openSignIn,
+      closeSignIn,
     ],
   );
 

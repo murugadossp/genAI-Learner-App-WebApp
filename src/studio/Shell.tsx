@@ -4,6 +4,7 @@ import { AuthButton } from "./AuthButton";
 import { MobileNav, type NavLink } from "./MobileNav";
 import { QuickJump } from "./QuickJump";
 import { quickJumpItems } from "./searchIndex";
+import { SignInDialog } from "./SignInDialog";
 // /studio is a design preview and is not served in production.
 const production =
   process.env.VERCEL_ENV === "production" ||
@@ -79,6 +80,7 @@ export default function Shell({ children }: { children: React.ReactNode }) {
           <AuthButton />
         </div>
       </header>
+      <SignInDialog />
       <main id="main" tabIndex={-1}>
         {children}
       </main>
