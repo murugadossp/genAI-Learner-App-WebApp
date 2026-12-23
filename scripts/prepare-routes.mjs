@@ -65,12 +65,14 @@ const routes = [
     chapter.id === chapter.module
       ? `import ChapterPage from "../../../src/studio/ChapterPage";\n` +
         `import { chapterMetadata } from "../../../src/studio/metadata";\n` +
+        `import { ChapterJsonLd } from "../../../src/studio/structuredData";\n` +
         `export const metadata = chapterMetadata({ module: ${JSON.stringify(chapter.module)} });\n` +
-        `export default function Page(){return <ChapterPage module=${JSON.stringify(chapter.module)} />}\n`
+        `export default function Page(){return <><ChapterJsonLd module=${JSON.stringify(chapter.module)} /><ChapterPage module=${JSON.stringify(chapter.module)} /></>}\n`
       : `import ChapterPage from "../../../src/studio/ChapterPage";\n` +
         `import { chapterMetadata } from "../../../src/studio/metadata";\n` +
+        `import { ChapterJsonLd } from "../../../src/studio/structuredData";\n` +
         `export const metadata = chapterMetadata({ chapterId: ${JSON.stringify(chapter.id)}, module: ${JSON.stringify(chapter.module)} });\n` +
-        `export default function Page(){return <ChapterPage chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} />}\n`,
+        `export default function Page(){return <><ChapterJsonLd chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} /><ChapterPage chapterId={${JSON.stringify(chapter.id)}} module=${JSON.stringify(chapter.module)} /></>}\n`,
   ]),
   ...lessons().map((meta) => [
     `app/learn/${meta.module}/${meta.lessonId}/page.tsx`,
@@ -78,8 +80,10 @@ const routes = [
     meta.webStatus === "published",
     `import Lesson from "../../../../src/lessons/${meta.module}/${meta.lessonId}/Lesson";\n` +
       `import { lessonMetadata } from "../../../../src/studio/metadata";\n` +
-      `export const metadata = lessonMetadata({ module: ${JSON.stringify(meta.module)}, lessonId: ${JSON.stringify(meta.lessonId)}, title: ${JSON.stringify(meta.title)} });\n` +
-      `export default function Page(){return <Lesson />}\n`,
+      `import { LessonJsonLd } from "../../../../src/studio/structuredData";\n` +
+      `const lesson = { module: ${JSON.stringify(meta.module)}, lessonId: ${JSON.stringify(meta.lessonId)}, title: ${JSON.stringify(meta.title)} };\n` +
+      `export const metadata = lessonMetadata(lesson);\n` +
+      `export default function Page(){return <><LessonJsonLd {...lesson} /><Lesson /></>}\n`,
   ]),
 ];
 for (const [path, target, published, source] of routes) {
