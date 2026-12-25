@@ -337,7 +337,7 @@ export default function Lesson() {
             inputs to numeric AI APIs.
           </p>
         </div>
-        <Link className="text-link" href="/course?chapter=P1">
+        <Link className="text-link" href="/course/chapter-p1">
           Next up: Operators in Chapter P1 →
         </Link>
       </section>

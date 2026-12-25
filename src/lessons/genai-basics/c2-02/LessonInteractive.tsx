@@ -37,7 +37,7 @@ function Menu({
         </button>
       </div>
       <div className="app-menu-links">
-        <Link href="/course">← Learning path</Link>
+        <Link href="/course/chapter-2">← Learning path</Link>
         {sections.map(([id, title]) => (
           <button key={id} onClick={() => select(id)}>
             {title}
