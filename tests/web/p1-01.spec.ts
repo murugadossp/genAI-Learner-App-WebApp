@@ -139,7 +139,7 @@ for (const width of [390, 768, 1440])
       // Check course link
       await expect(
         page.locator("a", { hasText: "Next up: Operators in Chapter P1 →" }),
-      ).toHaveAttribute("href", "/course?chapter=P1");
+      ).toHaveAttribute("href", "/course/chapter-p1");
 
       // Bounded horizontal scroll check
       expect(
